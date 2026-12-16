@@ -9,6 +9,7 @@ Live site: https://big-storage.github.io/dev-tools/
 | Path | Tool | Status |
 |---|---|---|
 | `/json-formatter/` | JSON Formatter, Validator & Cleaner | Live |
+| `/parental-leave-calculator/` | 출산휴가·육아휴직 계산기 — Korean parental-leave calculator (spouse 20 days, 90/100/120 days, return-to-work dates) | Live |
 
 ## Structure
 
@@ -17,6 +18,8 @@ dev-tools-repo/
 ├── index.html              # home hub — tool cards, about, privacy link
 ├── json-formatter/
 │   └── index.html          # single-file JSON tool
+├── parental-leave-calculator/
+│   └── index.html          # Korean parental-leave calculator (single file)
 ├── privacy/
 │   └── index.html          # privacy policy (advertising/cookie disclosure)
 ├── 404.html                # not-found page

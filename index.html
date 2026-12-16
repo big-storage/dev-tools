@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dev Tools — Free Browser-Based Utilities for Developers</title>
-<meta name="description" content="Free, fast developer and utility web tools that run entirely in your browser. JSON formatting, validation and repair today, with more small tools on the way. No sign-up, no uploads.">
+<meta name="description" content="Free, fast browser-based tools that run entirely in your browser: JSON formatting, validation and repair, plus a Korean parental-leave calculator. No sign-up, no uploads.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#0b0f17">
 <link rel="canonical" href="https://big-storage.github.io/dev-tools/">
@@ -149,10 +149,20 @@
 
   <div class="section-head" id="tools">
     <h2>Tools</h2>
-    <span class="count">1 available · more on the way</span>
+    <span class="count">2 available · more on the way</span>
   </div>
 
   <div class="tool-grid">
+
+    <a class="tool-card live" href="parental-leave-calculator/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">&#128197;</span>
+        <h3>Parental Leave Calculator <small>(Korea)</small></h3>
+        <span class="badge new">Live</span>
+      </div>
+      <p>Plan Korean statutory leave in one place: the 20 paid days a spouse gets (counted on working days, so weekends and public holidays stretch the block), the mother's 90, 100 or 120 days, and the exact date each person is due back — with the 2026–2027 holiday calendar and substitute holidays built in. Korean-language interface.</p>
+      <span class="go">Open the leave calculator →</span>
+    </a>
 
     <a class="tool-card live" href="json-formatter/">
       <div class="top">
@@ -198,6 +208,9 @@
     <section id="about">
       <h2>About this site</h2>
       <p>Dev Tools collects the small utilities a developer reaches for several times a day: a JSON formatter when an API response arrives on one line, a Base64 decoder when a token has to be inspected, a hash when two files have to be compared. Each one is built as a single self-contained page with no build step, no framework and no external requests, so it loads instantly and keeps working offline once it has been opened.</p>
+
+      <h3>Not only for developers</h3>
+      <p>The <a href="parental-leave-calculator/">parental-leave calculator</a> is a Korean-language utility built the same way, for the same reason. Birth dates, a salary figure and the leave you are planning stay in the tab: no account, no upload, nothing to install, and the page still works with the network switched off.</p>
 
       <h3>Why client-side matters</h3>
       <p>Most online formatters and converters send your document to a server and send the result back. That is a poor trade for anything containing tokens, customer records, internal hostnames or configuration secrets — and it is unnecessary, because a modern browser can do all of this work itself. Nothing you paste into these tools is transmitted, logged or stored. The only things kept on your device are interface preferences, such as dark or light theme and your preferred indentation, saved in your browser's local storage.</p>
