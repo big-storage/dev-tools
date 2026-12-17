@@ -128,12 +128,12 @@
   function drawSev(){
     var a=pd($("plsIn").value),b=pd($("plsOut").value),p3=(parseFloat($("plsP3").value)||0)*10000,
         bn=(parseFloat($("plsBn").value)||0)*10000,lv=(parseFloat($("plsLv").value)||0)*10000;
-    if(!a||!b||db(a,b)<0){$("plsPay").textContent="—";$("plsPaySub").textContent="날짜를 확인해 주세요";$("plsBody").innerHTML="";return;}
+    if(!a||!b||db(a,b)<0){document.querySelector("#plsevSev .kv").textContent="—";document.querySelector("#plsevSev .ks").textContent="날짜를 확인해 주세요";$("plsBody").innerHTML="";return;}
     var days=db(a,b)+1,end=new Date(b.getTime()-86400000),st=new Date(am(end,-3).getTime()+86400000),td=db(st,end)+1;
     var tot=p3+bn*3/12+lv*3/12,daily=tot/td,ok=days>=365,pay=ok?daily*30*days/365:0;
     var yrs=Math.max(1,mb(a,b)/12),tx=ok?taxOf(pay,yrs):null;
-    $("plsPay").textContent=cm(pay)+"원";
-    $("plsPaySub").textContent="재직 "+cm(days)+"일("+ (days/365).toFixed(2)+"년) · 1일 평균임금 "+cm(daily)+"원";
+    document.querySelector("#plsevSev .kv").textContent=cm(pay)+"원";
+    document.querySelector("#plsevSev .ks").textContent="재직 "+cm(days)+"일("+ (days/365).toFixed(2)+"년) · 1일 평균임금 "+cm(daily)+"원";
     var r=[["3개월 임금총액",cm(tot)+"원"],["3개월 총일수",td+"일 ("+iso(st)+"~"+iso(end)+")"],["1일 평균임금",cm(daily)+"원"],["세전 퇴직금",cm(pay)+"원"]];
     if(tx){r.push(["근속연수",yrs.toFixed(2)+"년"]);r.push(["근속연수공제","−"+cm(tx.ded)]);r.push(["환산급여",cm(tx.cv)]);
       r.push(["환산급여공제","−"+cm(tx.cd)]);r.push(["과세표준",cm(tx.base)]);r.push(["퇴직소득세",cm(tx.tax)+"원"]);
@@ -149,8 +149,8 @@
   function drawUn(){
     var pay=(parseFloat($("pluPay").value)||0)*10000,age=parseInt($("pluAge").value,10)||30,y=parseFloat($("pluYr").value)||0;
     var c=UN[2026],d0=pay/30,raw=Math.min(d0,c.cap/0.6)*0.6,low=c.w*8*0.8,day=Math.round(Math.max(raw,low)),days=bd(age,y);
-    $("pluDay").textContent=cm(day)+"원";
-    $("pluDaySub").textContent=(low>raw?"하한 적용(최저임금)":d0>c.cap/0.6?"상한 적용":"평균임금의 60%")+" · "+days+"일 · 총 "+cm(day*days)+"원";
+    document.querySelector("#plsevUn .kv").textContent=cm(day)+"원";
+    document.querySelector("#plsevUn .ks").textContent=(low>raw?"하한 적용(최저임금)":d0>c.cap/0.6?"상한 적용":"평균임금의 60%")+" · "+days+"일 · 총 "+cm(day*days)+"원";
     var r=[["추정 1일 평균임금",cm(d0)+"원"],["60% 계산값",cm(raw)+"원"],["상한 / 하한",cm(c.cap)+" / "+cm(low)],["1일 구직급여",cm(day)+"원"],["소정급여일수",days+"일"],["총 예상 수급액",cm(day*days)+"원"]];
     $("pluBody").innerHTML=r.map(function(x,i){return '<tr'+(i===3?' class="sum"':i===5?' class="tot"':'')+'><td>'+x[0]+'</td><td class="n">'+x[1]+'</td></tr>';}).join("");
     $("pluNote").textContent="2026년 상한 68,100원·하한 66,048원(8시간) 기준입니다. 월평균을 30일로 나눠 추정했으므로 실제 판정(3개월 임금총액÷총일수)과 차이가 날 수 있습니다.";

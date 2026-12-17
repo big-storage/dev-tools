@@ -72,8 +72,8 @@
     var a=(parseFloat($("plsPay").value)||0)*10000,n=(parseFloat($("plsNt").value)||0)*10000,
         f=Math.max(1,parseInt($("plsFam").value,10)||1),k=Math.max(0,parseInt($("plsKid").value,10)||0);
     var r=calc(a,n,f,k);
-    $("plsNet").textContent=cm(r.net)+"원";
-    $("plsSub").textContent="세전 "+cm(r.mg)+"원 − 공제 "+cm(r.ded)+"원 · 실수령률 "+(r.net/(r.mg||1)*100).toFixed(1)+"%";
+    document.querySelector(".plsal .kv").textContent=cm(r.net)+"원";
+    document.querySelector(".plsal .ks").textContent="세전 "+cm(r.mg)+"원 − 공제 "+cm(r.ded)+"원 · 실수령률 "+(r.net/(r.mg||1)*100).toFixed(1)+"%";
     var rows=[["국민연금",r.p],["건강보험",r.h],["장기요양보험",r.l],["고용보험",r.e]];
     var h=rows.map(function(x){return '<tr><td>'+x[0]+'</td><td class="n">'+cm(x[1])+'</td><td class="n">'+cm(x[1]*12)+'</td></tr>';}).join("");
     h+='<tr class="sum"><td>4대보험 소계</td><td class="n">'+cm(r.ins)+'</td><td class="n">'+cm(r.ins*12)+'</td></tr>';
