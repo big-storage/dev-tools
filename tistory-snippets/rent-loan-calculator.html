@@ -18,6 +18,8 @@
 .plrent .kpi{margin-top:11px;padding:10px 12px;border-radius:10px;background:var(--a2);border:1px solid #c7d2fe}
 .plrent .kpi i{display:block;font-style:normal;font-size:12px;font-weight:600;color:#4338ca}
 .plrent .kpi b{display:block;font-size:19px;font-weight:700;color:#1e1b4b;margin-top:1px;line-height:1.3}
+.plrent .kpi .kv{display:block;font-size:19px;font-weight:700;color:#1e1b4b;margin-top:1px;line-height:1.3}
+.plrent .kpi .ks{display:block;font-style:normal;font-size:12px;color:#4c5175;margin-top:2px}
 .plrent .kpi em{display:block;font-style:normal;font-size:12px;color:#4c5175;margin-top:2px}
 .plrent .tw{overflow-x:auto;margin-top:10px}
 .plrent table{width:100%;min-width:0;border-collapse:collapse;margin:0;font-size:12.5px;table-layout:fixed}
@@ -50,7 +52,7 @@
       <div class="f"><label for="plrOffer">제안받은 월세(만원)</label><input type="number" id="plrOffer" value="0" step="1" min="0" inputmode="numeric"></div>
       <div class="f"><label for="plrLoan">전세대출 금리(%)</label><input type="number" id="plrLoan" value="4.0" step="0.1" min="0" inputmode="decimal"></div>
     </div>
-    <div class="kpi"><i>법정 월세 상한</i><b id="plrCap">—</b><em id="plrCapSub">—</em></div>
+    <div class="kpi"><i>법정 월세 상한</i><span class="kv" id="plrCap">—</span><span class="ks" id="plrCapSub">—</span></div>
     <div class="tw">
       <table><thead><tr><th>구분</th><th class="n">값</th></tr></thead><tbody id="plrBody"></tbody></table>
     </div>
@@ -72,7 +74,7 @@
         </select>
       </div>
     </div>
-    <div class="kpi"><i>월 상환금</i><b id="pllMo">—</b><em id="pllMoSub">—</em></div>
+    <div class="kpi"><i>월 상환금</i><span class="kv" id="pllMo">—</span><span class="ks" id="pllMoSub">—</span></div>
     <div class="tw">
       <table><thead><tr><th>상환방식</th><th class="n">첫 달</th><th class="n">총 이자</th><th class="n">총 상환</th></tr></thead><tbody id="pllBody"></tbody></table>
     </div>

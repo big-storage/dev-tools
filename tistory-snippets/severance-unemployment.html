@@ -19,6 +19,8 @@
 .plsev .kpi{margin-top:11px;padding:10px 12px;border-radius:10px;background:var(--a2);border:1px solid #c7d2fe}
 .plsev .kpi i{display:block;font-style:normal;font-size:12px;font-weight:600;color:#4338ca}
 .plsev .kpi b{display:block;font-size:19px;font-weight:700;color:#1e1b4b;margin-top:1px;line-height:1.3}
+.plsev .kpi .kv{display:block;font-size:19px;font-weight:700;color:#1e1b4b;margin-top:1px;line-height:1.3}
+.plsev .kpi .ks{display:block;font-style:normal;font-size:12px;color:#4c5175;margin-top:2px}
 .plsev .kpi em{display:block;font-style:normal;font-size:12px;color:#4c5175;margin-top:2px}
 .plsev .tw{overflow-x:auto;margin-top:10px}
 .plsev table{width:100%;min-width:0;border-collapse:collapse;margin:0;font-size:12.5px;table-layout:fixed}
@@ -51,7 +53,7 @@
       <div class="f"><label for="plsBn">최근 1년 상여금(만원)</label><input type="number" id="plsBn" value="0" min="0" step="10" inputmode="numeric"></div>
       <div class="f"><label for="plsLv">최근 1년 연차수당(만원)</label><input type="number" id="plsLv" value="0" min="0" step="10" inputmode="numeric"></div>
     </div>
-    <div class="kpi"><i>세전 퇴직금</i><b id="plsPay">—</b><em id="plsPaySub">—</em></div>
+    <div class="kpi"><i>세전 퇴직금</i><span class="kv" id="plsPay">—</span><span class="ks" id="plsPaySub">—</span></div>
     <div class="tw">
       <table><thead><tr><th>항목</th><th style="text-align:right">금액</th></tr></thead><tbody id="plsBody"></tbody></table>
     </div>
@@ -72,7 +74,7 @@
         </select>
       </div>
     </div>
-    <div class="kpi"><i>1일 구직급여</i><b id="pluDay">—</b><em id="pluDaySub">—</em></div>
+    <div class="kpi"><i>1일 구직급여</i><span class="kv" id="pluDay">—</span><span class="ks" id="pluDaySub">—</span></div>
     <div class="tw">
       <table><thead><tr><th>항목</th><th style="text-align:right">값</th></tr></thead><tbody id="pluBody"></tbody></table>
     </div>

@@ -11,6 +11,8 @@
 .plsal .kpi{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--a2);border:1px solid #c7d2fe}
 .plsal .kpi i{display:block;font-style:normal;font-size:12px;font-weight:600;color:#4338ca}
 .plsal .kpi b{display:block;font-size:20px;font-weight:700;color:#1e1b4b;margin-top:1px;line-height:1.3}
+.plsal .kpi .kv{display:block;font-size:20px;font-weight:700;color:#1e1b4b;margin-top:1px;line-height:1.3}
+.plsal .kpi .ks{display:block;font-style:normal;font-size:12px;color:#4c5175;margin-top:2px}
 .plsal .kpi em{display:block;font-style:normal;font-size:12px;color:#4c5175;margin-top:2px}
 .plsal .tw{overflow-x:auto;margin-top:10px}
 .plsal table{width:100%;min-width:0;border-collapse:collapse;margin:0;font-size:12.5px;table-layout:fixed}
@@ -32,7 +34,7 @@
     <div class="f"><label for="plsFam">부양가족(본인 포함)</label><input type="number" id="plsFam" value="1" min="1" max="11" step="1" inputmode="numeric"></div>
     <div class="f"><label for="plsKid">20세 이하 자녀</label><input type="number" id="plsKid" value="0" min="0" max="10" step="1" inputmode="numeric"></div>
   </div>
-  <div class="kpi"><i>월 예상 실수령액</i><b id="plsNet">—</b><em id="plsSub">—</em></div>
+  <div class="kpi"><i>월 예상 실수령액</i><span class="kv" id="plsNet">—</span><span class="ks" id="plsSub">—</span></div>
   <div class="tw">
     <table>
       <thead><tr><th>공제 항목</th><th style="text-align:right">월</th><th style="text-align:right">연</th></tr></thead>
