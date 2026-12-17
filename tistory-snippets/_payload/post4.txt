@@ -74,7 +74,7 @@
       <div class="f"><label for="plrOffer">제안받은 월세(만원)</label><input type="number" id="plrOffer" value="0" step="1" min="0" inputmode="numeric"></div>
       <div class="f"><label for="plrLoan">전세대출 금리(%)</label><input type="number" id="plrLoan" value="4.0" step="0.1" min="0" inputmode="decimal"></div>
     </div>
-    <div class="kpi"><i>법정 월세 상한</i><span class="kv" id="plrCap">—</span><span class="ks" id="plrCapSub">—</span></div>
+    <div class="kpi"><i>법정 월세 상한</i><div class="kv" id="plrCap">—</div><div class="ks" id="plrCapSub">—</div></div>
     <div class="tw">
       <table><thead><tr><th>구분</th><th class="n">값</th></tr></thead><tbody id="plrBody"></tbody></table>
     </div>
@@ -96,7 +96,7 @@
         </select>
       </div>
     </div>
-    <div class="kpi"><i>월 상환금</i><span class="kv" id="pllMo">—</span><span class="ks" id="pllMoSub">—</span></div>
+    <div class="kpi"><i>월 상환금</i><div class="kv" id="pllMo">—</div><div class="ks" id="pllMoSub">—</div></div>
     <div class="tw">
       <table><thead><tr><th>상환방식</th><th class="n">첫 달</th><th class="n">총 이자</th><th class="n">총 상환</th></tr></thead><tbody id="pllBody"></tbody></table>
     </div>

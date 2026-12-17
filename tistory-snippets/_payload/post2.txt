@@ -53,7 +53,7 @@
     <div class="f"><label for="plsFam">부양가족(본인 포함)</label><input type="number" id="plsFam" value="1" min="1" max="11" step="1" inputmode="numeric"></div>
     <div class="f"><label for="plsKid">20세 이하 자녀</label><input type="number" id="plsKid" value="0" min="0" max="10" step="1" inputmode="numeric"></div>
   </div>
-  <div class="kpi"><i>월 예상 실수령액</i><span class="kv" id="plsNet">—</span><span class="ks" id="plsSub">—</span></div>
+  <div class="kpi"><i>월 예상 실수령액</i><div class="kv" id="plsNet">—</div><div class="ks" id="plsSub">—</div></div>
   <div class="tw">
     <table>
       <thead><tr><th>공제 항목</th><th style="text-align:right">월</th><th style="text-align:right">연</th></tr></thead>

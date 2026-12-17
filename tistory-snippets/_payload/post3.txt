@@ -76,7 +76,7 @@
       <div class="f"><label for="plsBn">최근 1년 상여금(만원)</label><input type="number" id="plsBn" value="0" min="0" step="10" inputmode="numeric"></div>
       <div class="f"><label for="plsLv">최근 1년 연차수당(만원)</label><input type="number" id="plsLv" value="0" min="0" step="10" inputmode="numeric"></div>
     </div>
-    <div class="kpi"><i>세전 퇴직금</i><span class="kv" id="plsPay">—</span><span class="ks" id="plsPaySub">—</span></div>
+    <div class="kpi"><i>세전 퇴직금</i><div class="kv" id="plsPay">—</div><div class="ks" id="plsPaySub">—</div></div>
     <div class="tw">
       <table><thead><tr><th>항목</th><th style="text-align:right">금액</th></tr></thead><tbody id="plsBody"></tbody></table>
     </div>
@@ -97,7 +97,7 @@
         </select>
       </div>
     </div>
-    <div class="kpi"><i>1일 구직급여</i><span class="kv" id="pluDay">—</span><span class="ks" id="pluDaySub">—</span></div>
+    <div class="kpi"><i>1일 구직급여</i><div class="kv" id="pluDay">—</div><div class="ks" id="pluDaySub">—</div></div>
     <div class="tw">
       <table><thead><tr><th>항목</th><th style="text-align:right">값</th></tr></thead><tbody id="pluBody"></tbody></table>
     </div>
