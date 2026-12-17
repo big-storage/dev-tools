@@ -266,7 +266,7 @@
 
     <!-- ============ 전월세 전환 ============ -->
     <div class="panel on" id="panelRent" role="tabpanel" aria-labelledby="tabRent">
-      <p class="lede">전세 보증금에서 남길 보증금을 빼면 월세로 전환되는 금액이 됩니다. 그 금액에 법정 전환율을 곱해 월세 상한이 나옵니다.</p>
+      <p class="lede">전세 보증금에서 남길 보증금을 빼면 월세로 전환되는 금액이 되고, 그 금액에 법정 전환율을 곱하면 월세 상한이 나옵니다. 반대로 제안받은 월세를 보증금으로 되돌린 전세 환산액도 함께 보여줍니다.</p>
       <div class="grid">
         <div class="field">
           <label for="rtDeposit">기존 전세보증금 (만원)</label>
@@ -557,6 +557,7 @@
       rows.push(["제안받은 월세", comma(r.offer) + "원", "연 " + comma(r.offer * 12) + "원", ""]);
       rows.push(["실효 전환율", r.eff.toFixed(2) + "%", "연 월세 ÷ 전환 대상 보증금", r.over > 0 ? "sum" : ""]);
       rows.push(["상한 초과분", r.over > 0 ? comma(r.over) + "원" : "없음", r.over > 0 ? "법정 상한 − 제안 월세의 차이" : "법정 상한 이내", r.over > 0 ? "tot" : ""]);
+      rows.push(["제안 월세의 전세 환산", comma(keep + (r.offer * 12 / (r.rate / 100))) + "원", "남길 보증금 + 월세×12 ÷ 적용 전환율 (비교용)", ""]);
     }
     if (r.conv > 0 && r.loanRate > 0) {
       rows.push(["전세대출 이자(월)", comma(r.loanInterest) + "원", comma(r.conv) + " × " + r.loanRate + "% ÷ 12", ""]);
