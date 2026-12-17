@@ -1,0 +1,129 @@
+<style>
+.plmove{--a:#4f46e5;--a2:#eef2ff;--ln:#dbe1ea;--tx:#1b2130;--dm:#5b6675;--gh:#b45309;--gh2:#fef6e7;border:1px solid var(--ln);border-radius:14px;background:#fff;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.5;padding:14px;margin:18px 0;max-width:100%;overflow:hidden}
+.plmove *{box-sizing:border-box}
+.plmove .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.plmove .hd b{font-size:16px;color:#0f172a;line-height:1.3}
+.plmove .hd span{font-size:12px;color:var(--dm)}
+.plmove .row{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;margin-top:10px}
+.plmove .f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.plmove .f>label{font-size:12px;font-weight:600;color:var(--dm);margin:0;padding:0;line-height:1.3}
+.plmove select{display:block;width:100%;max-width:100%;height:36px;margin:0;padding:5px 8px;border:1px solid var(--ln);border-radius:8px;background:#f8fafc;color:#0f172a;font-family:inherit;font-size:13px;line-height:1.2;-webkit-appearance:none;appearance:none}
+.plmove .seg{display:flex;background:#f1f5f9;border:1px solid var(--ln);border-radius:8px;padding:2px;gap:2px;height:36px}
+.plmove .seg button{flex:1 1 0;min-width:0;appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--dm);font-family:inherit;font-size:12px;font-weight:600;padding:0 4px;border-radius:6px;cursor:pointer;margin:0;box-shadow:none;line-height:1.2;height:auto;white-space:nowrap;overflow:hidden}
+.plmove .seg button.on{background:var(--a);color:#fff}
+.plmove .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:12px}
+.plmove .dow{font-size:11px;font-weight:700;color:#94a3b8;text-align:center;padding:2px 0}
+.plmove .dow.sun{color:#e11d48}.plmove .dow.sat{color:#2563eb}
+.plmove .dy{position:relative;border:1px solid #e8edf5;border-radius:7px;background:#fbfcfe;padding:3px 3px 4px;min-height:44px;display:flex;flex-direction:column;line-height:1.15}
+.plmove .dy.pad{background:transparent;border-color:transparent}
+.plmove .dy .n{font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+.plmove .dy .l{font-size:9px;color:#94a3b8;font-variant-numeric:tabular-nums}
+.plmove .dy.sun .n{color:#e11d48}
+.plmove .dy.sat .n{color:#2563eb}
+.plmove .dy.gh{background:var(--gh2);border-color:#f3cf94}
+.plmove .dy.gh .n{color:#92400e;font-weight:800}
+.plmove .dy.gh:after{content:"손X";position:absolute;right:3px;top:3px;font-size:8px;font-weight:700;color:var(--gh)}
+.plmove .dy.dim{opacity:.35}
+.plmove .dy.today{outline:2px solid var(--a);outline-offset:-1px}
+.plmove .list{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.plmove .pill{display:inline-block;font-size:12px;font-weight:650;padding:3px 8px;border-radius:999px;background:var(--gh2);border:1px solid #f3cf94;color:#92400e;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plmove .pill i{font-style:normal;font-weight:500;color:#a16207;font-size:10.5px;margin-left:4px}
+.plmove .pill.wk{background:#eef6ff;border-color:#c7ddf7;color:#1d4ed8}
+.plmove .pill.wk i{color:#3b6fbf}
+.plmove .sum{margin-top:10px;padding:9px 11px;border-radius:10px;background:var(--a2);border:1px solid #c7d2fe;font-size:12.5px;color:#312e81;line-height:1.5}
+.plmove .sum b{font-size:14px;color:#1e1b4b}
+.plmove .sum em{font-style:normal;display:block;font-size:11.5px;color:#4c5175;margin-top:2px}
+.plmove .ft{margin-top:8px;font-size:11px;color:#8b95a3;line-height:1.5}
+.plmove .lg{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11px;color:#8b95a3}
+.plmove .lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media (max-width:420px){.plmove{padding:11px;font-size:13px}.plmove .row{grid-template-columns:1fr 1fr}.plmove .f.w100{grid-column:1/-1}.plmove .dy{min-height:40px}.plmove .dy.gh:after{display:none}}
+</style>
+<div class="plmove" id="plmove1">
+  <div class="hd"><b>📅 이사 손 없는 날 달력</b><span>음력 끝자리 9·0일 · 한국천문연구원 음양력 기준</span></div>
+  <div class="row">
+    <div class="f"><label for="plmY">연도</label><select id="plmY"></select></div>
+    <div class="f"><label for="plmM">월</label><select id="plmM"></select></div>
+    <div class="f w100"><label>요일</label>
+      <div class="seg" id="plmSeg">
+        <button type="button" data-v="all" class="on">전체</button>
+        <button type="button" data-v="wd">평일만</button>
+        <button type="button" data-v="we">주말만</button>
+      </div>
+    </div>
+  </div>
+  <div class="cal" id="plmCal"></div>
+  <div class="lg"><span><i style="background:#b45309"></i>손 없는 날</span><span><i style="background:#e11d48"></i>일</span><span><i style="background:#2563eb"></i>토</span><span>칸 아래 = 음력</span></div>
+  <div class="list" id="plmList"></div>
+  <div class="sum" id="plmSum"></div>
+  <div class="ft">음력 9·10·19·20·29·30일이 손 없는 날입니다. 음력 달이 29일까지면 그달은 5일입니다. 날짜의 좋고 나쁨은 따지지 않으며, 잔금일·입주일·엘리베이터 예약을 먼저 확인하세요.</div>
+</div>
+<script>
+(function(){
+  var L=[[19349,12,0],[19379,1,0],[19408,2,0],[19438,2,1],[19467,3,0],[19497,4,0],[19526,5,0],[19556,6,0],
+  [19585,7,0],[19615,8,0],[19644,9,0],[19674,10,0],[19703,11,0],[19733,12,0],[19762,1,0],[19792,2,0],
+  [19821,3,0],[19851,3,1],[19880,4,0],[19910,5,0],[19939,6,0],[19969,7,0],[19998,8,0],[20028,9,0],
+  [20057,10,0],[20087,11,0],[20116,12,0],[20146,1,0],[20175,2,0],[20205,3,0],[20234,4,0],[20264,5,0],
+  [20293,5,1],[20323,6,0],[20352,7,0],[20382,8,0],[20411,9,0],[20441,10,0],[20470,11,0],[20500,12,0],
+  [20529,1,0],[20559,2,0],[20588,3,0],[20618,4,0],[20647,5,0],[20677,6,0],[20706,6,1],[20736,7,0],
+  [20765,8,0],[20795,9,0],[20824,10,0],[20854,11,0],[20883,12,0],[20913,1,0],[20942,2,0],[20972,3,0],
+  [21001,4,0],[21031,5,0],[21060,6,0],[21090,7,0],[21119,7,1],[21149,8,0],[21178,9,0],[21208,10,0],
+  [21237,11,0],[21267,12,0],[21296,1,0],[21326,2,0],[21355,3,0],[21385,4,0],[21414,5,0],[21444,6,0],
+  [21473,7,0],[21503,8,0],[21532,8,1],[21562,9,0],[21591,10,0],[21621,11,0],[21650,12,0],[21680,1,0],
+  [21709,2,0],[21739,3,0],[21768,4,0],[21798,5,0],[21827,6,0],[21857,7,0],[21886,8,0],[21916,9,0],
+  [21945,9,1],[21975,10,0],[22004,11,0],[22034,12,0],[22063,1,0],[22093,2,0],[22122,3,0],[22152,4,0],
+  [22181,5,0],[22211,6,0],[22240,7,0],[22270,8,0],[22299,9,0],[22329,10,0],[22358,10,1],[22388,11,0],
+  [22417,12,0],[22447,1,0],[22476,2,0],[22506,3,0],[22535,4,0],[22565,5,0],[22594,6,0],[22624,7,0],
+  [22653,8,0],[22683,9,0],[22712,10,0],[22742,11,0],[22771,11,1],[22801,12,0],[22830,1,0],[22860,2,0],
+  [22889,3,0],[22919,4,0],[22948,5,0],[22978,6,0],[23007,7,0],[23037,8,0],[23066,9,0],[23096,10,0],
+  [23125,11,0],[23155,12,0],[23184,12,0],[23214,1,0],[23243,2,0],[23273,3,0],[23302,4,0],[23332,5,0],
+  [23361,6,0],[23391,7,0]];
+  var MS=86400000,W="일월화수목금토",MIN=2024,MAX=2033;
+  function ep(y,m,d){return Math.floor(Date.UTC(y,m-1,d)/MS);}
+  function lunar(y,m,d){var e=ep(y,m,d),lo=0,hi=L.length-1,ix=-1,md;while(lo<=hi){md=(lo+hi)>>1;if(L[md][0]<=e){ix=md;lo=md+1;}else hi=md-1;}
+    if(ix<0)return null;return{m:L[ix][1],d:e-L[ix][0]+1,leap:!!L[ix][2]};}
+  function nm(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate();}
+  function wd(y,m,d){return new Date(Date.UTC(y,m-1,d)).getUTCDay();}
+  function list(y,m){var o=[],i,it;for(i=1;i<=nm(y,m);i++){var lu=lunar(y,m,i);if(lu&&(lu.d%10===9||lu.d%10===0))o.push({d:i,w:wd(y,m,i),lu:lu});}return o;}
+  function lt(l){return(l.leap?"윤":"")+l.m+"."+l.d;}
+  var $=function(id){return document.getElementById(id);};
+  var Y=$("plmY"),M=$("plmM"),t=new Date(),st={y:t.getFullYear(),m:t.getMonth()+1,f:"all"};
+  for(var y=MIN;y<=MAX;y++){var o=document.createElement("option");o.value=y;o.textContent=y+"년";Y.appendChild(o);}
+  for(var m=1;m<=12;m++){var o2=document.createElement("option");o2.value=m;o2.textContent=m+"월";M.appendChild(o2);}
+  if(st.y<MIN)st.y=MIN;if(st.y>MAX)st.y=MAX;Y.value=st.y;M.value=st.m;
+  function ok(x){return st.f==="all"||(st.f==="wd"?(x.w>=1&&x.w<=5):(x.w===0||x.w===6));}
+  function draw(){
+    var first=wd(st.y,st.m,1),n=nm(st.y,st.m),h="",i;
+    for(i=0;i<7;i++)h+='<div class="dow'+(i===0?" sun":i===6?" sat":"")+'">'+W[i]+'</div>';
+    for(i=0;i<first;i++)h+='<div class="dy pad"></div>';
+    for(i=1;i<=n;i++){
+      var lu=lunar(st.y,st.m,i),w=wd(st.y,st.m,i),gh=lu&&(lu.d%10===9||lu.d%10===0);
+      var c="dy"+(w===0?" sun":w===6?" sat":"")+(gh?" gh":"");
+      if(gh&&!ok({w:w}))c+=" dim";
+      if(st.y===t.getFullYear()&&st.m===t.getMonth()+1&&i===t.getDate())c+=" today";
+      h+='<div class="'+c+'"><span class="n">'+i+'</span><span class="l">'+(lu?lt(lu):"")+'</span></div>';
+    }
+    $("plmCal").innerHTML=h;
+    var g=list(st.y,st.m),sh=g.filter(ok);
+    $("plmList").innerHTML=g.map(function(x){
+      var wk=x.w===0||x.w===6;
+      return '<span class="pill'+(wk?" wk":"")+(ok(x)?"":" dim")+'" style="'+(ok(x)?"":"opacity:.4")+'">'+x.d+'일('+W[x.w]+')<i>음 '+lt(x.lu)+'</i></span>';
+    }).join("");
+    var nowE=ep(t.getFullYear(),t.getMonth()+1,t.getDate()),nx=null,k;
+    for(k=0;k<sh.length;k++){if(ep(st.y,st.m,sh[k].d)>=nowE){nx=sh[k];break;}}
+    if(!nx){var yy=st.y,mm=st.m,gg=0;while(!nx&&gg++<24){mm++;if(mm>12){mm=1;yy++;}var arr=list(yy,mm).filter(ok);if(arr.length)nx=arr[0];}}
+    var s=st.y+"년 "+st.m+"월 손 없는 날 <b>"+g.length+"일</b>";
+    if(st.f!=="all")s+=' <span style="font-size:12px">(조건에 맞는 '+sh.length+'일)</span>';
+    if(nx){var df=ep(st.y,st.m,nx.d)-nowE;s+="<em>다음 손 없는 날 "+nx.d+"일("+W[nx.w]+") · "+lt(nx.lu)+" · "+(df===0?"오늘":df+"일 뒤")+"</em>";}
+    $("plmSum").innerHTML=s;
+  }
+  Y.onchange=function(){st.y=parseInt(Y.value,10);draw();};
+  M.onchange=function(){st.m=parseInt(M.value,10);draw();};
+  Array.prototype.forEach.call($("plmSeg").getElementsByTagName("button"),function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call($("plmSeg").getElementsByTagName("button"),function(x){x.className="";});
+      b.className="on";st.f=b.getAttribute("data-v");draw();
+    };
+  });
+  draw();
+})();
+</script>

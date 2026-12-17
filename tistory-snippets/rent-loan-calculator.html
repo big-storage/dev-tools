@@ -1,0 +1,140 @@
+<style>
+.plrent{--a:#4f46e5;--a2:#eef2ff;--ln:#dbe1ea;--tx:#1b2130;--dm:#5b6675;border:1px solid var(--ln);border-radius:14px;background:#fff;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.5;padding:14px;margin:18px 0;max-width:100%;overflow:hidden}
+.plrent *{box-sizing:border-box}
+.plrent .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.plrent .hd b{font-size:16px;color:#0f172a;line-height:1.3}
+.plrent .hd span{font-size:11.5px;color:var(--dm)}
+.plrent .tabs{display:flex;gap:4px;margin-top:10px}
+.plrent .tabs button{flex:1 1 0;appearance:none;-webkit-appearance:none;margin:0;border:1px solid var(--ln);background:#f8fafc;color:var(--dm);font-family:inherit;font-size:13px;font-weight:650;padding:8px 4px;border-radius:9px;cursor:pointer;box-shadow:none;line-height:1.2}
+.plrent .tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.plrent .pn{display:none}
+.plrent .pn.on{display:block}
+.plrent .row{display:grid;gap:8px;margin-top:10px;grid-template-columns:repeat(3,1fr)}
+.plrent .row.c2{grid-template-columns:repeat(2,1fr)}
+.plrent .f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.plrent .f>label{font-size:12px;font-weight:600;color:var(--dm);margin:0;line-height:1.3}
+.plrent input,.plrent select{display:block;width:100%;max-width:100%;height:36px;margin:0;padding:5px 8px;border:1px solid var(--ln);border-radius:8px;background:#f8fafc;color:#0f172a;font-family:inherit;font-size:13px;line-height:1.2;-webkit-appearance:none;appearance:none}
+.plrent input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+.plrent .kpi{margin-top:11px;padding:10px 12px;border-radius:10px;background:var(--a2);border:1px solid #c7d2fe}
+.plrent .kpi i{display:block;font-style:normal;font-size:12px;font-weight:600;color:#4338ca}
+.plrent .kpi b{display:block;font-size:19px;font-weight:700;color:#1e1b4b;margin-top:1px;line-height:1.3}
+.plrent .kpi em{display:block;font-style:normal;font-size:12px;color:#4c5175;margin-top:2px}
+.plrent .tw{overflow-x:auto;margin-top:10px}
+.plrent table{width:100%;min-width:0;border-collapse:collapse;margin:0;font-size:12.5px;table-layout:fixed}
+.plrent th,.plrent td{border:0;border-bottom:1px solid #eef1f6;padding:5px 2px;text-align:left;color:#1b2130;background:none;font-weight:400;word-break:keep-all}
+.plrent th{font-size:11px;font-weight:700;color:#6b7480;padding-bottom:4px}
+.plrent td.n,.plrent th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plrent tr.sum td{font-weight:700;background:#f8fafc}
+.plrent tr.tot td{font-weight:700;background:var(--a2)}
+.plrent tr.sel td{background:#f5f3ff}
+.plrent .m{margin-top:8px;font-size:12px;border-radius:8px;padding:7px 9px;line-height:1.45;background:#f8fafc;border:1px solid #e6eaf2;color:#4b5563}
+.plrent .m.warn{background:#fffbeb;border-color:#fde68a;color:#7c4a03}
+.plrent .m.bad{background:#fff1f2;border-color:#fecdd3;color:#9f1239}
+.plrent .ft{margin-top:8px;font-size:11px;color:#8b95a3;line-height:1.5}
+@media (max-width:460px){.plrent{padding:11px;font-size:13px}.plrent .row{grid-template-columns:1fr 1fr}.plrent .kpi b{font-size:17px}}
+</style>
+<div class="plrent" id="plrent1">
+  <div class="hd"><b>🏠 전월세 전환율 · 대출 이자</b><span>법정 상한 5.25% (기준금리 3.25% + 2%)</span></div>
+  <div class="tabs">
+    <button type="button" class="on" data-t="r">전월세 전환</button>
+    <button type="button" data-t="l">대출 이자</button>
+  </div>
+
+  <div class="pn on" id="plrentR">
+    <div class="row">
+      <div class="f"><label for="plrDep">전세보증금(만원)</label><input type="number" id="plrDep" value="30000" step="100" min="0" inputmode="numeric"></div>
+      <div class="f"><label for="plrKeep">남길 보증금(만원)</label><input type="number" id="plrKeep" value="10000" step="100" min="0" inputmode="numeric"></div>
+      <div class="f"><label for="plrBase">기준금리(%)</label><input type="number" id="plrBase" value="3.25" step="0.25" min="0" inputmode="decimal"></div>
+    </div>
+    <div class="row c2">
+      <div class="f"><label for="plrOffer">제안받은 월세(만원)</label><input type="number" id="plrOffer" value="0" step="1" min="0" inputmode="numeric"></div>
+      <div class="f"><label for="plrLoan">전세대출 금리(%)</label><input type="number" id="plrLoan" value="4.0" step="0.1" min="0" inputmode="decimal"></div>
+    </div>
+    <div class="kpi"><i>법정 월세 상한</i><b id="plrCap">—</b><em id="plrCapSub">—</em></div>
+    <div class="tw">
+      <table><thead><tr><th>구분</th><th class="n">값</th></tr></thead><tbody id="plrBody"></tbody></table>
+    </div>
+    <div class="m" id="plrNote"></div>
+  </div>
+
+  <div class="pn" id="plrentL">
+    <div class="row c2">
+      <div class="f"><label for="pllAmt">대출금액(만원)</label><input type="number" id="pllAmt" value="20000" step="100" min="0" inputmode="numeric"></div>
+      <div class="f"><label for="pllRate">연이자율(%)</label><input type="number" id="pllRate" value="4.0" step="0.1" min="0" inputmode="decimal"></div>
+    </div>
+    <div class="row c2">
+      <div class="f"><label for="pllMon">기간(개월)</label><input type="number" id="pllMon" value="120" step="1" min="1" inputmode="numeric"></div>
+      <div class="f"><label for="pllM">상환방식</label>
+        <select id="pllM">
+          <option value="ep" selected>원리금균등</option>
+          <option value="eq">원금균등</option>
+          <option value="bl">만기일시</option>
+        </select>
+      </div>
+    </div>
+    <div class="kpi"><i>월 상환금</i><b id="pllMo">—</b><em id="pllMoSub">—</em></div>
+    <div class="tw">
+      <table><thead><tr><th>상환방식</th><th class="n">첫 달</th><th class="n">총 이자</th><th class="n">총 상환</th></tr></thead><tbody id="pllBody"></tbody></table>
+    </div>
+    <div class="m" id="pllNote"></div>
+  </div>
+
+  <div class="ft">법정 전환율 = min(연 10%, 한국은행 기준금리 + 2%). 월세 상한 = 전환 대상 보증금 × 전환율 ÷ 12. 상한을 넘는 월세는 초과분 반환을 청구할 수 있습니다(주택임대차보호법 제10조의2).</div>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);};
+  function cm(n){return Math.round(n).toLocaleString("ko-KR");}
+  function legal(b){return Math.min(10,b+2);}
+  function drawR(){
+    var dep=(parseFloat($("plrDep").value)||0)*10000,keep=(parseFloat($("plrKeep").value)||0)*10000,
+        b=parseFloat($("plrBase").value)||0,of=(parseFloat($("plrOffer").value)||0)*10000,
+        lr=parseFloat($("plrLoan").value)||0;
+    var cv=Math.max(0,dep-keep),lg=legal(b),cap=cv*lg/100/12,li=cv*lr/100/12;
+    var eff=cv>0&&of>0?of*12/cv*100:null,over=of>0?Math.max(0,of-cap):0;
+    $("plrCap").textContent=cm(cap)+"원";
+    $("plrCapSub").textContent="전환 대상 "+cm(cv)+"원 × "+lg.toFixed(2)+"% ÷ 12";
+    var r=[["전환 대상 보증금",cm(cv)+"원"],["법정 전환율",lg.toFixed(2)+"%"]];
+    if(of>0){r.push(["제안 월세",cm(of)+"원 ("+(eff).toFixed(2)+"%)"]);
+      r.push(["상한 초과분",(over>0?cm(over)+"원":"없음")]);}
+    if(cv>0&&lr>0){r.push(["전세대출 이자(월)",cm(li)+"원"]);r.push(["월세 − 대출이자",(of>0?((of-li>=0?"+":"−")+cm(Math.abs(of-li))+"원"):"월세를 입력하세요")]);}
+    $("plrBody").innerHTML=r.map(function(x,i){return '<tr'+(i===0?' class="sum"':(x[0]==="상한 초과분"&&over>0?' class="tot"':''))+'><td>'+x[0]+'</td><td class="n">'+x[1]+'</td></tr>';}).join("");
+    if(keep>dep){$("plrNote").textContent="전환 후 보증금이 기존 보증금보다 큽니다. 보증금을 늘리는 경우에는 전환이 아닙니다.";$("plrNote").className="m bad";}
+    else if(over>0){$("plrNote").textContent="제안받은 월세가 법정 상한을 월 "+cm(over)+"원 넘습니다. 초과분은 반환을 청구할 수 있습니다.";$("plrNote").className="m bad";}
+    else if(of>0&&cv>0&&lr>0){$("plrNote").textContent=(of>li?"월세가 대출 이자보다 "+cm(of-li)+"원 많습니다. 대출 한도·금리 변동·보증금 반환 시점을 함께 보세요.":"대출 이자가 월세보다 "+cm(li-of)+"원 많습니다.");$("plrNote").className="m";}
+    else{$("plrNote").textContent="제안받은 월세를 넣으면 실효 전환율과 상한 초과 여부를 확인할 수 있습니다.";$("plrNote").className="m";}
+  }
+  function sch(p,rate,n,m){
+    var r=rate/100/12,f=0,l=0,ti=0;
+    if(p<=0||n<=0)return{f:0,l:0,ti:0};
+    if(m==="ep"){var pay=r===0?p/n:p*r/(1-Math.pow(1+r,-n));f=pay;l=pay;ti=pay*n-p;}
+    else if(m==="eq"){var pp=p/n;f=pp+p*r;l=pp+pp*r;ti=p*r*(n+1)/2;}
+    else{f=p*r;l=p+p*r;ti=p*r*n;}
+    return{f:f,l:l,ti:ti};
+  }
+  function drawL(){
+    var p=(parseFloat($("pllAmt").value)||0)*10000,rate=parseFloat($("pllRate").value)||0,n=parseInt($("pllMon").value,10)||1,m=$("pllM").value;
+    var s=sch(p,rate,n,m),ep=sch(p,rate,n,"ep"),eq=sch(p,rate,n,"eq"),bl=sch(p,rate,n,"bl");
+    $("pllMo").textContent=cm(m==="eq"?s.f:s.f)+"원";
+    $("pllMoSub").textContent=(m==="ep"?"매달 동일":m==="eq"?"첫 달 최대 · 마지막 "+cm(s.l)+"원":"이자만 · 만기에 원금")+" · 총 이자 "+cm(s.ti)+"원";
+    var r=[["원리금균등",ep.f,ep.ti,p+ep.ti,"ep"],["원금균등",eq.f,eq.ti,p+eq.ti,"eq"],["만기일시",bl.f,bl.ti,p+bl.ti,"bl"]];
+    $("pllBody").innerHTML=r.map(function(x){
+      return '<tr'+(x[4]===m?' class="sel"':'')+'><td>'+x[0]+(x[4]===m?' ✓':'')+'</td><td class="n">'+cm(x[1])+'</td><td class="n">'+cm(x[2])+'</td><td class="n">'+cm(x[3])+'</td></tr>';
+    }).join("");
+    $("pllNote").textContent="같은 조건에서 총 이자는 원금균등(" +cm(eq.ti)+"원) < 원리금균등("+cm(ep.ti)+"원) < 만기일시("+cm(bl.ti)+"원) 순입니다. 변동금리·중도상환수수료는 반영하지 않았습니다.";
+  }
+  var tabs=$("plrent1").getElementsByTagName("button");
+  Array.prototype.forEach.call(tabs,function(b){
+    b.onclick=function(){
+      if(!b.getAttribute("data-t"))return;
+      Array.prototype.forEach.call(tabs,function(x){if(x.getAttribute("data-t"))x.className="";});
+      b.className="on";var t=b.getAttribute("data-t");
+      $("plrentR").className="pn"+(t==="r"?" on":"");
+      $("plrentL").className="pn"+(t==="l"?" on":"");
+    };
+  });
+  ["plrDep","plrKeep","plrBase","plrOffer","plrLoan"].forEach(function(id){$(id).oninput=drawR;$(id).onchange=drawR;});
+  ["pllAmt","pllRate","pllMon","pllM"].forEach(function(id){$(id).oninput=drawL;$(id).onchange=drawL;});
+  drawR();drawL();
+})();
+</script>

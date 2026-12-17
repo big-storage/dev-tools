@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이사 손 없는 날 달력 — 음력 9·0일 자동 계산 (2024~2033)</title>
+<meta name="description" content="연도와 월을 고르면 음력 끝자리 9·0일(손 없는 날)을 양력 날짜로 계산해 달력에 표시합니다. 주말·평일 필터, 월별 요약, 다음 손 없는 날까지 남은 날짜까지 한 화면에서. 한국천문연구원 음양력 기준.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://big-storage.github.io/dev-tools/moving-day-calendar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dev Tools">
+<meta property="og:url" content="https://big-storage.github.io/dev-tools/moving-day-calendar/">
+<meta property="og:title" content="이사 손 없는 날 달력 — 음력 9·0일 자동 계산">
+<meta property="og:description" content="음력 9·10·19·20·29·30일을 양력으로 바꿔 달력에 표시합니다. 주말·평일 필터와 월별 요약, 다음 손 없는 날까지 남은 날짜.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이사 손 없는 날 달력">
+<meta name="twitter:description" content="음력 끝자리 9·0일(손 없는 날)을 양력 날짜로 계산해 달력으로 보여줍니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Crect x='13' y='17' width='38' height='34' rx='5' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M13 28h38M23 13v8M41 13v8' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='37' r='2.5' fill='white'/%3E%3Ccircle cx='32' cy='37' r='2.5' fill='white'/%3E%3Ccircle cx='40' cy='37' r='2.5' fill='%23fbbf24'/%3E%3Ccircle cx='24' cy='44' r='2.5' fill='white'/%3E%3Ccircle cx='40' cy='44' r='2.5' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0f17;--bg-soft:#0f1520;--panel:#111827;--panel-2:#0d1420;
+    --border:#1f2a3a;--border-soft:#182233;--text:#e6edf7;--text-dim:#9aa8bd;--text-faint:#6b7c96;
+    --accent:#6366f1;--accent-2:#8b5cf6;--accent-soft:rgba(99,102,241,.14);
+    --ok:#22c55e;--ok-soft:rgba(34,197,94,.12);--warn:#f59e0b;--warn-soft:rgba(245,158,11,.13);
+    --err:#f43f5e;--err-soft:rgba(244,63,94,.13);
+    --sun:#fb7185;--sat:#60a5fa;--ghost:#fbbf24;--ghost-soft:rgba(251,191,36,.13);
+    --radius:14px;--shadow:0 12px 32px rgba(0,0,0,.35);
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  html[data-theme="light"]{
+    --bg:#f4f6fa;--bg-soft:#eef1f7;--panel:#ffffff;--panel-2:#f8fafc;
+    --border:#dde3ec;--border-soft:#e8edf5;--text:#111827;--text-dim:#4b5563;--text-faint:#7b8798;
+    --accent:#4f46e5;--accent-2:#7c3aed;--accent-soft:rgba(79,70,229,.10);
+    --sun:#e11d48;--sat:#2563eb;--ghost:#b45309;--ghost-soft:rgba(180,83,9,.10);
+    --shadow:0 10px 26px rgba(15,23,42,.08);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(900px 420px at 12% -8%,var(--accent-soft),transparent 70%),
+               radial-gradient(700px 380px at 92% 0%,rgba(139,92,246,.10),transparent 70%);}
+  .wrap{position:relative;z-index:1;max-width:1020px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3,h4{line-height:1.3;letter-spacing:-.02em;margin:0}
+  h1{font-size:clamp(1.75rem,4.4vw,2.5rem);font-weight:750}
+  h2{font-size:clamp(1.15rem,2.3vw,1.4rem);font-weight:700}
+  h3{font-size:1.02rem;font-weight:650;margin:1.6rem 0 .5rem}
+  p{color:var(--text-dim);margin:.55rem 0}
+  code{font-family:var(--mono);font-size:.88em;background:var(--panel-2);border:1px solid var(--border-soft);border-radius:6px;padding:.08em .38em;color:var(--text)}
+
+  .site-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);
+    background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border-soft)}
+  .site-header .wrap{display:flex;align-items:center;gap:16px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+  .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;font-size:15px;box-shadow:0 4px 14px rgba(99,102,241,.35)}
+  .brand small{display:block;font-size:.68rem;font-weight:500;color:var(--text-faint);line-height:1}
+  .main-nav{display:flex;gap:18px;margin-left:auto;font-size:.86rem}
+  .main-nav a{color:var(--text-dim)}
+  .main-nav a:hover{color:var(--text)}
+  .icon-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);
+    background:var(--panel);color:var(--text-dim);cursor:pointer;flex:0 0 auto}
+  .icon-btn:hover{color:var(--text)}
+  html[data-theme="dark"] .icon-sun{display:none}
+  html[data-theme="light"] .icon-moon{display:none}
+
+  .crumbs{font-size:.8rem;color:var(--text-faint);padding-top:18px}
+  .hero{padding:18px 0 6px;max-width:780px}
+  .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;font-weight:600;letter-spacing:.02em;
+    color:var(--accent-2);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+    padding:5px 10px;border-radius:999px;margin-bottom:14px}
+  .hero p{font-size:1.02rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font-size:.78rem;color:var(--text-dim);background:var(--panel);border:1px solid var(--border);
+    border-radius:999px;padding:4px 11px}
+
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px 24px 26px;margin:18px 0;box-shadow:var(--shadow)}
+  .card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .card-head h2{margin:0}
+  .card > p.lede{margin:.2rem 0 1rem;font-size:.92rem}
+  .badge{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.02em;
+    padding:2px 8px;border-radius:999px;border:1px solid;color:var(--accent-2);
+    border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:var(--accent-soft)}
+  .badge.g{color:var(--ghost);border-color:color-mix(in srgb,var(--ghost) 45%,transparent);background:var(--ghost-soft)}
+
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:start}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field > label,.field > .lab{font-size:.82rem;font-weight:600;color:var(--text-dim)}
+  select{width:100%;background:var(--panel-2);border:1px solid var(--border);border-radius:10px;color:var(--text);
+    padding:9px 11px;font-family:inherit;font-size:.95rem;min-height:42px;-webkit-appearance:none;appearance:none}
+  select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .hint{font-size:.78rem;color:var(--text-faint);margin:.1rem 0 0}
+
+  .seg{display:flex;background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:3px;gap:3px}
+  .segbtn{flex:1 1 0;min-width:0;border:0;background:transparent;color:var(--text-dim);font-family:inherit;
+    font-size:.83rem;font-weight:600;padding:7px 6px;border-radius:7px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .segbtn:hover{color:var(--text)}
+  .segbtn.on{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(99,102,241,.3)}
+
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+  .btn{border:1px solid var(--border);background:var(--panel-2);color:var(--text);font-family:inherit;
+    font-size:.86rem;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;min-height:38px}
+  .btn:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--border))}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.ghost{background:transparent}
+
+  .out{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:16px}
+  .kpi{background:var(--panel-2);border:1px solid var(--border-soft);border-radius:12px;padding:12px 14px}
+  .kpi .k{font-size:.74rem;font-weight:600;color:var(--text-faint)}
+  .kpi .v{display:block;font-size:1.05rem;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;margin-top:2px}
+  .kpi .v small{font-size:.74rem;font-weight:500;color:var(--text-faint);margin-left:3px}
+  .kpi.hl{border-color:color-mix(in srgb,var(--ghost) 40%,var(--border-soft));background:var(--ghost-soft)}
+  .kpi .sub{display:block;font-size:.76rem;color:var(--text-faint);margin-top:2px}
+
+  /* calendar */
+  .cal-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+  .cal-head .m{font-size:1.15rem;font-weight:750;letter-spacing:-.02em}
+  .cal-head .nav{display:flex;gap:6px;margin-left:auto}
+  .cal-head .nav button{width:34px;height:34px;padding:0;display:grid;place-items:center;font-size:1rem}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .cal .dow{font-size:.72rem;font-weight:700;color:var(--text-faint);text-align:center;padding:4px 0}
+  .cal .dow.sun{color:var(--sun)}.cal .dow.sat{color:var(--sat)}
+  .day{position:relative;border:1px solid var(--border-soft);border-radius:10px;background:var(--panel-2);
+    padding:6px 6px 7px;min-height:62px;display:flex;flex-direction:column;gap:1px;cursor:default}
+  .day.pad{background:transparent;border-color:transparent;min-height:62px}
+  .day .n{font-size:.92rem;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.2}
+  .day .l{font-size:.66rem;color:var(--text-faint);font-variant-numeric:tabular-nums;line-height:1.2}
+  .day.sun .n{color:var(--sun)}
+  .day.sat .n{color:var(--sat)}
+  .day.today{outline:2px solid var(--accent);outline-offset:-1px}
+  .day.ghost{background:var(--ghost-soft);border-color:color-mix(in srgb,var(--ghost) 45%,transparent)}
+  .day.ghost .n{color:color-mix(in srgb,var(--ghost) 80%,var(--text));font-weight:800}
+  .day.ghost:after{content:"손X";position:absolute;right:5px;top:6px;font-size:.58rem;font-weight:700;
+    color:var(--ghost);letter-spacing:-.02em}
+  .day.dim{opacity:.34}
+  .day .tag{font-size:.58rem;font-weight:700;color:var(--sun);margin-top:auto;line-height:1.2}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:.78rem;color:var(--text-faint)}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+  .warns{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+  .note{display:flex;gap:8px;font-size:.83rem;line-height:1.5;border-radius:10px;padding:8px 11px;border:1px solid}
+  .note:before{content:"";flex:0 0 auto;width:5px;border-radius:3px;align-self:stretch}
+  .note.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,transparent);color:color-mix(in srgb,var(--warn) 30%,var(--text))}
+  .note.warn:before{background:var(--warn)}
+  .note.info{background:var(--panel-2);border-color:var(--border-soft);color:var(--text-dim)}
+  .note.info:before{background:var(--text-faint)}
+  .note.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 32%,transparent);color:color-mix(in srgb,var(--ok) 25%,var(--text))}
+  .note.ok:before{background:var(--ok)}
+
+  .table-wrap{overflow-x:auto;margin-top:14px}
+  table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:520px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border-soft);vertical-align:middle}
+  th{font-size:.76rem;font-weight:700;color:var(--text-faint);letter-spacing:.02em;white-space:nowrap}
+  td{color:var(--text);font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:0}
+  tr.cur td{background:var(--accent-soft)}
+  td.num{white-space:nowrap}
+  .muted{color:var(--text-faint)}
+  .pill{display:inline-block;font-size:.72rem;font-weight:650;padding:1px 7px;border-radius:999px;
+    background:var(--panel-2);border:1px solid var(--border-soft);color:var(--text-dim);margin:1px 3px 1px 0;white-space:nowrap}
+  .pill.g{background:var(--ghost-soft);border-color:color-mix(in srgb,var(--ghost) 35%,transparent);color:var(--ghost)}
+  .pill.w{background:var(--panel-2);color:var(--text-faint)}
+
+  .prose h2 + p{margin-top:.4rem}
+  .prose ul{padding-left:1.15rem;color:var(--text-dim);font-size:.93rem}
+  .prose li{margin:.4rem 0}
+  .prose strong{color:var(--text);font-weight:650}
+  .lawtable{font-size:.85rem}
+  .lawtable td:first-child{font-weight:600;white-space:nowrap}
+
+  details.faq{border-top:1px solid var(--border-soft);padding:12px 0}
+  details.faq:first-of-type{border-top:0}
+  details.faq summary{cursor:pointer;font-weight:650;font-size:.95rem;color:var(--text);list-style:none;display:flex;gap:8px;align-items:flex-start}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary:before{content:"+";color:var(--accent-2);font-family:var(--mono);font-weight:700;flex:0 0 auto}
+  details.faq[open] summary:before{content:"–"}
+  details.faq .a{font-size:.89rem;color:var(--text-dim);padding:8px 0 4px 22px}
+  details.faq .a p{margin:.4rem 0}
+
+  .srcline{font-size:.78rem;color:var(--text-faint);margin-top:12px}
+  footer.site-footer{border-top:1px solid var(--border-soft);margin-top:26px;padding:26px 0 44px;color:var(--text-faint);font-size:.82rem}
+  footer.site-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+  footer .spacer{flex:1}
+  footer a{color:var(--text-dim)}
+
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--panel);border:1px solid var(--border);
+    color:var(--text);padding:10px 16px;border-radius:10px;font-size:.86rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+    transition:opacity .18s,transform .18s;z-index:90;max-width:90vw}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:720px){
+    .main-nav{display:none}
+    .site-header .wrap{height:56px}
+    .brand small{display:none}
+    .card{padding:18px 15px 20px;border-radius:12px}
+    .hero{padding-top:12px}
+    .day{min-height:54px;padding:5px 4px 6px}
+    .day .l{font-size:.6rem}
+    .day.ghost:after{display:none}
+    table{min-width:0}
+  }
+  @media print{
+    body::before,.site-header,.btnrow,.main-nav,.icon-btn,#toast{display:none!important}
+    body{background:#fff;color:#000}
+    .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;page-break-inside:avoid}
+    a{color:#000;text-decoration:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebApplication","name":"이사 손 없는 날 달력","url":"https://big-storage.github.io/dev-tools/moving-day-calendar/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"음력 9·10·19·20·29·30일(손 없는 날)을 양력 날짜로 계산해 달력과 월별 목록으로 보여줍니다. 2024~2033년, 주말·평일 필터 지원.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"손 없는 날은 어떻게 정해지나요?","acceptedAnswer":{"@type":"Answer","text":"음력 날짜의 일(日) 끝자리가 9 또는 0인 날입니다. 음력 9일·10일·19일·20일·29일·30일이 해당하며, 양력 날짜는 해마다 달라집니다."}},
+  {"@type":"Question","name":"왜 어떤 달은 손 없는 날이 5일뿐인가요?","acceptedAnswer":{"@type":"Answer","text":"음력 한 달은 29일(작은달)이나 30일(큰달)입니다. 29일까지인 작은달에는 음력 30일이 없어 그달의 손 없는 날이 5일이 됩니다."}},
+  {"@type":"Question","name":"이 달력의 음력 날짜는 무엇을 기준으로 하나요?","acceptedAnswer":{"@type":"Answer","text":"한국천문연구원 음양력 자료를 기준으로 한 한국 음력입니다. 중국 음력을 쓰는 달력과는 드물게 하루 차이가 날 수 있습니다."}},
+  {"@type":"Question","name":"손 없는 날이면 이사비가 더 비싼가요?","acceptedAnswer":{"@type":"Answer","text":"손 없는 날에만 붙는 법정 할증은 없습니다. 다만 수요가 몰려 같은 조건에서 견적이 높아지거나 오전 시간 예약이 먼저 마감될 수 있습니다."}}
+ ]}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Dev Tools 홈">
+      <span class="logo" aria-hidden="true">🗓</span>
+      <span>Dev Tools<small>Free browser utilities</small></span>
+    </a>
+    <nav class="main-nav" aria-label="페이지 안내">
+      <a href="#cal">달력</a>
+      <a href="#year">연간 요약</a>
+      <a href="#about">손 없는 날이란</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="다크 모드 전환" title="다크 / 라이트 전환">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="crumbs"><a href="../">Dev Tools</a> › 이사 손 없는 날 달력</div>
+
+  <section class="hero">
+    <span class="eyebrow">한국천문연구원 음양력 기준 · 2024~2033년</span>
+    <h1>이사 손 없는 날 달력</h1>
+    <p>음력 날짜 끝자리가 <strong>9·0</strong>인 날, 곧 음력 9일·10일·19일·20일·29일·30일을 양력으로 바꿔 달력에 표시합니다. 연도와 월을 고르고 <strong>주말·평일 필터</strong>만 누르면 이사 날짜 후보가 바로 추려집니다.</p>
+    <div class="chips">
+      <span class="chip">설치·회원가입 없음</span>
+      <span class="chip">입력값이 브라우저 밖으로 나가지 않습니다</span>
+      <span class="chip">음력 작은달·큰달 자동 반영</span>
+      <span class="chip">오프라인에서도 작동</span>
+    </div>
+  </section>
+
+  <section class="card" id="cal">
+    <div class="card-head"><h2>달력에서 고르기</h2><span class="badge g">음력 9·0일 표시</span></div>
+    <p class="lede">연도와 월을 고르면 그 달의 손 없는 날이 노란 칸으로 표시됩니다. 각 칸 아래 작은 숫자는 그날의 음력 날짜입니다.</p>
+
+    <div class="grid">
+      <div class="field">
+        <label for="selYear">연도</label>
+        <select id="selYear"></select>
+      </div>
+      <div class="field">
+        <label for="selMonth">월</label>
+        <select id="selMonth"></select>
+      </div>
+      <div class="field">
+        <span class="lab">요일 필터</span>
+        <div class="seg" role="group" aria-label="요일 필터" data-seg="dow">
+          <button type="button" class="segbtn on" data-val="all">전체</button>
+          <button type="button" class="segbtn" data-val="weekday">평일만</button>
+          <button type="button" class="segbtn" data-val="weekend">주말만</button>
+        </div>
+        <p class="hint">필터를 걸면 달력에서 해당하지 않는 손 없는 날이 흐려집니다.</p>
+      </div>
+    </div>
+
+    <div class="cal-head">
+      <span class="m" id="calTitle">2026년 12월</span>
+      <span class="badge g" id="calCount">손 없는 날 6일</span>
+      <div class="nav">
+        <button type="button" class="btn" id="btnPrev" aria-label="이전 달">‹</button>
+        <button type="button" class="btn" id="btnToday">오늘</button>
+        <button type="button" class="btn" id="btnNext" aria-label="다음 달">›</button>
+      </div>
+    </div>
+
+    <div class="cal" id="calGrid" role="grid" aria-label="손 없는 날 달력"></div>
+
+    <div class="legend">
+      <span><i style="background:var(--ghost)"></i>손 없는 날</span>
+      <span><i style="background:var(--sun)"></i>일요일</span>
+      <span><i style="background:var(--sat)"></i>토요일</span>
+      <span><i style="background:transparent;border:2px solid var(--accent)"></i>오늘</span>
+      <span>칸 아래 작은 숫자 = 음력 날짜 · ‘설·추석’은 명절 연휴</span>
+    </div>
+
+    <div class="out">
+      <div class="kpi hl">
+        <span class="k">이번 달 손 없는 날</span>
+        <span class="v" id="kpiMonth">6일</span>
+        <span class="sub" id="kpiMonthSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="k">다음 손 없는 날</span>
+        <span class="v" id="kpiNext">—</span>
+        <span class="sub" id="kpiNextSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="k">이번 달 주말·평일</span>
+        <span class="v" id="kpiSplit">—</span>
+        <span class="sub">토·일 / 월~금</span>
+      </div>
+    </div>
+
+    <div class="warns" id="monthNotes"></div>
+
+    <div class="btnrow">
+      <button type="button" class="btn" id="btnCopy">이번 달 목록 복사</button>
+      <button type="button" class="btn ghost" id="btnPrint">인쇄 · PDF</button>
+    </div>
+  </section>
+
+  <section class="card" id="year">
+    <div class="card-head"><h2 id="yearTitle">2026년 월별 손 없는 날</h2><span class="badge" id="yearCount">68일</span></div>
+    <p class="lede">그 해 전체를 한 표로 봅니다. 주말에 걸린 날은 <strong>토·일</strong>로 표시했고, 이사 준비는 보통 평일 손 없는 날이 비용 면에서 유리합니다.</p>
+    <div class="table-wrap">
+      <table id="yearTable">
+        <thead>
+          <tr><th>월</th><th>손 없는 날</th><th class="num">합계</th><th class="num">주말</th><th class="num">평일</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="srcline">음력 날짜는 한국천문연구원 음양력 자료 기준(라이브러리 <code>korean-lunar-calendar</code>)으로 계산했습니다. 2026년 68일·2027년 68일은 공개된 손 없는 날 목록과 날짜까지 일치하는 것을 확인했습니다.</p>
+  </section>
+
+  <main class="content prose">
+    <section class="card" id="about">
+      <h2>손 없는 날이란</h2>
+      <p>‘손’은 사람의 손이 아니라, 날짜를 따라 방향을 옮겨 다니며 사람의 일을 방해한다고 여긴 민속적인 존재입니다. 음력 날짜 끝자리에 따라 손이 머무는 방위가 달라지고, 끝자리가 <strong>9·0</strong>인 날에는 손이 하늘로 올라가 어느 방향에도 없다고 보았습니다. 그래서 이사·개업·집들이처럼 자리를 옮기거나 새로 시작하는 일에 이 날을 골라 왔습니다.</p>
+
+      <h3>음력 끝자리와 방위</h3>
+      <div class="table-wrap">
+        <table class="lawtable">
+          <thead><tr><th>음력 일자 끝자리</th><th>손이 있는 방위</th><th>이사·집들이</th></tr></thead>
+          <tbody>
+            <tr><td>1·2</td><td>동쪽</td><td>동쪽으로 옮기는 일은 피함</td></tr>
+            <tr><td>3·4</td><td>남쪽</td><td>남쪽으로 옮기는 일은 피함</td></tr>
+            <tr><td>5·6</td><td>서쪽</td><td>서쪽으로 옮기는 일은 피함</td></tr>
+            <tr><td>7·8</td><td>북쪽</td><td>북쪽으로 옮기는 일은 피함</td></tr>
+            <tr><td><strong>9·0</strong></td><td><strong>없음</strong></td><td><strong>어느 방향으로도 걸리지 않는 날</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>그래서 손 없는 날은 한 달에 여섯 번, 음력 9일·10일·19일·20일·29일·30일입니다. 음력 달이 29일까지인 <strong>작은달</strong>에는 30일이 없어 다섯 번이 됩니다.</p>
+
+      <h3>양력 9일·10일이 아닙니다</h3>
+      <p>손 없는 날은 양력 9일·10일이 아니라 <strong>음력</strong> 9일·10일입니다. 2026년을 예로 들면 음력 9월 1일이 양력 10월 11일이라, 음력 9월 9일·10일은 양력 10월 19일·20일이 됩니다. 양력 9일·10일을 손 없는 날로 표시한 달력도 있으니, 계산된 음력 날짜를 확인하는 편이 안전합니다.</p>
+
+      <h3>이사 날짜를 정할 때 손 없는 날 다음으로 볼 것</h3>
+      <ul>
+        <li><strong>잔금일과 입주 가능일</strong> — 손 없는 날보다 이 조건이 먼저입니다. 잔금일과 열쇠 인도일이 어긋나면 날짜를 바꿔야 합니다.</li>
+        <li><strong>이사용 엘리베이터 예약</strong> — 손 없는 날·주말에는 같은 단지에서 여러 세대가 동시에 이사합니다. 업체가 비어 있어도 엘리베이터 시간이 찼으면 그날 작업이 어렵습니다.</li>
+        <li><strong>사다리차·주차</strong> — 고층이나 주차가 어려운 곳은 사다리차 사용 가능 위치와 차량 진입 시간을 함께 확인하세요.</li>
+        <li><strong>관리사무소 업무시간</strong> — 공휴일에는 폐기물 처리, 인터넷·가스 이전 설치가 평일과 다르게 돌아갑니다.</li>
+        <li><strong>전입신고·확정일자</strong> — 전입신고는 이사한 날부터 14일 안에 하면 되고, 확정일자는 잔금일과 같은 날 받아 두는 것이 안전합니다.</li>
+      </ul>
+
+      <h3>비용 이야기</h3>
+      <p>손 없는 날에만 붙는 법정 할증은 없습니다. 다만 수요가 몰려 같은 조건에서도 견적이 높아지거나 오전 시간이 먼저 마감되는 일이 흔합니다. 날짜에 여유가 있다면 <strong>손 없는 평일</strong>과 <strong>손 없는 주말</strong>, 그리고 손 없는 날이 아닌 평일을 같은 조건으로 견적 내어 비교해 보세요.</p>
+      <p class="srcline">참고: 손 없는 날의 뜻과 방위는 국립민속박물관 한국민속대백과사전의 ‘손 없는 날’ 항목 설명을 따랐습니다. 날짜 계산은 한국천문연구원 음양력 기준입니다.</p>
+    </section>
+
+    <section class="card" id="faq">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq" open>
+        <summary>손 없는 날은 어떻게 계산하나요?</summary>
+        <div class="a"><p>음력 날짜를 구한 뒤 일(日)의 끝자리가 9 또는 0인지만 봅니다. 음력 9일·10일·19일·20일·29일·30일이 손 없는 날이고, 이를 양력으로 바꾸면 이 달력의 노란 칸이 됩니다. 윤달이 있어도 끝자리만 보기 때문에 계산 방식은 같습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>왜 어떤 달은 5일, 어떤 달은 6일인가요?</summary>
+        <div class="a"><p>음력 한 달은 29일(작은달)이거나 30일(큰달)입니다. 작은달에는 음력 30일이 없으므로 그달의 손 없는 날이 5일이 됩니다. 2026년에는 음력 1·2·4·5·7·9월이 작은달이라 앞뒤 양력 달의 날짜 수가 5일이 됩니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>음력 날짜가 중국 달력과 다르게 나올 수 있나요?</summary>
+        <div class="a"><p>이 달력은 한국천문연구원 음양력 자료를 기준으로 한 한국 음력을 씁니다. 중국 음력을 쓰는 달력과는 드물게 하루 차이가 날 수 있습니다. 한국에서 쓰는 이사 날짜 기준으로는 한국 음력이 맞습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>손 없는 날에 이사하지 않으면 안 되나요?</summary>
+        <div class="a"><p>민속 관습일 뿐 법이나 규칙은 아닙니다. 일정과 비용이 크게 불리하다면 가족이 이 관습을 얼마나 중요하게 여기는지와 실제 계약 조건을 함께 보고 정하세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>손 없는 날이 공휴일과 겹치면 어떻게 하나요?</summary>
+        <div class="a"><p>이사 자체는 가능하지만 관리사무소 업무시간, 엘리베이터 예약, 폐기물 처리, 인터넷·가스 이전 설치가 평일과 다를 수 있습니다. 2026년에는 5월 5일(어린이날)과 10월 9일(한글날)이 손 없는 날과 겹칩니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>몇 년도까지 볼 수 있나요?</summary>
+        <div class="a"><p>2024년부터 2033년까지 계산해 두었습니다. 그 밖의 연도는 한국천문연구원 음양력 변환 서비스에서 음력 날짜를 확인해 같은 규칙(끝자리 9·0)으로 고르시면 됩니다.</p></div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Dev Tools — 브라우저에서만 도는 무료 도구.</span>
+      <span class="spacer"></span>
+      <a href="../">전체 도구</a>
+      <a href="../privacy/">개인정보처리방침</a>
+      <a href="https://github.com/big-storage/dev-tools" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 음력 월 시작표 (한국천문연구원 음양력, epoch day / 음력월 / 윤달) ---------- */
+  var LUNAR_MONTH_STARTS = [
+    [19349,12,0],[19379,1,0],[19408,2,0],[19438,2,1],[19467,3,0],[19497,4,0],[19526,5,0],[19556,6,0],
+    [19585,7,0],[19615,8,0],[19645,9,0],[19674,10,0],[19704,11,0],[19733,12,0],[19763,1,0],[19792,2,0],
+    [19822,3,0],[19851,4,0],[19880,5,0],[19910,6,0],[19939,7,0],[19969,8,0],[19999,9,0],[20028,10,0],
+    [20058,11,0],[20088,12,0],[20117,1,0],[20147,2,0],[20176,3,0],[20206,4,0],[20235,5,0],[20264,6,0],
+    [20294,6,1],[20323,7,0],[20353,8,0],[20382,9,0],[20412,10,0],[20442,11,0],[20472,12,0],[20501,1,0],
+    [20531,2,0],[20560,3,0],[20590,4,0],[20619,5,0],[20648,6,0],[20678,7,0],[20707,8,0],[20737,9,0],
+    [20766,10,0],[20796,11,0],[20826,12,0],[20856,1,0],[20885,2,0],[20915,3,0],[20944,4,0],[20974,5,0],
+    [21003,6,0],[21032,7,0],[21062,8,0],[21091,9,0],[21120,10,0],[21150,11,0],[21180,12,0],[21210,1,0],
+    [21239,2,0],[21269,3,0],[21299,4,0],[21328,5,0],[21358,5,1],[21387,6,0],[21416,7,0],[21446,8,0],
+    [21475,9,0],[21504,10,0],[21534,11,0],[21564,12,0],[21593,1,0],[21623,2,0],[21653,3,0],[21682,4,0],
+    [21712,5,0],[21742,6,0],[21771,7,0],[21800,8,0],[21830,9,0],[21859,10,0],[21888,11,0],[21918,12,0],
+    [21948,1,0],[21977,2,0],[22007,3,0],[22036,4,0],[22066,5,0],[22096,6,0],[22125,7,0],[22155,8,0],
+    [22184,9,0],[22214,10,0],[22243,11,0],[22273,12,0],[22302,1,0],[22332,2,0],[22361,3,0],[22391,3,1],
+    [22420,4,0],[22450,5,0],[22479,6,0],[22509,7,0],[22539,8,0],[22568,9,0],[22598,10,0],[22627,11,0],
+    [22657,12,0],[22686,1,0],[22716,2,0],[22745,3,0],[22774,4,0],[22804,5,0],[22833,6,0],[22863,7,0],
+    [22893,8,0],[22922,9,0],[22952,10,0],[22982,11,0],[23011,12,0],[23041,1,0],[23070,2,0],[23100,3,0],
+    [23129,4,0],[23158,5,0],[23188,6,0],[23217,7,0],[23247,8,0],[23276,9,0],[23306,10,0],[23336,11,0],
+    [23366,11,1],[23395,12,0],
+  ];
+  var MS = 86400000;
+  var WEEK = ["일","월","화","수","목","금","토"];
+
+  function epochDay(y, m, d) { return Math.floor(Date.UTC(y, m - 1, d) / MS); }
+  function fromEpoch(e) { var t = new Date(e * MS); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; }
+
+  /* 양력 → 음력 (표 범위 밖이면 null) */
+  function lunarOf(y, m, d) {
+    var e = epochDay(y, m, d), i;
+    if (e < LUNAR_MONTH_STARTS[0][0] || e > LUNAR_MONTH_STARTS[LUNAR_MONTH_STARTS.length - 1][0] + 29) return null;
+    var lo = 0, hi = LUNAR_MONTH_STARTS.length - 1, idx = -1;
+    while (lo <= hi) { var mid = (lo + hi) >> 1; if (LUNAR_MONTH_STARTS[mid][0] <= e) { idx = mid; lo = mid + 1; } else { hi = mid - 1; } }
+    if (idx < 0) return null;
+    var start = LUNAR_MONTH_STARTS[idx];
+    return { m: start[1], d: e - start[0] + 1, leap: !!start[2] };
+  }
+
+  function isGhost(lunar) { return !!lunar && (lunar.d % 10 === 9 || lunar.d % 10 === 0); }
+  function dayInfo(y, m, d) {
+    var lunar = lunarOf(y, m, d);
+    var w = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    var fest = "";
+    if (lunar && !lunar.leap) {
+      if (lunar.m === 1 && (lunar.d === 1 || lunar.d === 2)) fest = "설";
+      if (lunar.m === 8 && (lunar.d === 15 || lunar.d === 16 || lunar.d === 17)) fest = "추석";
+    }
+    return { y: y, m: m, d: d, w: w, lunar: lunar, ghost: isGhost(lunar), fest: fest };
+  }
+
+  function monthDays(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+
+  function ghostsOf(y, m) {
+    var out = [], n = monthDays(y, m), i;
+    for (i = 1; i <= n; i++) { var it = dayInfo(y, m, i); if (it.ghost) out.push(it); }
+    return out;
+  }
+  function lunarText(l) { return l ? (l.leap ? "윤" : "") + l.m + "." + l.d : ""; }
+  function fmtDate(it) { return it.m + "/" + it.d + "(" + WEEK[it.w] + ")"; }
+
+  /* ---------- 상태 ---------- */
+  var today = new Date();
+  var state = {
+    y: today.getFullYear(),
+    m: today.getMonth() + 1,
+    filter: "all"
+  };
+  var MIN_Y = 2024, MAX_Y = 2033;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var selYear = $("selYear"), selMonth = $("selMonth");
+
+  (function initSelects() {
+    var i;
+    for (i = MIN_Y; i <= MAX_Y; i++) selYear.appendChild(new Option(i + "년", String(i)));
+    for (i = 1; i <= 12; i++) selMonth.appendChild(new Option(i + "월", String(i)));
+    selYear.value = String(state.y);
+    selMonth.value = String(state.m);
+  })();
+
+  function matchFilter(it) {
+    if (state.filter === "weekday") return it.w >= 1 && it.w <= 5;
+    if (state.filter === "weekend") return it.w === 0 || it.w === 6;
+    return true;
+  }
+
+  function renderCalendar() {
+    var y = state.y, m = state.m;
+    var first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+    var n = monthDays(y, m);
+    var html = "", i;
+    for (i = 0; i < 7; i++) {
+      html += '<div class="dow ' + (i === 0 ? "sun" : i === 6 ? "sat" : "") + '" role="columnheader">' + WEEK[i] + '</div>';
+    }
+    for (i = 0; i < first; i++) html += '<div class="day pad" aria-hidden="true"></div>';
+    for (i = 1; i <= n; i++) {
+      var it = dayInfo(y, m, i);
+      var cls = "day" + (it.w === 0 ? " sun" : it.w === 6 ? " sat" : "");
+      if (it.ghost) cls += " ghost";
+      if (it.ghost && !matchFilter(it)) cls += " dim";
+      var ty = today.getFullYear(), tm = today.getMonth() + 1, td = today.getDate();
+      if (y === ty && m === tm && i === td) cls += " today";
+      var aria = y + "년 " + m + "월 " + i + "일 " + WEEK[it.w] + "요일" + (it.lunar ? ", 음력 " + lunarText(it.lunar) : "") + (it.ghost ? ", 손 없는 날" : "");
+      html += '<div class="' + cls + '" role="gridcell" aria-label="' + aria + '" title="' + aria + '">' +
+        '<span class="n">' + i + '</span>' +
+        '<span class="l">' + (it.lunar ? lunarText(it.lunar) : "—") + '</span>' +
+        (it.fest ? '<span class="tag">' + it.fest + '</span>' : '') +
+        '</div>';
+    }
+    $("calGrid").innerHTML = html;
+    $("calTitle").textContent = y + "년 " + m + "월";
+    var gs = ghostsOf(y, m);
+    var shown = gs.filter(matchFilter);
+    $("calCount").textContent = state.filter === "all" ? "손 없는 날 " + gs.length + "일" : "조건에 맞는 " + shown.length + "일 / " + gs.length + "일";
+    renderMonthSummary(gs);
+    selYear.value = String(y); selMonth.value = String(m);
+  }
+
+  function renderMonthSummary(gs) {
+    var wk = gs.filter(function (x) { return x.w === 0 || x.w === 6; }).length;
+    var wd = gs.length - wk;
+    $("kpiMonth").textContent = gs.length + "일";
+    $("kpiMonthSub").textContent = gs.length ? gs.map(function (x) { return x.d + "일"; }).join(" · ") : "이 달에는 없습니다";
+    $("kpiSplit").textContent = wk + " / " + wd;
+
+    var nowE = epochDay(today.getFullYear(), today.getMonth() + 1, today.getDate());
+    var next = null, cand = gs.slice();
+    for (var k = 0; k < cand.length; k++) {
+      if (epochDay(cand[k].y, cand[k].m, cand[k].d) >= nowE) { next = cand[k]; break; }
+    }
+    if (!next) {
+      var yy = state.y, mm = state.m, guard = 0;
+      while (!next && guard++ < 24) { mm++; if (mm > 12) { mm = 1; yy++; } var gg = ghostsOf(yy, mm); if (gg.length) next = gg[0]; }
+    }
+    if (next) {
+      var diff = epochDay(next.y, next.m, next.d) - nowE;
+      $("kpiNext").textContent = fmtDate(next);
+      $("kpiNextSub").textContent = "음력 " + lunarText(next.lunar) + (diff === 0 ? " · 오늘" : diff > 0 ? " · " + diff + "일 뒤" : " · 지난 날짜");
+    } else {
+      $("kpiNext").textContent = "—"; $("kpiNextSub").textContent = "계산 범위를 벗어났습니다";
+    }
+
+    var notes = [];
+    var smallMonth = [];
+    for (var q = 1; q <= 12; q++) {
+      var lst = ghostsOf(state.y, q);
+      var lastLunar = lst.length ? lst[lst.length - 1].lunar.d : 0;
+      if (lst.length === 5) smallMonth.push(q + "월");
+    }
+    if (smallMonth.length) notes.push({ cls: "info", text: state.y + "년에는 " + smallMonth.join(", ") + "의 손 없는 날이 5일입니다. 앞선 음력 달이 29일까지인 작은달이라 음력 30일이 없기 때문입니다." });
+    var festHit = gs.filter(function (x) { return x.fest; });
+    if (festHit.length) notes.push({ cls: "warn", text: "명절 연휴와 겹치는 손 없는 날: " + festHit.map(function (x) { return x.m + "월 " + x.d + "일(" + x.fest + ")"; }).join(", ") + ". 이삿짐·엘리베이터 예약이 일찍 차는 시기입니다." });
+    $("monthNotes").innerHTML = notes.map(function (n) { return '<div class="note ' + n.cls + '">' + n.text + '</div>'; }).join("");
+  }
+
+  function renderYearTable() {
+    var y = state.y, rows = "", total = 0, totalWk = 0;
+    for (var m = 1; m <= 12; m++) {
+      var gs = ghostsOf(y, m);
+      var wk = gs.filter(function (x) { return x.w === 0 || x.w === 6; }).length;
+      total += gs.length; totalWk += wk;
+      rows += '<tr' + (m === state.m ? ' class="cur"' : '') + '>' +
+        '<td class="num">' + m + "월</td>" +
+        '<td>' + gs.map(function (x) { return '<span class="pill' + (x.w === 0 || x.w === 6 ? "" : " w") + '">' + x.d + "일(" + WEEK[x.w] + ")</span>"; }).join("") + '</td>' +
+        '<td class="num">' + gs.length + '</td>' +
+        '<td class="num">' + wk + '</td>' +
+        '<td class="num">' + (gs.length - wk) + '</td>' +
+        '</tr>';
+    }
+    $("yearTable").querySelector("tbody").innerHTML = rows;
+    $("yearTitle").textContent = y + "년 월별 손 없는 날";
+    $("yearCount").textContent = "총 " + total + "일 · 주말 " + totalWk + "일";
+  }
+
+  function renderAll() { renderCalendar(); renderYearTable(); }
+
+  /* ---------- 이벤트 ---------- */
+  selYear.addEventListener("change", function () { state.y = parseInt(selYear.value, 10); renderAll(); });
+  selMonth.addEventListener("change", function () { state.m = parseInt(selMonth.value, 10); renderAll(); });
+  $("btnPrev").addEventListener("click", function () { shift(-1); });
+  $("btnNext").addEventListener("click", function () { shift(1); });
+  function shift(delta) {
+    var idx = state.y * 12 + (state.m - 1) + delta;
+    var ny = Math.floor(idx / 12), nm = idx % 12 + 1;
+    if (ny < MIN_Y || ny > MAX_Y) return;
+    state.y = ny; state.m = nm; renderAll();
+  }
+  $("btnToday").addEventListener("click", function () {
+    var t = new Date();
+    if (t.getFullYear() < MIN_Y || t.getFullYear() > MAX_Y) return;
+    state.y = t.getFullYear(); state.m = t.getMonth() + 1; renderAll();
+  });
+
+  document.querySelectorAll('[data-seg="dow"] .segbtn').forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll('[data-seg="dow"] .segbtn').forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      state.filter = b.getAttribute("data-val");
+      renderCalendar();
+    });
+  });
+
+  function toast(msg) {
+    var el = $("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove("show"); }, 1800);
+  }
+
+  $("btnCopy").addEventListener("click", function () {
+    var gs = ghostsOf(state.y, state.m).filter(matchFilter);
+    var text = state.y + "년 " + state.m + "월 손 없는 날 (" + gs.length + "일)\n" +
+      gs.map(function (x) { return "- " + x.m + "월 " + x.d + "일(" + WEEK[x.w] + ") 음력 " + lunarText(x.lunar); }).join("\n") +
+      "\n※ 음력 끝자리 9·0일 기준, 한국천문연구원 음양력";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast("이번 달 목록을 복사했습니다"); },
+        function () { toast("복사가 차단되었습니다. 표에서 직접 선택해 주세요"); });
+    } else { toast("이 브라우저에서는 복사를 지원하지 않습니다"); }
+  });
+  $("btnPrint").addEventListener("click", function () { window.print(); });
+
+  /* 테마 */
+  (function theme() {
+    var KEY = "devtools.theme", saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    var dark = saved === "light" || saved === "dark" ? saved === "dark"
+      : !(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    $("themeToggle").addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  })();
+
+  renderAll();
+
+  /* 테스트·검증용 */
+  window.MovingDayTool = {
+    lunarOf: lunarOf, dayInfo: dayInfo, ghostsOf: ghostsOf, lunarText: lunarText,
+    state: state, render: renderAll, MIN_Y: MIN_Y, MAX_Y: MAX_Y,
+    setMonth: function (y, m) { state.y = y; state.m = m; renderAll(); },
+    yearTotals: function (y) {
+      var t = 0; for (var m = 1; m <= 12; m++) t += ghostsOf(y, m).length; return t;
+    }
+  };
+})();
+</script>
+</body>
+</html>

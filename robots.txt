@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /dev-tools/tistory-snippets/
 
 Sitemap: https://big-storage.github.io/dev-tools/sitemap.xml
