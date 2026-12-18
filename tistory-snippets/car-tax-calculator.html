@@ -63,9 +63,9 @@
     <button type="button" class="tbtn on" data-k="acq">취득세</button>
     <button type="button" class="tbtn" data-k="ann">자동차세 · 연납</button>
   </div>
-  <div class="tp on" data-p="acq"><div class="tw"><table><thead><tr><th>취득세 계산</th><th class="n">금액</th></tr></thead><tbody class="tacq"></tbody></table></div></div>
-  <div class="tp" data-p="ann"><div class="tw"><table><thead><tr><th>자동차세 계산</th><th class="n">금액</th></tr></thead><tbody class="tann"></tbody></table></div>
-    <div class="tw"><table><thead><tr><th>연납 시기</th><th class="n">실효율</th><th class="n">공제액</th></tr></thead><tbody class="tpre"></tbody></table></div></div>
+  <div class="tp on" data-p="acq"><div class="tw"><table><thead><tr><th>취득세 계산</th><th class="n">금액</th></tr></thead><tbody id="plcarAcq" class="tacq"></tbody></table></div></div>
+  <div class="tp" data-p="ann"><div class="tw"><table><thead><tr><th>자동차세 계산</th><th class="n">금액</th></tr></thead><tbody id="plcarAnn" class="tann"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>연납 시기</th><th class="n">실효율</th><th class="n">공제액</th></tr></thead><tbody id="plcarPre" class="tpre"></tbody></table></div></div>
   <div class="m msg"></div>
   <div class="ft">비영업용 승용차 기준. 취득세율 7%(경차 4%)·부가세 제외 가격·10원 미만 절사, 경차 75만·전기 140만(2026.12.31까지)·수소 140만(2027.12.31까지)·다자녀 감면은 가장 큰 하나만. 자동차세는 1,000cc 이하 80원·1,600cc 이하 140원·1,600cc 초과 200원(cc당), 전기·수소는 연 10만원 정액, 차령 3년차부터 5%씩 최대 50% 경감, 지방교육세 30%. 연납은 연 5% 공제율을 남은 기간에 일할 적용합니다.</div>
 </div>
@@ -113,16 +113,16 @@
     if(a.cand.length){a.cand.forEach(function(c){var on=c.k===a.best.k;h+='<tr'+(on?' class="sum"':' class="sub"')+'><td>'+(on?"✓ ":"")+c.l+'</td><td class="n">'+(on?"−"+cm(c.a):cm(c.a)+" (미적용)")+"</td></tr>";});}
     else h+='<tr class="sub"><td>감면 없음'+(type==="general"?" (하이브리드 감면 2024.12.31 종료)":"")+'</td><td class="n">0</td></tr>';
     h+='<tr class="tot"><td>납부할 취득세</td><td class="n">'+cm(a.pay)+"</td></tr>";
-    root.querySelector(".tacq").innerHTML=h;
+    document.getElementById("plcarAcq").innerHTML=h;
     var h2="";
     if(y.flat){h2+='<tr><td>자동차세(정액)</td><td class="n">100,000</td></tr><tr><td>차령 경감</td><td class="n">없음</td></tr><tr><td>지방교육세(30%)</td><td class="n">30,000</td></tr>';}
     else{h2+='<tr><td>배기량 × cc당 세율</td><td class="n">'+cm(cc)+' × '+y.per+'원</td></tr><tr><td>기본 연세액</td><td class="n">'+cm(y.base)+'</td></tr><tr><td>차령 '+y.age+'년차 경감</td><td class="n">'+(y.red*100).toFixed(0)+'%</td></tr><tr class="sub"><td>경감 후 자동차세</td><td class="n">'+cm(y.aft)+'</td></tr><tr><td>지방교육세(30%)</td><td class="n">'+cm(y.edu)+'</td></tr>';}
     h2+='<tr class="sum"><td>연간 자동차세 합계</td><td class="n">'+cm(y.tot)+'</td></tr>';
     h2+='<tr><td>1월 연납 공제</td><td class="n">−'+cm(y.pre[0].a)+'</td></tr><tr class="tot"><td>1월 연납 후 실납부</td><td class="n">'+cm(y.tot-y.pre[0].a)+"</td></tr>";
-    root.querySelector(".tann").innerHTML=h2;
-    root.querySelector(".tpre").innerHTML=y.pre.map(function(p){return '<tr><td>'+p.n+' ('+p.d+'일)</td><td class="n">'+(p.r*100).toFixed(2)+'%</td><td class="n">−'+cm(p.a)+"</td></tr>";}).join("");
+    document.getElementById("plcarAnn").innerHTML=h2;
+    document.getElementById("plcarPre").innerHTML=y.pre.map(function(p){return '<tr><td>'+p.n+' ('+p.d+'일)</td><td class="n">'+(p.r*100).toFixed(2)+'%</td><td class="n">−'+cm(p.a)+"</td></tr>";}).join("");
     var msg="",wr=false;
-    if(type==="ev"&&reg>=2027){wr=true;msg="전기차 취득세 140만원 감면은 2026.12.31까지 취득분만 확정입니다. 2027년 취득분은 현행법상 감면 0원으로 계산했습니다(개편안은 70만원 조정안). ";}
+    if(type==="ev"&&(reg>=2027)){wr=true;msg="전기차 취득세 140만원 감면은 2026.12.31까지 취득분만 확정입니다. 2027년 취득분은 현행법상 감면 0원으로 계산했습니다(개편안은 70만원 조정안). ";}
     if(type==="general")msg+="하이브리드는 취득세 40만원 감면이 2024.12.31 끝나 일반 승용과 같이 7%를 냅니다. ";
     if(type==="light")msg+="경차는 취득세 4%·75만원 한도 감면이지만 자동차세는 cc당 80원으로 냅니다. ";
     if(kids>=2)msg+="다자녀 감면은 승용차 1대에만 적용되고 1년 내 소유권 이전 시 추징됩니다. ";

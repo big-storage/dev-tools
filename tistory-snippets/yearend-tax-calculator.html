@@ -26,7 +26,7 @@
 .plyet .bar{height:10px;border-radius:99px;background:#eef1f6;overflow:hidden;margin-top:6px}
 .plyet .bar span{display:block;height:100%;background:var(--a);border-radius:99px}
 .plyet .bh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--dm);margin-top:8px}
-.plyet .bh b{color:#1e1b4b}
+.plyet .bh .bth,.plyet .bh .bus{color:#1e1b4b;font-weight:700}
 .plyet .tw{overflow-x:auto;margin-top:8px}
 .plyet table{width:100%;min-width:0;border:0!important;border-collapse:collapse;margin:0;font-size:12.5px;table-layout:fixed;background:#fff!important}
 .plyet th,.plyet td{border:0;border-bottom:1px solid #eef1f6;padding:5px 2px;text-align:left;vertical-align:top;color:#1b2130;background:none;font-weight:400;word-break:keep-all}
@@ -71,14 +71,14 @@
     <button type="button" class="tbtn" data-k="pen">연금 세액공제</button>
   </div>
   <div class="tp on" data-p="card">
-    <div class="bh"><span>최저사용금액 <b class="bth">—</b></span><span>사용액 <b class="bus">—</b> (<span class="bpc">—</span>)</span></div>
-    <div class="bar"><span class="bfill" style="width:0%"></span></div>
-    <div class="tw"><table><thead><tr><th>카드 공제 내역</th><th class="n">금액</th><th class="n">공제율</th><th class="n">공제액</th></tr></thead><tbody class="tcard"></tbody></table></div>
-    <div class="tw"><table><thead><tr><th>추가 사용처</th><th class="n">공제율</th><th class="n">늘어나는 공제</th><th class="n">예상 절세</th></tr></thead><tbody class="tadd"></tbody></table></div>
+    <div class="bh"><span>최저사용금액 <span class="bth">—</span></span><span>사용액 <span class="bus">—</span> (<span class="bpc">—</span>)</span></div>
+    <div class="bar"><span class="bfill" style="width:0%">&nbsp;</span></div>
+    <div class="tw"><table><thead><tr><th>카드 공제 내역</th><th class="n">금액</th><th class="n">공제율</th><th class="n">공제액</th></tr></thead><tbody id="plyetCard" class="tcard"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>추가 사용처</th><th class="n">공제율</th><th class="n">늘어나는 공제</th><th class="n">예상 절세</th></tr></thead><tbody id="plyetAdd" class="tadd"></tbody></table></div>
   </div>
   <div class="tp" data-p="pen">
-    <div class="tw"><table><thead><tr><th>연금 세액공제</th><th class="n">금액</th><th>설명</th></tr></thead><tbody class="tpen"></tbody></table></div>
-    <div class="tw"><table><thead><tr><th>남은 한도</th><th class="n">금액</th><th>메모</th></tr></thead><tbody class="trem"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>연금 세액공제</th><th class="n">금액</th><th>설명</th></tr></thead><tbody id="plyetPen" class="tpen"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>남은 한도</th><th class="n">금액</th><th>메모</th></tr></thead><tbody id="plyetRem" class="trem"></tbody></table></div>
   </div>
   <div class="m msg"></div>
   <div class="ft">2026년 사용분 기준(최저사용 25% · 신용 15% · 체크·현금 30% · 전통시장·대중교통 40% · 문화체육 30%, 기본한도 자녀 가산, 추가한도 300/200만원). 연금저축 600만·IRP 포함 900만원 한도, 공제율 16.5%/13.2%(지방세 포함). 예상 절세액은 총급여 기준 추정 한계세율로 계산한 참고값입니다.</div>
@@ -136,11 +136,11 @@
     h+='<tr class="sum"><td>한도 적용 전</td><td class="n"></td><td class="n"></td><td class="n">'+cm(c.bc)+'</td></tr>';
     h+='<tr class="sub"><td>기본한도 적용 / 추가한도</td><td class="n">'+cm(c.bcap)+'</td><td class="n">추가 '+cm(c.ecap)+'</td><td class="n">'+cm(c.bp)+' + '+cm(c.ep)+'</td></tr>';
     h+='<tr class="tot"><td>최종 카드 소득공제</td><td class="n"></td><td class="n"></td><td class="n">'+cm(c.ded)+'</td></tr>';
-    root.querySelector(".tcard").innerHTML=h;
+    document.getElementById("plyetCard").innerHTML=h;
     var addW=Math.round((parseFloat($("plyAdd").value)||0)*10000);
     var cats=[["신용카드","credit",.15],["체크카드·현금영수증","debit",.30],["전통시장","market",.40],["대중교통","transit",.40]];
     if(c.cu>0||!c.o70)cats.push(["문화체육","culture",c.cuR]);
-    root.querySelector(".tadd").innerHTML=cats.map(function(x){
+    document.getElementById("plyetAdd").innerHTML=cats.map(function(x){
       var o={credit:c.cr,debit:c.db,market:c.mk,transit:c.tr,culture:c.cu,kids:kd};o[x[1]]+=addW;
       var inc=Math.max(0,card(g,o).ded-c.ded);
       return "<tr><td>"+x[0]+'</td><td class="n">'+(x[2]*100).toFixed(0)+'%</td><td class="n">'+cm(inc)+'</td><td class="n">'+cm(Math.round(inc*m))+"</td></tr>";
@@ -148,8 +148,8 @@
     var pr=[["연금저축 납입액",p.pu,"한도 600만원"],["IRP·퇴직연금 납입액",p.i,"연금저축과 합산 900만원"],["세액공제 대상 금액",p.tu,"연금저축 인정 "+cm(p.pr)+" + IRP 인정 "+cm(p.ir)],["공제율",0,"총급여 기준 "+(p.r*100).toFixed(1)+"% (지방세 포함)"],["국세 세액공제",Math.round(p.tu*p.r/1.1),"대상 금액 × "+(p.r*100/1.1).toFixed(0)+"%"],["지방소득세 감소",Math.round(p.tu*p.r-Math.round(p.tu*p.r/1.1)),"국세 공제의 10%"]];
     var ph=pr.map(function(x,i){return '<tr'+(i===2?' class="sum"':'')+'><td>'+x[0]+'</td><td class="n">'+(i===3?(p.r*100).toFixed(1)+"%":cm(x[1]))+'</td><td>'+x[2]+"</td></tr>";}).join("");
     ph+='<tr class="tot"><td>예상 환급 증가액</td><td class="n">'+cm(p.cr)+'</td><td>결정세액 한도 내</td></tr>';
-    root.querySelector(".tpen").innerHTML=ph;
-    root.querySelector(".trem").innerHTML='<tr><td>연금저축에 더 납입 가능</td><td class="n">'+cm(p.prem)+'</td><td>600만원 한도 내</td></tr><tr><td>IRP에 더 납입 가능</td><td class="n">'+cm(p.rem)+'</td><td>합산 900만원 한도 내</td></tr><tr class="tot"><td>남은 한도 채우면 늘어나는 환급</td><td class="n">'+cm(p.add)+'</td><td>12월 31일까지 납입분</td></tr>';
+    document.getElementById("plyetPen").innerHTML=ph;
+    document.getElementById("plyetRem").innerHTML='<tr><td>연금저축에 더 납입 가능</td><td class="n">'+cm(p.prem)+'</td><td>600만원 한도 내</td></tr><tr><td>IRP에 더 납입 가능</td><td class="n">'+cm(p.rem)+'</td><td>합산 900만원 한도 내</td></tr><tr class="tot"><td>남은 한도 채우면 늘어나는 환급</td><td class="n">'+cm(p.add)+'</td><td>12월 31일까지 납입분</td></tr>';
     var msg,cls="m";
     if(!c.met){cls="m wr";msg="최저사용금액(총급여 25% = "+mn(c.th)+")까지 "+mn(c.short)+" 부족합니다. 이 금액을 넘기 전에는 카드 소득공제가 0원입니다.";}
     else if(c.ded>=c.bcap+c.ecap){cls="m wr";msg="기본한도·추가한도까지 모두 찼습니다. 더 써도 카드 소득공제는 늘지 않습니다.";}

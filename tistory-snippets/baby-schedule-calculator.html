@@ -59,9 +59,9 @@
     <button type="button" class="tbtn" data-k="vac">예방접종</button>
     <button type="button" class="tbtn" data-k="chk">영유아 검진</button>
   </div>
-  <div class="tp on" data-p="all"><div class="tw"><table><thead><tr><th>상태</th><th>일정 · 기준 나이</th><th>가능 기간</th></tr></thead><tbody class="tall"></tbody></table></div></div>
-  <div class="tp" data-p="vac"><div class="tw"><table><thead><tr><th>상태</th><th>예방접종 · 기준 나이</th><th>가능 기간</th></tr></thead><tbody class="tvac"></tbody></table></div></div>
-  <div class="tp" data-p="chk"><div class="tw"><table><thead><tr><th>상태</th><th>검진 · 기준 나이</th><th>가능 기간</th></tr></thead><tbody class="tchk"></tbody></table></div></div>
+  <div class="tp on" data-p="all"><div class="tw"><table><thead><tr><th>상태</th><th>일정 · 기준 나이</th><th>가능 기간</th></tr></thead><tbody id="plvacAll" class="tall"></tbody></table></div></div>
+  <div class="tp" data-p="vac"><div class="tw"><table><thead><tr><th>상태</th><th>예방접종 · 기준 나이</th><th>가능 기간</th></tr></thead><tbody id="plvacVac" class="tvac"></tbody></table></div></div>
+  <div class="tp" data-p="chk"><div class="tw"><table><thead><tr><th>상태</th><th>검진 · 기준 나이</th><th>가능 기간</th></tr></thead><tbody id="plvacChk" class="tchk"></tbody></table></div></div>
   <div class="m msg"></div>
   <div class="ft">2026년 표준예방접종일정(질병관리청)과 영유아 건강검진 1~8차·구강검진(국민건강보험공단) 기준. “생후 N개월”은 같은 날짜가 돌아오는 날이며, 종료일은 (마지막 개월+1)개월이 되는 날의 전날입니다. 완료 체크는 이 브라우저에만 저장되고, 지연 접종은 의료진과 상담하세요.</div>
 </div>
@@ -167,9 +167,9 @@
     var b=fd($("plvDate").value)||fd("2027-03-01");
     var t=today(), list=items(b,$("plvRv").value), rv=$("plvRv").value;
     list.forEach(function(it){it._d=!!done[key(it.id)];it._s=st(it,t,it._d);});
-    root.querySelector(".tall").innerHTML=list.map(function(x){return row(x,t,x._d);}).join("");
-    root.querySelector(".tvac").innerHTML=list.filter(function(x){return x.k==="vac";}).map(function(x){return row(x,t,x._d);}).join("");
-    root.querySelector(".tchk").innerHTML=list.filter(function(x){return x.k==="chk";}).map(function(x){return row(x,t,x._d);}).join("");
+    document.getElementById("plvacAll").innerHTML=list.map(function(x){return row(x,t,x._d);}).join("");
+    document.getElementById("plvacVac").innerHTML=list.filter(function(x){return x.k==="vac";}).map(function(x){return row(x,t,x._d);}).join("");
+    document.getElementById("plvacChk").innerHTML=list.filter(function(x){return x.k==="chk";}).map(function(x){return row(x,t,x._d);}).join("");
     var now=list.filter(function(x){return x._s==="now";}), wait=list.filter(function(x){return x._s==="wait";}), past=list.filter(function(x){return x._s==="past";});
     root.querySelector(".k2").textContent=now.length+"건";
     root.querySelector(".k3").textContent=wait.length+"건";

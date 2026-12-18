@@ -69,10 +69,10 @@
   <div class="tw">
     <table>
       <thead><tr><th>지원금 · 시기/메모</th><th style="text-align:right">금액</th></tr></thead>
-      <tbody class="tb"></tbody>
+      <tbody id="plbthTb" class="tb"></tbody>
     </table>
   </div>
-  <ul class="tl"></ul>
+  <ul id="plbthTl" class="tl"></ul>
   <div class="m msg"></div>
   <div class="ft">2026년 12월 확인 기준(첫만남 200/300만·부모급여 0세 100만·1세 50만·아동수당 월 10만·서울 산후조리경비 100/120/150만). 2027년 예산·조례에 따라 달라질 수 있습니다. 입력값은 브라우저 밖으로 나가지 않습니다.</div>
 </div>
@@ -131,7 +131,7 @@
     root.querySelector(".k4").textContent="0~11개월 월 "+mw(m0)+(day?" / 12~23개월 "+mw(caM*nf):" / 12~23개월 "+mw(m1));
     var h=rows.map(function(x){return "<tr><td>"+x[0]+'<span class="sm">'+x[2]+"</span></td><td class=\"n\">"+cm(x[1])+"원</td></tr>";}).join("");
     h+='<tr class="sum"><td>출산 ~ 만 2세 합계</td><td class="n">'+cm(t2)+'원</td></tr><tr class="tot"><td>만 13세까지 누적 합계</td><td class="n">'+cm(t13)+'원</td></tr>';
-    root.querySelector(".tb").innerHTML=h;
+    document.getElementById("plbthTb").innerHTML=h;
     var tl=[
       "<b>임신 확인 ~ 출산 전</b> 임신출산진료비(국민행복카드) 신청"+(region==="seoul"?" · 서울시 임산부 교통비 신청":""),
       "<b>"+fmt(base)+" ~ "+fmt(ad(base,60))+"</b> 출생신고 + 첫만남이용권·부모급여·아동수당 신청 (60일 내 출생월 소급)",
@@ -139,7 +139,7 @@
       "<b>"+fmt(base)+" ~ "+fmt(ad(ms(base,12),-1))+"</b> 첫만남이용권 신청 마감 (출생 후 1년)",
       "<b>생후 12개월 "+fmt(ms(base,12))+"</b> 부모급여 월 50만원으로 변경 · <b>생후 24개월 "+fmt(ms(base,24))+"</b> 부모급여 종료, 아동수당 계속(만 13세까지)"
     ];
-    root.querySelector(".tl").innerHTML=tl.map(function(x){return "<li>"+x+"</li>";}).join("");
+    document.getElementById("plbthTl").innerHTML=tl.map(function(x){return "<li>"+x+"</li>";}).join("");
     var msg=region==="seoul"&&dual?"맞벌이 조건부 혜택: 서울형 가사서비스(기준중위 180% 이하·12세 이하 자녀, 연 70만원 상당) — 2026년 신청 마감, 2027년 공고 확인. 합계 미포함.":"2026년 12월 확인 기준이며 2027년 제도·예산에 따라 달라질 수 있습니다.";
     root.querySelector(".msg").textContent=msg;
   }
