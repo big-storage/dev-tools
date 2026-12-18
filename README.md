@@ -14,6 +14,10 @@ Live site: https://big-storage.github.io/dev-tools/
 | `/salary-calculator/` | 연봉 실수령액 계산기 — take-home pay with 2026 Korean insurance rates and income tax | Live |
 | `/severance-unemployment/` | 퇴직금 · 실업급여 계산기 — severance pay + severance income tax, and unemployment benefit (120–270 days) | Live |
 | `/rent-loan-calculator/` | 전월세 전환율 · 대출 이자 계산기 — deposit↔rent conversion at the legal cap, and loan repayment comparison | Live |
+| `/birth-support-calculator/` | 임신·출산 지원금 총액 계산기 — total Korean birth support for 2026–2027 (voucher, first-meeting, parent pay, child allowance, city support) with an application timeline | Live |
+| `/baby-schedule-calculator/` | 아기 예방접종·영유아 검진 일정 계산기 — NIP 2026 immunization schedule + infant checkups 1–8 with exact date windows, today-based status and print summary | Live |
+| `/yearend-tax-calculator/` | 연말정산 카드·연금 공제 한도 계산기 — 2026 card income-deduction threshold/caps (per-child increase) and pension/IRP tax-credit room | Live |
+| `/car-tax-calculator/` | 자동차 취득세·자동차세 연납 계산기 — acquisition tax with 2026–2027 reductions, annual car tax with age reduction, January prepayment (≈4.58%) | Live |
 
 ## Structure
 
@@ -32,11 +36,23 @@ dev-tools-repo/
 │   └── index.html          # severance + unemployment benefit (single file, tabbed)
 ├── rent-loan-calculator/
 │   └── index.html          # rent conversion + loan interest (single file, tabbed)
+├── birth-support-calculator/
+│   └── index.html          # 2026–2027 birth support total + timeline (single file, tabbed)
+├── baby-schedule-calculator/
+│   └── index.html          # NIP 2026 + infant checkups 1–8 (single file, tabbed)
+├── yearend-tax-calculator/
+│   └── index.html          # 2026 card & pension tax limits (single file, tabbed)
+├── car-tax-calculator/
+│   └── index.html          # acquisition tax + annual car tax & prepayment (single file, tabbed)
 ├── tistory-snippets/       # scoped HTML+CSS+JS widgets for embedding in a Tistory post
 │   ├── moving-day-calendar.html
 │   ├── salary-calculator.html
 │   ├── severance-unemployment.html
-│   └── rent-loan-calculator.html
+│   ├── rent-loan-calculator.html
+│   ├── birth-support-calculator.html
+│   ├── baby-schedule-calculator.html
+│   ├── yearend-tax-calculator.html
+│   └── car-tax-calculator.html
 ├── privacy/
 │   └── index.html          # privacy policy (advertising/cookie disclosure)
 ├── 404.html                # not-found page
@@ -52,9 +68,12 @@ Every tool is one self-contained HTML file: styles, script and icon are inline,
 there are no external requests, and nothing a visitor pastes is uploaded.
 
 `tistory-snippets/*.html` are the same calculators cut down for inline embedding in a
-blog post: every selector is prefixed (`.plmove`, `.plsal`, `.plsev`, `.plrent`), the
-styles reset the host skin's `input`/`button`/`table` rules, and each fragment carries its
-own `<script>`. They are excluded from search indexing via `robots.txt`.
+blog post: every selector is prefixed (`.plmove`, `.plsal`, `.plsev`, `.plrent`,
+`.plbth`, `.plvac`, `.plyet`, `.plcar`), the styles reset the host skin's
+`input`/`button`/`table` rules, and each fragment carries its own `<script>`.
+Display values are selected by class (`div.kv`, `.ks`, …) because Tistory strips `id`
+attributes from inline `b`/`em`/`span` tags. They are excluded from search indexing via
+`robots.txt`.
 
 ## Adding a tool
 
@@ -79,6 +98,20 @@ own `<script>`. They are excluded from search indexing via `robots.txt`.
   (최저임금 10,320원 × 8h × 80%), 소정급여일수 120~270일 (고용보험법 별표 1).
 - **전월세 전환율** — 주택임대차보호법 §7의2, 시행령 §9: min(연 10%, 기준금리 + 2%).
   기준금리 3.25% (2026.11.26~) → 법정 상한 5.25%.
+- **임신·출산 지원금 (2026.12 확인)** — 임신출산진료비 바우처 단태아 100만원·다태아 태아당 100만원(분만취약지 +20만),
+  첫만남이용권 첫째 200만·둘째 이상 300만원, 부모급여 0세 월 100만·1세 월 50만원(어린이집 0세 차액 41.6만),
+  아동수당 2026년 만 9세 미만 → 2030년 만 13세 미만 단계 확대·월 10만원(수도권)·비수도권 10.5만,
+  서울형 산후조리경비 첫째 100/둘째 120/셋째 150만원, 서울시 임산부 교통비 70/80/100만원.
+- **예방접종·검진 (2026)** — 질병관리청 「예방접종의 실시기준 및 방법」 별표 1(2026년 개정: HPV 12세 남성 추가,
+  인플루엔자 14세까지), 2026 표준예방접종일정표, 영유아 건강검진 1~8차·구강검진(생후 14~35일 ~ 66~71개월,
+  고시 별표 3 주1의 “N개월이 되는 날 ~ M개월이 끝나는 날” 방식), 2026~2027절기 인플루엔자 2026.9.21~2027.4.30.
+- **연말정산 (2026년 귀속)** — 조세특례제한법 §126의2(2025.12.23 개정): 최저사용 25%, 신용 15%·체크/현금 30%·
+  전통시장/대중교통 40%·문화체육 30%(7천 이하), 기본한도 300/250만원 + 자녀 1명 50/25만·2명 이상 100/50만원,
+  추가한도 300/200만원. 소득세법 §59의3: 연금저축 600만·합산 900만원, 16.5%/13.2%(지방세 포함).
+- **자동차 세금 (2026~2027)** — 취득세 7%(경차 4%), 경차 75만원·전기 140만원(2026.12.31까지)·수소 140만원(2027.12.31까지)·
+  다자녀(2명 50%/70만, 3명 이상 140만) 감면 중 가장 큰 하나(제180조). 하이브리드 감면은 2024.12.31 종료.
+  자동차세 cc당 80/140/200원, 전기·수소 정액 10만원, 지방교육세 30%, 차령 3년차~ 연 5% 최대 50% 경감.
+  연납 공제율 5%(시행령 §125⑥) × 남은 기간/365: 1월 4.58%, 3월 3.77%, 6월 2.52%, 9월 1.26%.
 
 ## Notes
 

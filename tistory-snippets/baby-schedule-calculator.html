@@ -1,0 +1,206 @@
+<style>
+.plvac{--a:#4f46e5;--a2:#eef2ff;--ln:#dbe1ea;--tx:#1b2130;--dm:#5b6675;border:1px solid var(--ln);border-radius:14px;background:#fff;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.5;padding:14px;margin:18px 0;max-width:100%;overflow:hidden}
+.plvac *{box-sizing:border-box}
+.plvac .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.plvac .hd b{font-size:16px;color:#0f172a;line-height:1.3}
+.plvac .hd span{font-size:11.5px;color:var(--dm)}
+.plvac .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.plvac .f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.plvac .f>label{font-size:12px;font-weight:600;color:var(--dm);margin:0;line-height:1.3}
+.plvac input,.plvac select{display:block;width:100%;max-width:100%;height:36px;margin:0;padding:5px 8px;border:1px solid var(--ln);border-radius:8px;background:#f8fafc;color:#0f172a;font-family:inherit;font-size:13.5px;line-height:1.2;-webkit-appearance:none;appearance:none;text-align:left}
+.plvac .kpi{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--a2);border:1px solid #c7d2fe}
+.plvac .kpi i{display:block;font-style:normal;font-size:12px;font-weight:600;color:#4338ca}
+.plvac .kpi .kv{display:block;font-size:18px;font-weight:700;color:#1e1b4b;margin-top:1px;line-height:1.3}
+.plvac .kpi .ks{display:block;font-style:normal;font-size:12px;color:#4c5175;margin-top:2px}
+.plvac .kg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.plvac .kg div{border:1px solid #e6eaf2;background:#f8fafc;border-radius:9px;padding:7px 9px}
+.plvac .kg i{display:block;font-style:normal;font-size:11px;color:#6b7480;font-weight:600}
+.plvac .kg .kv{display:block;font-size:14px;font-weight:700;color:#0f172a;margin-top:1px}
+.plvac .tg{display:flex;gap:6px;margin-top:12px}
+.plvac .tbtn{flex:0 0 auto;border:1px solid var(--ln);background:#f8fafc;color:#4b5563;font-family:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px;cursor:pointer;width:auto;min-height:0;line-height:1.4}
+.plvac .tbtn.on{background:var(--a);border-color:var(--a);color:#fff}
+.plvac .tp{display:none;margin-top:8px}
+.plvac .tp.on{display:block}
+.plvac .tw{overflow-x:auto}
+.plvac table{width:100%;min-width:0;border:0!important;border-collapse:collapse;margin:0;font-size:12.5px;table-layout:fixed;background:#fff!important}
+.plvac th,.plvac td{border:0;border-bottom:1px solid #eef1f6;padding:5px 2px;text-align:left;vertical-align:top;color:#1b2130;background:none;font-weight:400;word-break:keep-all}
+.plvac th{font-size:11px;font-weight:700;color:#6b7480;padding-bottom:4px}
+.plvac th:first-child,.plvac td:first-child{width:74px}
+.plvac th:last-child,.plvac td:last-child{width:31%;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plvac .nm{display:block;font-weight:700;color:#0f172a;line-height:1.35}
+.plvac .sm{display:block;font-size:11px;color:#8b95a3;line-height:1.4}
+.plvac .st{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:99px;border:1px solid #dbe1ea;color:#5b6675;background:#f8fafc;white-space:nowrap;line-height:1.5}
+.plvac .st.now{color:#166534;background:#dcfce7;border-color:#86efac}
+.plvac .st.past{color:#9f1239;background:#ffe4e6;border-color:#fda4af}
+.plvac .st.done{color:#4338ca;background:#eef2ff;border-color:#c7d2fe}
+.plvac .dn{display:block;margin-top:2px;font-size:10.5px;color:#8b95a3;white-space:nowrap}
+.plvac .dn input{display:inline-block;width:13px;height:13px;height:13px;margin:0 2px 0 0;padding:0;vertical-align:-1px;accent-color:var(--a)}
+.plvac tr.on td{background:#f0fdf4}
+.plvac tr.dnrow td{opacity:.55}
+.plvac .m{margin-top:8px;font-size:12px;border-radius:8px;padding:7px 9px;line-height:1.45;background:#f8fafc;border:1px solid #e6eaf2;color:#4b5563}
+.plvac .ft{margin-top:8px;font-size:11px;color:#8b95a3;line-height:1.5}
+@media (max-width:480px){.plvac{padding:11px;font-size:13px}.plvac .row{grid-template-columns:1fr 1fr}.plvac .kg{grid-template-columns:1fr}.plvac th:first-child,.plvac td:first-child{width:66px}.plvac th:last-child,.plvac td:last-child{width:36%;font-size:11.5px}}
+</style>
+<div class="plvac" id="plvac1">
+  <div class="hd"><b>💉 아기 예방접종·영유아 검진 일정 계산기</b><span>2026 표준예방접종일정 + 건강검진 1~8차</span></div>
+  <div class="row">
+    <div class="f"><label for="plvDate">생년월일 / 출산 예정일</label><input type="date" id="plvDate" value="2027-03-01"></div>
+    <div class="f"><label for="plvMode">기준 날짜</label><select id="plvMode"><option value="birth">생년월일</option><option value="due">출산 예정일</option></select></div>
+    <div class="f"><label for="plvRv">로타바이러스 백신</label><select id="plvRv"><option value="rv5">5가 로타텍 (3회)</option><option value="rv1">1가 로타릭스 (2회)</option></select></div>
+  </div>
+  <div class="kpi"><i>오늘 기준 다음 일정</i><div class="kv k1">—</div><div class="ks k1s">—</div></div>
+  <div class="kg">
+    <div><i>지금 진행 가능</i><div class="kv k2">—</div></div>
+    <div><i>예정</i><div class="kv k3">—</div></div>
+    <div><i>기간 지남</i><div class="kv k4">—</div></div>
+  </div>
+  <div class="tg">
+    <button type="button" class="tbtn on" data-k="all">전체 일정</button>
+    <button type="button" class="tbtn" data-k="vac">예방접종</button>
+    <button type="button" class="tbtn" data-k="chk">영유아 검진</button>
+  </div>
+  <div class="tp on" data-p="all"><div class="tw"><table><thead><tr><th>상태</th><th>일정 · 기준 나이</th><th>가능 기간</th></tr></thead><tbody class="tall"></tbody></table></div></div>
+  <div class="tp" data-p="vac"><div class="tw"><table><thead><tr><th>상태</th><th>예방접종 · 기준 나이</th><th>가능 기간</th></tr></thead><tbody class="tvac"></tbody></table></div></div>
+  <div class="tp" data-p="chk"><div class="tw"><table><thead><tr><th>상태</th><th>검진 · 기준 나이</th><th>가능 기간</th></tr></thead><tbody class="tchk"></tbody></table></div></div>
+  <div class="m msg"></div>
+  <div class="ft">2026년 표준예방접종일정(질병관리청)과 영유아 건강검진 1~8차·구강검진(국민건강보험공단) 기준. “생후 N개월”은 같은 날짜가 돌아오는 날이며, 종료일은 (마지막 개월+1)개월이 되는 날의 전날입니다. 완료 체크는 이 브라우저에만 저장되고, 지연 접종은 의료진과 상담하세요.</div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById("plvac1"); if(!root) return;
+  var $=function(i){return document.getElementById(i);};
+  function fd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]);return isNaN(d)?null:d;}
+  function ad(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+  function ms(b,n){if(n===0)return new Date(b.getTime());var y=b.getFullYear(),m=b.getMonth()+n,day=b.getDate(),ty=y+Math.floor(m/12),tm=((m%12)+12)%12,last=new Date(ty,tm+1,0).getDate();return day<=last?new Date(ty,tm,day):new Date(ty,tm+1,1);}
+  function ym(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function dt(d){return d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0");}
+  function today(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
+  function dd(a,b){return Math.round((b.getTime()-a.getTime())/86400000);}
+  var VB=[
+    ["bcg","결핵 BCG(피내용) 1회","출생~4주 이내",-1,0,"4주(28일) 이내 · 경피용 비지원"],
+    ["hepb1","B형간염 1차","출생 시",-2,0,"출생 12시간 이내 권장"],
+    ["hepb2","B형간염 2차","생후 1개월",1,2,""],
+    ["dtap1","DTaP 1차","생후 2개월",2,3,"폴리오·Hib·폐렴구균 같은 날 가능"],
+    ["ipv1","폴리오(IPV) 1차","생후 2개월",2,3,""],
+    ["hib1","Hib 1차","생후 2개월",2,3,""],
+    ["pcv1","폐렴구균(PCV) 1차","생후 2개월",2,3,""],
+    ["dtap2","DTaP 2차","생후 4개월",4,5,""],
+    ["ipv2","폴리오(IPV) 2차","생후 4개월",4,5,""],
+    ["hib2","Hib 2차","생후 4개월",4,5,""],
+    ["pcv2","폐렴구균(PCV) 2차","생후 4개월",4,5,""],
+    ["dtap3","DTaP 3차","생후 6개월",6,7,""],
+    ["ipv3","폴리오(IPV) 3차","생후 6개월",6,19,"3차는 생후 6~18개월 가능"],
+    ["hib3","Hib 3차","생후 6개월",6,7,""],
+    ["pcv3","폐렴구균(PCV) 3차","생후 6개월",6,7,""],
+    ["hepb3","B형간염 3차","생후 6개월",6,7,""],
+    ["mmr1","MMR 1차","생후 12~15개월",12,16,""],
+    ["var1","수두 1차","생후 12~15개월",12,16,""],
+    ["hib4","Hib 4차","생후 12~15개월",12,16,""],
+    ["pcv4","폐렴구균(PCV) 4차","생후 12~15개월",12,16,""],
+    ["hepa1","A형간염 1차","생후 12~23개월",12,24,"2차는 1차 후 6~12개월"],
+    ["ijev1","일본뇌염 불활성화 1차","생후 12~23개월",12,24,"1·2차 1개월 간격"],
+    ["ijev2","일본뇌염 불활성화 2차","생후 13개월~",13,25,"1차 후 1개월"],
+    ["ljev1","일본뇌염 약독화 1차","생후 12~23개월",12,24,"생백신 2회"],
+    ["dtap4","DTaP 4차","생후 15~18개월",15,19,""],
+    ["hepa2","A형간염 2차","생후 18개월~",18,36,"1차 후 6~12개월"],
+    ["ijev3","일본뇌염 불활성화 3차","생후 24~35개월",24,36,""],
+    ["ljev2","일본뇌염 약독화 2차","생후 24~35개월",24,36,""],
+    ["dtap5","DTaP 5차","4~6세",48,84,""],
+    ["ipv4","폴리오(IPV) 4차","4~6세",48,84,""],
+    ["mmr2","MMR 2차","4~6세",48,84,""],
+    ["ijev4","일본뇌염 불활성화 4차","6세",72,84,""],
+    ["tdap6","Tdap 6차","11~12세",132,156,""],
+    ["ijev5","일본뇌염 불활성화 5차","12세",144,156,""],
+    ["hpv1","HPV 1차","12세(12~17세 여성·12세 남성)",144,156,"2026년부터 12세 남아 무료 · 12~14세 2회(0·6개월)"],
+    ["hpv2","HPV 2차(1차 6개월 후)","12세 1차 후 6개월",150,162,"15세 이후 시작 시 3회"],
+    ["flu","인플루엔자 (매년)","생후 6개월~14세",6,180,"매년 9월~다음 해 4월 · 6개월~9세 미만 첫 접종 2회"]
+  ];
+  function items(b,rv){
+    var out=[];
+    VB.forEach(function(v){
+      var s,e;
+      if(v[3]===-1){s=new Date(b.getTime());e=ad(b,27);}
+      else if(v[3]===-2){s=new Date(b.getTime());e=new Date(b.getTime());}
+      else{s=ms(b,v[3]);e=ad(ms(b,v[4]),-1);}
+      out.push({id:v[0],k:"vac",n:v[1],sp:v[2],s:s,e:e,note:v[5]});
+    });
+    var names=rv==="rv1"?"로타바이러스 1가(로타릭스)":"로타바이러스 5가(로타텍)";
+    var doses=rv==="rv1"?[2,4]:[2,4,6];
+    doses.forEach(function(m,i){
+      var s=ms(b,m),e;
+      if(i===0){var mn=ad(b,42); if(mn.getTime()>s.getTime())s=mn; e=ad(b,104);}
+      else e=ms(b,8);
+      out.push({id:"rv_"+(i+1),k:"vac",n:names+" "+(i+1)+"차",sp:"생후 "+m+"개월 ("+(i===0?"14주 6일":"8개월 0일")+"까지)",s:s,e:e,note:i===0?"1차는 생후 14주 6일까지 시작":"8개월 0일까지 완료 · 같은 제조사"});
+    });
+    function rng(a,z){return [ms(b,a),ad(ms(b,z),-1)];}
+    function add(id,n,sp,s,e,note){out.push({id:id,k:"chk",n:n,sp:sp,s:s,e:e,note:note});}
+    add("chk1","1차 영유아 건강검진","생후 14~35일",ad(b,13),ad(b,34),"문진·진찰, 신체계측, 건강교육");
+    var r;
+    r=rng(4,7);add("chk2","2차 영유아 건강검진","생후 4~6개월",r[0],r[1],"문진·진찰, 신체계측, 건강교육");
+    r=rng(9,13);add("chk3","3차 영유아 건강검진","생후 9~12개월",r[0],r[1],"발달선별검사(K-DST)·상담");
+    r=rng(18,25);add("chk4","4차 영유아 건강검진","생후 18~24개월",r[0],r[1],"발달선별검사·상담");
+    r=rng(18,30);add("chk4o","4차 구강검진","생후 18~29개월",r[0],r[1],"구강문진·진찰, 구강보건교육");
+    r=rng(30,37);add("chk5","5차 영유아 건강검진","생후 30~36개월",r[0],r[1],"발달선별검사·상담");
+    r=rng(30,42);add("chk5o","5차 구강검진","생후 30~41개월",r[0],r[1],"구강보건교육");
+    r=rng(42,49);add("chk6","6차 영유아 건강검진","생후 42~48개월",r[0],r[1],"귓속말검사, 발달선별검사");
+    r=rng(42,54);add("chk6o","6차 구강검진","생후 42~53개월",r[0],r[1],"구강보건교육");
+    r=rng(54,61);add("chk7","7차 영유아 건강검진","생후 54~60개월",r[0],r[1],"발달선별검사·상담");
+    r=rng(54,66);add("chk7o","7차 구강검진","생후 54~65개월",r[0],r[1],"구강보건교육");
+    r=rng(66,72);add("chk8","8차 영유아 건강검진","생후 66~71개월",r[0],r[1],"예방접종확인, 발달선별검사");
+    out.sort(function(a,c){if(a.s.getTime()!==c.s.getTime())return a.s.getTime()-c.s.getTime();if(a.k!==c.k)return a.k==="vac"?-1:1;return a.id<c.id?-1:1;});
+    return out;
+  }
+  var DK="devtools.babysched.done.v1";
+  function ld(){try{var x=JSON.parse(localStorage.getItem(DK)||"{}");return x&&typeof x==="object"?x:{};}catch(e){return {};}}
+  function sv(o){try{localStorage.setItem(DK,JSON.stringify(o));}catch(e){}}
+  var done=ld(), mode="birth", tab="all";
+  function key(id){return (mode==="due"?"due:":"birth:")+$("plvDate").value+":"+id;}
+  var LAB={done:"완료",wait:"예정",now:"진행 가능",past:"기간 지남"};
+  function st(it,t,d){if(d)return "done";if(t<it.s)return "wait";if(t<=it.e)return "now";return "past";}
+  function row(it,t,d){
+    var s=st(it,t,d);
+    var range=dt(it.s)===dt(it.e)?dt(it.s):dt(it.s)+" ~ "+dt(it.e);
+    return '<tr class="'+(s==="done"?"dnrow":s==="now"?"on":"")+'"><td><span class="st '+s+'">'+LAB[s]+'</span><label class="dn"><input type="checkbox" data-done="'+it.id+'"'+(d?" checked":"")+'>완료</label></td>'+
+      '<td><span class="nm">'+(it.k==="vac"?"💉 ":"🩺 ")+it.n+'</span><span class="sm">'+it.sp+(it.note?" · "+it.note:"")+'</span></td><td>'+range+'</td></tr>';
+  }
+  function draw(){
+    var b=fd($("plvDate").value)||fd("2027-03-01");
+    var t=today(), list=items(b,$("plvRv").value), rv=$("plvRv").value;
+    list.forEach(function(it){it._d=!!done[key(it.id)];it._s=st(it,t,it._d);});
+    root.querySelector(".tall").innerHTML=list.map(function(x){return row(x,t,x._d);}).join("");
+    root.querySelector(".tvac").innerHTML=list.filter(function(x){return x.k==="vac";}).map(function(x){return row(x,t,x._d);}).join("");
+    root.querySelector(".tchk").innerHTML=list.filter(function(x){return x.k==="chk";}).map(function(x){return row(x,t,x._d);}).join("");
+    var now=list.filter(function(x){return x._s==="now";}), wait=list.filter(function(x){return x._s==="wait";}), past=list.filter(function(x){return x._s==="past";});
+    root.querySelector(".k2").textContent=now.length+"건";
+    root.querySelector(".k3").textContent=wait.length+"건";
+    root.querySelector(".k4").textContent=past.length+"건";
+    var nx=now.length?now.sort(function(a,c){return a.e-c.e;})[0]:(wait.length?wait.sort(function(a,c){return a.s-c.s;})[0]:null);
+    if(nx){root.querySelector(".k1").textContent=nx.n;root.querySelector(".k1s").textContent=(nx._s==="now"?"오늘까지 · "+dt(nx.e)+" 마감 (D-"+dd(t,nx.e)+")":"시작 "+dt(nx.s)+" (D-"+dd(t,nx.s)+")");}
+    else{root.querySelector(".k1").textContent="예정된 일정 없음";root.querySelector(".k1s").textContent="완료 또는 기간 지남";}
+    var msg="";
+    if(mode==="due")msg="출산 예정일 기준 미리보기입니다. 출생 후 생년월일로 다시 계산하세요. ";
+    if(now.length)msg+="지금 진행 가능한 항목 "+now.length+"건(연한 초록 행)이 있습니다. ";
+    if(past.length)msg+="기간이 지난 항목 "+past.length+"건은 완료 체크하거나 지연 접종을 의료진과 상담하세요. ";
+    if(!msg)msg="생년월일을 바꾸면 일정이 바로 다시 계산됩니다.";
+    root.querySelector(".msg").textContent=msg;
+    root.querySelectorAll(".tbtn").forEach(function(b2){b2.classList.toggle("on",b2.getAttribute("data-k")===tab);});
+    root.querySelectorAll(".tp").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-p")===tab);});
+  }
+  root.addEventListener("click",function(e){
+    var b2=e.target.closest?e.target.closest(".tbtn"):null;
+    if(b2&&root.contains(b2)){tab=b2.getAttribute("data-k");draw();}
+  });
+  root.addEventListener("change",function(e){
+    var el=e.target;
+    if(el&&el.getAttribute&&el.getAttribute("data-done")){
+      var k=key(el.getAttribute("data-done"));
+      if(el.checked)done[k]=true;else delete done[k];
+      sv(done);
+    }
+    draw();
+  });
+  root.addEventListener("input",draw);
+  if($("plvMode"))$("plvMode").addEventListener("change",function(){mode=$("plvMode").value;draw();});
+  draw();
+})();
+</script>

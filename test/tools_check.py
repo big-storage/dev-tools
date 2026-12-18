@@ -28,6 +28,10 @@ TOOLS = {
     "salary-calculator": ("실수령", "window.SalaryTool.compute(36000000,0,1,0,true).insMonth === 291520"),
     "severance-unemployment": ("퇴직금", "window.SeveranceTool.severanceTax(100000000,20).tax === 1120000"),
     "rent-loan-calculator": ("전월세", "Math.round(window.RentLoanTool.rent(300000000,100000000,3.25,null,0,4).legalMonthly) === 875000"),
+    "birth-support-calculator": ("출산", "Math.round(window.BirthSupportTool.compute({}).total2y) === 25100000 && Math.round(window.BirthSupportTool.compute({fetus:2}).total13) === 77200000"),
+    "baby-schedule-calculator": ("예방접종", "window.BabyScheduleTool.checkups('2026-01-01').find(function(x){return x.id==='chk2'}).start === '2026-05-01' && window.BabyScheduleTool.checkups('2026-01-01').find(function(x){return x.id==='chk1'}).end === '2026-02-04'"),
+    "yearend-tax-calculator": ("연말정산", "window.YearendTool.cardDeduction(50000000,12000000,4000000,1000000,600000,0,0).deduction === 1690000 && window.YearendTool.pension(50000000,3000000,1000000).credit === 660000"),
+    "car-tax-calculator": ("자동차", "window.CarTaxTool.acquisition(35000000,{vat:true,type:'general',kids:0,year:2026}).payable === 2227270 && window.CarTaxTool.annual({type:'general',cc:1600,regYear:2024,taxYear:2026}).total === 276640 && window.CarTaxTool.annual({type:'ev',cc:0,regYear:2026,taxYear:2027}).total === 130000"),
 }
 
 SKIN = """<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
@@ -79,6 +83,14 @@ def main():
             check(f"{slug}: mobile no overflow", not m.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"))
             m.close(); page.close()
 
+        # hub: 10 tool cards, all four new links present
+        hub = browser.new_page(viewport={"width": 1280, "height": 900})
+        hub.goto(BASE, wait_until="networkidle")
+        check("hub: 10 tool cards", hub.locator(".tool-card").count() == 10, hub.locator(".tool-card").count())
+        hrefs = hub.eval_on_selector_all(".tool-card", "els => els.map(e => e.getAttribute('href'))")
+        check("hub: new 4 links", all((s + "/") in hrefs for s in ["birth-support-calculator", "baby-schedule-calculator", "yearend-tax-calculator", "car-tax-calculator"]), hrefs[-5:])
+        hub.close()
+
         # inline snippets
         page = browser.new_page(viewport={"width": 360, "height": 780})
         errs = []
@@ -89,6 +101,18 @@ def main():
             check(f"inline {slug}: mobile no overflow",
                   not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"))
         check("inline: no page errors", not errs, errs[:3])
+        page.close()
+        # tab controls inside the inline snippets should switch panes
+        page = browser.new_page(viewport={"width": 360, "height": 780})
+        for slug in ["baby-schedule-calculator", "yearend-tax-calculator", "car-tax-calculator"]:
+            page.goto(BASE + "../inline-" + slug + ".html", wait_until="networkidle")
+            btns = page.locator(".tbtn")
+            ok = True
+            for i in range(btns.count()):
+                btns.nth(i).click()
+                k = btns.nth(i).get_attribute("data-k")
+                ok = ok and page.locator(".tp[data-p='%s']" % k).is_visible()
+            check(f"inline {slug}: tabs switch", ok)
         page.close()
         browser.close()
     httpd.shutdown()

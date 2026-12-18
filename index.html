@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dev Tools — Free Browser-Based Utilities for Developers</title>
-<meta name="description" content="Free, fast browser-based tools that run entirely in your browser: JSON formatting, validation and repair, plus a Korean parental-leave calculator. No sign-up, no uploads.">
+<title>Dev Tools — Free Browser-Based Utilities &amp; Korean Household Calculators</title>
+<meta name="description" content="Free, fast browser-based tools that run entirely in your browser: JSON formatting, validation and repair, plus Korean household calculators for parental leave, salary, moving day, birth support, baby schedules, year-end tax, car tax and more. No sign-up, no uploads.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#0b0f17">
 <link rel="canonical" href="https://big-storage.github.io/dev-tools/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dev Tools">
 <meta property="og:url" content="https://big-storage.github.io/dev-tools/">
-<meta property="og:title" content="Dev Tools — Free Browser-Based Utilities for Developers">
+<meta property="og:title" content="Dev Tools — Free Browser-Based Utilities &amp; Korean Household Calculators">
 <meta property="og:description" content="Small, focused developer tools that run entirely in your browser. Everything is processed locally — nothing you paste is ever uploaded.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
@@ -72,6 +72,7 @@
 
   .section-head{display:flex;align-items:baseline;gap:12px;margin:44px 0 16px;flex-wrap:wrap}
   .section-head .count{font-size:.8rem;color:var(--text-faint);font-family:var(--mono)}
+  .planned-note{font-size:.82rem;color:var(--text-faint);margin:14px 0 0}
 
   .tool-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
   .tool-card{display:flex;flex-direction:column;gap:10px;position:relative;
@@ -149,7 +150,7 @@
 
   <div class="section-head" id="tools">
     <h2>Tools</h2>
-    <span class="count">6 available · more on the way</span>
+    <span class="count">10 available</span>
   </div>
 
   <div class="tool-grid">
@@ -204,6 +205,46 @@
       <span class="go">Open the rent &amp; loan calculator →</span>
     </a>
 
+    <a class="tool-card live" href="birth-support-calculator/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">&#127868;</span>
+        <h3>임신·출산 지원금 총액 계산기 <small>(Korea)</small></h3>
+        <span class="badge new">Live</span>
+      </div>
+      <p>Total Korean birth support for 2026–2027: the pregnancy/childbirth voucher (국민행복카드), first-meeting voucher (₩2M first child / ₩3M second+), parent pay (₩1M / ₩500k a month), child allowance, and city-level support such as Seoul's postpartum care voucher and transport card — with a dated application timeline.</p>
+      <span class="go">Open the birth support calculator →</span>
+    </a>
+
+    <a class="tool-card live" href="baby-schedule-calculator/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">&#128137;</span>
+        <h3>아기 예방접종·영유아 검진 일정 <small>(Korea)</small></h3>
+        <span class="badge new">Live</span>
+      </div>
+      <p>Enter a birth date (or due date) to get every national immunization (NIP 2026 schedule) and the 1st–8th infant health checkup plus oral checkups as exact start–end dates, with today-based status, done check-offs and a printable summary.</p>
+      <span class="go">Open the baby schedule calculator →</span>
+    </a>
+
+    <a class="tool-card live" href="yearend-tax-calculator/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">&#129534;</span>
+        <h3>연말정산 카드·연금 공제 한도 <small>(Korea)</small></h3>
+        <span class="badge new">Live</span>
+      </div>
+      <p>Year-end tax settlement for 2026 income: check the 25% minimum card spend threshold, credit-card income deduction caps (with the new per-child increase), credit vs. debit top-up scenarios, and the remaining pension savings / IRP tax-credit room at 16.5% or 13.2%.</p>
+      <span class="go">Open the year-end tax calculator →</span>
+    </a>
+
+    <a class="tool-card live" href="car-tax-calculator/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">&#128663;</span>
+        <h3>자동차 취득세·자동차세 연납 계산기 <small>(Korea)</small></h3>
+        <span class="badge new">Live</span>
+      </div>
+      <p>Car acquisition tax with 2026–2027 reductions (light car, EV/hydrogen, multi-child households) and Korean annual car tax with age-based reductions, 30% local education tax, and the January prepayment discount (about 4.58%).</p>
+      <span class="go">Open the car tax calculator →</span>
+    </a>
+
     <a class="tool-card live" href="json-formatter/">
       <div class="top">
         <span class="ico" aria-hidden="true">{ }</span>
@@ -214,34 +255,9 @@
       <span class="go">Open the JSON tool →</span>
     </a>
 
-    <div class="tool-card soon">
-      <div class="top">
-        <span class="ico" aria-hidden="true">&#8644;</span>
-        <h3>Base64 &amp; URL Encoder</h3>
-        <span class="badge planned">Planned</span>
-      </div>
-      <p>Encode and decode Base64 and percent-encoded strings, with a choice of UTF-8 or ASCII output and a preview of the byte count before you copy.</p>
-    </div>
-
-    <div class="tool-card soon">
-      <div class="top">
-        <span class="ico" aria-hidden="true">&#35;</span>
-        <h3>Hash Generator</h3>
-        <span class="badge planned">Planned</span>
-      </div>
-      <p>Compute SHA-1, SHA-256 and SHA-512 digests of text or a file directly in the browser using the Web Crypto API — the input is never sent to a server.</p>
-    </div>
-
-    <div class="tool-card soon">
-      <div class="top">
-        <span class="ico" aria-hidden="true">&#9200;</span>
-        <h3>Timestamp Converter</h3>
-        <span class="badge planned">Planned</span>
-      </div>
-      <p>Turn Unix timestamps into readable dates in any timezone, and back again, with ISO 8601, RFC 2822 and local formats shown side by side.</p>
-    </div>
-
   </div>
+
+  <p class="planned-note">More developer tools are on the way: Base64 &amp; URL Encoder, Hash Generator and Timestamp Converter.</p>
 
   <main class="content">
 
@@ -250,7 +266,7 @@
       <p>Dev Tools collects the small utilities a developer reaches for several times a day: a JSON formatter when an API response arrives on one line, a Base64 decoder when a token has to be inspected, a hash when two files have to be compared. Each one is built as a single self-contained page with no build step, no framework and no external requests, so it loads instantly and keeps working offline once it has been opened.</p>
 
       <h3>Not only for developers</h3>
-      <p>Four of the tools here are Korean-language household calculators built the same way: <a href="parental-leave-calculator/">parental leave</a>, <a href="moving-day-calendar/">moving day (손 없는 날)</a>, <a href="salary-calculator/">take-home pay</a>, <a href="severance-unemployment/">severance and unemployment benefit</a>, and <a href="rent-loan-calculator/">rent conversion and loan interest</a>. A salary, a due date, a deposit — the numbers people would rather not type into a site that collects them — stay in the tab: no account, no upload, nothing to install, and the page still works with the network switched off.</p>
+      <p>Nine of the tools here are Korean-language household calculators built the same way: <a href="parental-leave-calculator/">parental leave</a>, <a href="moving-day-calendar/">moving day (손 없는 날)</a>, <a href="salary-calculator/">take-home pay</a>, <a href="severance-unemployment/">severance and unemployment benefit</a>, <a href="rent-loan-calculator/">rent conversion and loan interest</a>, <a href="birth-support-calculator/">birth support total</a>, <a href="baby-schedule-calculator/">baby vaccination &amp; checkup schedule</a>, <a href="yearend-tax-calculator/">year-end tax card &amp; pension limits</a>, and <a href="car-tax-calculator/">car acquisition tax &amp; annual prepayment</a>. A salary, a due date, a deposit, a birth date — the numbers people would rather not type into a site that collects them — stay in the tab: no account, no upload, nothing to install, and the page still works with the network switched off.</p>
 
       <h3>Why client-side matters</h3>
       <p>Most online formatters and converters send your document to a server and send the result back. That is a poor trade for anything containing tokens, customer records, internal hostnames or configuration secrets — and it is unnecessary, because a modern browser can do all of this work itself. Nothing you paste into these tools is transmitted, logged or stored. The only things kept on your device are interface preferences, such as dark or light theme and your preferred indentation, saved in your browser's local storage.</p>

@@ -1,0 +1,149 @@
+<style>
+.plbth{--a:#4f46e5;--a2:#eef2ff;--ln:#dbe1ea;--tx:#1b2130;--dm:#5b6675;border:1px solid var(--ln);border-radius:14px;background:#fff;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.5;padding:14px;margin:18px 0;max-width:100%;overflow:hidden}
+.plbth *{box-sizing:border-box}
+.plbth .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.plbth .hd b{font-size:16px;color:#0f172a;line-height:1.3}
+.plbth .hd span{font-size:11.5px;color:var(--dm)}
+.plbth .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.plbth .f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.plbth .f>label{font-size:12px;font-weight:600;color:var(--dm);margin:0;line-height:1.3}
+.plbth input,.plbth select{display:block;width:100%;max-width:100%;height:36px;margin:0;padding:5px 8px;border:1px solid var(--ln);border-radius:8px;background:#f8fafc;color:#0f172a;font-family:inherit;font-size:13.5px;line-height:1.2;-webkit-appearance:none;appearance:none;text-align:left}
+.plbth input[type=date]{text-align:left}
+.plbth .ck{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px}
+.plbth .ck label{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--dm);margin:0;cursor:pointer}
+.plbth .ck input[type=checkbox]{width:15px;height:15px;height:auto;margin:0;padding:0;accent-color:var(--a);flex:0 0 auto}
+.plbth .kpi{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--a2);border:1px solid #c7d2fe}
+.plbth .kpi i{display:block;font-style:normal;font-size:12px;font-weight:600;color:#4338ca}
+.plbth .kpi .kv{display:block;font-size:20px;font-weight:700;color:#1e1b4b;margin-top:1px;line-height:1.3}
+.plbth .kpi .ks{display:block;font-style:normal;font-size:12px;color:#4c5175;margin-top:2px}
+.plbth .kg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.plbth .kg div{border:1px solid #e6eaf2;background:#f8fafc;border-radius:9px;padding:7px 9px}
+.plbth .kg i{display:block;font-style:normal;font-size:11px;color:#6b7480;font-weight:600}
+.plbth .kg .kv{display:block;font-size:14px;font-weight:700;color:#0f172a;margin-top:1px}
+.plbth .tw{overflow-x:auto;margin-top:10px}
+.plbth table{width:100%;min-width:0;border:0!important;border-collapse:collapse;margin:0;font-size:12.5px;table-layout:fixed;background:#fff!important}
+.plbth th,.plbth td{border:0;border-bottom:1px solid #eef1f6;padding:5px 2px;text-align:left;vertical-align:top;color:#1b2130;background:none;font-weight:400;word-break:keep-all}
+.plbth th{font-size:11px;font-weight:700;color:#6b7480;padding-bottom:4px}
+.plbth th:last-child,.plbth td:last-child{text-align:right;white-space:nowrap}
+.plbth td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px}
+.plbth tr.sum td{font-weight:700;background:#f8fafc}
+.plbth tr.tot td{font-weight:700;background:var(--a2)}
+.plbth .sm{display:block;font-size:11px;color:#8b95a3;line-height:1.4;font-weight:400}
+.plbth .tl{margin:8px 0 0;padding:0;list-style:none}
+.plbth .tl li{position:relative;padding:0 0 7px 14px;border-left:2px solid #dbe1ea;margin-left:4px;font-size:12px;color:#3b4352;line-height:1.45}
+.plbth .tl li:last-child{border-left-color:transparent;padding-bottom:0}
+.plbth .tl li:before{content:"";position:absolute;left:-5px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--a)}
+.plbth .tl b{color:#1e1b4b}
+.plbth .m{margin-top:8px;font-size:12px;border-radius:8px;padding:7px 9px;line-height:1.45;background:#f8fafc;border:1px solid #e6eaf2;color:#4b5563}
+.plbth .ft{margin-top:8px;font-size:11px;color:#8b95a3;line-height:1.5}
+@media (max-width:480px){.plbth{padding:11px;font-size:13px}.plbth .row{grid-template-columns:1fr 1fr}.plbth .kg{grid-template-columns:1fr}.plbth .kpi .kv{font-size:18px}.plbth th:first-child,.plbth td:first-child{width:46%}}
+</style>
+<div class="plbth" id="plbth1">
+  <div class="hd"><b>🍼 임신·출산 지원금 총액 계산기</b><span>2026년 12월 기준 · 2027년 출산 대비</span></div>
+  <div class="row">
+    <div class="f"><label for="plbiDate">출산 예정일/출생일</label><input type="date" id="plbiDate" value="2027-03-01"></div>
+    <div class="f"><label for="plbiOrder">몇째 아이</label><select id="plbiOrder"><option value="1">첫째</option><option value="2">둘째</option><option value="3">셋째 이상</option></select></div>
+    <div class="f"><label for="plbiFetus">태아 수</label><select id="plbiFetus"><option value="1">단태아</option><option value="2">쌍둥이</option><option value="3">세쌍둥이</option></select></div>
+    <div class="f"><label for="plbiRegion">거주 지역(시·도)</label><select id="plbiRegion">
+      <option value="seoul">서울특별시</option><option value="busan">부산광역시</option><option value="daegu">대구광역시</option>
+      <option value="incheon">인천광역시</option><option value="gwangju">광주·전남</option><option value="daejeon">대전광역시</option>
+      <option value="ulsan">울산광역시</option><option value="sejong">세종특별자치시</option><option value="gyeonggi">경기도</option><option value="etc">그 외</option>
+    </select></div>
+  </div>
+  <div class="row" style="grid-template-columns:1fr 1fr">
+    <div class="f"><label for="plbiExtra">구·군 등 추가 지원 (총액, 만원)</label><input type="number" id="plbiExtra" value="0" min="0" max="10000" step="10" inputmode="numeric"></div>
+    <div class="f"><label>포함 항목</label>
+      <div class="ck" style="margin-top:0">
+        <label><input type="checkbox" id="plbiPost" checked> 산후조리 지원 합산</label>
+        <label><input type="checkbox" id="plbiDual"> 맞벌이</label>
+        <label><input type="checkbox" id="plbiDay"> 어린이집</label>
+      </div>
+    </div>
+  </div>
+  <div class="kpi"><i>출산 ~ 만 2세 총 수령액</i><div class="kv k1">—</div><div class="ks k1s">—</div></div>
+  <div class="kg">
+    <div><i>만 13세까지 누적</i><div class="kv k2">—</div></div>
+    <div><i>출산 시기 일시금·바우처</i><div class="kv k3">—</div></div>
+    <div><i>매달 받는 금액</i><div class="kv k4">—</div></div>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>지원금 · 시기/메모</th><th style="text-align:right">금액</th></tr></thead>
+      <tbody class="tb"></tbody>
+    </table>
+  </div>
+  <ul class="tl"></ul>
+  <div class="m msg"></div>
+  <div class="ft">2026년 12월 확인 기준(첫만남 200/300만·부모급여 0세 100만·1세 50만·아동수당 월 10만·서울 산후조리경비 100/120/150만). 2027년 예산·조례에 따라 달라질 수 있습니다. 입력값은 브라우저 밖으로 나가지 않습니다.</div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById("plbth1"); if(!root) return;
+  var $=function(i){return document.getElementById(i);};
+  function cm(n){return Math.round(n).toLocaleString("ko-KR");}
+  function mw(n){return (Math.round(n/1000)/10).toLocaleString("ko-KR")+"만원";}
+  function fd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]);return isNaN(d)?null:d;}
+  function ad(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+  function ms(b,n){if(n===0)return new Date(b.getTime());var y=b.getFullYear(),m=b.getMonth()+n,day=b.getDate(),ty=y+Math.floor(m/12),tm=((m%12)+12)%12,last=new Date(ty,tm+1,0).getDate();return day<=last?new Date(ty,tm,day):new Date(ty,tm+1,1);}
+  function fmt(d){return d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0");}
+  var CAP={seoul:1,gyeonggi:1,incheon:1};
+  function tier(o){return o>=3?3:o;}
+  function pe(o){return tier(o)===1?2000000:3000000;}
+  function sp(o){o=tier(o);return o===1?1000000:o===2?1200000:1500000;}
+  function st(n){return n>=3?1000000:n===2?800000:700000;}
+  function dg(o){o=tier(o);return o===1?0:o===2?1000000:2000000;}
+  function bs(o){return tier(o)>=2?1000000:0;}
+  function calc(){
+    var base=fd($("plbiDate").value); if(!base) base=fd("2027-03-01");
+    var order=+$("plbiOrder").value||1, nf=+$("plbiFetus").value||1, region=$("plbiRegion").value;
+    var post=$("plbiPost").checked, dual=$("plbiDual").checked, day=$("plbiDay").checked;
+    var ex=parseFloat($("plbiExtra").value); if(!isFinite(ex)||ex<0)ex=0;
+    var orders=[]; for(var i=0;i<nf;i++)orders.push(tier(order+i));
+    var rows=[], tn=[];
+    var voucher=1000000*nf;
+    rows.push(["임신출산진료비 바우처(국민행복카드)",voucher,nf===1?"단태아 100만원":"다태아 "+nf+"태아 · 태아당 100만원"]);
+    var fe=orders.reduce(function(s,o){return s+pe(o);},0);
+    rows.push(["첫만남이용권",fe,orders.map(function(o){return o===1?"첫째 200만":"둘째 이상 300만";}).join(" + ")]);
+    var pp0=day?416000*12*nf:1000000*12*nf, pp1=day?0:500000*12*nf;
+    rows.push(["부모급여 (0~11개월)",pp0,day?"어린이집 차액 월 41.6만 × 12개월":"월 100만원 × 12개월"+(nf>1?" × "+nf+"명":"")]);
+    rows.push(["부모급여 (12~23개월)",pp1,day?"어린이집 이용 시 차액 없음":"월 50만원 × 12개월"+(nf>1?" × "+nf+"명":"")]);
+    var caM=CAP[region]?100000:105000, ca24=caM*24*nf, caAll=caM*156*nf;
+    rows.push(["아동수당 (만 13세 미만)",caAll,"월 "+cm(caM)+"원 × 156개월"+(nf>1?" × "+nf+"명":"")+" · 2030년 13세까지 확대"]);
+    var li=0, llong=0;
+    if(region==="seoul"){
+      if(post){var p=orders.reduce(function(s,o){return s+sp(o);},0);rows.push(["서울형 산후조리경비",p,"첫째 100/둘째 120/셋째 150만 · 출산 후 180일 내 신청"]);li+=p;}
+      var tk=(order-1)+nf, tr=st(tk); rows.push(["서울시 임산부 교통비",tr,"양육자녀+태아 "+tk+"명 기준 · 첫째 70/둘째 80/셋째 100만"]);li+=tr;
+    } else if(region==="busan"){var b=orders.reduce(function(s,o){return s+bs(o);},0); if(b){rows.push(["부산시 출산지원금",b,"둘째부터 아이 1명당 100만원"]);li+=b;}}
+    else if(region==="daegu"){var d=orders.reduce(function(s,o){return s+dg(o);},0); if(d){rows.push(["대구시 출생축하금",d,"둘째 100만 / 셋째 이상 200만원"]);li+=d;}}
+    else if(region==="incheon"){var c=1200000*7*nf;rows.push(["인천 천사지원금 (1~7세)",c,"1~7세 매년 120만 × 7년 (만 13세 누적에 포함)"]);llong+=c;rows.push(["인천시 임산부 교통비",500000,"임산부 1인당 50만원"]);li+=500000;}
+    else if(region==="gwangju"){var g=500000*nf;rows.push(["광주·전남 출생가정 축하카드",g,"아이 1명당 50만원"]);li+=g;}
+    else if(region==="daejeon"){var j=7200000*nf;rows.push(["대전형 양육기본수당 (0~35개월)",j,"아이 1명당 720만원 (만 13세 누적에 포함)"]);llong+=j;}
+    else if(region==="ulsan"){if(post){var u=500000*nf;rows.push(["울산시 산후조리비",u,"아이 1명당 50만원"]);li+=u;}}
+    else if(region==="sejong"){var s2=1200000*nf;rows.push(["세종시 출산지원금",s2,"아이 1명당 120만원(여민전)"]);li+=s2;}
+    else if(region==="gyeonggi"){if(post){var g2=500000*nf;rows.push(["경기도 산후조리비",g2,"아이 1명당 50만원 · 2026.12.31 출생아까지"]);li+=g2;}}
+    var extra=Math.round(ex*10000); if(extra>0){rows.push(["구·군 등 추가 지원금",extra,"직접 입력"]);}
+    var tBirth=voucher+fe+li+extra, t2=voucher+fe+pp0+pp1+ca24+li+extra, t13=t2+(caAll-ca24)+llong;
+    root.querySelector(".k1").textContent=mw(t2);
+    root.querySelector(".k1s").textContent="출산 직후 "+mw(tBirth)+" + 0~23개월분";
+    root.querySelector(".k2").textContent=mw(t13);
+    root.querySelector(".k3").textContent=mw(tBirth);
+    var m0=(day?416000:1000000)*nf+caM*nf, m1=500000*nf+caM*nf;
+    root.querySelector(".k4").textContent="0~11개월 월 "+mw(m0)+(day?" / 12~23개월 "+mw(caM*nf):" / 12~23개월 "+mw(m1));
+    var h=rows.map(function(x){return "<tr><td>"+x[0]+'<span class="sm">'+x[2]+"</span></td><td class=\"n\">"+cm(x[1])+"원</td></tr>";}).join("");
+    h+='<tr class="sum"><td>출산 ~ 만 2세 합계</td><td class="n">'+cm(t2)+'원</td></tr><tr class="tot"><td>만 13세까지 누적 합계</td><td class="n">'+cm(t13)+'원</td></tr>';
+    root.querySelector(".tb").innerHTML=h;
+    var tl=[
+      "<b>임신 확인 ~ 출산 전</b> 임신출산진료비(국민행복카드) 신청"+(region==="seoul"?" · 서울시 임산부 교통비 신청":""),
+      "<b>"+fmt(base)+" ~ "+fmt(ad(base,60))+"</b> 출생신고 + 첫만남이용권·부모급여·아동수당 신청 (60일 내 출생월 소급)",
+      "<b>"+fmt(base)+" ~ "+fmt(ad(base,180))+"</b> 서울형 산후조리경비 신청 (출산 후 180일 내)"+(region==="gyeonggi"?" · 경기 산후조리비(12개월 내)":""),
+      "<b>"+fmt(base)+" ~ "+fmt(ad(ms(base,12),-1))+"</b> 첫만남이용권 신청 마감 (출생 후 1년)",
+      "<b>생후 12개월 "+fmt(ms(base,12))+"</b> 부모급여 월 50만원으로 변경 · <b>생후 24개월 "+fmt(ms(base,24))+"</b> 부모급여 종료, 아동수당 계속(만 13세까지)"
+    ];
+    root.querySelector(".tl").innerHTML=tl.map(function(x){return "<li>"+x+"</li>";}).join("");
+    var msg=region==="seoul"&&dual?"맞벌이 조건부 혜택: 서울형 가사서비스(기준중위 180% 이하·12세 이하 자녀, 연 70만원 상당) — 2026년 신청 마감, 2027년 공고 확인. 합계 미포함.":"2026년 12월 확인 기준이며 2027년 제도·예산에 따라 달라질 수 있습니다.";
+    root.querySelector(".msg").textContent=msg;
+  }
+  ["plbiDate","plbiOrder","plbiFetus","plbiRegion","plbiExtra","plbiPost","plbiDual","plbiDay"].forEach(function(id){var e=$(id);if(e){e.addEventListener("input",calc);e.addEventListener("change",calc);}});
+  calc();
+})();
+</script>
