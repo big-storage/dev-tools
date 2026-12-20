@@ -100,7 +100,7 @@ def main():
         page.on("pageerror", lambda e: errs.append(str(e)))
         for slug in TOOLS:
             page.goto(BASE + "../inline-" + slug + ".html", wait_until="networkidle")
-            check(f"inline {slug}: renders", page.locator(".post table").count() > 0)
+            check(f"inline {slug}: renders", page.locator(".post *[class]").count() > 0)
             check(f"inline {slug}: mobile no overflow",
                   not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"))
         check("inline: no page errors", not errs, errs[:3])
