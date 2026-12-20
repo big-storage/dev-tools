@@ -13,16 +13,16 @@
 .plsub .ck{display:flex;align-items:flex-start;gap:6px;font-size:12px;color:var(--dm);margin-top:8px;line-height:1.4}
 .plsub .ck input{width:16px;height:16px;flex:0 0 auto;margin-top:1px;accent-color:var(--a)}
 .plsub .tot{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--a2);border:1px solid #99f6e4;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.plsub .tot b{font-size:26px;font-weight:800;color:#0f2a25;line-height:1.1;font-variant-numeric:tabular-nums}
-.plsub .tot b small{font-size:12px;font-weight:600;color:var(--dm);margin-left:3px}
+.plsub .tot .stot{font-size:26px;font-weight:800;color:#0f2a25;line-height:1.1;font-variant-numeric:tabular-nums}
+.plsub .tot .stot small{font-size:12px;font-weight:600;color:var(--dm);margin-left:3px}
 .plsub .tot .gr{font-size:12.5px;font-weight:600;color:#134e4a;line-height:1.4}
 .plsub .kg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.plsub .kg div{border:1px solid #e4eceb;background:#f8fafc;border-radius:9px;padding:7px 9px}
+.plsub .kg>div{border:1px solid #e4eceb;background:#f8fafc;border-radius:9px;padding:7px 9px}
 .plsub .kg i{display:block;font-style:normal;font-size:11px;color:#6b7c78;font-weight:600}
 .plsub .kg .kv{display:block;font-size:15px;font-weight:800;color:#0f2a25;margin-top:1px}
 .plsub .kg .ks{display:block;font-size:10.5px;color:#7d8f8b;margin-top:1px}
 .plsub .bar{height:7px;border-radius:99px;background:#e6eeed;overflow:hidden;margin-top:4px}
-.plsub .bar span{display:block;height:100%;background:var(--a);border-radius:99px;width:0}
+.plsub .bar:before{content:"";display:block;height:100%;background:var(--a);border-radius:99px;width:var(--w,0%)}
 .plsub .tw{overflow-x:auto;margin-top:8px}
 .plsub table{width:100%;min-width:0;border:0!important;border-collapse:collapse;margin:0;font-size:12.5px;table-layout:fixed;background:#fff!important}
 .plsub th,.plsub td{border:0;border-bottom:1px solid #edf3f2;padding:5px 2px;text-align:left;vertical-align:top;color:#172722;background:none;font-weight:400;word-break:keep-all}
@@ -51,11 +51,11 @@
     <div class="f"><label>무주택기간 시작일(선택)</label><input type="date" class="sDirect"></div>
   </div>
   <label class="ck"><input type="checkbox" class="sOwn"><span>유주택(주택·분양권 보유) 또는 2년 내 가점제 당첨 → 무주택기간 0점</span></label>
-  <div class="tot"><b class="stot">—<small>/ 84점</small></b><span class="gr">—</span></div>
+  <div class="tot"><div class="stot">—<small>/ 84점</small></div><div class="gr">—</div></div>
   <div class="kg">
-    <div><i>① 무주택기간</i><div class="kv sh">—</div><div class="ks shs">—</div><div class="bar"><span class="bh"></span></div></div>
-    <div><i>② 부양가족 수</i><div class="kv sf">—</div><div class="ks sfs">—</div><div class="bar"><span class="bf"></span></div></div>
-    <div><i>③ 청약통장 가입기간</i><div class="kv sa">—</div><div class="ks sas">—</div><div class="bar"><span class="ba"></span></div></div>
+    <div><i>① 무주택기간</i><div class="kv sh">—</div><div class="ks shs">—</div><div class="bar b1"></div></div>
+    <div><i>② 부양가족 수</i><div class="kv sf">—</div><div class="ks sfs">—</div><div class="bar b2"></div></div>
+    <div><i>③ 청약통장 가입기간</i><div class="kv sa">—</div><div class="ks sas">—</div><div class="bar b3"></div></div>
   </div>
   <div class="tw"><table><thead><tr><th>항목</th><th class="n">점수</th><th class="n">메모</th></tr></thead><tbody class="tb"><tr><td colspan="3">계산 중…</td></tr></tbody></table></div>
   <div class="m msg">—</div>
@@ -86,9 +86,9 @@
     var gr=own?"가점제 대상 아님 (유주택 · 무주택기간 0점)":under?"만 30세 미만 미혼 · 무주택기간 0점":tot>=70?"높은 가점 구간":tot>=55?"중상위 가점 구간":tot>=40?"중간 가점 구간":"가점이 아직 낮은 구간";
     q("gr").textContent=gr;
     q("sh").textContent=s1+"/32";q("shs").textContent=own?"유주택 0점":under?"30세 미만 미혼 0점":ym(hm)+" · "+vd(q("sDirect").value||(start?start.y+"-"+String(start.m).padStart(2,"0")+"-"+String(start.d).padStart(2,"0"):""));
-    q("bh").style.width=(s1/32*100)+"%";
-    q("sf").textContent=s2+"/35";q("sfs").textContent="본인 제외 "+fam+"명";q("bf").style.width=(s2/35*100)+"%";
-    q("sa").textContent=s3+"/17";q("sas").textContent=ym(am)+(sb>0?" + 배우자 "+sb+"점":"");q("ba").style.width=(s3/17*100)+"%";
+    q("b1").style.setProperty("--w",(s1/32*100)+"%");
+    q("sf").textContent=s2+"/35";q("sfs").textContent="본인 제외 "+fam+"명";q("b2").style.setProperty("--w",(s2/35*100)+"%");
+    q("sa").textContent=s3+"/17";q("sas").textContent=ym(am)+(sb>0?" + 배우자 "+sb+"점":"");q("b3").style.setProperty("--w",(s3/17*100)+"%");
     var rows=[];
     function row(l,a,d,cl){rows.push("<tr"+(cl?' class="'+cl+'"':"")+"><td>"+l+'</td><td class="n">'+a+'</td><td class="d">'+d+"</td></tr>");}
     row("① 무주택기간",s1+"점",own?"유주택":under?"30세 미만 미혼":ym(hm)+" ("+note+")");
