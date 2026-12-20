@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dev Tools — Free Browser-Based Utilities &amp; Korean Household Calculators</title>
-<meta name="description" content="Free, fast browser-based tools that run entirely in your browser: JSON formatting, validation and repair, plus Korean household calculators for parental leave, salary, moving day, birth support, baby schedules, year-end tax, car tax and more. No sign-up, no uploads.">
+<meta name="description" content="Free, fast browser-based tools that run entirely in your browser: JSON formatting, validation and repair, plus Korean household calculators for parental leave, salary, moving day, birth support, baby schedules, year-end tax, car tax, housing subscription points, mortgage refinancing and more. No sign-up, no uploads.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#0b0f17">
 <link rel="canonical" href="https://big-storage.github.io/dev-tools/">
@@ -150,7 +150,7 @@
 
   <div class="section-head" id="tools">
     <h2>Tools</h2>
-    <span class="count">10 available</span>
+    <span class="count">13 available</span>
   </div>
 
   <div class="tool-grid">
@@ -245,6 +245,36 @@
       <span class="go">Open the car tax calculator →</span>
     </a>
 
+    <a class="tool-card live" href="year-end-tax-calculator/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">&#129534;</span>
+        <h3>2026 연말정산 예상 환급액·공제 계산기 <small>(Korea)</small></h3>
+        <span class="badge new">Live</span>
+      </div>
+      <p>2026 Korean year-end tax estimate: enter gross salary, withheld tax, credit/debit card and cash receipts, dependents, monthly rent, housing subscription savings and pension/IRP to get estimated taxable income, computed tax, tax credits and your refund or additional payment.</p>
+      <span class="go">Open the year-end tax refund calculator →</span>
+    </a>
+
+    <a class="tool-card live" href="housing-subscription-calculator/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">&#127968;</span>
+        <h3>청약 가점 84점 계산기 <small>(Korea)</small></h3>
+        <span class="badge new">Live</span>
+      </div>
+      <p>Korean housing subscription priority score (84 points): no-home period (32) + dependents (35) + subscription account period (17), computed from the official score table with the announcement date, birth/marriage date, dependents and account open date.</p>
+      <span class="go">Open the subscription score calculator →</span>
+    </a>
+
+    <a class="tool-card live" href="mortgage-refinance-calculator/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">&#127974;</span>
+        <h3>주담대 갈아타기(대환대출) 손익분기 계산기 <small>(Korea)</small></h3>
+        <span class="badge new">Live</span>
+      </div>
+      <p>Compare an existing Korean mortgage with a refinance offer: monthly payment difference, total interest saved, early-repayment fee and closing costs, and the break-even month — with equal-payment, equal-principal and interest-only schedules.</p>
+      <span class="go">Open the mortgage refinance calculator →</span>
+    </a>
+
     <a class="tool-card live" href="json-formatter/">
       <div class="top">
         <span class="ico" aria-hidden="true">{ }</span>
@@ -266,7 +296,7 @@
       <p>Dev Tools collects the small utilities a developer reaches for several times a day: a JSON formatter when an API response arrives on one line, a Base64 decoder when a token has to be inspected, a hash when two files have to be compared. Each one is built as a single self-contained page with no build step, no framework and no external requests, so it loads instantly and keeps working offline once it has been opened.</p>
 
       <h3>Not only for developers</h3>
-      <p>Nine of the tools here are Korean-language household calculators built the same way: <a href="parental-leave-calculator/">parental leave</a>, <a href="moving-day-calendar/">moving day (손 없는 날)</a>, <a href="salary-calculator/">take-home pay</a>, <a href="severance-unemployment/">severance and unemployment benefit</a>, <a href="rent-loan-calculator/">rent conversion and loan interest</a>, <a href="birth-support-calculator/">birth support total</a>, <a href="baby-schedule-calculator/">baby vaccination &amp; checkup schedule</a>, <a href="yearend-tax-calculator/">year-end tax card &amp; pension limits</a>, and <a href="car-tax-calculator/">car acquisition tax &amp; annual prepayment</a>. A salary, a due date, a deposit, a birth date — the numbers people would rather not type into a site that collects them — stay in the tab: no account, no upload, nothing to install, and the page still works with the network switched off.</p>
+      <p>Twelve of the tools here are Korean-language household calculators built the same way: <a href="parental-leave-calculator/">parental leave</a>, <a href="moving-day-calendar/">moving day (손 없는 날)</a>, <a href="salary-calculator/">take-home pay</a>, <a href="severance-unemployment/">severance and unemployment benefit</a>, <a href="rent-loan-calculator/">rent conversion and loan interest</a>, <a href="birth-support-calculator/">birth support total</a>, <a href="baby-schedule-calculator/">baby vaccination &amp; checkup schedule</a>, <a href="yearend-tax-calculator/">year-end tax card &amp; pension limits</a>, <a href="car-tax-calculator/">car acquisition tax &amp; annual prepayment</a>, <a href="year-end-tax-calculator/">year-end tax refund estimate</a>, <a href="housing-subscription-calculator/">housing subscription score (84 points)</a>, and <a href="mortgage-refinance-calculator/">mortgage refinance break-even</a>. A salary, a due date, a deposit, a birth date — the numbers people would rather not type into a site that collects them — stay in the tab: no account, no upload, nothing to install, and the page still works with the network switched off.</p>
 
       <h3>Why client-side matters</h3>
       <p>Most online formatters and converters send your document to a server and send the result back. That is a poor trade for anything containing tokens, customer records, internal hostnames or configuration secrets — and it is unnecessary, because a modern browser can do all of this work itself. Nothing you paste into these tools is transmitted, logged or stored. The only things kept on your device are interface preferences, such as dark or light theme and your preferred indentation, saved in your browser's local storage.</p>

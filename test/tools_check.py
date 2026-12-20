@@ -32,6 +32,9 @@ TOOLS = {
     "baby-schedule-calculator": ("예방접종", "window.BabyScheduleTool.checkups('2026-01-01').find(function(x){return x.id==='chk2'}).start === '2026-05-01' && window.BabyScheduleTool.checkups('2026-01-01').find(function(x){return x.id==='chk1'}).end === '2026-02-04'"),
     "yearend-tax-calculator": ("연말정산", "window.YearendTool.cardDeduction(50000000,12000000,4000000,1000000,600000,0,0).deduction === 1690000 && window.YearendTool.pension(50000000,3000000,1000000).credit === 660000"),
     "car-tax-calculator": ("자동차", "window.CarTaxTool.acquisition(35000000,{vat:true,type:'general',kids:0,year:2026}).payable === 2227270 && window.CarTaxTool.annual({type:'general',cc:1600,regYear:2024,taxYear:2026}).total === 276640 && window.CarTaxTool.annual({type:'ev',cc:0,regYear:2026,taxYear:2027}).total === 130000"),
+    "year-end-tax-calculator": ("연말정산", "window.YearEndTaxTool.compute({}).decided === 961196 && window.YearEndTaxTool.compute({}).incomeBase === 25741308 && window.YearEndTaxTool.compute({}).diffTotal === -1240250"),
+    "housing-subscription-calculator": ("청약", "window.SubscriptionScoreTool.compute({baseDate:'2026-12-20',birth:'1990-03-15',marriage:'2016-05-14',startDirect:'',owned:false,family:2,joinDate:'2014-06-10',spouseYears:0}).total === 51"),
+    "mortgage-refinance-calculator": ("대환", "window.MortgageRefinanceTool.compute({balance:300000000,oldRate:4.5,newRate:3.7,oldMonths:240,newMonths:240,oldMethod:'annuity',newMethod:'annuity',feeRate:0.7,extraCost:0}).breakeven === 17"),
 }
 
 SKIN = """<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
@@ -86,9 +89,9 @@ def main():
         # hub: 10 tool cards, all four new links present
         hub = browser.new_page(viewport={"width": 1280, "height": 900})
         hub.goto(BASE, wait_until="networkidle")
-        check("hub: 10 tool cards", hub.locator(".tool-card").count() == 10, hub.locator(".tool-card").count())
+        check("hub: 13 tool cards", hub.locator(".tool-card").count() == 13, hub.locator(".tool-card").count())
         hrefs = hub.eval_on_selector_all(".tool-card", "els => els.map(e => e.getAttribute('href'))")
-        check("hub: new 4 links", all((s + "/") in hrefs for s in ["birth-support-calculator", "baby-schedule-calculator", "yearend-tax-calculator", "car-tax-calculator"]), hrefs[-5:])
+        check("hub: new 7 links", all((s + "/") in hrefs for s in ["birth-support-calculator", "baby-schedule-calculator", "yearend-tax-calculator", "car-tax-calculator", "year-end-tax-calculator", "housing-subscription-calculator", "mortgage-refinance-calculator"]), hrefs[-8:])
         hub.close()
 
         # inline snippets
@@ -97,7 +100,7 @@ def main():
         page.on("pageerror", lambda e: errs.append(str(e)))
         for slug in TOOLS:
             page.goto(BASE + "../inline-" + slug + ".html", wait_until="networkidle")
-            check(f"inline {slug}: renders", page.locator("div[id]").count() > 0)
+            check(f"inline {slug}: renders", page.locator(".post table").count() > 0)
             check(f"inline {slug}: mobile no overflow",
                   not page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"))
         check("inline: no page errors", not errs, errs[:3])

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주담대 갈아타기(대환대출) 이자·손익분기 계산기 — 중도상환수수료 포함</title>
+<meta name="description" content="기존 주택담보대출 잔액·금리·잔여기간과 대환대출 금리·기간·중도상환수수료율·부대비용을 입력하면 월 상환액 차이, 총 이자 절감액, 대환 비용을 회수하는 손익분기 개월 수, 비용 차감 후 순 절감액을 계산합니다.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://big-storage.github.io/dev-tools/mortgage-refinance-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dev Tools">
+<meta property="og:url" content="https://big-storage.github.io/dev-tools/mortgage-refinance-calculator/">
+<meta property="og:title" content="주담대 갈아타기(대환대출) 이자·손익분기 계산기">
+<meta property="og:description" content="기존 대출 잔액·금리 vs 대환 금리·중도상환수수료·부대비용을 넣으면 월 상환액 차이와 손익분기 개월 수를 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="주담대 대환대출 손익분기 계산기">
+<meta name="twitter:description" content="3억 4.5% → 3.7% 대환이면 월 12만 원 절감, 손익분기 17개월.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='30' font-weight='bold' fill='white' text-anchor='middle'%3E%F0%9F%8F%A6%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0f17;--bg-soft:#0f1520;--panel:#111827;--panel-2:#0d1420;
+    --border:#1f2a3a;--border-soft:#182233;--text:#e6edf7;--text-dim:#9aa8bd;--text-faint:#6b7c96;
+    --accent:#d97706;--accent-2:#fbbf24;--accent-soft:rgba(217,119,6,.16);
+    --ok:#22c55e;--ok-soft:rgba(34,197,94,.12);--warn:#f59e0b;--warn-soft:rgba(245,158,11,.13);
+    --err:#f43f5e;--err-soft:rgba(244,63,94,.13);
+    --radius:14px;--shadow:0 12px 32px rgba(0,0,0,.35);
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  html[data-theme="light"]{
+    --bg:#f4f6fa;--bg-soft:#eef1f7;--panel:#ffffff;--panel-2:#f8fafc;
+    --border:#dde3ec;--border-soft:#e8edf5;--text:#111827;--text-dim:#4b5563;--text-faint:#7b8798;
+    --accent:#b45309;--accent-2:#d97706;--accent-soft:rgba(217,119,6,.10);
+    --shadow:0 10px 26px rgba(15,23,42,.08);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(900px 420px at 12% -8%,var(--accent-soft),transparent 70%),
+               radial-gradient(700px 380px at 92% 0%,rgba(251,191,36,.08),transparent 70%);}
+  .wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3,h4{line-height:1.3;letter-spacing:-.02em;margin:0}
+  h1{font-size:clamp(1.75rem,4.4vw,2.5rem);font-weight:750}
+  h2{font-size:clamp(1.15rem,2.3vw,1.4rem);font-weight:700}
+  h3{font-size:1.02rem;font-weight:650;margin:1.6rem 0 .5rem}
+  p{color:var(--text-dim);margin:.55rem 0}
+  code{font-family:var(--mono);font-size:.88em;background:var(--panel-2);border:1px solid var(--border-soft);border-radius:6px;padding:.08em .38em;color:var(--text)}
+
+  .site-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);
+    background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border-soft)}
+  .site-header .wrap{display:flex;align-items:center;gap:16px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+  .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;font-size:15px;box-shadow:0 4px 14px rgba(217,119,6,.30)}
+  .brand small{display:block;font-size:.68rem;font-weight:500;color:var(--text-faint);line-height:1}
+  .main-nav{display:flex;gap:18px;margin-left:auto;font-size:.86rem}
+  .main-nav a{color:var(--text-dim)}
+  .icon-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);
+    background:var(--panel);color:var(--text-dim);cursor:pointer;flex:0 0 auto}
+  html[data-theme="dark"] .icon-sun{display:none}
+  html[data-theme="light"] .icon-moon{display:none}
+
+  .crumbs{font-size:.8rem;color:var(--text-faint);padding-top:18px}
+  .hero{padding:18px 0 6px;max-width:840px}
+  .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;font-weight:600;letter-spacing:.02em;
+    color:var(--accent-2);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);
+    padding:5px 10px;border-radius:999px;margin-bottom:14px}
+  .hero p{font-size:1.02rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font-size:.78rem;color:var(--text-dim);background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px 11px}
+
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px 24px 26px;margin:18px 0;box-shadow:var(--shadow)}
+  .card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .card-head h2{margin:0}
+  .card > p.lede{margin:.2rem 0 1rem;font-size:.92rem}
+  .badge{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;border:1px solid;
+    color:var(--accent-2);border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:var(--accent-soft)}
+
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:start}
+  .grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:start}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field > label,.field > .lab{font-size:.82rem;font-weight:600;color:var(--text-dim)}
+  input[type="number"],select{width:100%;background:var(--panel-2);border:1px solid var(--border);border-radius:10px;color:var(--text);
+    padding:9px 11px;font-family:inherit;font-size:.95rem;min-height:42px;-webkit-appearance:none;appearance:none}
+  input[type="number"]:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  input[type="number"]{font-variant-numeric:tabular-nums;text-align:right}
+  .hint{font-size:.77rem;color:var(--text-faint);margin:.1rem 0 0;line-height:1.45}
+  h3.sec{font-size:.93rem;font-weight:700;color:var(--text);margin:20px 0 8px;padding-top:16px;border-top:1px solid var(--border-soft)}
+  h3.sec:first-of-type{margin-top:10px;padding-top:0;border-top:0}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .subcard{background:var(--panel-2);border:1px solid var(--border-soft);border-radius:12px;padding:14px 14px 16px}
+  .subcard h4{font-size:.88rem;font-weight:700;color:var(--accent-2);margin-bottom:10px}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .btn{border:1px solid var(--border);background:var(--panel-2);color:var(--text);font-family:inherit;font-size:.85rem;font-weight:600;
+    padding:8px 14px;border-radius:10px;cursor:pointer;min-height:38px}
+  .btn:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
+  .btn.ghost{background:transparent}
+
+  .out{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));margin-top:18px}
+  .kpi{background:var(--panel-2);border:1px solid var(--border-soft);border-radius:12px;padding:12px 14px}
+  .kpi .k{font-size:.74rem;font-weight:600;color:var(--text-faint)}
+  .kpi .v{display:block;font-size:1.12rem;font-weight:750;color:var(--text);font-variant-numeric:tabular-nums;margin-top:2px}
+  .kpi .sub{display:block;font-size:.76rem;color:var(--text-faint);margin-top:2px}
+  .kpi.hl{border-color:color-mix(in srgb,var(--accent) 42%,var(--border-soft));background:var(--accent-soft);grid-column:span 2}
+  .kpi.hl .v{font-size:1.8rem;color:var(--accent-2)}
+  .kpi.hl .k{color:var(--accent-2)}
+  .kpi.ok .v{color:var(--ok)}
+  .kpi.bad .v{color:var(--err)}
+
+  .table-wrap{overflow-x:auto;margin-top:14px}
+  table.bt{border-collapse:collapse;width:100%;font-size:.89rem;min-width:540px}
+  table.bt th,table.bt td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-soft);vertical-align:top}
+  table.bt th{font-size:.76rem;font-weight:700;color:var(--text-faint);white-space:nowrap}
+  table.bt td.num,table.bt th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.bt td.note{color:var(--text-faint);font-size:.8rem}
+  table.bt tr.sum td{font-weight:700;background:var(--panel-2)}
+  table.bt tr.tot td{font-weight:750;background:var(--accent-soft)}
+  table.bt tr:last-child td{border-bottom:0}
+
+  .notes{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+  .note{display:flex;gap:8px;font-size:.84rem;line-height:1.55;border-radius:10px;padding:8px 11px;border:1px solid}
+  .note:before{content:"";flex:0 0 auto;width:5px;border-radius:3px;align-self:stretch}
+  .note.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,transparent);color:color-mix(in srgb,var(--warn) 28%,var(--text))}
+  .note.warn:before{background:var(--warn)}
+  .note.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 32%,transparent);color:color-mix(in srgb,var(--ok) 24%,var(--text))}
+  .note.ok:before{background:var(--ok)}
+  .note.info{background:var(--panel-2);border-color:var(--border-soft);color:var(--text-dim)}
+  .note.info:before{background:var(--text-faint)}
+
+  .prose h2 + p{margin-top:.4rem}
+  .prose p,.prose li{font-size:.93rem}
+  .prose ul,.prose ol{padding-left:1.2rem;color:var(--text-dim)}
+  .prose li{margin:.35rem 0}
+  .prose strong{color:var(--text);font-weight:650}
+  details.faq{border-top:1px solid var(--border-soft);padding:12px 0}
+  details.faq:first-of-type{border-top:0}
+  details.faq summary{cursor:pointer;font-weight:650;font-size:.95rem;color:var(--text);list-style:none;display:flex;gap:8px;align-items:flex-start}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary:before{content:"+";color:var(--accent-2);font-family:var(--mono);font-weight:700;flex:0 0 auto}
+  details.faq[open] summary:before{content:"–"}
+  details.faq .a{font-size:.9rem;color:var(--text-dim);padding:8px 0 4px 22px}
+  details.faq .a p{margin:.4rem 0}
+  .srcline{font-size:.78rem;color:var(--text-faint);margin-top:12px;line-height:1.6}
+  footer.site-footer{border-top:1px solid var(--border-soft);margin-top:26px;padding:26px 0 44px;color:var(--text-faint);font-size:.82rem}
+  footer.site-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+  footer .spacer{flex:1}
+  footer a{color:var(--text-dim)}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#111827;color:#fff;border:1px solid var(--border);
+    padding:9px 16px;border-radius:10px;font-size:.85rem;opacity:0;pointer-events:none;transition:.2s;z-index:60}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:720px){
+    .main-nav{display:none}
+    .site-header .wrap{height:56px}
+    .brand small{display:none}
+    .card{padding:18px 16px 20px}
+    .twocol{grid-template-columns:1fr}
+    .kpi.hl{grid-column:span 1}
+    .kpi.hl .v{font-size:1.5rem}
+  }
+  @media print{
+    body::before,.site-header,.btnrow,.main-nav,.icon-btn,#toast{display:none!important}
+    body{background:#fff;color:#000}
+    .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;page-break-inside:avoid}
+    a{color:#000;text-decoration:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebApplication","name":"주담대 갈아타기(대환대출) 이자·손익분기 계산기","url":"https://big-storage.github.io/dev-tools/mortgage-refinance-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"기존 주택담보대출 잔액·금리·잔여기간과 대환대출 금리·기간·중도상환수수료율·부대비용을 입력하면 월 상환액 차이, 총 이자 절감액, 손익분기 개월 수, 순 절감액을 계산합니다."},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"대환 손익분기는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"대환 비용(중도상환수수료 + 부대비용)을 대환 후 매달 아끼는 상환액(기존 상환액 − 대환 상환액)으로 나눈 값입니다. 이 개월 수를 넘겨 대출을 유지해야 대환 비용을 회수하고 실제로 이득이 됩니다."}},
+  {"@type":"Question","name":"중도상환수수료는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"대출 잔액에 은행이 정한 수수료율(보통 0.5~1.4% 수준)을 곱해 계산합니다. 대출 실행일로부터 3년 이내 상환할 때 부과되는 경우가 많고, 은행별·상품별로 다르므로 대출 약정서나 은행 앱에서 확인해야 합니다."}},
+  {"@type":"Question","name":"대환대출 인프라로 갈아타면 수수료가 없나요?","acceptedAnswer":{"@type":"Answer","text":"대환대출 인프라(온라인 갈아타기)는 대출 비교·신청을 쉽게 해 주는 서비스이지만, 기존 대출의 중도상환수수료와 새 대출의 부대비용(인지세·근저당 설정·말소 비용 등)은 그대로 발생할 수 있습니다. 계산기에 그 금액을 넣어 손익분기를 확인하세요."}},
+  {"@type":"Question","name":"대환 기간을 늘리면 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"대환 기간을 늘리면 월 상환액은 줄지만 총 이자는 늘어날 수 있습니다. 총 이자 절감액과 월 상환액 차이를 함께 확인하고, 계산기의 대환 후 기간을 기존 잔여기간과 같게 두었을 때와 비교해 보세요."}}
+ ]}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Dev Tools 홈">
+      <span class="logo" aria-hidden="true">🏦</span>
+      <span>Dev Tools<small>Free browser utilities</small></span>
+    </a>
+    <nav class="main-nav" aria-label="페이지 안내">
+      <a href="#calc">계산기</a>
+      <a href="#how">계산 기준</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="다크 모드 전환" title="다크 / 라이트 전환">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="crumbs"><a href="../">Dev Tools</a> › 주담대 갈아타기(대환대출) 이자·손익분기 계산기</div>
+
+  <section class="hero">
+    <span class="eyebrow">2026년 12월 기준 · 원리금균등·원금균등·만기일시</span>
+    <h1>주담대 갈아타기(대환대출) 이자·손익분기 계산기</h1>
+    <p>기존 주택담보대출의 <strong>잔액·금리·잔여기간</strong>과 대환대출의 <strong>금리·중도상환수수료율·부대비용</strong>을 넣으면 <strong>월 상환액 차이</strong>, <strong>총 이자 절감액</strong>, 대환 비용을 회수하는 <strong>손익분기 개월 수</strong>, 비용을 뺀 <strong>순 절감액</strong>을 계산합니다.</p>
+    <div class="chips">
+      <span class="chip">설치·회원가입 없음</span>
+      <span class="chip">입력값이 브라우저 밖으로 나가지 않습니다</span>
+      <span class="chip">중도상환수수료·부대비용 포함</span>
+      <span class="chip">오프라인에서도 작동</span>
+    </div>
+  </section>
+
+  <section class="card" id="calc">
+    <div class="card-head"><h2>내 대환 손익 계산</h2><span class="badge">입력하면 바로 계산</span></div>
+    <p class="lede">금액 단위는 <strong>만원</strong>, 금리는 <strong>연 %</strong>, 기간은 <strong>개월</strong>입니다. 대환은 지금 당장 실행하는 것으로 가정합니다.</p>
+
+    <div class="twocol">
+      <div class="subcard">
+        <h4>① 기존 대출</h4>
+        <div class="grid">
+          <div class="field">
+            <label for="inOldBal">대출 잔액 (만원)</label>
+            <input type="number" id="inOldBal" value="30000" min="0" max="1000000" step="100" inputmode="numeric">
+            <p class="hint">현재 남은 원금 (3억 = 30,000만원)</p>
+          </div>
+          <div class="field">
+            <label for="inOldRate">기존 금리 (연 %)</label>
+            <input type="number" id="inOldRate" value="4.5" min="0" max="30" step="0.01" inputmode="decimal">
+            <p class="hint">약정 금리 (변동이면 현재 적용 금리)</p>
+          </div>
+          <div class="field">
+            <label for="inOldMonths">잔여기간 (개월)</label>
+            <input type="number" id="inOldMonths" value="240" min="1" max="600" step="1" inputmode="numeric">
+            <p class="hint">240개월 = 20년</p>
+          </div>
+          <div class="field">
+            <label for="inOldMethod">상환방식</label>
+            <select id="inOldMethod">
+              <option value="annuity" selected>원리금균등분할상환</option>
+              <option value="equalp">원금균등분할상환</option>
+              <option value="bullet">만기일시상환</option>
+            </select>
+            <p class="hint">대출 약정서의 상환방식</p>
+          </div>
+        </div>
+      </div>
+      <div class="subcard">
+        <h4>② 대환대출</h4>
+        <div class="grid">
+          <div class="field">
+            <label for="inNewRate">대환 금리 (연 %)</label>
+            <input type="number" id="inNewRate" value="3.7" min="0" max="30" step="0.01" inputmode="decimal">
+            <p class="hint">대환 받을 상품의 약정 금리</p>
+          </div>
+          <div class="field">
+            <label for="inNewMonths">대환 후 기간 (개월)</label>
+            <input type="number" id="inNewMonths" value="240" min="1" max="600" step="1" inputmode="numeric">
+            <p class="hint">기존 잔여기간과 같게 두면 단순 비교</p>
+          </div>
+          <div class="field">
+            <label for="inNewMethod">상환방식</label>
+            <select id="inNewMethod">
+              <option value="annuity" selected>원리금균등분할상환</option>
+              <option value="equalp">원금균등분할상환</option>
+              <option value="bullet">만기일시상환</option>
+            </select>
+            <p class="hint">대환 상품의 상환방식</p>
+          </div>
+          <div class="field">
+            <label for="inFeeRate">중도상환수수료율 (%, 잔액 기준)</label>
+            <input type="number" id="inFeeRate" value="0.7" min="0" max="5" step="0.01" inputmode="decimal">
+            <p class="hint">은행별 0.5~1.4% 수준 · 약정서 확인</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec">③ 부대비용</h3>
+    <div class="grid2">
+      <div class="field">
+        <label for="inExtraCost">부대비용 합계 (만원)</label>
+        <input type="number" id="inExtraCost" value="0" min="0" max="10000" step="1" inputmode="numeric">
+        <p class="hint">인지세(5천만 원 초과 대출) · 근저당 설정·말소 등록비 · 감정평가비 · 보증료 등 기타 비용</p>
+      </div>
+    </div>
+
+    <div class="out">
+      <div class="kpi hl" id="kBeBox">
+        <span class="k">손익분기 개월 수</span>
+        <span class="v" id="kBe">—</span>
+        <span class="sub" id="kBeSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="k">월 상환액 차이 (절감)</span>
+        <span class="v" id="kMonthly">—</span>
+        <span class="sub" id="kMonthlySub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="k">총 이자 절감액</span>
+        <span class="v" id="kTotalSave">—</span>
+        <span class="sub" id="kTotalSaveSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="k">대환 비용 합계</span>
+        <span class="v" id="kCost">—</span>
+        <span class="sub" id="kCostSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="k">비용 차감 후 순 절감액</span>
+        <span class="v" id="kNet">—</span>
+        <span class="sub" id="kNetSub">—</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="bt" id="breakdown">
+        <thead><tr><th>계산 내역</th><th class="num">금액</th><th>메모</th></tr></thead>
+        <tbody id="tbBreak"></tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table class="bt">
+        <thead><tr><th>대환 후 경과</th><th class="num">누적 상환액 차이</th><th class="num">대환 비용 회수 후 누적 이득</th></tr></thead>
+        <tbody id="tbCum"></tbody>
+      </table>
+    </div>
+
+    <div class="notes" id="calcNotes"></div>
+
+    <div class="btnrow">
+      <button class="btn" type="button" id="btnPrint">인쇄하기</button>
+      <button class="btn" type="button" id="btnCopy">결과 복사</button>
+      <button class="btn ghost" type="button" id="btnReset">기본값으로 되돌리기</button>
+    </div>
+  </section>
+
+  <section class="card prose" id="how">
+    <h2>대환대출 손익분기 계산 기준</h2>
+    <p>주택담보대출을 갈아타는 것은 금리만 낮다고 무조건 이득이 아닙니다. 기존 대출을 중도 상환할 때 내는 <strong>중도상환수수료</strong>와 새 대출의 <strong>부대비용</strong>을 내고, 그 비용을 낮아진 이자로 회수하는 데 걸리는 기간이 <strong>손익분기</strong>입니다.</p>
+
+    <h3>계산 공식</h3>
+    <ul>
+      <li><strong>대환 비용</strong> = 대출 잔액 × 중도상환수수료율 + 부대비용(인지세·근저당 설정·말소 비용 등)</li>
+      <li><strong>월 상환액 차이</strong> = 기존 대출의 월 상환액 − 대환 후 월 상환액 (원리금균등·만기일시는 매달 같고, 원금균등은 매달 줄어듭니다)</li>
+      <li><strong>총 이자 절감액</strong> = 기존 대출의 남은 총 이자 − 대환 후 총 이자</li>
+      <li><strong>손익분기 개월 수</strong> = 매달 아끼는 상환액을 누적해 대환 비용 이상이 되는 첫 달 (비용 ÷ 월 절감액을 올림한 값)</li>
+      <li><strong>순 절감액</strong> = 총 이자 절감액 − 대환 비용</li>
+    </ul>
+
+    <h3>상환방식별 월 상환액</h3>
+    <ul>
+      <li><strong>원리금균등분할상환</strong>: 매달 원금과 이자를 합친 금액이 같습니다. 월 상환액 = 원금 × 월금리 ÷ (1 − (1 + 월금리)<sup>−기간</sup>)</li>
+      <li><strong>원금균등분할상환</strong>: 매달 원금을 똑같이 갚고 이자는 남은 원금에 붙습니다. 첫 달 상환액이 가장 많고 점점 줄어듭니다.</li>
+      <li><strong>만기일시상환</strong>: 만기까지 이자만 내다가 마지막 달에 원금을 갚습니다. 월 상환액은 이자만큼이고 총 이자가 가장 많습니다.</li>
+    </ul>
+
+    <h3>대환 전에 확인할 것</h3>
+    <ul>
+      <li><strong>중도상환수수료율</strong>: 대출 약정서·은행 앱에서 확인하세요. 보통 실행일로부터 3년 이내 상환할 때 잔액의 0.5~1.4% 수준이며, 경과 기간에 따라 줄어드는 상품도 있습니다.</li>
+      <li><strong>부대비용</strong>: 인지세(대출금 5,000만 원 초과 시 일부 부담), 근저당 설정·말소 등록비, 감정평가비, 보증료 등이 있습니다. 대환대출 인프라(온라인 갈아타기)를 이용해도 기존 대출의 중도상환수수료와 새 대출 부대비용은 그대로 발생할 수 있습니다.</li>
+      <li><strong>대환 기간</strong>: 기간을 늘리면 월 상환액은 줄지만 총 이자는 늘 수 있습니다. 기존 잔여기간과 같게 두고 먼저 비교해 보세요.</li>
+      <li><strong>변동금리·고정금리</strong>: 계산기는 입력한 금리가 기간 내내 유지된다고 가정합니다. 변동금리 상품은 금리 변동 위험을 함께 따져야 합니다.</li>
+    </ul>
+
+    <p class="srcline">이 계산기는 입력값으로 단리 월별 상환 스케줄을 계산한 참고용 도구입니다. 실제 상환액·수수료·부대비용은 금융기관의 약정 조건, 상환일, 선이자·중도상환수수료 면제 조건 등에 따라 달라질 수 있습니다. 대출 상품의 조건은 금융기관과 대출 비교 플랫폼(대환대출 인프라 등)에서 확인하세요.</p>
+  </section>
+
+  <section class="card" id="faq">
+    <div class="card-head"><h2>자주 묻는 질문</h2></div>
+    <details class="faq" open><summary>손익분기 개월 수는 어떻게 해석하나요?</summary>
+      <div class="a"><p>예를 들어 손익분기가 17개월이면, 대환 후 17개월 이상 대출을 유지해야 중도상환수수료와 부대비용을 다 회수하고 그 이후부터 실제로 이득이 납니다. 그 전에 조기 상환하거나 다른 대출로 또 갈아타면 오히려 손해일 수 있습니다.</p></div>
+    </details>
+    <details class="faq"><summary>금리 차이가 얼마나 나야 갈아탈 만한가요?</summary>
+      <div class="a"><p>중도상환수수료와 부대비용을 회수하는 기간이 남은 대출기간보다 짧아야 유리합니다. 계산기에 잔액·금리·잔여기간·수수료율·부대비용을 넣으면 손익분기 개월 수를 바로 확인할 수 있습니다.</p></div>
+    </details>
+    <details class="faq"><summary>대환 기간을 기존과 다르게 넣으면 어떻게 되나요?</summary>
+      <div class="a"><p>총 이자 절감액은 각 대출의 전체 기간 이자를 비교하고, 손익분기는 기존 잔여기간 동안의 월 상환액 차이를 누적해 계산합니다. 기간이 다르면 월 상환액 비교가 단순하지 않으니 경고 메시지를 확인하세요.</p></div>
+    </details>
+    <details class="faq"><summary>중도상환수수료 외에 또 드는 돈이 있나요?</summary>
+      <div class="a"><p>인지세(대출금 5,000만 원 초과 시), 근저당권 설정·말소 등록비, 감정평가비, 보증료 등이 있습니다. 금액을 '부대비용 합계'에 넣으면 손익분기와 순 절감액에 반영됩니다.</p></div>
+    </details>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Dev Tools — 브라우저 안에서만 계산하는 무료 도구</span>
+      <span class="spacer"></span>
+      <a href="../">Dev Tools 홈</a>
+      <a href="../privacy/">개인정보처리방침</a>
+      <a href="https://github.com/big-storage/dev-tools" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function comma(n) { return Math.round(n).toLocaleString("ko-KR"); }
+  function won(n) { return comma(n) + "원"; }
+  function man(n) { return comma(Math.round(n / 10000)) + "만원"; }
+  function eok(n) {
+    if (Math.abs(n) >= 100000000) return (Math.round(n / 1000000) / 100).toLocaleString("ko-KR") + "억원";
+    return man(n);
+  }
+  function pct(x) { return (Math.round(x * 100) / 100) + "%"; }
+
+  function makeSchedule(P, annualRate, n, method) {
+    // returns { pays: [], totalInterest, firstPay, lastPay, totalPay }
+    if (!(P > 0) || !(n > 0)) return { pays: [], firstPay: 0, totalInterest: 0, totalPay: 0 };
+    var r = annualRate / 100 / 12;
+    var pays = [];
+    var i;
+    if (method === "equalp") {
+      var pp = P / n, bal = P, tot = 0;
+      for (i = 0; i < n; i++) {
+        var interest = bal * r;
+        var p = pp + interest;
+        pays.push(p); tot += p; bal -= pp;
+      }
+      return { pays: pays, firstPay: pays[0] || 0, totalInterest: tot - P, totalPay: tot };
+    }
+    if (method === "bullet") {
+      var intOnly = P * r;
+      for (i = 0; i < n - 1; i++) pays.push(intOnly);
+      pays.push(intOnly + P);
+      return { pays: pays, firstPay: intOnly, totalInterest: intOnly * n, totalPay: intOnly * n + P };
+    }
+    // annuity
+    var pay = r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+    var bal2 = P, tot2 = 0;
+    for (i = 0; i < n; i++) {
+      var it2 = bal2 * r;
+      var pr = pay - it2;
+      bal2 -= pr; pays.push(pay); tot2 += pay;
+    }
+    return { pays: pays, firstPay: pay, totalInterest: tot2 - P, totalPay: tot2 };
+  }
+
+  function compute(opts) {
+    var P = Math.max(0, opts.balance || 0);
+    var oldRate = Math.max(0, opts.oldRate || 0), newRate = Math.max(0, opts.newRate || 0);
+    var nOld = Math.max(1, Math.round(opts.oldMonths || 0)), nNew = Math.max(1, Math.round(opts.newMonths || 0));
+    var oldS = makeSchedule(P, oldRate, nOld, opts.oldMethod || "annuity");
+    var newS = makeSchedule(P, newRate, nNew, opts.newMethod || "annuity");
+    var fee = Math.round(P * Math.max(0, opts.feeRate || 0) / 100);
+    var extra = Math.max(0, opts.extraCost || 0);
+    var upfront = fee + extra;
+    var totalSave = oldS.totalInterest - newS.totalInterest;
+    var monthlyFirst = oldS.firstPay - newS.firstPay;
+    var maxN = Math.max(nOld, nNew);
+    var cum = 0, be = null;
+    var cumBy = {};
+    for (var m = 1; m <= maxN; m++) {
+      var po = m <= nOld ? oldS.pays[m - 1] : 0;
+      var pn = m <= nNew ? newS.pays[m - 1] : 0;
+      cum += po - pn;
+      if (be === null && cum >= upfront && upfront >= 0) be = m;
+      if (m === 12 || m === 24 || m === 36 || m === 60 || m === 120 || m === nOld) cumBy[m] = cum;
+    }
+    // monthly payment for display: average over first year, plus first month
+    var oldMonthAvg = oldS.pays.slice(0, 12).reduce(function (a, b) { return a + b; }, 0) / Math.max(1, Math.min(12, nOld));
+    var newMonthAvg = newS.pays.slice(0, 12).reduce(function (a, b) { return a + b; }, 0) / Math.max(1, Math.min(12, nNew));
+    var monthlyAvg = oldMonthAvg - newMonthAvg;
+    return {
+      balance: P, oldRate: oldRate, newRate: newRate, nOld: nOld, nNew: nNew,
+      oldMethod: opts.oldMethod || "annuity", newMethod: opts.newMethod || "annuity",
+      oldS: oldS, newS: newS, fee: fee, extra: extra, upfront: upfront,
+      totalSave: Math.round(totalSave), monthlyFirst: Math.round(monthlyFirst), monthlyAvg: Math.round(monthlyAvg),
+      net: Math.round(totalSave - upfront), breakeven: be, cum: cumBy, cumFinal: Math.round(cum),
+      sameTerm: nOld === nNew, sameMethod: (opts.oldMethod || "annuity") === (opts.newMethod || "annuity")
+    };
+  }
+
+  function readInputs() {
+    function num(id, d) { var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : d; }
+    return {
+      balance: Math.round(num("inOldBal", 0) * 10000),
+      oldRate: num("inOldRate", 0), oldMonths: Math.round(num("inOldMonths", 0)),
+      oldMethod: $("inOldMethod").value,
+      newRate: num("inNewRate", 0), newMonths: Math.round(num("inNewMonths", 0)),
+      newMethod: $("inNewMethod").value,
+      feeRate: num("inFeeRate", 0), extraCost: Math.round(num("inExtraCost", 0) * 10000)
+    };
+  }
+  function methodName(m) { return m === "equalp" ? "원금균등" : m === "bullet" ? "만기일시" : "원리금균등"; }
+
+  function render() {
+    var s = readInputs();
+    var r = compute(s);
+
+    var beBox = $("kBeBox");
+    if (r.upfront <= 0) {
+      $("kBe").textContent = r.totalSave > 0 ? "즉시 0개월" : "—";
+      $("kBeSub").textContent = "대환 비용 0원 · 대환 즉시 이득";
+      beBox.className = "kpi hl";
+    } else if (r.breakeven == null) {
+      $("kBe").textContent = "회수 불가";
+      $("kBeSub").textContent = r.monthlyFirst <= 0 ? "월 상환액이 줄지 않아 대환 비용을 회수할 수 없습니다" : "남은 기간 안에 대환 비용을 회수하지 못합니다";
+      beBox.className = "kpi hl bad";
+    } else {
+      $("kBe").textContent = r.breakeven + "개월";
+      $("kBeSub").textContent = "대환 비용 " + man(r.upfront) + " ÷ 월 절감액 " + man(r.monthlyFirst) + " ≈ " + (r.upfront / Math.max(1, r.monthlyFirst)).toFixed(1) + "개월";
+      beBox.className = "kpi hl";
+    }
+
+    $("kMonthly").textContent = (r.monthlyFirst < 0 ? "−" : "") + won(Math.abs(r.monthlyFirst));
+    $("kMonthlySub").textContent = "기존 " + won(r.oldS.firstPay) + " → 대환 " + won(r.newS.firstPay) + (r.oldMethod !== "annuity" || r.newMethod !== "annuity" ? " (첫 달 기준)" : "");
+    $("kTotalSave").textContent = (r.totalSave < 0 ? "−" : "") + won(Math.abs(r.totalSave));
+    $("kTotalSaveSub").textContent = "기존 이자 " + eok(r.oldS.totalInterest) + " → 대환 이자 " + eok(r.newS.totalInterest);
+    $("kTotalSave").parentNode.className = "kpi " + (r.totalSave >= 0 ? "ok" : "bad");
+    $("kCost").textContent = man(r.upfront);
+    $("kCostSub").textContent = "중도상환수수료 " + man(r.fee) + " + 부대비용 " + man(r.extra);
+    $("kNet").textContent = (r.net < 0 ? "−" : "") + won(Math.abs(r.net));
+    $("kNetSub").textContent = r.sameTerm ? "총 이자 절감 − 대환 비용 (같은 기간 기준)" : "총 이자 절감 − 대환 비용 (기간이 달라 단순 비교 주의)";
+    $("kNet").parentNode.className = "kpi " + (r.net >= 0 ? "ok" : "bad");
+
+    // breakdown
+    var rows = [];
+    function row(label, amount, note, cls) {
+      rows.push('<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td class="num">' + amount + '</td><td class="note">' + (note || "") + '</td></tr>');
+    }
+    row("기존 대출 잔액", won(r.balance), pct(r.oldRate) + " · " + methodName(r.oldMethod) + " · " + r.nOld + "개월", "");
+    row("기존 월 상환액", won(r.oldS.firstPay), r.oldMethod === "equalp" ? "첫 달 기준 (매달 감소)" : r.oldMethod === "bullet" ? "월 이자 (원금은 만기 상환)" : "매달 동일", "");
+    row("기존 남은 총 이자", won(r.oldS.totalInterest), "지금 갈아타지 않을 때", "");
+    row("대환 대출", won(r.balance), pct(r.newRate) + " · " + methodName(r.newMethod) + " · " + r.nNew + "개월", "sum");
+    row("대환 후 월 상환액", won(r.newS.firstPay), r.newMethod === "equalp" ? "첫 달 기준 (매달 감소)" : r.newMethod === "bullet" ? "월 이자 (원금은 만기 상환)" : "매달 동일", "");
+    row("대환 후 총 이자", won(r.newS.totalInterest), "대환 기간 동안", "");
+    row("월 상환액 차이 (절감)", (r.monthlyFirst < 0 ? "−" : "") + won(Math.abs(r.monthlyFirst)), r.monthlyFirst >= 0 ? "매달 아끼는 상환액" : "대환 후 오히려 늘어남", "sum");
+    row("총 이자 절감액", (r.totalSave < 0 ? "−" : "") + won(Math.abs(r.totalSave)), "기존 총 이자 − 대환 후 총 이자", "sum");
+    row("중도상환수수료", man(r.fee), "잔액 " + man(r.balance) + " × " + pct(s.feeRate).replace("%", "") + "%", "");
+    row("부대비용", man(r.extra), "인지세·근저당 설정·말소 등", "");
+    row("대환 비용 합계", man(r.upfront), "대환 실행 시 드는 돈", "sum");
+    row("손익분기 개월 수", r.breakeven == null ? "회수 불가" : r.breakeven + "개월", r.breakeven == null ? "월 절감액이 없거나 남은 기간 내 미회수" : "대환 비용 회수 시점", "tot");
+    row("비용 차감 후 순 절감액", (r.net < 0 ? "−" : "") + won(Math.abs(r.net)), "총 이자 절감 − 대환 비용", "tot");
+    $("tbBreak").innerHTML = rows.join("");
+
+    // cumulative table
+    var targets = [12, 24, 36, 60, 120];
+    if (r.nOld > 0) targets.push(r.nOld);
+    var uniq = targets.filter(function (v, i, a) { return a.indexOf(v) === i && v <= Math.max(r.nOld, r.nNew); }).sort(function (a, b) { return a - b; });
+    var crows = [];
+    var cum = 0;
+    var labelMap = { 12: "1년", 24: "2년", 36: "3년", 60: "5년", 120: "10년" };
+    for (var m = 1; m <= Math.max(r.nOld, r.nNew); m++) {
+      var po = m <= r.nOld ? r.oldS.pays[m - 1] : 0;
+      var pn = m <= r.nNew ? r.newS.pays[m - 1] : 0;
+      cum += po - pn;
+      if (uniq.indexOf(m) >= 0) {
+        var lbl = labelMap[m] ? labelMap[m] + " (" + m + "개월)" : m + "개월" + (m === r.nOld ? " (기존 만기)" : "");
+        crows.push('<tr><td>' + lbl + '</td><td class="num">' + (cum < 0 ? "−" : "") + won(Math.abs(cum)) + '</td><td class="num">' + ((cum - r.upfront) < 0 ? "−" : "") + won(Math.abs(cum - r.upfront)) + '</td></tr>');
+      }
+    }
+    $("tbCum").innerHTML = crows.join("");
+
+    var notes = [];
+    if (s.balance <= 0) notes.push({ cls: "warn", text: "대출 잔액을 입력하세요." });
+    else {
+      if (r.newRate >= r.oldRate) notes.push({ cls: "warn", text: "대환 금리(" + pct(r.newRate) + ")가 기존 금리(" + pct(r.oldRate) + ")보다 낮지 않아 대환 이득이 없습니다." });
+      if (!r.sameTerm) notes.push({ cls: "warn", text: "대환 후 기간(" + r.nNew + "개월)이 기존 잔여기간(" + r.nOld + "개월)과 다릅니다. 월 상환액과 총 이자 비교에 주의하세요." });
+      if (r.breakeven != null && r.breakeven > r.nOld) notes.push({ cls: "warn", text: "손익분기가 기존 잔여기간을 넘어, 대환해도 비용을 회수하지 못합니다." });
+      if (r.breakeven != null && r.totalSave >= 0 && r.net >= 0) notes.push({ cls: "ok", text: "대환 후 " + r.breakeven + "개월이 지나면 대환 비용을 회수하고, 기간 전체로는 약 " + won(r.net) + "의 이득이 예상됩니다." });
+      if (r.net < 0) notes.push({ cls: "warn", text: "대환 비용이 총 이자 절감액보다 커서 전체 기간으로는 손해입니다. 금리 차이·수수료율·기간을 다시 확인하세요." });
+      if (r.fee <= 0 && s.feeRate > 0) notes.push({ cls: "info", text: "중도상환수수료는 잔액 × 수수료율로 계산했습니다. 실제 수수료는 상환 시점·은행 약정에 따라 달라질 수 있습니다." });
+      notes.push({ cls: "info", text: "계산기는 입력한 금리가 기간 내내 유지된다고 가정한 단리 월별 스케줄 기준입니다. 실제 상환액은 은행 약정 조건(상환일, 선이자, 수수료 면제 등)에 따라 달라질 수 있습니다." });
+      notes.push({ cls: "info", text: "부대비용에는 인지세(대출금 5,000만 원 초과 시), 근저당 설정·말소 등록비, 감정평가비, 보증료 등을 넣어 주세요." });
+    }
+    $("calcNotes").innerHTML = notes.map(function (n) { return '<div class="note ' + n.cls + '">' + n.text + '</div>'; }).join("");
+  }
+
+  function toast(msg) {
+    var el = $("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove("show"); }, 1800);
+  }
+
+  ["inOldBal", "inOldRate", "inOldMonths", "inOldMethod", "inNewRate", "inNewMonths", "inNewMethod", "inFeeRate", "inExtraCost"].forEach(function (id) {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  $("btnPrint").addEventListener("click", function () { window.print(); });
+  $("btnReset").addEventListener("click", function () {
+    $("inOldBal").value = 30000; $("inOldRate").value = 4.5; $("inOldMonths").value = 240; $("inOldMethod").value = "annuity";
+    $("inNewRate").value = 3.7; $("inNewMonths").value = 240; $("inNewMethod").value = "annuity";
+    $("inFeeRate").value = 0.7; $("inExtraCost").value = 0;
+    render(); toast("기본값으로 되돌렸습니다");
+  });
+  $("btnCopy").addEventListener("click", function () {
+    var r = compute(readInputs());
+    var txt = [
+      "주담대 대환대출 손익 계산",
+      "기존 " + eok(r.balance) + " " + pct(r.oldRate) + " / 대환 " + pct(r.newRate) + " (" + r.nOld + "개월 vs " + r.nNew + "개월)",
+      "월 상환액 차이 " + won(r.monthlyFirst) + " · 총 이자 절감 " + won(r.totalSave) + " · 대환 비용 " + won(r.upfront),
+      "손익분기 " + (r.breakeven == null ? "회수 불가" : r.breakeven + "개월") + " · 순 절감액 " + won(r.net)
+    ].join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast("결과를 복사했습니다"); }, function () { toast("복사가 차단되었습니다"); });
+    } else toast("이 브라우저에서는 복사를 지원하지 않습니다");
+  });
+
+  (function theme() {
+    var KEY = "devtools.theme", saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    var dark = saved === "light" || saved === "dark" ? saved === "dark"
+      : !(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    $("themeToggle").addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  })();
+
+  render();
+
+  window.MortgageRefinanceTool = {
+    compute: compute, makeSchedule: makeSchedule, readInputs: readInputs, render: render
+  };
+})();
+</script>
+</body>
+</html>

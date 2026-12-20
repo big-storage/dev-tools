@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 연말정산 예상 환급액 계산기 — 총급여·카드·월세·연금으로 환급액 계산</title>
+<meta name="description" content="총급여와 기납부세액, 신용카드·체크카드·현금영수증 사용액, 부양가족·월세·청약저축·연금저축·IRP를 넣으면 2026년 귀속 근로소득 간이 기준으로 예상 과세표준, 산출세액, 결정세액, 환급 또는 추가납부액을 계산합니다.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://big-storage.github.io/dev-tools/year-end-tax-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dev Tools">
+<meta property="og:url" content="https://big-storage.github.io/dev-tools/year-end-tax-calculator/">
+<meta property="og:title" content="2026 연말정산 예상 환급액·공제 계산기">
+<meta property="og:description" content="총급여·기납부세액·카드 사용액·월세·청약저축·연금저축을 입력해 예상 과세표준과 환급액(추가납부액)을 계산합니다. 2026년 귀속 근로소득 간이 기준.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 연말정산 예상 환급액 계산기">
+<meta name="twitter:description" content="총급여 5,000만 원 직장인, 카드·월세·연금 넣고 예상 환급액을 바로 확인하세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='30' font-weight='bold' fill='white' text-anchor='middle'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b0f17;--bg-soft:#0f1520;--panel:#111827;--panel-2:#0d1420;
+    --border:#1f2a3a;--border-soft:#182233;--text:#e6edf7;--text-dim:#9aa8bd;--text-faint:#6b7c96;
+    --accent:#6366f1;--accent-2:#8b5cf6;--accent-soft:rgba(99,102,241,.14);
+    --ok:#22c55e;--ok-soft:rgba(34,197,94,.12);--warn:#f59e0b;--warn-soft:rgba(245,158,11,.13);
+    --err:#f43f5e;--err-soft:rgba(244,63,94,.13);
+    --ins:#2dd4bf;--tax:#f472b6;
+    --radius:14px;--shadow:0 12px 32px rgba(0,0,0,.35);
+    --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  html[data-theme="light"]{
+    --bg:#f4f6fa;--bg-soft:#eef1f7;--panel:#ffffff;--panel-2:#f8fafc;
+    --border:#dde3ec;--border-soft:#e8edf5;--text:#111827;--text-dim:#4b5563;--text-faint:#7b8798;
+    --accent:#4f46e5;--accent-2:#7c3aed;--accent-soft:rgba(79,70,229,.10);
+    --ins:#0d9488;--tax:#db2777;
+    --shadow:0 10px 26px rgba(15,23,42,.08);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(900px 420px at 12% -8%,var(--accent-soft),transparent 70%),
+               radial-gradient(700px 380px at 92% 0%,rgba(139,92,246,.10),transparent 70%);}
+  .wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3,h4{line-height:1.3;letter-spacing:-.02em;margin:0}
+  h1{font-size:clamp(1.75rem,4.4vw,2.5rem);font-weight:750}
+  h2{font-size:clamp(1.15rem,2.3vw,1.4rem);font-weight:700}
+  h3{font-size:1.02rem;font-weight:650;margin:1.6rem 0 .5rem}
+  p{color:var(--text-dim);margin:.55rem 0}
+  code{font-family:var(--mono);font-size:.88em;background:var(--panel-2);border:1px solid var(--border-soft);border-radius:6px;padding:.08em .38em;color:var(--text)}
+
+  .site-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);
+    background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border-soft)}
+  .site-header .wrap{display:flex;align-items:center;gap:16px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+  .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;font-size:15px;box-shadow:0 4px 14px rgba(99,102,241,.35)}
+  .brand small{display:block;font-size:.68rem;font-weight:500;color:var(--text-faint);line-height:1}
+  .main-nav{display:flex;gap:18px;margin-left:auto;font-size:.86rem}
+  .main-nav a{color:var(--text-dim)}
+  .main-nav a:hover{color:var(--text)}
+  .icon-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);
+    background:var(--panel);color:var(--text-dim);cursor:pointer;flex:0 0 auto}
+  html[data-theme="dark"] .icon-sun{display:none}
+  html[data-theme="light"] .icon-moon{display:none}
+
+  .crumbs{font-size:.8rem;color:var(--text-faint);padding-top:18px}
+  .hero{padding:18px 0 6px;max-width:840px}
+  .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;font-weight:600;letter-spacing:.02em;
+    color:var(--accent-2);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);
+    padding:5px 10px;border-radius:999px;margin-bottom:14px}
+  .hero p{font-size:1.02rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{font-size:.78rem;color:var(--text-dim);background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px 11px}
+
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px 24px 26px;margin:18px 0;box-shadow:var(--shadow)}
+  .card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .card-head h2{margin:0}
+  .card > p.lede{margin:.2rem 0 1rem;font-size:.92rem}
+  .badge{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.02em;padding:2px 8px;border-radius:999px;border:1px solid;
+    color:var(--accent-2);border-color:color-mix(in srgb,var(--accent) 40%,transparent);background:var(--accent-soft)}
+
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));align-items:start}
+  .grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));align-items:start}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field > label,.field > .lab{font-size:.82rem;font-weight:600;color:var(--text-dim)}
+  input[type="number"],select{width:100%;background:var(--panel-2);border:1px solid var(--border);border-radius:10px;color:var(--text);
+    padding:9px 11px;font-family:inherit;font-size:.95rem;min-height:42px;-webkit-appearance:none;appearance:none}
+  input[type="number"]:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  input[type="number"]{font-variant-numeric:tabular-nums;text-align:right}
+  input[type="number"]:disabled{opacity:.55}
+  .hint{font-size:.77rem;color:var(--text-faint);margin:.1rem 0 0;line-height:1.45}
+  h3.sec{font-size:.93rem;font-weight:700;color:var(--text);margin:20px 0 8px;padding-top:16px;border-top:1px solid var(--border-soft)}
+  h3.sec:first-of-type{margin-top:10px;padding-top:0;border-top:0}
+  .checkline{display:flex;align-items:flex-start;gap:8px;font-size:.86rem;color:var(--text-dim);margin:8px 0 0}
+  .checkline input{width:18px;height:18px;flex:0 0 auto;margin-top:2px;accent-color:var(--accent)}
+  .checkline label{cursor:pointer}
+
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .btn{border:1px solid var(--border);background:var(--panel-2);color:var(--text);font-family:inherit;font-size:.85rem;font-weight:600;
+    padding:8px 14px;border-radius:10px;cursor:pointer;min-height:38px}
+  .btn:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--border))}
+  .btn.ghost{background:transparent}
+
+  .out{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));margin-top:18px}
+  .kpi{background:var(--panel-2);border:1px solid var(--border-soft);border-radius:12px;padding:12px 14px}
+  .kpi .k{font-size:.74rem;font-weight:600;color:var(--text-faint)}
+  .kpi .v{display:block;font-size:1.12rem;font-weight:750;color:var(--text);font-variant-numeric:tabular-nums;margin-top:2px}
+  .kpi .sub{display:block;font-size:.76rem;color:var(--text-faint);margin-top:2px}
+  .kpi.hl{border-color:color-mix(in srgb,var(--accent) 40%,var(--border-soft));background:var(--accent-soft);grid-column:span 2}
+  .kpi.hl .v{font-size:1.75rem}
+  .kpi.hl.refund .v{color:var(--ok)}
+  .kpi.hl.due .v{color:var(--err)}
+  .kpi.hl .k{color:var(--accent-2)}
+
+  .table-wrap{overflow-x:auto;margin-top:14px}
+  table.bt{border-collapse:collapse;width:100%;font-size:.89rem;min-width:520px}
+  table.bt th,table.bt td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border-soft);vertical-align:top}
+  table.bt th{font-size:.76rem;font-weight:700;color:var(--text-faint);white-space:nowrap}
+  table.bt td.num,table.bt th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.bt td.note{color:var(--text-faint);font-size:.8rem}
+  table.bt tr.sum td{font-weight:700;background:var(--panel-2)}
+  table.bt tr.tot td{font-weight:750;background:var(--accent-soft)}
+  table.bt tr.sec td{font-weight:700;color:var(--accent-2);background:transparent;font-size:.82rem;padding-top:14px}
+  table.bt tr:last-child td{border-bottom:0}
+
+  .notes{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+  .note{display:flex;gap:8px;font-size:.84rem;line-height:1.55;border-radius:10px;padding:8px 11px;border:1px solid}
+  .note:before{content:"";flex:0 0 auto;width:5px;border-radius:3px;align-self:stretch}
+  .note.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,transparent);color:color-mix(in srgb,var(--warn) 28%,var(--text))}
+  .note.warn:before{background:var(--warn)}
+  .note.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 32%,transparent);color:color-mix(in srgb,var(--ok) 24%,var(--text))}
+  .note.ok:before{background:var(--ok)}
+  .note.info{background:var(--panel-2);border-color:var(--border-soft);color:var(--text-dim)}
+  .note.info:before{background:var(--text-faint)}
+
+  .prose h2 + p{margin-top:.4rem}
+  .prose p,.prose li{font-size:.93rem}
+  .prose ul,.prose ol{padding-left:1.2rem;color:var(--text-dim)}
+  .prose li{margin:.35rem 0}
+  .prose strong{color:var(--text);font-weight:650}
+  details.faq{border-top:1px solid var(--border-soft);padding:12px 0}
+  details.faq:first-of-type{border-top:0}
+  details.faq summary{cursor:pointer;font-weight:650;font-size:.95rem;color:var(--text);list-style:none;display:flex;gap:8px;align-items:flex-start}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary:before{content:"+";color:var(--accent-2);font-family:var(--mono);font-weight:700;flex:0 0 auto}
+  details.faq[open] summary:before{content:"–"}
+  details.faq .a{font-size:.9rem;color:var(--text-dim);padding:8px 0 4px 22px}
+  details.faq .a p{margin:.4rem 0}
+  .srcline{font-size:.78rem;color:var(--text-faint);margin-top:12px;line-height:1.6}
+  footer.site-footer{border-top:1px solid var(--border-soft);margin-top:26px;padding:26px 0 44px;color:var(--text-faint);font-size:.82rem}
+  footer.site-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+  footer .spacer{flex:1}
+  footer a{color:var(--text-dim)}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#111827;color:#fff;border:1px solid var(--border);
+    padding:9px 16px;border-radius:10px;font-size:.85rem;opacity:0;pointer-events:none;transition:.2s;z-index:60}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:640px){
+    .main-nav{display:none}
+    .site-header .wrap{height:56px}
+    .brand small{display:none}
+    .card{padding:18px 16px 20px}
+    .kpi.hl{grid-column:span 1}
+    .kpi.hl .v{font-size:1.45rem}
+  }
+  @media print{
+    body::before,.site-header,.btnrow,.main-nav,.icon-btn,#toast{display:none!important}
+    body{background:#fff;color:#000}
+    .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;page-break-inside:avoid}
+    a{color:#000;text-decoration:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebApplication","name":"2026 연말정산 예상 환급액·공제 계산기","url":"https://big-storage.github.io/dev-tools/year-end-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko-KR","isAccessibleForFree":true,"description":"총급여, 기납부세액, 신용카드·체크카드·현금영수증 사용액, 부양가족, 월세, 청약저축, 연금저축·IRP를 입력하면 2026년 귀속 근로소득 간이 기준으로 예상 과세표준·산출세액·환급(추가납부)액을 계산합니다."},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"2026년 귀속 연말정산에서 달라지는 것은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"자녀세액공제 대상 나이가 9세 이상(2017년생 제외)으로 바뀌고, 2026년 출산·입양 자녀는 첫째 30만·둘째 50만·셋째 이상 70만 원의 출산·입양 세액공제, 2026년 혼인신고자는 결혼세액공제 50만 원이 새로 적용됩니다. 신용카드 등 소득공제 기본한도는 자녀 수에 따라 늘고(총급여 7천만 원 이하 1명 350만·2명 이상 400만 원), 월세 세액공제는 총급여 8천만 원 이하·17%/15%가 적용됩니다."}},
+  {"@type":"Question","name":"환급액은 어떻게 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"총급여에서 근로소득공제·인적공제·4대보험료·청약저축·신용카드 등 소득공제를 빼 과세표준을 구하고, 기본세율로 산출세액을 계산한 뒤 근로소득세액공제·자녀세액공제·연금계좌·월세·보장성보험(또는 표준세액공제 13만 원) 등을 빼 결정세액을 구합니다. 결정세액이 이미 뗀 기납부세액보다 적으면 차액이 환급액입니다."}},
+  {"@type":"Question","name":"기납부세액을 모르면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"급여명세서의 월별 소득세 합계를 넣는 것이 가장 정확합니다. 모르면 계산기의 '기납부세액 자동 추정'을 켜 두세요. 총급여·부양가족·자녀 수와 4대보험료만 반영한 참고용 추정값으로 계산합니다."}},
+  {"@type":"Question","name":"4대보험료 공제도 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"네. 국민연금 4.75%, 건강보험 3.595%, 장기요양(건강보험료의 13.14%), 고용보험 0.9%의 2026년 근로자 부담률로 자동 추정해 소득공제에 반영합니다. 실제 금액은 급여명세서와 다를 수 있어 체크를 해제하면 반영하지 않습니다."}}
+ ]}
+]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Dev Tools 홈">
+      <span class="logo" aria-hidden="true">🧾</span>
+      <span>Dev Tools<small>Free browser utilities</small></span>
+    </a>
+    <nav class="main-nav" aria-label="페이지 안내">
+      <a href="#calc">계산기</a>
+      <a href="#how">계산 기준</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="다크 모드 전환" title="다크 / 라이트 전환">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="crumbs"><a href="../">Dev Tools</a> › 2026 연말정산 예상 환급액·공제 계산기</div>
+
+  <section class="hero">
+    <span class="eyebrow">2026년 귀속(2027년 1~2월 정산) · 근로소득 간이 기준</span>
+    <h1>2026 연말정산 예상 환급액·공제 계산기</h1>
+    <p>총급여와 기납부세액, 신용카드·체크카드·현금영수증 사용액, 부양가족·월세·청약저축·연금저축·IRP를 넣으면 <strong>예상 과세표준·산출세액·결정세액</strong>과 <strong>환급(또는 추가납부)액</strong>을 바로 계산합니다. 2026년 귀속 근로소득 간이 기준을 적용했습니다.</p>
+    <div class="chips">
+      <span class="chip">설치·회원가입 없음</span>
+      <span class="chip">입력값이 브라우저 밖으로 나가지 않습니다</span>
+      <span class="chip">2026년 12월 기준 세법 반영</span>
+      <span class="chip">오프라인에서도 작동</span>
+    </div>
+  </section>
+
+  <section class="card" id="calc">
+    <div class="card-head"><h2>내 연말정산 환급액 계산</h2><span class="badge">입력하면 바로 계산</span></div>
+    <p class="lede">금액은 모두 <strong>연간(1~12월)</strong> 기준, 단위는 <strong>만원</strong>입니다. 비과세를 뺀 세법상 총급여를 넣으세요. 계산은 브라우저 안에서만 이루어집니다.</p>
+
+    <h3 class="sec">① 소득 · 가족</h3>
+    <div class="grid">
+      <div class="field">
+        <label for="inGross">총급여 (만원)</label>
+        <input type="number" id="inGross" value="5000" min="0" max="200000" step="100" inputmode="numeric">
+        <p class="hint">비과세를 뺀 근로소득 총급여 (연봉과 다를 수 있음)</p>
+      </div>
+      <div class="field">
+        <label for="inDeps">공제대상 부양가족 수 (본인 제외)</label>
+        <input type="number" id="inDeps" value="2" min="0" max="12" step="1" inputmode="numeric">
+        <p class="hint">배우자·자녀·부모 등 · 1명당 150만원 인적공제</p>
+      </div>
+      <div class="field">
+        <label for="inKidsCard">자녀 수 (기본공제 대상 · 카드 한도 가산)</label>
+        <select id="inKidsCard">
+          <option value="0">0명</option>
+          <option value="1" selected>1명 (+50만원)</option>
+          <option value="2">2명 이상 (+100만원)</option>
+        </select>
+        <p class="hint">총급여 7천 초과면 +25만 / +50만원</p>
+      </div>
+      <div class="field">
+        <label for="inKidsCredit">자녀세액공제 대상 (2026년 9세 이상)</label>
+        <input type="number" id="inKidsCredit" value="1" min="0" max="8" step="1" inputmode="numeric">
+        <p class="hint">1명 25만 · 2명 55만 · 3명 이상 55만+1명당 40만 (2017년생 제외)</p>
+      </div>
+      <div class="field">
+        <label for="inBirth">2026년 출산·입양 자녀</label>
+        <select id="inBirth">
+          <option value="none" selected>해당 없음</option>
+          <option value="first">첫째 (30만원)</option>
+          <option value="second">둘째 (50만원)</option>
+          <option value="third">셋째 이상 (70만원)</option>
+        </select>
+        <p class="hint">2026년에 출산하거나 입양신고한 자녀의 세액공제</p>
+      </div>
+      <div class="field">
+        <span class="lab">기타 세액공제</span>
+        <label class="checkline" style="margin:2px 0 0"><input type="checkbox" id="inMarriage"><span>2026년 혼인신고 (결혼세액공제 50만원)</span></label>
+        <span class="lab" style="margin-top:2px">2026년 12월 31일 이전 혼인신고분 · 1회 한정</span>
+      </div>
+    </div>
+
+    <h3 class="sec">② 카드 · 현금영수증 사용액 (연간)</h3>
+    <div class="grid">
+      <div class="field">
+        <label for="inCredit">신용카드 (만원)</label>
+        <input type="number" id="inCredit" value="1200" min="0" max="100000" step="10" inputmode="numeric">
+        <p class="hint">공제율 15%</p>
+      </div>
+      <div class="field">
+        <label for="inDebit">체크카드·현금영수증 (만원)</label>
+        <input type="number" id="inDebit" value="400" min="0" max="100000" step="10" inputmode="numeric">
+        <p class="hint">직불·선불카드 포함 · 30%</p>
+      </div>
+      <div class="field">
+        <label for="inMarket">전통시장 (만원)</label>
+        <input type="number" id="inMarket" value="100" min="0" max="100000" step="10" inputmode="numeric">
+        <p class="hint">결제수단 무관 · 40%</p>
+      </div>
+      <div class="field">
+        <label for="inTransit">대중교통 (만원)</label>
+        <input type="number" id="inTransit" value="60" min="0" max="100000" step="10" inputmode="numeric">
+        <p class="hint">버스·지하철 등 · 40%</p>
+      </div>
+      <div class="field">
+        <label for="inCulture">문화체육 (만원, 선택)</label>
+        <input type="number" id="inCulture" value="0" min="0" max="100000" step="10" inputmode="numeric">
+        <p class="hint">도서·공연·영화·박물관·수영장·헬스장 · 7천 이하 30%</p>
+      </div>
+    </div>
+
+    <h3 class="sec">③ 주거 · 저축</h3>
+    <div class="grid2">
+      <div class="field">
+        <label for="inRent">월세액 (연간, 만원)</label>
+        <input type="number" id="inRent" value="0" min="0" max="10000" step="10" inputmode="numeric">
+        <p class="hint">총급여 8,000만원 이하 무주택 세대주 등 · 연 1,000만원 한도 · 17%/15% 세액공제</p>
+      </div>
+      <div class="field">
+        <label for="inHousing">청약저축 연 납입액 (만원)</label>
+        <input type="number" id="inHousing" value="240" min="0" max="2000" step="10" inputmode="numeric">
+        <p class="hint">총급여 7,000만원 이하 무주택 세대주·배우자 · 연 300만원 한도 · 40% 소득공제</p>
+      </div>
+    </div>
+
+    <h3 class="sec">④ 연금 · 보험 세액공제</h3>
+    <div class="grid2">
+      <div class="field">
+        <label for="inPension">연금저축 납입액 (만원/년)</label>
+        <input type="number" id="inPension" value="300" min="0" max="5000" step="10" inputmode="numeric">
+        <p class="hint">세액공제 한도 600만원 · 총급여 5,500만원 이하 15%(지방세 포함 16.5%)</p>
+      </div>
+      <div class="field">
+        <label for="inIrp">IRP·DC 추가 납입액 (만원/년)</label>
+        <input type="number" id="inIrp" value="100" min="0" max="5000" step="10" inputmode="numeric">
+        <p class="hint">연금저축과 합산 900만원 한도</p>
+      </div>
+      <div class="field">
+        <label for="inInsurance">보장성 보험료 (만원/년)</label>
+        <input type="number" id="inInsurance" value="60" min="0" max="1000" step="5" inputmode="numeric">
+        <p class="hint">연 100만원 한도 · 12% · 보장성 보험료 공제가 13만원보다 작으면 표준세액공제 13만원 적용</p>
+      </div>
+    </div>
+
+    <h3 class="sec">⑤ 기납부세액 · 4대보험료</h3>
+    <div class="grid2">
+      <div class="field">
+        <label for="inWithheld">기납부세액 — 소득세 (만원)</label>
+        <input type="number" id="inWithheld" value="209" min="0" max="50000" step="1" inputmode="numeric" disabled>
+        <label class="checkline"><input type="checkbox" id="inAutoWithheld" checked><span>기납부세액 자동 추정 (급여명세서를 모르면 그대로 두세요)</span></label>
+        <p class="hint" id="withheldHint">—</p>
+      </div>
+      <div class="field">
+        <span class="lab">4대보험료 소득공제</span>
+        <label class="checkline" style="margin-top:2px"><input type="checkbox" id="inUseIns" checked><span>2026년 근로자 부담률로 자동 반영 (국민연금 4.75% · 건강보험 3.595% · 장기요양 · 고용보험 0.9%)</span></label>
+        <p class="hint" id="insHint">—</p>
+      </div>
+    </div>
+
+    <div class="out">
+      <div class="kpi hl" id="kRefundBox">
+        <span class="k" id="kRefundLabel">예상 환급액 (국세 + 지방소득세)</span>
+        <span class="v" id="kRefund">—</span>
+        <span class="sub" id="kRefundSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="k">예상 과세표준</span>
+        <span class="v" id="kBase">—</span>
+        <span class="sub" id="kBaseSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="k">산출세액</span>
+        <span class="v" id="kTax">—</span>
+        <span class="sub" id="kTaxSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="k">결정세액 (국세)</span>
+        <span class="v" id="kDecided">—</span>
+        <span class="sub" id="kDecidedSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="k">기납부세액</span>
+        <span class="v" id="kWithheld">—</span>
+        <span class="sub" id="kWithheldSub">—</span>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="bt" id="breakdown">
+        <thead><tr><th>계산 내역</th><th class="num">금액</th><th>메모</th></tr></thead>
+        <tbody id="tbBreak"></tbody>
+      </table>
+    </div>
+
+    <div class="notes" id="calcNotes"></div>
+
+    <div class="btnrow">
+      <button class="btn" type="button" id="btnPrint">인쇄하기</button>
+      <button class="btn" type="button" id="btnCopy">결과 복사</button>
+      <button class="btn ghost" type="button" id="btnReset">기본값으로 되돌리기</button>
+    </div>
+  </section>
+
+  <section class="card prose" id="how">
+    <h2>2026년 귀속 연말정산 계산 기준</h2>
+    <p>이 계산기는 2026년 1~12월 소득·지출을 2027년 1~2월에 정산하는 <strong>2026년 귀속 근로소득</strong> 기준의 간이 계산기입니다. 실제 연말정산은 회사가 제출하는 공제신고서와 국세청 간소화 자료에 따라 달라질 수 있습니다.</p>
+
+    <h3>2026년 귀속에서 달라진 점</h3>
+    <ul>
+      <li><strong>자녀세액공제 나이</strong>: 2026년분은 <strong>9세 이상</strong>(2017년생 제외)이 대상이고, 금액은 1명 25만 · 2명 55만 · 3명 이상은 55만 원 + 2명 초과 1명당 40만 원입니다. 2027년부터 10세, 2029년까지 12세, 2030년부터 13세 이상으로 단계적으로 올라갑니다.</li>
+      <li><strong>출산·입양 세액공제</strong>(2026년 출산·입양 자녀): 첫째 30만 · 둘째 50만 · 셋째 이상 70만 원. <strong>결혼세액공제</strong>: 2026년 12월 31일 이전 혼인신고 1회 한정 50만 원.</li>
+      <li><strong>신용카드 등 소득공제 기본한도 자녀 가산</strong>: 총급여 7,000만 원 이하 1명 350만 · 2명 이상 400만 원(기본 300만), 7,000만 원 초과 1명 275만 · 2명 이상 300만 원(기본 250만).</li>
+      <li><strong>월세 세액공제</strong>: 총급여 8,000만 원 이하(종합소득금액 7,000만 원 초과 제외), 공제율은 총급여 5,500만 원 이하 17% · 초과 15%, 월세액 연 1,000만 원 한도. 2026년부터 주소가 다른 시·군·구에 사는 맞벌이 배우자도 각자 공제(부부 합산 1,000만 원 한도)됩니다.</li>
+      <li><strong>청약저축 소득공제</strong>: 총급여 7,000만 원 이하 무주택 세대주(또는 세대주의 배우자)의 주택청약종합저축 납입액은 연 300만 원 한도로 40% 소득공제(최대 120만 원). 적용기한은 2028년 12월 31일까지입니다.</li>
+    </ul>
+
+    <h3>적용한 공제·세율 요약</h3>
+    <div class="table-wrap">
+      <table class="bt">
+        <thead><tr><th>구분</th><th>기준</th></tr></thead>
+        <tbody>
+          <tr><td>근로소득공제</td><td>총급여 500만 이하 70% · 500~1,500만 350만+40% · 1,500~4,500만 750만+15% · 4,500~1억 1,200만+5% · 1억 초과 1,475만+2% (한도 2,000만 원)</td></tr>
+          <tr><td>인적공제</td><td>본인·배우자·부양가족 1명당 150만 원 (부양가족은 나이·소득 요건 충족 필요)</td></tr>
+          <tr><td>4대보험료</td><td>국민연금 4.75%(기준소득월액 상한 659만·하한 41만 원) · 건강보험 3.595% · 장기요양 건강보험료의 13.14% · 고용보험 0.9% — 2026년 요율 자동 추정</td></tr>
+          <tr><td>기본세율</td><td>1,400만 이하 6% · 1,400~5,000만 15%(누진 126만) · 5,000~8,800만 24%(576만) · 8,800~1.5억 35%(1,544만) · 1.5억~3억 38% · 3억~5억 40% · 5억~10억 42% · 10억 초과 45%</td></tr>
+          <tr><td>근로소득세액공제</td><td>산출세액 130만 이하 55% · 초과 시 71.5만+30% / 한도 총급여 3,300만 이하 74만 · 3,300~7,000만 최소 66만 · 7,000~1.2억 50만 · 1.2억 초과 20만</td></tr>
+          <tr><td>연금계좌 세액공제</td><td>연금저축 600만 + IRP·DC 합산 900만 원 한도, 총급여 5,500만 원 이하 15% · 초과 12% (지방소득세 포함 16.5%·13.2%)</td></tr>
+          <tr><td>보장성 보험료</td><td>연 100만 원 한도 12% / 특별세액공제 합계가 13만 원보다 작으면 표준세액공제 13만 원 적용</td></tr>
+          <tr><td>신용카드 등 소득공제</td><td>총급여 25% 초과 사용분부터: 신용카드 15% · 체크카드·현금영수증 30% · 전통시장·대중교통 40% · 문화체육 30%(총급여 7천 이하)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="srcline">근거: 소득세법 제47조·제50조·제51조·제55조·제59조·제59조의2·제59조의3·제59조의4, 조세특례제한법 제87조·제95조의2·제126조의2, 국세청 2026년 귀속 연말정산 종합안내(2026년 12월 확인), 정책브리핑 「잠깐! 2026년 달라진 연말정산 혜택」(2026.12.18).</p>
+    <p class="srcline">이 계산기는 주요 항목만 반영한 간이 추정입니다. 의료비·교육비·기부금·주택임차차입금 이자상환액·ISA 전환 추가 한도·중소기업 취업자 감면 등은 반영하지 않았습니다. 실제 환급액은 국세청 연말정산 간소화 서비스와 회사 담당 부서에서 확인하세요.</p>
+  </section>
+
+  <section class="card" id="faq">
+    <div class="card-head"><h2>자주 묻는 질문</h2></div>
+    <details class="faq" open><summary>환급액이 마이너스로 나오면 추가납부인가요?</summary>
+      <div class="a"><p>네. 결정세액이 기납부세액보다 크면 차액을 추가로 내야 합니다. 계산기에서 결과가 '추가납부'로 표시되면 카드 사용액·연금저축 납입·월세 공제 등을 12월 31일 전에 점검해 보세요.</p></div>
+    </details>
+    <details class="faq"><summary>기납부세액은 어디서 확인하나요?</summary>
+      <div class="a"><p>회사 급여명세서의 '소득세' 항목을 1~12월 합계로 더하면 됩니다(지방소득세는 제외). 모르면 '기납부세액 자동 추정'을 켜 두세요. 총급여와 부양가족 수로 계산한 참고값을 사용합니다.</p></div>
+    </details>
+    <details class="faq"><summary>월세 세액공제는 아무나 받나요?</summary>
+      <div class="a"><p>총급여 8,000만 원 이하(종합소득금액 7,000만 원 초과 제외)이고, 12월 31일 현재 무주택 세대의 세대주(세대주가 받지 않으면 세대원)이며, 임대차계약서 주소로 전입신고가 되어 있어야 합니다. 주택은 국민주택규모(85㎡) 이하 또는 기준시가 4억 원 이하여야 합니다.</p></div>
+    </details>
+    <details class="faq"><summary>청약저축 소득공제는 얼마인가요?</summary>
+      <div class="a"><p>총급여 7,000만 원 이하 무주택 세대주 또는 세대주의 배우자가 주택청약종합저축에 납입한 금액의 40%, 연 300만 원 한도(최대 120만 원)를 소득에서 공제합니다. 공제를 받으려면 은행에 무주택확인서를 제출해야 합니다.</p></div>
+    </details>
+    <details class="faq"><summary>연금저축·IRP는 언제까지 넣어야 하나요?</summary>
+      <div class="a"><p>2026년 귀속 세액공제를 받으려면 2026년 12월 31일까지 납입을 마쳐야 합니다(금융회사별 마감 시간은 다를 수 있음). 연금저축 600만 원, IRP와 합산 900만 원까지 세액공제 대상입니다.</p></div>
+    </details>
+    <details class="faq"><summary>카드 소득공제 문턱은 어떻게 되나요?</summary>
+      <div class="a"><p>신용카드·체크카드·현금영수증 등 사용액 합계가 총급여의 25%를 넘어야 하고, 넘는 금액부터 공제됩니다. 총급여 5,000만 원이면 1,250만 원을 초과해야 합니다. 문턱을 넘긴 뒤에는 공제율이 높은 체크카드·현금영수증(30%)과 전통시장·대중교통(40%)이 유리합니다.</p></div>
+    </details>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Dev Tools — 브라우저 안에서만 계산하는 무료 도구</span>
+      <span class="spacer"></span>
+      <a href="../">Dev Tools 홈</a>
+      <a href="../privacy/">개인정보처리방침</a>
+      <a href="https://github.com/big-storage/dev-tools" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function comma(n) { return Math.round(n).toLocaleString("ko-KR"); }
+  function won(n) { return comma(n) + "원"; }
+  function man(n) { return comma(Math.round(n / 10000)) + "만원"; }
+  function man1(n) { return (Math.round(n / 1000) / 10).toLocaleString("ko-KR") + "만원"; }
+  function pct(x) { return (x * 100).toFixed(1) + "%"; }
+
+  var BRACKETS = [
+    [14000000, 0.06, 0], [50000000, 0.15, 1260000], [88000000, 0.24, 5760000],
+    [150000000, 0.35, 15440000], [300000000, 0.38, 19940000], [500000000, 0.40, 25940000],
+    [1000000000, 0.42, 35940000], [Infinity, 0.45, 65940000]
+  ];
+  function bracketInfo(base) {
+    for (var i = 0; i < BRACKETS.length; i++) {
+      if (base <= BRACKETS[i][0]) return { rate: BRACKETS[i][1], prog: BRACKETS[i][2], tax: Math.max(0, Math.round(base * BRACKETS[i][1] - BRACKETS[i][2])), idx: i };
+    }
+    return { rate: 0.45, prog: 65940000, tax: 0, idx: BRACKETS.length - 1 };
+  }
+  function workDeduction(g) {
+    if (g <= 0) return 0;
+    var d;
+    if (g <= 5000000) d = g * 0.70;
+    else if (g <= 15000000) d = 3500000 + (g - 5000000) * 0.40;
+    else if (g <= 45000000) d = 7500000 + (g - 15000000) * 0.15;
+    else if (g <= 100000000) d = 12000000 + (g - 45000000) * 0.05;
+    else d = 14750000 + (g - 100000000) * 0.02;
+    return Math.min(d, 20000000, g);
+  }
+  function insurance(g) {
+    if (g <= 0) return { pension: 0, health: 0, longterm: 0, employ: 0, total: 0 };
+    var monthly = g / 12;
+    var pensionBase = Math.min(Math.max(monthly, 410000), 6590000);
+    var pension = Math.round(pensionBase * 0.0475 * 12);
+    var health = Math.round(g * 0.03595);
+    var longterm = Math.round(health * 1314 / 10000);
+    var employ = Math.round(g * 0.009);
+    return { pension: pension, health: health, longterm: longterm, employ: employ, total: pension + health + longterm + employ };
+  }
+  function workCredit(tax, gross) {
+    var raw = tax <= 1300000 ? tax * 0.55 : 715000 + (tax - 1300000) * 0.30;
+    var lim;
+    if (gross <= 33000000) lim = 740000;
+    else if (gross <= 70000000) lim = Math.max(660000, 740000 - (gross - 33000000) * 0.008);
+    else if (gross <= 120000000) lim = Math.max(500000, 660000 - (gross - 70000000) * 0.5);
+    else lim = Math.max(200000, 500000 - (gross - 120000000) * 0.5);
+    return Math.min(Math.round(raw), Math.round(lim));
+  }
+  function childCredit(n) {
+    if (n <= 0) return 0;
+    if (n === 1) return 250000;
+    if (n === 2) return 550000;
+    return 550000 + (n - 2) * 400000;
+  }
+  function cardDeduction(gross, a) {
+    var credit = Math.max(0, a.credit || 0), debit = Math.max(0, a.debit || 0), market = Math.max(0, a.market || 0);
+    var transit = Math.max(0, a.transit || 0), culture = Math.max(0, a.culture || 0), kids = a.kids || 0;
+    var over70 = gross > 70000000;
+    var cultureRate = over70 ? 0.15 : 0.30;
+    var creditEff = credit + (over70 ? culture : 0);
+    var cultureEff = over70 ? 0 : culture;
+    var threshold = Math.round(gross * 0.25);
+    var totalUse = credit + debit + market + transit + culture;
+    var baseCap = over70 ? 2500000 : 3000000;
+    if (kids >= 2) baseCap += over70 ? 500000 : 1000000;
+    else if (kids === 1) baseCap += over70 ? 250000 : 500000;
+    var extraCap = over70 ? 2000000 : 3000000;
+    var grossDed = creditEff * 0.15 + debit * 0.30 + market * 0.40 + transit * 0.40 + cultureEff * 0.30;
+    var rem = threshold;
+    var s1 = Math.min(creditEff, rem); rem -= s1;
+    var s2 = Math.min(debit + cultureEff, rem); rem -= s2;
+    var s3 = Math.min(market + transit, rem);
+    var subtracted = s1 * 0.15 + s2 * 0.30 + s3 * 0.40;
+    var met = totalUse > threshold;
+    var beforeCap = met ? Math.max(0, grossDed - subtracted) : 0;
+    var basePart = Math.min(beforeCap, baseCap);
+    var extraEligible = market * 0.40 + transit * 0.40 + cultureEff * 0.30;
+    var extraPart = Math.min(Math.max(0, beforeCap - basePart), extraCap, extraEligible);
+    return {
+      threshold: threshold, totalUse: totalUse, met: met, shortfall: Math.max(0, threshold - totalUse),
+      over: Math.max(0, totalUse - threshold), beforeCap: beforeCap, baseCap: baseCap, extraCap: extraCap,
+      basePart: basePart, extraPart: extraPart, extraEligible: extraEligible,
+      deduction: Math.round(basePart + extraPart), over70: over70, cultureRate: cultureRate, kids: kids
+    };
+  }
+  function pensionCalc(gross, pen, irp) {
+    pen = Math.max(0, pen); irp = Math.max(0, irp);
+    var rate = gross <= 55000000 ? 0.15 : 0.12;
+    var penUsed = Math.min(pen, 6000000);
+    var totalUsed = Math.min(penUsed + irp, 9000000);
+    var national = Math.round(totalUsed * rate);
+    return { rate: rate, penUsed: penUsed, totalUsed: totalUsed, national: national, combined: Math.round(national * 1.1), remaining: 9000000 - totalUsed, max: Math.round(9000000 * rate) };
+  }
+
+  function readNum(id, d) {
+    var el = $(id); var v = parseFloat(el ? el.value : "");
+    return isFinite(v) && v >= 0 ? v : d;
+  }
+  function readInputs() {
+    return {
+      gross: Math.round(readNum("inGross", 0) * 10000),
+      deps: Math.max(0, Math.round(readNum("inDeps", 0))),
+      kidsCard: parseInt($("inKidsCard").value, 10) || 0,
+      kidsCredit: Math.max(0, Math.round(readNum("inKidsCredit", 0))),
+      birth: $("inBirth").value,
+      marriage: $("inMarriage").checked,
+      credit: Math.round(readNum("inCredit", 0) * 10000),
+      debit: Math.round(readNum("inDebit", 0) * 10000),
+      market: Math.round(readNum("inMarket", 0) * 10000),
+      transit: Math.round(readNum("inTransit", 0) * 10000),
+      culture: Math.round(readNum("inCulture", 0) * 10000),
+      rent: Math.round(readNum("inRent", 0) * 10000),
+      housing: Math.round(readNum("inHousing", 0) * 10000),
+      pension: Math.round(readNum("inPension", 0) * 10000),
+      irp: Math.round(readNum("inIrp", 0) * 10000),
+      insurancePrem: Math.round(readNum("inInsurance", 0) * 10000),
+      autoWithheld: $("inAutoWithheld").checked,
+      withheldInput: Math.round(readNum("inWithheld", 0) * 10000),
+      useIns: $("inUseIns").checked
+    };
+  }
+
+  function estimateWithheld(gross, deps, kidsCredit) {
+    if (gross <= 0) return 0;
+    var ins = insurance(gross);
+    var wd = Math.round(workDeduction(gross));
+    var personal = (1 + deps) * 1500000;
+    var base = Math.max(0, gross - wd - personal - ins.total);
+    var tax = bracketInfo(base).tax;
+    var wc = workCredit(tax, gross);
+    var cc = childCredit(kidsCredit);
+    return Math.max(0, tax - wc - cc);
+  }
+
+  var state = {};
+  function compute(s) {
+    var gross = s.gross;
+    var ins = s.useIns ? insurance(gross) : { pension: 0, health: 0, longterm: 0, employ: 0, total: 0 };
+    var wd = Math.round(workDeduction(gross));
+    var personal = (1 + s.deps) * 1500000;
+    var card = cardDeduction(gross, { credit: s.credit, debit: s.debit, market: s.market, transit: s.transit, culture: s.culture, kids: s.kidsCard });
+    var housingDed = 0, housingNote = "";
+    if (s.housing > 0) {
+      if (gross <= 70000000 && gross > 0) { housingDed = Math.round(Math.min(s.housing, 3000000) * 0.40); housingNote = "총급여 7,000만원 이하 · 납입 " + man(Math.min(s.housing, 3000000)) + " × 40%"; }
+      else housingNote = "총급여 7,000만원 초과로 공제 대상 아님";
+    }
+    var incomeBase = Math.max(0, gross - wd - personal - ins.total - housingDed - card.deduction);
+    var bi = bracketInfo(incomeBase);
+    var tax = bi.tax;
+    var wc = workCredit(tax, gross);
+    var cc = childCredit(s.kidsCredit);
+    var birthCredit = s.birth === "first" ? 300000 : s.birth === "second" ? 500000 : s.birth === "third" ? 700000 : 0;
+    var marriageCredit = s.marriage ? 500000 : 0;
+    var pc = pensionCalc(gross, s.pension, s.irp);
+    var rentCredit = 0, rentRate = 0, rentNote = "";
+    if (s.rent > 0) {
+      if (gross > 0 && gross <= 80000000) {
+        rentRate = gross <= 55000000 ? 0.17 : 0.15;
+        rentCredit = Math.round(Math.min(s.rent, 10000000) * rentRate);
+        rentNote = "총급여 " + man(gross) + " · " + pct(rentRate) + " × " + man(Math.min(s.rent, 10000000));
+      } else rentNote = "총급여 8,000만원 초과로 공제 대상 아님";
+    }
+    var insCredit = Math.round(Math.min(Math.max(0, s.insurancePrem), 1000000) * 0.12);
+    var standardCredit = 0, specialApplied = insCredit;
+    if (insCredit < 130000) { standardCredit = 130000; specialApplied = 0; }
+    var creditRaw = wc + cc + birthCredit + marriageCredit + pc.national + rentCredit + specialApplied + standardCredit;
+    var totalCredit = Math.min(creditRaw, tax);
+    var decided = tax - totalCredit;
+    var withheld = s.autoWithheld ? estimateWithheld(gross, s.deps, s.kidsCredit) : s.withheldInput;
+    var diff = decided - withheld;
+    return {
+      gross: gross, ins: ins, wd: wd, personal: personal, card: card, housingDed: housingDed, housingNote: housingNote,
+      incomeBase: incomeBase, bracket: bi, tax: tax, wc: wc, cc: cc, birthCredit: birthCredit, marriageCredit: marriageCredit,
+      pc: pc, rentCredit: rentCredit, rentRate: rentRate, rentNote: rentNote, insCredit: insCredit,
+      standardCredit: standardCredit, specialApplied: specialApplied, creditRaw: creditRaw, totalCredit: totalCredit,
+      creditCapped: creditRaw > tax, decided: decided, withheld: withheld, autoWithheld: s.autoWithheld,
+      diff: diff, diffLocal: Math.round(diff * 0.1), diffTotal: Math.round(diff * 1.1)
+    };
+  }
+
+  function render() {
+    state = readInputs();
+    var r = compute(state);
+    var estW = estimateWithheld(state.gross, state.deps, state.kidsCredit);
+
+    // 기납부세액 입력 상태
+    $("inWithheld").disabled = state.autoWithheld;
+    if (state.autoWithheld) $("inWithheld").value = estW > 0 ? Math.round(estW / 10000) : 0;
+    $("withheldHint").textContent = state.autoWithheld
+      ? "자동 추정값 " + won(estW) + " (기본공제·자녀세액공제·4대보험료만 반영한 참고값)"
+      : "급여명세서의 1~12월 소득세 합계를 만원 단위로 입력하세요";
+    $("insHint").textContent = state.useIns && state.gross > 0
+      ? "자동 반영 " + won(r.ins.total) + " (국민연금 " + man(r.ins.pension) + " · 건강 " + man(r.ins.health) + " · 장기요양 " + man(r.ins.longterm) + " · 고용 " + man(r.ins.employ) + ")"
+      : "체크를 끄면 4대보험료 공제를 반영하지 않습니다";
+
+    // KPI
+    var box = $("kRefundBox");
+    if (r.diffTotal <= 0) {
+      $("kRefundLabel").textContent = "예상 환급액 (국세 + 지방소득세)";
+      $("kRefund").textContent = won(-r.diffTotal);
+      box.className = "kpi hl refund";
+      $("kRefundSub").textContent = "국세 " + won(-r.diff) + " + 지방소득세 " + won(-r.diffLocal) + " · 결정세액이 기납부세액보다 적음";
+    } else {
+      $("kRefundLabel").textContent = "예상 추가납부액 (국세 + 지방소득세)";
+      $("kRefund").textContent = won(r.diffTotal);
+      box.className = "kpi hl due";
+      $("kRefundSub").textContent = "국세 " + won(r.diff) + " + 지방소득세 " + won(r.diffLocal) + " · 결정세액이 기납부세액보다 큼";
+    }
+    $("kBase").textContent = man(r.incomeBase);
+    $("kBaseSub").textContent = "근로소득금액 " + man(r.gross - r.wd) + " − 소득공제 " + man(r.personal + r.ins.total + r.housingDed + r.card.deduction);
+    $("kTax").textContent = man(r.tax);
+    $("kTaxSub").textContent = "세율 " + pct(r.bracket.rate) + " · 누진공제 " + man(r.bracket.prog);
+    $("kDecided").textContent = man(r.decided);
+    $("kDecidedSub").textContent = "산출세액 − 세액공제 " + man(r.totalCredit) + (r.creditCapped ? " (산출세액 한도)" : "");
+    $("kWithheld").textContent = man(r.withheld);
+    $("kWithheldSub").textContent = r.autoWithheld ? "자동 추정값" : "직접 입력값";
+
+    // breakdown
+    var rows = [];
+    function row(label, amount, note, cls) {
+      rows.push('<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td class="num">' + (amount == null ? "" : amount) + '</td><td class="note">' + (note || "") + '</td></tr>');
+    }
+    row("총급여", won(r.gross), "비과세 제외 연간 급여", "");
+    row("(−) 근로소득공제", "−" + won(r.wd), "소득세법 제47조 구간별 공제", "");
+    row("근로소득금액", won(r.gross - r.wd), "총급여 − 근로소득공제", "sum");
+    row("(−) 인적공제", "−" + won(r.personal), "본인 1명 + 부양가족 " + state.deps + "명 × 150만원", "");
+    if (state.useIns) {
+      row("(−) 4대보험료 소득공제", "−" + won(r.ins.total), "국민연금 " + comma(r.ins.pension) + " + 건강 " + comma(r.ins.health) + " + 장기요양 " + comma(r.ins.longterm) + " + 고용 " + comma(r.ins.employ), "");
+    }
+    if (state.housing > 0) row("(−) 청약저축 소득공제", r.housingDed > 0 ? "−" + won(r.housingDed) : "0원", r.housingNote, "");
+    rows.push('<tr><td>(−) 신용카드 등 소득공제</td><td class="num">−' + won(r.card.deduction) + '</td><td class="note">' + (r.card.met ? "최저사용 " + man(r.card.threshold) + " 초과 " + man(r.card.over) + " · 기본한도 " + man(r.card.baseCap) + (r.card.extraPart > 0 ? " + 추가한도 " + man(r.card.extraPart) : "") : "최저사용금액 " + man(r.card.threshold) + "보다 " + man(r.card.shortfall) + " 부족 → 0원") + '</td></tr>');
+    row("과세표준", won(r.incomeBase), "근로소득금액 − 소득공제", "sum");
+    row("산출세액", won(r.tax), "과세표준 " + man(r.incomeBase) + " × " + pct(r.bracket.rate) + " − 누진공제 " + man(r.bracket.prog), "sum");
+    row("(−) 근로소득세액공제", "−" + won(r.wc), "산출세액·총급여 기준 한도 적용", "");
+    if (r.cc > 0) row("(−) 자녀세액공제", "−" + won(r.cc), "2026년 9세 이상 자녀 " + state.kidsCredit + "명", "");
+    if (r.birthCredit > 0) row("(−) 출산·입양 세액공제", "−" + won(r.birthCredit), "2026년 출산·입양 자녀", "");
+    if (r.marriageCredit > 0) row("(−) 결혼세액공제", "−" + won(r.marriageCredit), "2026년 혼인신고 1회 한정", "");
+    if (r.pc.totalUsed > 0) rows.push('<tr><td>(−) 연금계좌 세액공제</td><td class="num">−' + won(r.pc.national) + '</td><td class="note">납입 인정 ' + man(r.pc.totalUsed) + ' × ' + pct(r.pc.rate) + ' (총급여 ' + man(r.gross) + ')</td></tr>');
+    if (state.rent > 0) rows.push('<tr><td>(−) 월세 세액공제</td><td class="num">' + (r.rentCredit > 0 ? "−" + won(r.rentCredit) : "0원") + '</td><td class="note">' + r.rentNote + '</td></tr>');
+    if (r.standardCredit > 0) row("(−) 표준세액공제", "−" + won(r.standardCredit), "보장성 보험료 공제 " + comma(r.insCredit) + "원보다 커서 표준세액공제 13만원 적용", "");
+    else row("(−) 보장성 보험료 세액공제", "−" + won(r.specialApplied), "보험료 " + man(Math.min(state.insurancePrem, 1000000)) + " × 12% (연 100만원 한도)", "");
+    row("세액공제 합계", "−" + won(r.totalCredit), r.creditCapped ? "산출세액 한도로 제한됨 (계산상 " + won(r.creditRaw) + ")" : "위 세액공제 합계", "sum");
+    row("결정세액 (국세)", won(r.decided), "산출세액 − 세액공제", "sum");
+    row("(−) 기납부세액", "−" + won(r.withheld), r.autoWithheld ? "자동 추정" : "직접 입력", "");
+    row("차감징수세액 (국세)", (r.diff <= 0 ? "−" : "") + won(Math.abs(r.diff)), r.diff <= 0 ? "음수 = 환급" : "양수 = 추가납부", "tot");
+    row("지방소득세 (10%)", (r.diffLocal <= 0 ? "−" : "") + won(Math.abs(r.diffLocal)), "국세 차감징수세액의 10%", "");
+    rows.push('<tr class="tot"><td>총 ' + (r.diffTotal <= 0 ? "환급액" : "추가납부액") + '</td><td class="num">' + (r.diffTotal <= 0 ? "" : "") + won(Math.abs(r.diffTotal)) + '</td><td class="note">국세 + 지방소득세</td></tr>');
+    $("tbBreak").innerHTML = rows.join("");
+
+    // notes
+    var notes = [];
+    if (state.gross <= 0) notes.push({ cls: "warn", text: "총급여를 입력하세요. 비과세를 뺀 세법상 총급여(근로소득) 기준입니다." });
+    else {
+      if (!r.card.met && (state.credit + state.debit + state.market + state.transit + state.culture) >= 0 && (state.credit + state.debit + state.market + state.transit + state.culture) > 0) {
+        notes.push({ cls: "warn", text: "카드 등 사용액 합계가 최저사용금액(총급여 25% = " + man(r.card.threshold) + ")보다 " + man(r.card.shortfall) + " 부족해 카드 소득공제가 0원입니다." });
+      }
+      if (r.card.deduction > 0 && r.card.extraPart === 0 && r.card.extraEligible > 0 && r.card.basePart >= r.card.baseCap) {
+        notes.push({ cls: "info", text: "카드 기본한도(" + man(r.card.baseCap) + ")을 다 채웠습니다. 추가한도는 전통시장·대중교통" + (r.card.over70 ? "" : "·문화체육") + " 사용분에서 최대 " + man(r.card.extraCap) + "까지 더 받을 수 있습니다." });
+      }
+      if (state.rent > 0 && state.gross > 80000000) notes.push({ cls: "warn", text: "월세 세액공제는 총급여 8,000만원 이하(종합소득금액 7,000만원 이하)만 받을 수 있습니다." });
+      if (state.housing > 0 && state.gross > 70000000) notes.push({ cls: "warn", text: "청약저축 소득공제는 총급여 7,000만원 이하 무주택 세대주(또는 배우자)만 받을 수 있습니다." });
+      if (r.creditCapped) notes.push({ cls: "warn", text: "세액공제 합계(" + won(r.creditRaw) + ")가 산출세액(" + won(r.tax) + ")을 넘어 결정세액이 0원입니다. 넘는 세액공제는 기본적으로 다음 해로 이월되지 않습니다(일부 제외)." });
+      if (r.pc.remaining > 0) notes.push({ cls: "info", text: "연금저축·IRP에 " + man(r.pc.remaining) + "을 더 넣으면 세액공제가 약 " + man(Math.round(r.pc.remaining * r.pc.rate)) + " 늘어납니다(12월 31일까지 납입분)." });
+      if (r.diffTotal <= 0) notes.push({ cls: "ok", text: "결정세액이 기납부세액보다 적어 약 " + won(-r.diffTotal) + "을 환급받을 수 있습니다. 실제 환급액은 회사가 제출하는 공제신고서와 국세청 간소화 자료에 따라 달라집니다." });
+      else notes.push({ cls: "info", text: "결정세액이 기납부세액보다 커서 약 " + won(r.diffTotal) + "을 추가로 내야 합니다. 카드 사용액, 연금저축·IRP 납입, 월세 공제 등을 12월 31일 전에 점검해 보세요." });
+      notes.push({ cls: "info", text: "이 계산기는 주요 항목만 반영한 간이 추정입니다. 의료비·교육비·기부금·주택임차차입금 이자상환액·ISA 전환 추가 한도 등은 반영하지 않았습니다." });
+    }
+    $("calcNotes").innerHTML = notes.map(function (n) { return '<div class="note ' + n.cls + '">' + n.text + '</div>'; }).join("");
+  }
+
+  function toast(msg) {
+    var el = $("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove("show"); }, 1800);
+  }
+
+  ["inGross", "inDeps", "inKidsCard", "inKidsCredit", "inBirth", "inMarriage", "inCredit", "inDebit", "inMarket", "inTransit", "inCulture", "inRent", "inHousing", "inPension", "inIrp", "inInsurance", "inAutoWithheld", "inWithheld", "inUseIns"].forEach(function (id) {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  $("btnPrint").addEventListener("click", function () { window.print(); });
+  $("btnReset").addEventListener("click", function () {
+    $("inGross").value = 5000; $("inDeps").value = 2; $("inKidsCard").value = "1"; $("inKidsCredit").value = 1;
+    $("inBirth").value = "none"; $("inMarriage").checked = false;
+    $("inCredit").value = 1200; $("inDebit").value = 400; $("inMarket").value = 100; $("inTransit").value = 60; $("inCulture").value = 0;
+    $("inRent").value = 0; $("inHousing").value = 240; $("inPension").value = 300; $("inIrp").value = 100; $("inInsurance").value = 60;
+    $("inAutoWithheld").checked = true; $("inUseIns").checked = true;
+    render(); toast("기본값으로 되돌렸습니다");
+  });
+  $("btnCopy").addEventListener("click", function () {
+    var r = compute(readInputs());
+    var txt = [
+      "2026년 귀속 연말정산 예상 환급액 계산",
+      "총급여 " + won(r.gross) + " · 과세표준 " + won(r.incomeBase) + " · 산출세액 " + won(r.tax),
+      "결정세액(국세) " + won(r.decided) + " − 기납부세액 " + won(r.withheld),
+      (r.diffTotal <= 0 ? "예상 환급액 " : "예상 추가납부액 ") + won(Math.abs(r.diffTotal)) + " (국세 " + won(Math.abs(r.diff)) + " + 지방소득세 " + won(Math.abs(r.diffLocal)) + ")"
+    ].join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast("결과를 복사했습니다"); }, function () { toast("복사가 차단되었습니다"); });
+    } else toast("이 브라우저에서는 복사를 지원하지 않습니다");
+  });
+
+  (function theme() {
+    var KEY = "devtools.theme", saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    var dark = saved === "light" || saved === "dark" ? saved === "dark"
+      : !(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    $("themeToggle").addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+  })();
+
+  render();
+
+  window.YearEndTaxTool = {
+    compute: function (opts) {
+      var s = Object.assign({
+        gross: 50000000, deps: 2, kidsCard: 1, kidsCredit: 1, birth: "none", marriage: false,
+        credit: 12000000, debit: 4000000, market: 1000000, transit: 600000, culture: 0,
+        rent: 0, housing: 2400000, pension: 3000000, irp: 1000000, insurancePrem: 600000,
+        autoWithheld: true, withheldInput: 0, useIns: true
+      }, opts || {});
+      return compute(s);
+    },
+    estimateWithheld: estimateWithheld, cardDeduction: cardDeduction, pensionCalc: pensionCalc, workDeduction: workDeduction,
+    insurance: insurance, bracketInfo: bracketInfo, workCredit: workCredit, childCredit: childCredit,
+    readInputs: readInputs, render: render
+  };
+})();
+</script>
+</body>
+</html>

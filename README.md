@@ -18,6 +18,9 @@ Live site: https://big-storage.github.io/dev-tools/
 | `/baby-schedule-calculator/` | 아기 예방접종·영유아 검진 일정 계산기 — NIP 2026 immunization schedule + infant checkups 1–8 with exact date windows, today-based status and print summary | Live |
 | `/yearend-tax-calculator/` | 연말정산 카드·연금 공제 한도 계산기 — 2026 card income-deduction threshold/caps (per-child increase) and pension/IRP tax-credit room | Live |
 | `/car-tax-calculator/` | 자동차 취득세·자동차세 연납 계산기 — acquisition tax with 2026–2027 reductions, annual car tax with age reduction, January prepayment (≈4.58%) | Live |
+| `/year-end-tax-calculator/` | 2026 연말정산 예상 환급액·공제 계산기 — Korean year-end tax refund estimate: gross salary, withheld tax, card receipts, dependents, rent, housing savings, pension/IRP; estimated tax base, computed tax and refund/additional payment | Live |
+| `/housing-subscription-calculator/` | 청약 가점 84점 계산기 — Korean housing subscription priority score (no-home 32 + dependents 35 + account 17) from the official score table | Live |
+| `/mortgage-refinance-calculator/` | 주담대 대환대출 이자·손익분기 계산기 — mortgage refinance monthly saving, total interest saved, early-repayment fee/closing costs and break-even month | Live |
 
 ## Structure
 
@@ -44,6 +47,12 @@ dev-tools-repo/
 │   └── index.html          # 2026 card & pension tax limits (single file, tabbed)
 ├── car-tax-calculator/
 │   └── index.html          # acquisition tax + annual car tax & prepayment (single file, tabbed)
+├── year-end-tax-calculator/
+│   └── index.html          # 2026 year-end tax refund estimate (single file)
+├── housing-subscription-calculator/
+│   └── index.html          # housing subscription score 84 points (single file)
+├── mortgage-refinance-calculator/
+│   └── index.html          # mortgage refinance break-even (single file)
 ├── tistory-snippets/       # scoped HTML+CSS+JS widgets for embedding in a Tistory post
 │   ├── moving-day-calendar.html
 │   ├── salary-calculator.html
@@ -53,6 +62,9 @@ dev-tools-repo/
 │   ├── baby-schedule-calculator.html
 │   ├── yearend-tax-calculator.html
 │   └── car-tax-calculator.html
+│   ├── year-end-tax-calculator.html
+│   ├── housing-subscription-calculator.html
+│   └── mortgage-refinance-calculator.html
 ├── privacy/
 │   └── index.html          # privacy policy (advertising/cookie disclosure)
 ├── 404.html                # not-found page

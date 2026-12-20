@@ -1,0 +1,108 @@
+<style>
+.plmtg{--a:#b45309;--a2:#fef3c7;--ln:#eadfce;--tx:#2a2118;--dm:#70604d;--ok:#15803d;--er:#b91c1c;border:1px solid var(--ln);border-radius:14px;background:#fff;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.5;padding:14px;margin:18px 0;max-width:100%;overflow:hidden}
+.plmtg *{box-sizing:border-box}
+.plmtg .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.plmtg .hd b{font-size:16px;color:#2a1c07;line-height:1.3}
+.plmtg .hd span{font-size:11.5px;color:var(--dm)}
+.plmtg .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.plmtg .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.plmtg .f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.plmtg .f label{font-size:12px;font-weight:600;color:var(--dm);margin:0;line-height:1.3}
+.plmtg input{display:block;width:100%;max-width:100%;height:36px;margin:0;padding:5px 8px;border:1px solid var(--ln);border-radius:8px;background:#fffbf5;color:#2a2118;font-family:inherit;font-size:14px;line-height:1.2;-webkit-appearance:none;appearance:none;font-variant-numeric:tabular-nums;text-align:right}
+.plmtg .kpi{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--a2);border:1px solid #fcd34d}
+.plmtg .kpi i{display:block;font-style:normal;font-size:12px;font-weight:600;color:#92400e}
+.plmtg .kpi .kv{display:block;font-size:22px;font-weight:800;color:#431407;margin-top:1px;line-height:1.3}
+.plmtg .kpi .kv.bad{color:var(--er)}
+.plmtg .kpi .ks{display:block;font-style:normal;font-size:12px;color:#6b4f2a;margin-top:2px}
+.plmtg .kg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.plmtg .kg div{border:1px solid #f0e6d6;background:#fffdf8;border-radius:9px;padding:7px 9px}
+.plmtg .kg i{display:block;font-style:normal;font-size:11px;color:#7a6a56;font-weight:600}
+.plmtg .kg .kv{display:block;font-size:14px;font-weight:700;color:#2a2118;margin-top:1px}
+.plmtg .kg .ks{display:block;font-size:10.5px;color:#9a8a76;margin-top:1px}
+.plmtg .tw{overflow-x:auto;margin-top:8px}
+.plmtg table{width:100%;min-width:0;border:0!important;border-collapse:collapse;margin:0;font-size:12.5px;table-layout:fixed;background:#fff!important}
+.plmtg th,.plmtg td{border:0;border-bottom:1px solid #f3ece1;padding:5px 2px;text-align:left;vertical-align:top;color:#2a2118;background:none;font-weight:400;word-break:keep-all}
+.plmtg th{font-size:11px;font-weight:700;color:#7a6a56;padding-bottom:4px}
+.plmtg th:first-child,.plmtg td:first-child{width:42%}
+.plmtg th.n,.plmtg td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;width:27%}
+.plmtg td.d{color:#7a6a56;font-size:11.5px}
+.plmtg tr.sum td{font-weight:700;background:#fffaf0}
+.plmtg tr.tot td{font-weight:800;background:var(--a2)}
+.plmtg .m{margin-top:8px;font-size:12px;border-radius:8px;padding:7px 9px;line-height:1.45;background:#fffaf0;border:1px solid #f0e6d6;color:#5d4e3c}
+.plmtg .m.ok{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+.plmtg .m.wr{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.plmtg .ft{margin-top:8px;font-size:11px;color:#9a8a76;line-height:1.5}
+@media (max-width:480px){.plmtg{padding:11px;font-size:13px}.plmtg .row,.plmtg .row3{grid-template-columns:1fr 1fr}.plmtg .kg{grid-template-columns:1fr}.plmtg th:first-child,.plmtg td:first-child{width:46%}}
+</style>
+<div class="plmtg">
+  <div class="hd"><b>🏦 주담대 갈아타기 이자·손익분기 계산기</b><span>원리금균등분할상환 기준 · 바로 계산</span></div>
+  <div class="row">
+    <div class="f"><label>기존 잔액(만원)</label><input type="number" class="sBal" value="30000" min="0" step="100" inputmode="numeric"></div>
+    <div class="f"><label>기존 금리(연 %)</label><input type="number" class="sOldR" value="4.5" min="0" step="0.01" inputmode="decimal"></div>
+    <div class="f"><label>잔여기간(개월)</label><input type="number" class="sOldN" value="240" min="1" step="1" inputmode="numeric"></div>
+    <div class="f"><label>대환 금리(연 %)</label><input type="number" class="sNewR" value="3.7" min="0" step="0.01" inputmode="decimal"></div>
+  </div>
+  <div class="row3">
+    <div class="f"><label>대환 후 기간(개월)</label><input type="number" class="sNewN" value="240" min="1" step="1" inputmode="numeric"></div>
+    <div class="f"><label>중도상환수수료율(%)</label><input type="number" class="sFee" value="0.7" min="0" step="0.01" inputmode="decimal"></div>
+    <div class="f"><label>부대비용(만원)</label><input type="number" class="sExtra" value="0" min="0" step="1" inputmode="numeric"></div>
+  </div>
+  <div class="kpi"><i>손익분기 개월 수</i><div class="kv sBe">—</div><div class="ks sBeS">—</div></div>
+  <div class="kg">
+    <div><i>월 상환액 차이</i><div class="kv sMon">—</div><div class="ks sMonS">—</div></div>
+    <div><i>총 이자 절감액</i><div class="kv sTot">—</div><div class="ks sTotS">—</div></div>
+    <div><i>비용 차감 후 순 절감액</i><div class="kv sNet">—</div><div class="ks sNetS">—</div></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>계산 내역</th><th class="n">금액</th><th class="n">메모</th></tr></thead><tbody class="tb"><tr><td colspan="3">계산 중…</td></tr></tbody></table></div>
+  <div class="m msg">—</div>
+  <div class="ft">원리금균등분할상환 기준 월별 상환 스케줄 계산. 대환 비용 = 잔액 × 중도상환수수료율 + 부대비용, 손익분기 = 월 상환액 차이를 누적해 대환 비용에 처음 도달하는 달. 금리는 기간 내내 같다고 가정한 참고값이며 실제 조건은 금융기관 약정서를 확인하세요.</div>
+</div>
+<script>
+(function(){
+  var root=document.querySelector(".plmtg"); if(!root) return;
+  function cm(n){return Math.round(n).toLocaleString("ko-KR");}
+  function mn(n){return cm(Math.round(n/10000))+"만원";}
+  function pc(x){return (Math.round(x*100)/100)+"%";}
+  function sch(P,ar,n){var r=ar/100/12,pays=[],i;if(!(P>0)||!(n>0))return {p:[],f:0,t:0};var pay=r===0?P/n:P*r/(1-Math.pow(1+r,-n)),bal=P,tot=0;for(i=0;i<n;i++){var it=bal*r;bal-=(pay-it);pays.push(pay);tot+=pay;}return {p:pays,f:pay,t:tot-P};}
+  function val(c,d){var e=root.querySelector("."+c);var v=parseFloat(e?e.value:"");return isFinite(v)&& v>0?v:d;}
+  function draw(){
+    var P=Math.round(val("sBal",0)*10000),or=val("sOldR",0),nn=Math.max(1,Math.round(val("sNewN",240))),nr=val("sNewR",0),on=Math.max(1,Math.round(val("sOldN",240)));
+    var feeR=val("sFee",0),extra=Math.round(val("sExtra",0)*10000);
+    var os=sch(P,or,on),ns=sch(P,nr,nn),fee=Math.round(P*feeR/100),up=fee+extra;
+    var totSave=os.t-ns.t,mon=os.f-ns.f,cum=0,be=null,maxN=Math.max(on,nn),i;
+    for(i=1;i<=maxN;i++){var po=i<=on?os.p[i-1]:0,pn=i<=nn?ns.p[i-1]:0;cum+=po-pn;if(be===null&& cum>=up)be=i;}
+    var beEl=root.querySelector(".sBe");
+    if(up<=0){beEl.textContent=totSave>0?"즉시 0개월":"—";beEl.className="kv sBe";root.querySelector(".sBeS").textContent="대환 비용 0원";}
+    else if(be===null){beEl.textContent="회수 불가";beEl.className="kv sBe bad";root.querySelector(".sBeS").textContent="남은 기간 안에 대환 비용을 회수하지 못합니다";}
+    else{beEl.textContent=be+"개월";beEl.className="kv sBe";root.querySelector(".sBeS").textContent="대환 비용 "+mn(up)+" ÷ 월 절감 "+mn(mon);}
+    root.querySelector(".sMon").textContent=(mon<0?"−":"")+cm(Math.abs(mon))+"원";
+    root.querySelector(".sMonS").textContent="기존 "+cm(os.f)+" → 대환 "+cm(ns.f);
+    root.querySelector(".sTot").textContent=(totSave<0?"−":"")+cm(Math.abs(totSave))+"원";
+    root.querySelector(".sTotS").textContent="기존 이자 "+mn(os.t)+" → "+mn(ns.t);
+    root.querySelector(".sNet").textContent=(totSave-up<0?"−":"")+cm(Math.abs(totSave-up))+"원";
+    root.querySelector(".sNetS").textContent="총 이자 절감 − 대환 비용";
+    var rows=[];
+    function row(l,a,d,cl){rows.push("<tr"+(cl?' class="'+cl+'"':"")+"><td>"+l+'</td><td class="n">'+a+'</td><td class="d">'+d+"</td></tr>");}
+    row("기존 월 상환액",cm(os.f)+"원",pc(or)+" · "+on+"개월");
+    row("기존 남은 총 이자",cm(os.t)+"원","");
+    row("대환 후 월 상환액",cm(ns.f)+"원",pc(nr)+" · "+nn+"개월");
+    row("대환 후 총 이자",cm(ns.t)+"원","");
+    row("월 상환액 차이",(mon<0?"−":"")+cm(Math.abs(mon))+"원",mon>=0?"매달 절감":"오히려 증가","sum");
+    row("총 이자 절감액",(totSave<0?"−":"")+cm(Math.abs(totSave))+"원","","sum");
+    row("중도상환수수료",cm(fee)+"원","잔액 × "+pc(feeR));
+    row("부대비용",cm(extra)+"원","");
+    row("대환 비용 합계",cm(up)+"원","","sum");
+    rows.push('<tr class="tot"><td>손익분기 / 순 절감액</td><td class="n">'+(be===null?"회수 불가":be+"개월")+'</td><td class="d">순 '+((totSave-up)<0?"−":"")+cm(Math.abs(totSave-up))+"원</td></tr>");
+    root.querySelector(".tb").innerHTML=rows.join("");
+    var m,cls="m";
+    if(P<=0){cls="m wr";m="대출 잔액을 입력하세요.";}
+    else if(nr>=or){cls="m wr";m="대환 금리가 기존 금리보다 낮지 않아 대환 이득이 없습니다.";}
+    else if(be===null){cls="m wr";m="남은 기간 안에 대환 비용 "+mn(up)+"을 회수하지 못합니다.";}
+    else{cls="m ok";m="대환 후 "+be+"개월이 지나면 대환 비용을 회수합니다. 총 이자 절감 "+mn(totSave)+", 비용 차감 후 순 절감 "+mn(totSave-up)+"입니다.";}
+    var me=root.querySelector(".msg");me.className=cls+" msg";me.textContent=m;
+  }
+  root.addEventListener("input",draw);
+  root.addEventListener("change",draw);
+  draw();
+})();
+</script>
