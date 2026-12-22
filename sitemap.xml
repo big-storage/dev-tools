@@ -85,6 +85,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://big-storage.github.io/dev-tools/chinese-gender-calendar/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://big-storage.github.io/dev-tools/privacy/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>

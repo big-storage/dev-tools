@@ -21,6 +21,7 @@ Live site: https://big-storage.github.io/dev-tools/
 | `/year-end-tax-calculator/` | 2026 연말정산 예상 환급액·공제 계산기 — Korean year-end tax refund estimate: gross salary, withheld tax, card receipts, dependents, rent, housing savings, pension/IRP; estimated tax base, computed tax and refund/additional payment | Live |
 | `/housing-subscription-calculator/` | 청약 가점 84점 계산기 — Korean housing subscription priority score (no-home 32 + dependents 35 + account 17) from the official score table | Live |
 | `/mortgage-refinance-calculator/` | 주담대 대환대출 이자·손익분기 계산기 — mortgage refinance monthly saving, total interest saved, early-repayment fee/closing costs and break-even month | Live |
+| `/chinese-gender-calendar/` | 중국 황실 달력 성별 예측표 계산기 — Chinese imperial chart (청궁도) gender predictor (18–45 lunar age × lunar month 1–12) with KASI lunar conversion; folklore only | Live |
 
 ## Structure
 
@@ -53,6 +54,8 @@ dev-tools-repo/
 │   └── index.html          # housing subscription score 84 points (single file)
 ├── mortgage-refinance-calculator/
 │   └── index.html          # mortgage refinance break-even (single file)
+├── chinese-gender-calendar/
+│   └── index.html          # Chinese imperial chart gender predictor (single file, folklore)
 ├── tistory-snippets/       # scoped HTML+CSS+JS widgets for embedding in a Tistory post
 │   ├── moving-day-calendar.html
 │   ├── salary-calculator.html
