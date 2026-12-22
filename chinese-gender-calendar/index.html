@@ -686,6 +686,12 @@ var LUNAR_INFO=[0xaab7,0x52d0,0xaad0,0x1aaa5,0xdb20,0xda40,0x1ea13,0xd4a0,0xd958
   var elErr = q(".err"), elCv = q(".cvLine"), elLyr = q(".lyrBody"), chWrap = q(".chWrap");
   var btnCopy = q(".btnCopy"), btnShow = q(".btnShow");
 
+  /* 티스토리 편집기가 빈 tbody를 지우는 경우가 있어 없으면 만들어 둔다 */
+  if (!elLyr) {
+    var tblLun = q("table.lun");
+    if (tblLun) { elLyr = document.createElement("tbody"); elLyr.className = "lyrBody"; tblLun.appendChild(elLyr); }
+  }
+
   var state = { ageMode: "birth", cMode: "solar" };
   var last = null;
   var prevHi = null;
@@ -694,7 +700,12 @@ var LUNAR_INFO=[0xaab7,0x52d0,0xaad0,0x1aaa5,0xdb20,0xda40,0x1ea13,0xd4a0,0xd958
   /* ---------- 전체 표 그리기 ---------- */
   (function buildChart() {
     var tb = q(".chartBody");
+    if (!tb) {
+      var tblCh = q("table.ch");
+      if (tblCh) { tb = document.createElement("tbody"); tb.className = "chartBody"; tblCh.appendChild(tb); }
+    }
     if (!tb) return;
+    tb.innerHTML = "";
     var frag = document.createDocumentFragment();
     for (var age = CG.ageMin; age <= CG.ageMax; age++) {
       var tr = document.createElement("tr");
