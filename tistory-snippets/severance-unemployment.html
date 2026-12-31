@@ -37,7 +37,7 @@
 @media (max-width:460px){.plsev{padding:11px;font-size:13px}.plsev .row.c3{grid-template-columns:1fr 1fr}.plsev .kpi b{font-size:17px}}
 </style>
 <div class="plsev" id="plsev1">
-  <div class="hd"><b>🧾 퇴직금 · 실업급여 계산기</b><span>2026년 기준 · 1일 구직급여 상한 68,100원</span></div>
+  <div class="hd"><b>🧾 퇴직금 · 실업급여 계산기</b><span>2027년 기준 · 1일 구직급여 상한 70,568원·하한 68,480원</span></div>
   <div class="tabs">
     <button type="button" class="on" data-t="sev">퇴직금</button>
     <button type="button" data-t="un">실업급여</button>
@@ -81,7 +81,7 @@
     <div class="m info" id="pluNote"></div>
   </div>
 
-  <div class="ft">퇴직금 = 1일 평균임금 × 30 × (재직일수 ÷ 365), 계속근로 1년 이상. 실업급여는 평균임금의 60%를 상·하한(68,100원 / 66,048원·8시간) 안으로 맞춘 뒤 소정급여일수(120~270일)를 곱합니다. 고용센터 결정이 기준입니다.</div>
+  <div class="ft">퇴직금 = 1일 평균임금 × 30 × (재직일수 ÷ 365), 계속근로 1년 이상. 실업급여는 평균임금의 60%를 상·하한(2027년 70,568원 / 68,480원·8시간) 안으로 맞춘 뒤 소정급여일수(120~270일)를 곱합니다. 2026년 12월 31일까지 이직자는 68,100원 / 66,048원. 고용센터 결정이 기준입니다.</div>
 </div>
 <script>
 (function(){
@@ -121,16 +121,16 @@
     $("plsNote").textContent=ok?"상여금·연차수당은 1년치의 3/12만 반영합니다. 퇴직소득세는 근속연수로 환산해 계산한 뒤 다시 근속연수를 곱합니다.":"계속근로기간이 1년에 못 미쳐 법정 퇴직금이 발생하지 않습니다(현재 "+cm(days)+"일).";
     $("plsNote").className="m "+(ok?"info":"");
   }
-  var UN={2026:{w:10320,cap:68100}};
+  var UN={2027:{w:10700,cap:70568,capBase:117614.4},2026:{w:10320,cap:68100,capBase:113500}};
   function bd(age,y){var o=age>=50;if(y<1)return 120;if(y<3)return o?180:150;if(y<5)return o?210:180;if(y<10)return o?240:210;return o?270:240;}
   function drawUn(){
     var pay=(parseFloat($("pluPay").value)||0)*10000,age=parseInt($("pluAge").value,10)||30,y=parseFloat($("pluYr").value)||0;
-    var c=UN[2026],d0=pay/30,raw=Math.min(d0,c.cap/0.6)*0.6,low=c.w*8*0.8,day=Math.round(Math.max(raw,low)),days=bd(age,y);
+    var c=UN[2027],d0=pay/30,capOn=d0>c.capBase,raw=capOn?c.cap:d0*0.6,low=c.w*8*0.8,atLow=low>raw,day=atLow?Math.round(low):(capOn?c.cap:Math.round(raw)),days=bd(age,y);
     document.querySelector("#plsevUn .kv").textContent=cm(day)+"원";
-    document.querySelector("#plsevUn .ks").textContent=(low>raw?"하한 적용(최저임금)":d0>c.cap/0.6?"상한 적용":"평균임금의 60%")+" · "+days+"일 · 총 "+cm(day*days)+"원";
+    document.querySelector("#plsevUn .ks").textContent=(atLow?"하한 적용(최저임금)":capOn?"상한 적용":"평균임금의 60%")+" · "+days+"일 · 총 "+cm(day*days)+"원";
     var r=[["추정 1일 평균임금",cm(d0)+"원"],["60% 계산값",cm(raw)+"원"],["상한 / 하한",cm(c.cap)+" / "+cm(low)],["1일 구직급여",cm(day)+"원"],["소정급여일수",days+"일"],["총 예상 수급액",cm(day*days)+"원"]];
     $("pluBody").innerHTML=r.map(function(x,i){return '<tr'+(i===3?' class="sum"':i===5?' class="tot"':'')+'><td>'+x[0]+'</td><td class="n">'+x[1]+'</td></tr>';}).join("");
-    $("pluNote").textContent="2026년 상한 68,100원·하한 66,048원(8시간) 기준입니다. 월평균을 30일로 나눠 추정했으므로 실제 판정(3개월 임금총액÷총일수)과 차이가 날 수 있습니다.";
+    $("pluNote").textContent="2027년 상한 70,568원·하한 68,480원(8시간) 기준입니다. 2026년 12월 31일까지 이직했다면 종전 상한 68,100원·하한 66,048원. 월평균을 30일로 나눠 추정했으므로 실제 판정(3개월 임금총액÷총일수)과 차이가 날 수 있습니다.";
   }
   var tabs=$("plsev1").getElementsByTagName("button");
   Array.prototype.forEach.call(tabs,function(b){
