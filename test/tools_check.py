@@ -36,6 +36,7 @@ TOOLS = {
     "housing-subscription-calculator": ("청약", "window.SubscriptionScoreTool.compute({baseDate:'2026-12-20',birth:'1990-03-15',marriage:'2016-05-14',startDirect:'',owned:false,family:2,joinDate:'2014-06-10',spouseYears:0}).total === 51"),
     "mortgage-refinance-calculator": ("대환", "window.MortgageRefinanceTool.compute({balance:300000000,oldRate:4.5,newRate:3.7,oldMonths:240,newMonths:240,oldMethod:'annuity',newMethod:'annuity',feeRate:0.7,extraCost:0}).breakeven === 17"),
     "chinese-gender-calendar": ("황실", "window.ChineseGenderTool.predict({ageMode:'birth',birth:'1993-08-20',cMode:'solar',conception:'2026-10-15'}).gender === '딸' && window.ChineseGenderTool.solarToLunar(2026,10,15).m === 9 && window.ChineseGenderTool.cell(34,9) === 'girl' && window.ChineseGenderTool.chartCounts().boy === 164"),
+    "minimum-wage-calculator": ("최저임금", "Math.round(window.MinWageTool.compute({}).monthlyTotal) === 2231714 && Math.round(window.MinWageTool.compute({days:3,hours:5}).monthlyTotal) === 836893 && window.MinWageTool.compute({wage:9000}).shortMonthly > 354570 && window.MinWageTool.compute({includeHoliday:true}).hourly < 8917"),
 }
 
 SKIN = """<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
@@ -90,9 +91,9 @@ def main():
         # hub: 10 tool cards, all four new links present
         hub = browser.new_page(viewport={"width": 1280, "height": 900})
         hub.goto(BASE, wait_until="networkidle")
-        check("hub: 14 tool cards", hub.locator(".tool-card").count() == 14, hub.locator(".tool-card").count())
+        check("hub: 15 tool cards", hub.locator(".tool-card").count() == 15, hub.locator(".tool-card").count())
         hrefs = hub.eval_on_selector_all(".tool-card", "els => els.map(e => e.getAttribute('href'))")
-        check("hub: new 8 links", all((s + "/") in hrefs for s in ["birth-support-calculator", "baby-schedule-calculator", "yearend-tax-calculator", "car-tax-calculator", "year-end-tax-calculator", "housing-subscription-calculator", "mortgage-refinance-calculator", "chinese-gender-calendar"]), hrefs[-9:])
+        check("hub: new 9 links", all((s + "/") in hrefs for s in ["birth-support-calculator", "baby-schedule-calculator", "yearend-tax-calculator", "car-tax-calculator", "year-end-tax-calculator", "housing-subscription-calculator", "mortgage-refinance-calculator", "chinese-gender-calendar", "minimum-wage-calculator"]), hrefs[-10:])
         hub.close()
 
         # inline snippets

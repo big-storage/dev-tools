@@ -22,6 +22,7 @@ Live site: https://big-storage.github.io/dev-tools/
 | `/housing-subscription-calculator/` | 청약 가점 84점 계산기 — Korean housing subscription priority score (no-home 32 + dependents 35 + account 17) from the official score table | Live |
 | `/mortgage-refinance-calculator/` | 주담대 대환대출 이자·손익분기 계산기 — mortgage refinance monthly saving, total interest saved, early-repayment fee/closing costs and break-even month | Live |
 | `/chinese-gender-calendar/` | 중국 황실 달력 성별 예측표 계산기 — Chinese imperial chart (청궁도) gender predictor (18–45 lunar age × lunar month 1–12) with KASI lunar conversion; folklore only | Live |
+| `/minimum-wage-calculator/` | 2027 최저임금·알바 급여 계산기 — 2027 Korean minimum wage (10,700원/h, 2,236,300원/month) part-time pay: weekly holiday pay (주휴수당), overtime/night/holiday premiums, minimum-wage shortfall, “holiday pay included” hourly conversion, trainee 10% reduction | Live |
 
 ## Structure
 
@@ -56,6 +57,8 @@ dev-tools-repo/
 │   └── index.html          # mortgage refinance break-even (single file)
 ├── chinese-gender-calendar/
 │   └── index.html          # Chinese imperial chart gender predictor (single file, folklore)
+├── minimum-wage-calculator/
+│   └── index.html          # 2027 minimum wage & part-time pay (single file)
 ├── tistory-snippets/       # scoped HTML+CSS+JS widgets for embedding in a Tistory post
 │   ├── moving-day-calendar.html
 │   ├── salary-calculator.html
@@ -67,7 +70,8 @@ dev-tools-repo/
 │   └── car-tax-calculator.html
 │   ├── year-end-tax-calculator.html
 │   ├── housing-subscription-calculator.html
-│   └── mortgage-refinance-calculator.html
+│   ├── mortgage-refinance-calculator.html
+│   └── minimum-wage-calculator.html
 ├── privacy/
 │   └── index.html          # privacy policy (advertising/cookie disclosure)
 ├── 404.html                # not-found page
