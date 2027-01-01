@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>근무일(영업일)·D-DAY·세계 타임존 회의 시간 계산기 — 주말·공휴일 제외</title>
+<meta name="description" content="주말과 공휴일을 뺀 영업일 더하기·세기, 여러 D-DAY 카운트다운 보관함, 서울 기준 세계 도시 타임존 회의 시간 비교와 겹치는 업무 시간 찾기까지 한 화면에서 계산합니다.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://big-storage.github.io/dev-tools/workday-timezone-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dev Tools">
+<meta property="og:url" content="https://big-storage.github.io/dev-tools/workday-timezone-calc/">
+<meta property="og:title" content="근무일(영업일)·D-DAY·세계 타임존 회의 시간 계산기 — 주말·공휴일 제외">
+<meta property="og:description" content="주말과 공휴일을 뺀 영업일 더하기·세기, 여러 D-DAY 카운트다운 보관함, 서울 기준 세계 도시 타임존 회의 시간 비교와 겹치는 업무 시간 찾기까지 한 화면에서 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="근무일(영업일)·D-DAY·세계 타임존 회의 시간 계산기 — 주말·공휴일 제외">
+<meta name="twitter:description" content="주말과 공휴일을 뺀 영업일 더하기·세기, 여러 D-DAY 카운트다운 보관함, 서울 기준 세계 도시 타임존 회의 시간 비교와 겹치는 업무 시간 찾기까지 한 화면에서 계산합니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='28' font-weight='bold' fill='white' text-anchor='middle'%3E📅%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "근무일·D-DAY·타임존 계산기",
+  "url": "https://big-storage.github.io/dev-tools/workday-timezone-calc/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "description": "주말과 공휴일을 뺀 영업일 더하기·세기, 여러 D-DAY 카운트다운 보관함, 서울 기준 세계 도시 타임존 회의 시간 비교와 겹치는 업무 시간 찾기까지 한 화면에서 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+
+/* ===== Dev Tools hub chrome (shared on every converted tool page) ===== */
+:root{
+  --dt-ink:#111827;--dt-dim:#4b5563;--dt-line:#e2e4ee;--dt-surface:#ffffff;--dt-brand:#4f46e5;--dt-brand2:#7c3aed;
+}
+@media (prefers-color-scheme: dark){
+  :root{--dt-ink:#eef2ff;--dt-dim:#a5a1c2;--dt-line:#2c2a4a;--dt-surface:#17162a;--dt-brand:#a5b4fc;--dt-brand2:#c4b5fd;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+.dt-top{position:sticky;top:0;z-index:50;background:var(--dt-surface);border-bottom:1px solid var(--dt-line)}
+.dt-top-in{max-width:1060px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;gap:14px}
+.dt-brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--dt-ink);text-decoration:none;letter-spacing:-.02em;font-size:15px;line-height:1.1}
+.dt-logo{width:28px;height:28px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-family:var(--mono,monospace);font-size:13px;font-weight:700}
+.dt-brand small{display:block;font-size:10px;font-weight:500;color:var(--dt-dim);line-height:1.2}
+.dt-nav{margin-left:auto;display:flex;gap:16px;font-size:13px}
+.dt-nav a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-nav a:hover{color:var(--dt-ink)}
+.dt-crumbs{max-width:1060px;margin:0 auto;padding:14px 16px 0;font-size:12.5px;color:var(--dt-dim);display:flex;gap:6px;align-items:center;flex-wrap:wrap;line-height:1.5}
+.dt-crumbs a{color:var(--dt-brand);text-decoration:none;font-weight:700}
+.dt-crumbs a:hover{text-decoration:underline}
+.dt-shell{width:100%;margin:0 auto;padding:12px 12px 0}
+.dt-lede{margin:0 0 12px;font-size:13.5px;line-height:1.65;color:var(--dt-dim);word-break:keep-all}
+.dt-app{background:var(--bg,#fff);border:1px solid var(--dt-line);border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.10);text-align:left;width:100%}
+.dt-app .hd{border-radius:15px 15px 0 0}
+.dt-app .top{border-radius:15px 15px 0 0}
+.dt-foot{margin-top:24px;border-top:1px solid var(--dt-line);padding:18px 16px 30px;font-size:12.5px;color:var(--dt-dim)}
+.dt-foot-in{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.dt-foot a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-foot a:hover{color:var(--dt-ink);text-decoration:underline}
+.dt-spacer{flex:1}
+@media (max-width:560px){
+  .dt-nav{display:none}
+  .dt-brand small{display:none}
+  .dt-top-in{height:50px;padding:0 12px}
+  .dt-crumbs{padding:10px 12px 0}
+  .dt-shell{padding:10px 8px 0}
+  .dt-lede{font-size:12.5px;margin-bottom:10px}
+  .dt-app{border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+  .dt-app .hd{border-radius:13px 13px 0 0}
+  .dt-foot-in{gap:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+:root {
+  --accent: #0369a1;
+  --accent-dark: #075985;
+  --accent-soft: #f0f9ff;
+  --primary-bg: #0284c7;
+  --primary-ink: #ffffff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --bad: #b91c1c;
+  --bad-bg: #fee2e2;
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --warn-line: #fde68a;
+  --ink: #10202e;
+  --muted: #5f7183;
+  --line: #dbe5ee;
+  --bg: #f2f7fb;
+  --card: #ffffff;
+  --input-bg: #ffffff;
+  --chip: #e8f3fb;
+  --code-bg: #f8fbfe;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #7dd3fc;
+    --accent-dark: #bae6fd;
+    --accent-soft: #0c2a42;
+    --primary-bg: #0284c7;
+    --ok: #4ade80;
+    --ok-bg: #06301b;
+    --bad: #fca5a5;
+    --bad-bg: #3b1212;
+    --warn: #fbbf24;
+    --warn-bg: #332610;
+    --warn-line: #78500b;
+    --ink: #eaf3fa;
+    --muted: #9db0c2;
+    --line: #24364a;
+    --bg: #0c141d;
+    --card: #131e2b;
+    --input-bg: #19283a;
+    --chip: #1b3046;
+    --code-bg: #0f1a26;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+body {
+  width: 420px;
+  max-height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hd {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 14px;
+  background: linear-gradient(135deg, #0ea5e9, #0c4a6e);
+  color: #fff;
+}
+.hd-badge {
+  width: 38px; height: 38px; flex: 0 0 auto; border-radius: 10px;
+  background: rgba(255, 255, 255, .22);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 12.5px; font-weight: 800; letter-spacing: -.5px;
+}
+.hd-text { min-width: 0; flex: 1 1 auto; }
+.hd h1 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd p { margin: 1px 0 0; font-size: 10.5px; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd-count {
+  flex: 0 0 auto; font-size: 10.5px; font-weight: 700;
+  background: rgba(255, 255, 255, .18); padding: 3px 8px; border-radius: 99px; white-space: nowrap;
+}
+
+main { padding: 10px; display: flex; flex-direction: column; gap: 9px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 11px 12px;
+  box-shadow: 0 1px 2px rgba(12, 52, 84, .06);
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; min-height: 18px; }
+.card-head h2 { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
+.head-right { display: flex; align-items: center; gap: 5px; }
+.head-badge {
+  font-size: 10.5px; font-weight: 800; color: var(--accent-dark);
+  background: var(--accent-soft); border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 99px; white-space: nowrap;
+}
+.count-label { font-size: 10.5px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
+
+.text-input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px;
+  font-family: inherit; font-size: 12px; color: var(--ink); background: var(--input-bg);
+}
+.text-input::placeholder { color: var(--muted); opacity: .82; }
+.text-input:focus { outline: 2px solid rgba(2, 132, 199, .22); border-color: var(--accent); }
+.text-input:disabled { opacity: .55; cursor: not-allowed; }
+select.text-input { cursor: pointer; padding: 5px 6px; font-size: 11.5px; }
+input[type="date"].text-input { padding: 5px 6px; font-size: 11.5px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.grid3 { display: grid; grid-template-columns: 1.25fr 0.8fr 0.85fr; gap: 6px; }
+.form-row { display: flex; gap: 6px; align-items: flex-end; margin-top: 6px; }
+.field { min-width: 0; }
+.field.grow { flex: 1 1 auto; }
+.field.date-field { flex: 0 0 128px; }
+.field label { display: block; margin-bottom: 2px; font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.field label b { color: var(--accent-dark); font-size: 12px; font-family: var(--mono); }
+
+.toolbar { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 6px; }
+.toolbar input.text-input { flex: 1 1 130px; min-width: 0; }
+.toolbar input.custom-date { flex: 0 0 126px; }
+.toolbar .btn.tiny { white-space: nowrap; }
+
+.check-inline { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; margin-top: 6px; }
+.check-inline input { accent-color: var(--accent); margin: 0; }
+
+.result-box {
+  margin-top: 7px; padding: 8px 9px; border-radius: 9px;
+  background: var(--accent-soft); border: 1px solid var(--line);
+}
+.result-main { font-size: 17px; font-weight: 800; letter-spacing: -.3px; color: var(--accent-dark); font-family: var(--mono); word-break: break-all; }
+.result-main.count { font-family: inherit; }
+.result-main.err { font-family: inherit; font-size: 12px; color: var(--bad); }
+.result-detail { margin-top: 3px; font-size: 10.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.result-detail:empty { display: none; }
+.result-detail.strong { color: var(--ink); font-weight: 700; }
+
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 5px; min-height: 14px; }
+.status { font-size: 10.5px; font-weight: 700; color: var(--ok); word-break: keep-all; }
+.status:empty { display: none; }
+.status.err { color: var(--bad); }
+
+.hint { margin: 6px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.hint:empty { display: none; }
+.hint[hidden] { display: none; }
+
+.action-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+.action-row .status { flex: 1 1 100%; }
+
+.btn {
+  border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px;
+  font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
+  background: var(--card); color: var(--ink);
+  transition: transform 80ms ease-out, filter 80ms ease-out, background 80ms ease-out;
+}
+.btn:hover { background: var(--chip); }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.btn.primary { background: var(--primary-bg); border-color: transparent; color: var(--primary-ink); }
+.btn.primary:hover { filter: brightness(1.08); background: var(--primary-bg); }
+.btn.tiny { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+.btn.danger { color: var(--bad); border-color: #fecaca; }
+.btn.danger:hover { background: #fef2f2; }
+.btn.confirm { background: var(--bad); border-color: transparent; color: #fff; }
+.btn.confirm:hover { background: var(--bad); filter: brightness(1.07); }
+.btn[hidden] { display: none; }
+
+/* 모드 토글 */
+.mode-row { display: inline-flex; align-items: center; gap: 2px; background: var(--chip); border-radius: 99px; padding: 2px; }
+.mode-opt { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; border-radius: 99px; padding: 2px 8px; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+.mode-opt input { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; }
+.mode-opt:has(input:checked) { background: var(--primary-bg); color: #fff; }
+.mode-opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+#addPanel[hidden], #countPanel[hidden] { display: none; }
+
+.warn {
+  margin: 7px 0 0; padding: 6px 8px; border-radius: 8px;
+  background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn);
+  font-size: 10.5px; font-weight: 700; line-height: 1.5; word-break: keep-all;
+}
+.warn[hidden] { display: none; }
+
+/* 내 휴무일 */
+.sub-block { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.sub-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+.sub-title { font-size: 11px; font-weight: 800; color: var(--accent-dark); }
+.custom-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; max-height: 120px; overflow-y: auto; }
+.custom-list:empty { display: none; }
+.custom-item { display: flex; align-items: center; gap: 5px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 7px; font-size: 10.5px; }
+.custom-item .custom-name { flex: 0 1 auto; font-weight: 700; color: var(--ink); max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.custom-item .custom-date-txt { flex: 1 1 auto; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+.custom-item .custom-del { flex: 0 0 auto; border: none; background: transparent; cursor: pointer; color: var(--muted); font-size: 12px; font-weight: 800; padding: 2px 5px; border-radius: 6px; line-height: 1; }
+.custom-item .custom-del:hover { background: var(--bad-bg); color: var(--bad); }
+.custom-item .custom-tag { font-size: 9px; font-weight: 800; color: var(--accent-dark); background: var(--accent-soft); border-radius: 99px; padding: 1px 5px; }
+
+/* D-DAY */
+.sort-select { flex: 0 0 88px; width: 88px; padding: 3px 4px; font-size: 10.5px; }
+.dday-list { list-style: none; margin: 7px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.dday-list:empty { display: none; }
+.dday-item {
+  display: flex; align-items: center; gap: 6px; padding: 5px 6px;
+  border: 1px solid var(--line); border-radius: 9px; min-width: 0; background: var(--card);
+}
+.dday-item.pinned { border-color: var(--accent); background: var(--accent-soft); }
+.dday-item.past { opacity: .78; }
+.dday-item.confirm { border-color: var(--bad); background: var(--bad-bg); }
+.pin-btn {
+  flex: 0 0 auto; border: none; background: transparent; cursor: pointer; font-size: 13px;
+  line-height: 1; padding: 3px 4px; border-radius: 6px; opacity: .35; filter: grayscale(1);
+}
+.pin-btn.on { opacity: 1; filter: none; }
+.pin-btn:hover { background: var(--chip); }
+.dday-main { flex: 1 1 auto; min-width: 0; }
+.dday-top { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.dday-badge {
+  flex: 0 0 auto; font-family: var(--mono); font-size: 10.5px; font-weight: 800;
+  border-radius: 99px; padding: 1px 6px; background: var(--chip); color: var(--accent-dark); white-space: nowrap;
+}
+.dday-badge.today { background: var(--bad); color: #fff; }
+.dday-badge.past { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.dday-title { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dday-meta { margin-top: 1px; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dday-del {
+  flex: 0 0 auto; border: none; background: transparent; cursor: pointer;
+  color: var(--muted); font-size: 11px; font-weight: 800; padding: 3px 5px; border-radius: 6px; line-height: 1;
+  white-space: nowrap;
+}
+.dday-del:hover { background: var(--bad-bg); color: var(--bad); }
+.dday-del.confirm { background: var(--bad); color: #fff; }
+
+/* 회의 시간 */
+.meet-controls { display: flex; align-items: flex-end; gap: 6px; }
+.meet-controls .field:first-child { flex: 0 0 128px; }
+.meet-controls .field.grow { flex: 1 1 auto; }
+.meet-controls .btn { flex: 0 0 auto; }
+.slider { width: 100%; margin: 3px 0 1px; accent-color: var(--primary-bg); height: 18px; }
+.summary-line { margin: 7px 0 5px; font-size: 10.5px; font-weight: 700; color: var(--accent-dark); word-break: keep-all; }
+.tz-list { display: flex; flex-direction: column; gap: 3px; max-height: 290px; overflow-y: auto; }
+.tz-row {
+  display: flex; align-items: center; gap: 6px; padding: 4px 6px;
+  border: 1px solid var(--line); border-radius: 8px; min-width: 0;
+}
+.tz-row.base { background: var(--accent-soft); border-color: var(--accent); }
+.tz-row.status-work { border-left: 3px solid var(--ok); padding-left: 4px; }
+.tz-row.status-weekend, .tz-row.status-off { background: transparent; }
+.tz-left { flex: 1 1 auto; min-width: 0; }
+.tz-city { display: flex; align-items: baseline; gap: 4px; min-width: 0; }
+.tz-city b { font-size: 11.5px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tz-country { font-size: 9px; color: var(--muted); white-space: nowrap; }
+.tz-code { font-size: 9.5px; color: var(--muted); font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dst-chip { font-size: 8.5px; font-weight: 800; color: var(--warn); background: var(--warn-bg); border-radius: 99px; padding: 0 4px; margin-left: 3px; }
+.tz-mid { flex: 0 0 auto; text-align: right; }
+.tz-clock { font-family: var(--mono); font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+.tz-date { font-size: 9px; color: var(--muted); white-space: nowrap; }
+.tz-right { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.tz-badge { font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 99px; white-space: nowrap; }
+.tz-badge.work { background: var(--ok-bg); color: var(--ok); }
+.tz-badge.off { background: var(--chip); color: var(--muted); }
+.tz-badge.weekend { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.tz-overlap { font-size: 9px; white-space: nowrap; font-weight: 700; }
+.tz-overlap.yes { color: var(--ok); }
+.tz-overlap.no { color: var(--muted); font-weight: 600; }
+.tz-overlap.base { color: var(--accent-dark); }
+.best-line { margin: 6px 0 0; font-size: 10.5px; font-weight: 700; color: var(--accent-dark); line-height: 1.5; word-break: keep-all; }
+.best-line:empty { display: none; }
+
+.ft { padding: 6px 12px 12px; text-align: center; font-size: 10px; color: var(--muted); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  background: #0c4a6e; color: #fff; font-size: 11.5px; font-weight: 700;
+  padding: 7px 13px; border-radius: 99px; box-shadow: 0 6px 18px rgba(12, 74, 110, .3);
+  max-width: 360px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 10;
+}
+.toast[hidden] { display: none; }
+.toast.err { background: var(--bad); }
+
+@media (prefers-color-scheme: dark) {
+  .btn.danger { border-color: #7f1d1d; }
+  .btn.danger:hover { background: #3b1212; }
+  .dday-del.confirm, .btn.confirm { color: #fff; }
+  .mode-opt:has(input:checked) { color: #fff; }
+  .tz-row.base .tz-clock { color: var(--accent-dark); }
+}
+
+</style>
+<style>
+
+/* ===== Web conversion overrides (full-page responsive layout) ===== */
+html, body { margin: 0; padding: 0; }
+body {
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  display: flex;
+  flex-direction: column;
+}
+.dt-shell { max-width: 600px; }
+.dt-app { flex: 0 0 auto; }
+
+</style>
+</head>
+<body>
+<header class="dt-top">
+  <div class="dt-top-in">
+    <a class="dt-brand" href="../" aria-label="Dev Tools 전체 도구">
+      <span class="dt-logo" aria-hidden="true">{}</span>
+      <span>Dev Tools<small>Free browser utilities</small></span>
+    </a>
+    <nav class="dt-nav" aria-label="사이트">
+      <a href="../#tools">전체 도구</a>
+      <a href="../privacy/">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+<div class="dt-crumbs">
+  <a href="../">← Dev Tools 전체 도구</a>
+  <span aria-hidden="true">›</span>
+  <span>근무일·D-DAY·타임존 계산기</span>
+</div>
+<div class="dt-shell">
+  <p class="dt-lede">주말과 한국 공휴일을 뺀 영업일 더하기·세기, D-DAY 카운트다운 보관함, 서울 기준 세계 도시 타임존 회의 시간 비교까지 한 화면에서 계산합니다.</p>
+  <div class="dt-app">
+
+  <header class="hd">
+    <div class="hd-badge">D-5</div>
+    <div class="hd-text">
+      <h1>근무일·D-DAY·타임존 계산기</h1>
+      <p>영업일 계산 · D-DAY 보관함 · 세계 회의 시간 비교</p>
+    </div>
+    <span id="headerToday" class="hd-count" aria-live="polite">오늘</span>
+  </header>
+
+  <main>
+    <section class="card" id="calcCard">
+      <div class="card-head">
+        <h2>1. 영업일 계산기</h2>
+        <div class="mode-row" role="radiogroup" aria-label="계산 방식">
+          <label class="mode-opt"><input type="radio" name="calcMode" id="calcModeAdd" value="add" checked><span>더하기</span></label>
+          <label class="mode-opt"><input type="radio" name="calcMode" id="calcModeCount" value="count"><span>사이 세기</span></label>
+        </div>
+      </div>
+
+      <div id="addPanel">
+        <div class="grid3">
+          <div class="field"><label for="addStart">시작일</label><input id="addStart" class="text-input" type="date"></div>
+          <div class="field"><label for="addN">영업일 수</label><input id="addN" class="text-input" type="number" inputmode="numeric" min="0" max="1000" step="1" value="5"></div>
+          <div class="field"><label for="addDir">방향</label>
+            <select id="addDir" class="text-input">
+              <option value="after">후 (+)</option>
+              <option value="before">전 (−)</option>
+            </select>
+          </div>
+        </div>
+        <label class="check-inline"><input id="includeStart" type="checkbox"><span>시작일도 1일로 셈 (시작일 포함)</span></label>
+        <div class="result-box">
+          <div class="result-main" id="addResultMain">—</div>
+          <div class="result-detail" id="addResultDetail"></div>
+          <div class="result-detail" id="addSkipList"></div>
+        </div>
+        <div class="action-row">
+          <button id="addCopyBtn" class="btn tiny primary" type="button">결과 텍스트 복사</button>
+          <button id="addMdCopyBtn" class="btn tiny" type="button">마크다운 복사</button>
+          <span id="addStatus" class="status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div id="countPanel" hidden>
+        <div class="grid2">
+          <div class="field"><label for="countStart">시작일</label><input id="countStart" class="text-input" type="date"></div>
+          <div class="field"><label for="countEnd">종료일</label><input id="countEnd" class="text-input" type="date"></div>
+        </div>
+        <div class="result-box">
+          <div class="result-main" id="countResultMain">—</div>
+          <div class="result-detail" id="countResultDetail"></div>
+          <div class="result-detail" id="countHolidayList"></div>
+        </div>
+        <div class="action-row">
+          <button id="countCopyBtn" class="btn tiny primary" type="button">결과 텍스트 복사</button>
+          <button id="countMdCopyBtn" class="btn tiny" type="button">마크다운 복사</button>
+          <span id="countStatus" class="status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <p id="holidayWarn" class="warn" hidden></p>
+
+      <div class="sub-block">
+        <div class="sub-head">
+          <span class="sub-title">내 휴무일 (회사 창립일·쉬는 날)</span>
+          <span id="customCount" class="count-label">0개</span>
+        </div>
+        <div class="toolbar">
+          <input id="customDate" class="text-input custom-date" type="date" aria-label="휴무일 날짜">
+          <input id="customName" class="text-input" type="text" maxlength="30" autocomplete="off" placeholder="이름 (예: 회사 창립일)" aria-label="휴무일 이름">
+          <button id="addCustomBtn" class="btn tiny" type="button">추가</button>
+        </div>
+        <ul id="customList" class="custom-list"></ul>
+        <p id="customEmpty" class="hint">추가한 휴무일이 없어요. 주말·공휴일과 함께 영업일 계산에서 빠집니다.</p>
+        <p id="customStatus" class="status" role="status" aria-live="polite"></p>
+        <p class="hint">대한민국 공휴일 2026~2027년(대체공휴일 포함) 자동 반영 · 주말(토·일) 제외</p>
+      </div>
+    </section>
+
+    <section class="card" id="ddayCard">
+      <div class="card-head">
+        <h2>2. D-DAY &amp; 카운트다운</h2>
+        <div class="head-right">
+          <span id="ddayCount" class="count-label">0건</span>
+          <select id="ddaySort" class="text-input sort-select" aria-label="D-DAY 정렬"></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field grow"><label for="ddayTitle">이름</label><input id="ddayTitle" class="text-input" type="text" maxlength="60" autocomplete="off" placeholder="예: 출산 예정일"></div>
+        <div class="field date-field"><label for="ddayDate">날짜</label><input id="ddayDate" class="text-input" type="date"></div>
+      </div>
+      <div class="form-row">
+        <div class="field grow"><label for="ddayNote">메모 (선택)</label><input id="ddayNote" class="text-input" type="text" maxlength="120" autocomplete="off" placeholder="메모"></div>
+      </div>
+      <div class="action-row">
+        <label class="check-inline"><input id="ddayPin" type="checkbox"><span>📌 핀 고정</span></label>
+        <button id="addDdayBtn" class="btn tiny primary" type="button">D-DAY 추가</button>
+        <span id="ddayStatus" class="status" role="status" aria-live="polite"></span>
+      </div>
+      <ul id="ddayList" class="dday-list"></ul>
+      <p id="ddayEmpty" class="hint">저장한 D-DAY가 없어요. 이름과 날짜를 넣고 [D-DAY 추가]를 누르면 D-N/D+ 배지로 세어 줘요. [예시 채우기]로 먼저 써 볼 수 있어요.</p>
+      <div class="action-row">
+        <button id="fillSampleBtn" class="btn tiny" type="button">예시 채우기</button>
+        <button id="exportDdayBtn" class="btn tiny" type="button">JSON 내보내기</button>
+        <button id="importDdayBtn" class="btn tiny" type="button">JSON 불러오기</button>
+        <input id="importDdayFile" type="file" accept="application/json,.json" hidden>
+        <button id="copyDdayBtn" class="btn tiny" type="button">텍스트 복사</button>
+        <button id="copyDdayMdBtn" class="btn tiny" type="button">마크다운 복사</button>
+        <button id="clearDdaysBtn" class="btn tiny danger" type="button" hidden>전체 삭제</button>
+      </div>
+      <p class="hint">D-DAY 목록은 이 브라우저(브라우저 로컬 저장소(localStorage))에만 저장되고 외부로 전송되지 않아요.</p>
+    </section>
+
+    <section class="card" id="meetCard">
+      <div class="card-head">
+        <h2>3. 세계 타임존 회의 시간</h2>
+        <span id="meetBadge" class="head-badge">근무 0곳</span>
+      </div>
+      <div class="meet-controls">
+        <div class="field"><label for="meetDate">서울 날짜</label><input id="meetDate" class="text-input" type="date"></div>
+        <div class="field grow">
+          <label for="meetSlider">서울 시각 <b id="meetTimeLabel">14:00</b></label>
+          <input id="meetSlider" class="slider" type="range" min="0" max="1410" step="30" value="840" aria-label="서울 시각 (30분 단위)">
+        </div>
+        <button id="meetNowBtn" class="btn tiny" type="button">지금</button>
+      </div>
+      <p id="meetSummary" class="summary-line"></p>
+      <div id="meetList" class="tz-list"></div>
+      <p id="meetBest" class="best-line"></p>
+      <div class="action-row">
+        <button id="meetCopyBtn" class="btn tiny primary" type="button">회의 시간 텍스트 복사</button>
+        <button id="meetMdCopyBtn" class="btn tiny" type="button">마크다운 복사</button>
+        <span id="meetStatus" class="status" role="status" aria-live="polite"></span>
+      </div>
+      <p class="hint">근무시간 09:00~18:00 평일 기준 · 서머타임(DST) 자동 반영 · 겹침 시간은 서울 시각 기준</p>
+    </section>
+  </main>
+
+  <footer class="ft">모든 계산은 브라우저 안에서 · 외부 전송 없음 · 설치·회원가입 없음</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  
+  </div>
+</div>
+<footer class="dt-foot">
+  <div class="dt-foot-in">
+    <span>© 2026 Dev Tools · 브라우저 안에서만 실행되는 무료 도구 · 입력값 외부 전송 0</span>
+    <span class="dt-spacer"></span>
+    <a href="../">← 전체 도구로 돌아가기</a>
+    <a href="../privacy/">개인정보처리방침</a>
+  </div>
+</footer>
+<script>
+/* Dev Tools web storage shim: maps chrome.storage.local onto this browser's localStorage
+   under a per-tool prefix so the converted tool keeps every setting on this device only. */
+(function () {
+  'use strict';
+  var PREFIX = 'devtools.workday-timezone-calc.';
+  function store() { try { return window.localStorage; } catch (e) { return null; } }
+  var memory = {};
+  function readKey(key) {
+    var s = store();
+    if (s) { try { var raw = s.getItem(PREFIX + key); if (raw !== null) return JSON.parse(raw); } catch (e) {} }
+    return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : undefined;
+  }
+  function writeKey(key, value) {
+    memory[key] = value;
+    var s = store();
+    if (s) { try { s.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) {} }
+  }
+  function removeKey(key) {
+    delete memory[key];
+    var s = store();
+    if (s) { try { s.removeItem(PREFIX + key); } catch (e) {} }
+  }
+  function collect(keys) {
+    var out = {};
+    function put(k) { var v = readKey(k); if (v !== undefined) out[k] = v; }
+    if (keys === null || keys === undefined) {
+      var s = store();
+      if (s) { for (var i = 0; i < s.length; i++) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) put(name.slice(PREFIX.length)); } }
+      Object.keys(memory).forEach(put);
+    } else if (typeof keys === 'string') { put(keys); }
+    else if (Array.isArray(keys)) { keys.forEach(put); }
+    else if (typeof keys === 'object') {
+      Object.keys(keys).forEach(function (k) { var v = readKey(k); out[k] = v === undefined ? keys[k] : v; });
+    }
+    return out;
+  }
+  function localGet(keys, cb) {
+    var out = collect(keys);
+    if (typeof cb === 'function') { try { cb(out); } catch (e) {} return; }
+    return Promise.resolve(out);
+  }
+  function localSet(obj, cb) {
+    try { Object.keys(obj || {}).forEach(function (k) { writeKey(k, obj[k]); }); } catch (e) {}
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localRemove(keys, cb) {
+    (Array.isArray(keys) ? keys : [keys]).forEach(function (k) { removeKey(k); });
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localClear(cb) {
+    var s = store();
+    if (s) { try { for (var i = s.length - 1; i >= 0; i--) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) s.removeItem(name); } } catch (e) {} }
+    memory = {};
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  var api = { get: localGet, set: localSet, remove: localRemove, clear: localClear };
+  try {
+    window.chrome = window.chrome || {};
+    if (!window.chrome.storage) window.chrome.storage = { local: api };
+    else if (!window.chrome.storage.local) window.chrome.storage.local = api;
+  } catch (e) { /* keep storage-less fallbacks working */ }
+})();
+
+</script>
+<script>
+/* 근무일·D-DAY·타임존 계산기 — 순수 로직
+ * (대한민국 2026~2027 공휴일 · 영업일 더하기/세기 · 커스텀 휴무일 · D-DAY 보관함 · 세계 타임존 회의 시간 비교/겹침)
+ * 외부 통신 없음. DOM/Chrome API에 의존하지 않아 Node·브라우저 단위 테스트에서 그대로 실행된다.
+ */
+(function (root) {
+  'use strict';
+
+  var APP = 'workday-timezone-calc';
+  var MAX_DDAYS = 50;
+  var MAX_TITLE = 60;
+  var MAX_NOTE = 120;
+  var MAX_CUSTOM_HOLIDAYS = 60;
+  var MAX_BUSINESS_N = 1000;
+  var WORK_START = 540;    /* 09:00 */
+  var WORK_END = 1080;     /* 18:00 */
+  var SLOT_STEP = 15;      /* 겹침 계산 해상도(분) */
+  var WEEK_LABELS = ['일', '월', '화', '수', '목', '금', '토'];
+  var WEEK_SHORT_INDEX = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+  /* 대한민국 공휴일 2026~2027 (관공서의 공휴일 기준 · 대체공휴일 포함)
+   * 2026년 5월 1일 노동절·7월 17일 제헌절이 관공서 공휴일로 새로 들어온 것 반영. */
+  var HOLIDAYS = [
+    { date: '2026-01-01', name: '신정' },
+    { date: '2026-02-16', name: '설날 연휴' },
+    { date: '2026-02-17', name: '설날' },
+    { date: '2026-02-18', name: '설날 연휴' },
+    { date: '2026-03-01', name: '삼일절' },
+    { date: '2026-03-02', name: '대체공휴일(삼일절)' },
+    { date: '2026-05-01', name: '노동절' },
+    { date: '2026-05-05', name: '어린이날' },
+    { date: '2026-05-24', name: '부처님오신날' },
+    { date: '2026-05-25', name: '대체공휴일(부처님오신날)' },
+    { date: '2026-06-03', name: '전국동시지방선거' },
+    { date: '2026-06-06', name: '현충일' },
+    { date: '2026-07-17', name: '제헌절' },
+    { date: '2026-08-15', name: '광복절' },
+    { date: '2026-08-17', name: '대체공휴일(광복절)' },
+    { date: '2026-09-24', name: '추석 연휴' },
+    { date: '2026-09-25', name: '추석' },
+    { date: '2026-09-26', name: '추석 연휴' },
+    { date: '2026-10-03', name: '개천절' },
+    { date: '2026-10-05', name: '대체공휴일(개천절)' },
+    { date: '2026-10-09', name: '한글날' },
+    { date: '2026-12-25', name: '성탄절' },
+    { date: '2027-01-01', name: '신정' },
+    { date: '2027-02-06', name: '설날 연휴' },
+    { date: '2027-02-07', name: '설날' },
+    { date: '2027-02-08', name: '설날 연휴' },
+    { date: '2027-02-09', name: '대체공휴일(설날)' },
+    { date: '2027-03-01', name: '삼일절' },
+    { date: '2027-05-01', name: '노동절' },
+    { date: '2027-05-03', name: '대체공휴일(노동절)' },
+    { date: '2027-05-05', name: '어린이날' },
+    { date: '2027-05-13', name: '부처님오신날' },
+    { date: '2027-06-06', name: '현충일' },
+    { date: '2027-07-17', name: '제헌절' },
+    { date: '2027-07-19', name: '대체공휴일(제헌절)' },
+    { date: '2027-08-15', name: '광복절' },
+    { date: '2027-08-16', name: '대체공휴일(광복절)' },
+    { date: '2027-09-14', name: '추석 연휴' },
+    { date: '2027-09-15', name: '추석' },
+    { date: '2027-09-16', name: '추석 연휴' },
+    { date: '2027-10-03', name: '개천절' },
+    { date: '2027-10-04', name: '대체공휴일(개천절)' },
+    { date: '2027-10-09', name: '한글날' },
+    { date: '2027-10-11', name: '대체공휴일(한글날)' },
+    { date: '2027-12-25', name: '성탄절' },
+    { date: '2027-12-27', name: '대체공휴일(성탄절)' }
+  ];
+  var HOLIDAY_YEAR_MIN = 2026;
+  var HOLIDAY_YEAR_MAX = 2027;
+
+  var HOLIDAY_BY_DATE = {};
+  (function () {
+    for (var i = 0; i < HOLIDAYS.length; i++) HOLIDAY_BY_DATE[HOLIDAYS[i].date] = HOLIDAYS[i].name;
+  })();
+
+  /* 세계 주요 도시 (서울 기준) — Intl.DateTimeFormat 시간대 데이터 사용, 서머타임 자동 */
+  var TIMEZONES = [
+    { id: 'Asia/Seoul', city: '서울', country: '대한민국', std: 'KST', dst: '', base: true },
+    { id: 'Asia/Tokyo', city: '도쿄', country: '일본', std: 'JST', dst: '' },
+    { id: 'Asia/Singapore', city: '싱가포르', country: '싱가포르', std: 'SGT', dst: '' },
+    { id: 'Asia/Ho_Chi_Minh', city: '호치민', country: '베트남', std: 'ICT', dst: '' },
+    { id: 'Asia/Kolkata', city: '뉴델리', country: '인도', std: 'IST', dst: '' },
+    { id: 'Asia/Dubai', city: '두바이', country: '아랍에미리트', std: 'GST', dst: '' },
+    { id: 'Europe/London', city: '런던', country: '영국', std: 'GMT', dst: 'BST' },
+    { id: 'Europe/Berlin', city: '베를린', country: '독일', std: 'CET', dst: 'CEST' },
+    { id: 'America/New_York', city: '뉴욕', country: '미국 동부', std: 'EST', dst: 'EDT' },
+    { id: 'America/Los_Angeles', city: '로스앤젤레스', country: '미국 서부', std: 'PST', dst: 'PDT' },
+    { id: 'Australia/Sydney', city: '시드니', country: '호주', std: 'AEST', dst: 'AEDT' }
+  ];
+
+  var DDAY_SORT_MODES = [
+    { id: 'dday', label: '임박순' },
+    { id: 'name', label: '이름순' },
+    { id: 'created', label: '최근 추가순' }
+  ];
+
+  /* ------------------------------------------------------------------ */
+  /* 날짜 유틸 */
+  /* ------------------------------------------------------------------ */
+  function pad2(n) {
+    n = Number(n);
+    return (n < 10 ? '0' : '') + n;
+  }
+  function isLeapYear(y) {
+    return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+  }
+  function daysInMonth(y, m) {
+    var t = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (m === 2 && isLeapYear(y)) return 29;
+    return (m >= 1 && m <= 12) ? t[m - 1] : 0;
+  }
+  function parseISODate(s) {
+    if (typeof s !== 'string') return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());
+    if (!m) return null;
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (y < 1900 || y > 2200) return null;
+    if (mo < 1 || mo > 12) return null;
+    if (d < 1 || d > daysInMonth(y, mo)) return null;
+    return { y: y, m: mo, d: d };
+  }
+  function toISODate(y, m, d) {
+    return y + '-' + pad2(m) + '-' + pad2(d);
+  }
+  function isoToUTC(s) {
+    var p = parseISODate(s);
+    if (!p) return NaN;
+    return Date.UTC(p.y, p.m - 1, p.d);
+  }
+  function weekdayISO(s) {
+    var t = isoToUTC(s);
+    if (isNaN(t)) return -1;
+    return new Date(t).getUTCDay();
+  }
+  function addDaysISO(s, n) {
+    var t = isoToUTC(s);
+    if (isNaN(t)) return '';
+    var dt = new Date(t + Number(n) * 86400000);
+    return toISODate(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+  }
+  function diffDaysISO(a, b) {
+    var ta = isoToUTC(a), tb = isoToUTC(b);
+    if (isNaN(ta) || isNaN(tb)) return NaN;
+    return Math.round((tb - ta) / 86400000);
+  }
+  function todayISOFromDate(d) {
+    if (!(d instanceof Date)) d = new Date();
+    return toISODate(d.getFullYear(), d.getMonth() + 1, d.getDate());
+  }
+  function weekdayLabel(dow) {
+    return (dow >= 0 && dow <= 6) ? WEEK_LABELS[dow] : '';
+  }
+  function formatDateWithWeekday(s) {
+    var w = weekdayISO(s);
+    if (w < 0) return String(s || '');
+    return s + ' (' + WEEK_LABELS[w] + ')';
+  }
+  function formatKoreanDate(s) {
+    var p = parseISODate(s);
+    if (!p) return String(s || '');
+    return p.y + '년 ' + p.m + '월 ' + p.d + '일 (' + WEEK_LABELS[weekdayISO(s)] + ')';
+  }
+  function fmtNum(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 공휴일 · 커스텀 휴무일 */
+  /* ------------------------------------------------------------------ */
+  function isHolidayYear(y) {
+    return y >= HOLIDAY_YEAR_MIN && y <= HOLIDAY_YEAR_MAX;
+  }
+  function inHolidayRange(s) {
+    var p = parseISODate(s);
+    return !!p && isHolidayYear(p.y);
+  }
+  function builtinHoliday(s) {
+    return Object.prototype.hasOwnProperty.call(HOLIDAY_BY_DATE, s) ? HOLIDAY_BY_DATE[s] : '';
+  }
+  function normalizeCustomHolidays(raw) {
+    var out = [], seen = {};
+    if (!Array.isArray(raw)) return out;
+    for (var i = 0; i < raw.length && out.length < MAX_CUSTOM_HOLIDAYS; i++) {
+      var item = raw[i];
+      var date = (typeof item === 'string') ? item : (item && item.date);
+      var name = (typeof item === 'string') ? '' : (item && item.name);
+      var p = parseISODate(date);
+      if (!p) continue;
+      var iso = toISODate(p.y, p.m, p.d);
+      if (seen[iso]) continue;
+      seen[iso] = true;
+      name = String(name == null ? '' : name).trim().slice(0, 30) || '회사 휴무';
+      out.push({ date: iso, name: name });
+    }
+    out.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    return out;
+  }
+  function addCustomHoliday(list, date, name) {
+    var cur = normalizeCustomHolidays(list);
+    var p = parseISODate(date);
+    if (!p) return { ok: false, list: cur, error: '날짜를 YYYY-MM-DD 형식으로 입력해 주세요.' };
+    var iso = toISODate(p.y, p.m, p.d);
+    var bh = builtinHoliday(iso);
+    if (bh) return { ok: false, list: cur, error: '이미 공휴일인 날짜예요 — ' + bh };
+    for (var i = 0; i < cur.length; i++) {
+      if (cur[i].date === iso) return { ok: false, list: cur, error: '이미 추가한 휴무일이에요.' };
+    }
+    if (cur.length >= MAX_CUSTOM_HOLIDAYS) {
+      return { ok: false, list: cur, error: '휴무일은 최대 ' + MAX_CUSTOM_HOLIDAYS + '개까지 저장할 수 있어요.' };
+    }
+    var nm = String(name == null ? '' : name).trim().slice(0, 30) || '회사 휴무';
+    var next = cur.concat([{ date: iso, name: nm }]);
+    next.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    return { ok: true, list: next, date: iso, name: nm, error: '' };
+  }
+  function removeCustomHoliday(list, date) {
+    var cur = normalizeCustomHolidays(list);
+    return cur.filter(function (c) { return c.date !== date; });
+  }
+  function customHolidayMap(custom) {
+    var map = {};
+    var arr = normalizeCustomHolidays(custom);
+    for (var i = 0; i < arr.length; i++) map[arr[i].date] = arr[i].name;
+    return map;
+  }
+  function holidayInfoWithMap(iso, cmap) {
+    if (Object.prototype.hasOwnProperty.call(HOLIDAY_BY_DATE, iso)) {
+      return { date: iso, name: HOLIDAY_BY_DATE[iso], custom: false };
+    }
+    if (cmap && Object.prototype.hasOwnProperty.call(cmap, iso)) {
+      return { date: iso, name: cmap[iso], custom: true };
+    }
+    return null;
+  }
+  function findHoliday(iso, custom) {
+    return holidayInfoWithMap(iso, customHolidayMap(custom));
+  }
+  function isWeekendISO(iso) {
+    var w = weekdayISO(iso);
+    return w === 0 || w === 6;
+  }
+  function isBusinessDay(iso, custom) {
+    if (weekdayISO(iso) < 0) return false;
+    if (isWeekendISO(iso)) return false;
+    return !findHoliday(iso, custom);
+  }
+  function holidayCoverageWarning(startISO, endISO) {
+    var years = {};
+    [startISO, endISO].forEach(function (s) {
+      var p = parseISODate(s);
+      if (p) years[p.y] = true;
+    });
+    var outside = Object.keys(years).filter(function (y) { return !isHolidayYear(Number(y)); });
+    if (!outside.length) return '';
+    return '공휴일 내장 범위(' + HOLIDAY_YEAR_MIN + '~' + HOLIDAY_YEAR_MAX + '년) 밖의 날짜(' + outside.join(', ') + '년)는 주말만 반영해요. 회사 휴무일이면 아래 [내 휴무일]에 추가해 주세요.';
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 영업일 계산 */
+  /* ------------------------------------------------------------------ */
+  function addBusinessDays(startISO, n, opts) {
+    opts = opts || {};
+    var p = parseISODate(startISO);
+    if (!p) return { ok: false, error: '시작일을 YYYY-MM-DD 형식으로 입력해 주세요.' };
+    if (n === '' || n === null || n === undefined) return { ok: false, error: '영업일 수를 0 이상의 정수로 입력해 주세요.' };
+    var num = Number(n);
+    if (!isFinite(num) || Math.floor(num) !== num) {
+      return { ok: false, error: '영업일 수를 0 이상의 정수로 입력해 주세요.' };
+    }
+    if (Math.abs(num) > MAX_BUSINESS_N) {
+      return { ok: false, error: '한 번에 ' + MAX_BUSINESS_N + '영업일까지 계산할 수 있어요.' };
+    }
+    var start = toISODate(p.y, p.m, p.d);
+    var cmap = customHolidayMap(opts.custom);
+    var includeStart = !!opts.includeStart;
+    var res = {
+      ok: true, startDate: start, n: num, direction: num < 0 ? 'before' : 'after',
+      includeStart: includeStart, endDate: start, endWeekday: weekdayISO(start),
+      skippedWeekend: 0, skippedHoliday: 0, skippedCustom: 0, skippedList: []
+    };
+    if (num === 0) return res;
+
+    function recordSkip(iso) {
+      if (isWeekendISO(iso)) {
+        res.skippedWeekend += 1;
+        res.skippedList.push({ date: iso, type: 'weekend', name: '주말' });
+        return true;
+      }
+      var h = holidayInfoWithMap(iso, cmap);
+      if (h) {
+        res.skippedHoliday += 1;
+        if (h.custom) res.skippedCustom += 1;
+        res.skippedList.push({ date: iso, type: h.custom ? 'custom' : 'holiday', name: h.name });
+        return true;
+      }
+      return false;
+    }
+
+    var dir = num > 0 ? 1 : -1;
+    var remaining = Math.abs(num);
+    var cur = start;
+
+    if (includeStart) {
+      if (!recordSkip(cur)) remaining -= 1;
+    }
+
+    var guard = 0;
+    while (remaining > 0) {
+      cur = addDaysISO(cur, dir);
+      guard += 1;
+      if (guard > 9000) return { ok: false, error: '계산 범위를 넘어섰어요. 날짜를 확인해 주세요.' };
+      if (!recordSkip(cur)) remaining -= 1;
+    }
+    res.endDate = cur;
+    res.endWeekday = weekdayISO(cur);
+    return res;
+  }
+
+  function countBusinessDays(startISO, endISO, custom) {
+    var a = parseISODate(startISO), b = parseISODate(endISO);
+    if (!a) return { ok: false, error: '시작일을 YYYY-MM-DD 형식으로 입력해 주세요.' };
+    if (!b) return { ok: false, error: '종료일을 YYYY-MM-DD 형식으로 입력해 주세요.' };
+    var s = toISODate(a.y, a.m, a.d), e = toISODate(b.y, b.m, b.d);
+    var swapped = false;
+    if (diffDaysISO(s, e) < 0) { var tmp = s; s = e; e = tmp; swapped = true; }
+    var cmap = customHolidayMap(custom);
+    var total = diffDaysISO(s, e) + 1;
+    var businessDays = 0, weekendDays = 0, holidayDays = 0, customDays = 0;
+    var holidays = [], weekendHolidays = [];
+    var cur = s;
+    for (var i = 0; i < total; i++) {
+      if (isWeekendISO(cur)) {
+        weekendDays += 1;
+        var wh = holidayInfoWithMap(cur, cmap);
+        if (wh) weekendHolidays.push({ date: cur, name: wh.name, custom: wh.custom });
+      } else {
+        var h = holidayInfoWithMap(cur, cmap);
+        if (h) {
+          holidayDays += 1;
+          if (h.custom) customDays += 1;
+          holidays.push({ date: cur, name: h.name, custom: h.custom, weekday: weekdayISO(cur) });
+        } else {
+          businessDays += 1;
+        }
+      }
+      cur = addDaysISO(cur, 1);
+    }
+    return {
+      ok: true, startDate: s, endDate: e, swapped: swapped, totalDays: total,
+      businessDays: businessDays, weekendDays: weekendDays, holidayDays: holidayDays,
+      customHolidayDays: customDays, holidays: holidays, weekendHolidays: weekendHolidays
+    };
+  }
+
+  /* 건너뛴 날 요약 (텍스트 공용) */
+  function skipSummaryParts(res) {
+    var hol = [];
+    for (var i = 0; i < res.skippedList.length; i++) {
+      var s = res.skippedList[i];
+      if (s.type !== 'weekend') hol.push(s.date + ' ' + s.name);
+    }
+    var parts = [];
+    if (res.skippedWeekend > 0) parts.push('주말 ' + res.skippedWeekend + '일');
+    if (res.skippedHoliday > 0) {
+      parts.push((res.skippedCustom > 0 ? '공휴일·휴무일 ' : '공휴일 ') + res.skippedHoliday + '일');
+    }
+    var holText = hol.slice(0, 4).join(', ');
+    if (hol.length > 4) holText += ' 외 ' + (hol.length - 4) + '일';
+    return { parts: parts, holText: holText, hasSkip: parts.length > 0 };
+  }
+
+  function addResultText(res, markdown) {
+    if (!res || !res.ok) return '';
+    var abs = Math.abs(res.n);
+    var op = res.n === 0 ? '0영업일' : ((res.n < 0 ? '−' : '+') + abs + '영업일');
+    var basis;
+    if (res.n === 0) basis = '0영업일 — 시작일 그대로';
+    else if (res.includeStart) basis = '시작일 포함 — 시작일부터 ' + (res.direction === 'before' ? '거꾸로 ' : '') + abs + '번째 영업일';
+    else basis = (res.direction === 'before' ? '시작일 전날부터 거꾸로 ' : '시작일 다음 날부터 ') + abs + '번째 영업일 (시작일 미포함)';
+    var sk = skipSummaryParts(res);
+    var skipLine = sk.hasSkip ? ('건너뛴 날: ' + sk.parts.join(' · ') + (sk.holText ? ' — ' + sk.holText : '')) : '건너뛴 날 없음';
+    if (!markdown) {
+      return '[영업일 계산] ' + formatDateWithWeekday(res.startDate) + ' ' + op + ' → ' + formatDateWithWeekday(res.endDate) + '\n' +
+        '· ' + basis + '\n' +
+        '· ' + skipLine;
+    }
+    return '### 영업일 계산\n' +
+      '- **계산**: ' + formatDateWithWeekday(res.startDate) + ' ' + op + '\n' +
+      '- **결과(종료일)**: **' + formatDateWithWeekday(res.endDate) + '**\n' +
+      '- **기준**: ' + basis + '\n' +
+      '- ' + skipLine;
+  }
+
+  function countResultText(res, markdown) {
+    if (!res || !res.ok) return '';
+    var holLine = '공휴일: ' + res.holidays.map(function (h) {
+      return h.date + ' ' + h.name + (h.custom ? ' (휴무일)' : '');
+    }).join(', ');
+    var holCountLabel = res.customHolidayDays > 0 ? ('공휴일·휴무일 ' + res.holidayDays + '일') : ('공휴일 ' + res.holidayDays + '일');
+    if (!markdown) {
+      var lines = [
+        '[영업일 수] ' + formatDateWithWeekday(res.startDate) + ' ~ ' + formatDateWithWeekday(res.endDate) + ' · 전체 ' + res.totalDays + '일',
+        '· 영업일 ' + res.businessDays + '일 · 주말 ' + res.weekendDays + '일 · ' + holCountLabel
+      ];
+      if (res.holidays.length) lines.push('· ' + holLine);
+      if (res.swapped) lines.push('· ※ 두 날짜를 바꿔 계산했어요');
+      return lines.join('\n');
+    }
+    var md = '### 영업일 수 계산\n' +
+      '- **기간**: ' + formatDateWithWeekday(res.startDate) + ' ~ ' + formatDateWithWeekday(res.endDate) + ' (전체 ' + res.totalDays + '일)\n' +
+      '- **영업일**: **' + res.businessDays + '일**\n' +
+      '- 주말 ' + res.weekendDays + '일 · ' + holCountLabel;
+    if (res.holidays.length) md += '\n- ' + holLine;
+    if (res.swapped) md += '\n- ※ 두 날짜를 바꿔 계산했어요';
+    return md;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* D-DAY 보관함 */
+  /* ------------------------------------------------------------------ */
+  function ddayInfo(dateISO, todayISO) {
+    var p = parseISODate(dateISO), t = parseISODate(todayISO);
+    if (!p || !t) return { ok: false, error: '날짜를 YYYY-MM-DD 형식으로 입력해 주세요.' };
+    var d = toISODate(p.y, p.m, p.d);
+    var today = toISODate(t.y, t.m, t.d);
+    var diff = diffDaysISO(today, d);
+    var badge, kind;
+    if (diff === 0) { badge = 'D-DAY'; kind = 'today'; }
+    else if (diff > 0) { badge = 'D-' + diff; kind = 'upcoming'; }
+    else { badge = 'D+' + (-diff); kind = 'past'; }
+    return { ok: true, date: d, today: today, diff: diff, badge: badge, kind: kind };
+  }
+
+  function validateDdayInput(input) {
+    input = input || {};
+    var title = String(input.title == null ? '' : input.title).trim();
+    var note = String(input.note == null ? '' : input.note).trim();
+    var date = String(input.date == null ? '' : input.date).trim();
+    if (!title) return { ok: false, error: '할 일 이름을 입력해 주세요.' };
+    if (title.length > MAX_TITLE) return { ok: false, error: '이름은 ' + MAX_TITLE + '자까지 입력할 수 있어요.' };
+    var p = parseISODate(date);
+    if (!p) return { ok: false, error: '날짜를 YYYY-MM-DD 형식으로 입력해 주세요.' };
+    if (note.length > MAX_NOTE) return { ok: false, error: '메모는 ' + MAX_NOTE + '자까지 입력할 수 있어요.' };
+    return { ok: true, title: title, date: toISODate(p.y, p.m, p.d), note: note };
+  }
+
+  function makeDdayId(now) {
+    var t = (now instanceof Date) ? now.getTime() : Date.now();
+    return 'd' + t.toString(36) + '_' + Math.floor(Math.random() * 1679616).toString(36);
+  }
+
+  function buildDday(input, now) {
+    input = input || {};
+    var v = validateDdayInput(input);
+    if (!v.ok) return { ok: false, error: v.error };
+    var d = (now instanceof Date) ? now : new Date();
+    var id = input.id ? String(input.id).trim().slice(0, 40) : makeDdayId(d);
+    if (!id) id = makeDdayId(d);
+    return {
+      ok: true,
+      dday: {
+        id: id, title: v.title, date: v.date, note: v.note,
+        pinned: !!input.pinned, createdAt: d.toISOString()
+      }
+    };
+  }
+
+  function normalizeDdays(raw) {
+    var out = [], seen = {};
+    if (!Array.isArray(raw)) return out;
+    for (var i = 0; i < raw.length && out.length < MAX_DDAYS; i++) {
+      var r = raw[i];
+      if (!r || typeof r !== 'object') continue;
+      var title = String(r.title == null ? '' : r.title).trim().slice(0, MAX_TITLE);
+      var p = parseISODate(r.date);
+      if (!title || !p) continue;
+      var id = String(r.id == null ? '' : r.id).trim().slice(0, 40) || ('d' + (i + 1));
+      if (seen[id]) continue;
+      seen[id] = true;
+      var note = String(r.note == null ? '' : r.note).trim().slice(0, MAX_NOTE);
+      var createdAt = '';
+      if (typeof r.createdAt === 'string' && !isNaN(Date.parse(r.createdAt))) createdAt = r.createdAt;
+      out.push({
+        id: id, title: title, date: toISODate(p.y, p.m, p.d), note: note,
+        pinned: !!r.pinned, createdAt: createdAt
+      });
+    }
+    return out;
+  }
+
+  function addDday(list, dday) {
+    if (!dday || !dday.id) return normalizeDdays(list);
+    var cur = normalizeDdays(list).filter(function (x) { return x.id !== dday.id; });
+    cur.unshift({
+      id: String(dday.id).slice(0, 40), title: String(dday.title).slice(0, MAX_TITLE),
+      date: dday.date, note: String(dday.note == null ? '' : dday.note).slice(0, MAX_NOTE),
+      pinned: !!dday.pinned, createdAt: dday.createdAt || ''
+    });
+    return normalizeDdays(cur);
+  }
+
+  function removeDday(list, id) {
+    return normalizeDdays(list).filter(function (x) { return x.id !== id; });
+  }
+
+  function toggleDdayPin(list, id) {
+    return normalizeDdays(list).map(function (x) {
+      if (x.id === id) {
+        return { id: x.id, title: x.title, date: x.date, note: x.note, pinned: !x.pinned, createdAt: x.createdAt };
+      }
+      return x;
+    });
+  }
+
+  function sortDdays(list, todayISO, mode) {
+    var today = parseISODate(todayISO) ? toISODate(parseISODate(todayISO).y, parseISODate(todayISO).m, parseISODate(todayISO).d) : '';
+    var arr = normalizeDdays(list).map(function (x, i) { return { item: x, idx: i }; });
+    var cmp = function (a, b) {
+      if (a.item.pinned !== b.item.pinned) return a.item.pinned ? -1 : 1;
+      if (mode === 'name') return a.item.title.localeCompare(b.item.title, 'ko') || (a.idx - b.idx);
+      if (mode === 'created') return a.idx - b.idx;
+      var da = today ? diffDaysISO(today, a.item.date) : 0;
+      var db = today ? diffDaysISO(today, b.item.date) : 0;
+      var ap = da < 0, bp = db < 0;
+      if (ap !== bp) return ap ? 1 : -1;
+      if (!ap) return (da - db) || a.item.title.localeCompare(b.item.title, 'ko');
+      return (db - da) || a.item.title.localeCompare(b.item.title, 'ko');
+    };
+    arr.sort(cmp);
+    return arr.map(function (x) { return x.item; });
+  }
+
+  function exportDdays(list, now) {
+    var d = (now instanceof Date) ? now : new Date();
+    var norm = normalizeDdays(list);
+    return JSON.stringify({
+      app: APP, version: 1, exportedAt: d.toISOString(), count: norm.length, ddays: norm
+    }, null, 2);
+  }
+
+  function importDdays(text, existing) {
+    var cur = normalizeDdays(existing);
+    var parsed;
+    try { parsed = JSON.parse(String(text == null ? '' : text)); }
+    catch (e) { return { ok: false, error: 'JSON 파일을 읽지 못했어요 — 형식을 확인해 주세요.', ddays: cur, added: 0, skipped: 0 }; }
+    var arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.ddays) ? parsed.ddays : null);
+    if (!arr) return { ok: false, error: 'D-DAY 목록(JSON)이 아니에요.', ddays: cur, added: 0, skipped: 0 };
+    var seenId = {}, seenKey = {};
+    cur.forEach(function (x) { seenId[x.id] = true; seenKey[x.title + '\u0001' + x.date] = true; });
+    var merged = cur.slice(), added = 0, skipped = 0;
+    for (var i = 0; i < arr.length; i++) {
+      var r = arr[i];
+      if (!r || typeof r !== 'object') { skipped += 1; continue; }
+      var v = validateDdayInput(r);
+      if (!v.ok) { skipped += 1; continue; }
+      var id = String(r.id == null ? '' : r.id).trim().slice(0, 40) || makeDdayId(new Date());
+      var key = v.title + '\u0001' + v.date;
+      if (seenId[id] || seenKey[key]) { skipped += 1; continue; }
+      if (merged.length >= MAX_DDAYS) { skipped += 1; continue; }
+      var createdAt = (typeof r.createdAt === 'string' && !isNaN(Date.parse(r.createdAt))) ? r.createdAt : '';
+      merged.push({ id: id, title: v.title, date: v.date, note: v.note, pinned: !!r.pinned, createdAt: createdAt });
+      seenId[id] = true; seenKey[key] = true; added += 1;
+    }
+    return { ok: true, error: '', ddays: normalizeDdays(merged), added: added, skipped: skipped };
+  }
+
+  function sampleDdays(now) {
+    var d = (now instanceof Date) ? now : new Date();
+    var iso = d.toISOString();
+    return [
+      { id: 'sample-due', title: '출산 예정일', date: '2027-03-01', note: '준비물 마지막 점검', pinned: true, createdAt: iso },
+      { id: 'sample-project', title: '프로젝트 마감', date: '2027-01-15', note: '최종 보고서 제출', pinned: false, createdAt: iso },
+      { id: 'sample-leave', title: '연차 사용일', date: '2026-12-31', note: '연말 연차 소진', pinned: false, createdAt: iso }
+    ];
+  }
+
+  function ddayCopyText(list, todayISO, markdown) {
+    var sorted = sortDdays(list, todayISO, 'dday');
+    if (!sorted.length) return '';
+    if (!markdown) {
+      var lines = ['[D-DAY 목록] ' + todayISO + ' 기준 · ' + sorted.length + '건'];
+      sorted.forEach(function (x) {
+        var info = ddayInfo(x.date, todayISO);
+        lines.push((x.pinned ? '📌 ' : '· ') + info.badge + ' ' + x.title + ' — ' + formatDateWithWeekday(x.date) + (x.note ? ' (' + x.note + ')' : ''));
+      });
+      return lines.join('\n');
+    }
+    var md = ['## D-DAY 목록 (' + todayISO + ' 기준 · ' + sorted.length + '건)'];
+    sorted.forEach(function (x) {
+      var info = ddayInfo(x.date, todayISO);
+      md.push('- ' + (x.pinned ? '📌 ' : '') + '**' + info.badge + '** ' + x.title + ' — ' + formatDateWithWeekday(x.date) + (x.note ? ' · ' + x.note : ''));
+    });
+    return md.join('\n');
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 타임존 */
+  /* ------------------------------------------------------------------ */
+  var fmtCache = {};
+  function getTzFormatter(tz) {
+    if (!fmtCache[tz]) {
+      fmtCache[tz] = new Intl.DateTimeFormat('en-US', {
+        timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', weekday: 'short'
+      });
+    }
+    return fmtCache[tz];
+  }
+
+  function tzParts(utcMs, tz) {
+    var parts = getTzFormatter(tz).formatToParts(new Date(utcMs));
+    var o = {};
+    for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+    var y = Number(o.year), mo = Number(o.month), d = Number(o.day);
+    var hh = Number(o.hour), mm = Number(o.minute), ss = Number(o.second);
+    if (hh === 24) hh = 0;
+    var dow = WEEK_SHORT_INDEX[o.weekday];
+    if (dow === undefined) dow = -1;
+    return {
+      y: y, m: mo, d: d, hh: hh, mm: mm, ss: ss, dow: dow,
+      dateISO: toISODate(y, mo, d), time: pad2(hh) + ':' + pad2(mm)
+    };
+  }
+
+  function tzOffsetMinutes(tz, utcMs) {
+    var parts = tzParts(utcMs, tz);
+    var asUTC = Date.UTC(parts.y, parts.m - 1, parts.d, parts.hh, parts.mm, parts.ss);
+    var base = Math.floor(utcMs / 1000) * 1000;
+    return Math.round((asUTC - base) / 60000);
+  }
+
+  var stdOffsetCache = {};
+  function standardOffsetMinutes(tz, year) {
+    var key = tz + ':' + year;
+    if (Object.prototype.hasOwnProperty.call(stdOffsetCache, key)) return stdOffsetCache[key];
+    var jan = tzOffsetMinutes(tz, Date.UTC(year, 0, 15, 12));
+    var jul = tzOffsetMinutes(tz, Date.UTC(year, 6, 15, 12));
+    var v = Math.min(jan, jul);
+    stdOffsetCache[key] = v;
+    return v;
+  }
+
+  function formatOffset(min) {
+    var sign = min < 0 ? '-' : '+';
+    var a = Math.abs(min);
+    var h = Math.floor(a / 60), m = a % 60;
+    return 'UTC' + sign + h + (m ? ':' + pad2(m) : '');
+  }
+
+  function minutesToHHMM(m) {
+    m = Math.round(Number(m));
+    if (!isFinite(m)) return '';
+    if (m < 0) m = 0;
+    if (m > 1440) m = 1440;
+    if (m === 1440) return '24:00';
+    return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
+  }
+
+  function parseHHMM(str) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(str == null ? '' : str).trim());
+    if (!m) return null;
+    var h = Number(m[1]), mi = Number(m[2]);
+    if (h < 0 || h > 23 || mi < 0 || mi > 59) return null;
+    return h * 60 + mi;
+  }
+
+  function kstToUtcMs(dateISO, minutesOfDay) {
+    var t = isoToUTC(dateISO);
+    if (isNaN(t)) return NaN;
+    return t + Number(minutesOfDay) * 60000 - 9 * 3600000;
+  }
+
+  function tzCityInfo(city, utcMs) {
+    var parts = tzParts(utcMs, city.id);
+    var off = tzOffsetMinutes(city.id, utcMs);
+    var std = standardOffsetMinutes(city.id, parts.y);
+    var dstActive = off > std;
+    var abbr = (dstActive && city.dst) ? city.dst : city.std;
+    var minutes = parts.hh * 60 + parts.mm;
+    var weekend = parts.dow === 0 || parts.dow === 6;
+    var work = !weekend && minutes >= WORK_START && minutes < WORK_END;
+    var status = work ? 'work' : (weekend ? 'weekend' : 'off');
+    var statusLabel = work ? '근무시간' : (weekend ? '주말' : '업무 외');
+    return {
+      id: city.id, city: city.city, country: city.country, base: !!city.base,
+      dateISO: parts.dateISO, dateShort: parts.dateISO.slice(5).replace('-', '/'),
+      time: parts.time, weekday: parts.dow, weekdayLabel: weekdayLabel(parts.dow),
+      minutes: minutes, offsetMin: off, offsetLabel: formatOffset(off),
+      abbr: abbr, dstActive: dstActive, work: work, status: status, statusLabel: statusLabel
+    };
+  }
+
+  function workFromLocalMs(localMs) {
+    var d = new Date(localMs);
+    var dow = d.getUTCDay();
+    if (dow === 0 || dow === 6) return false;
+    var mins = d.getUTCHours() * 60 + d.getUTCMinutes();
+    return mins >= WORK_START && mins < WORK_END;
+  }
+
+  /* 서울 기준 하루(00:00~24:00 KST) 안에서 서울과 그 도시가 둘 다 근무시간인 구간(분) */
+  function computeOverlapRanges(dateISO, city) {
+    var p = parseISODate(dateISO);
+    if (!p) return [];
+    var date = toISODate(p.y, p.m, p.d);
+    var utcBase = kstToUtcMs(date, 0);
+    var cityOffMs = tzOffsetMinutes(city.id, utcBase + 12 * 3600000) * 60000;
+    var seoulOffMs = 9 * 3600000;
+    var ranges = [], curStart = null, prevEnd = null;
+    for (var t = 0; t < 1440; t += SLOT_STEP) {
+      var utc = utcBase + t * 60000;
+      var both = workFromLocalMs(utc + seoulOffMs) && workFromLocalMs(utc + cityOffMs);
+      if (both) {
+        if (curStart === null) curStart = t;
+        prevEnd = t + SLOT_STEP;
+      } else if (curStart !== null) {
+        ranges.push({ start: curStart, end: prevEnd });
+        curStart = null; prevEnd = null;
+      }
+    }
+    if (curStart !== null) ranges.push({ start: curStart, end: prevEnd });
+    return ranges;
+  }
+
+  function overlapRangeText(ranges) {
+    if (!ranges || !ranges.length) return '';
+    return ranges.map(function (r) { return minutesToHHMM(r.start) + '–' + minutesToHHMM(r.end); }).join(', ');
+  }
+
+  /* 서울 근무시간 중 가장 많은 도시가 동시에 근무시간인 연속 구간 (30분 단위) */
+  function bestOverlapSlot(dateISO) {
+    var p = parseISODate(dateISO);
+    if (!p) return { startMin: -1, endMin: -1, count: 0, cities: [], timeRange: '', label: '' };
+    var date = toISODate(p.y, p.m, p.d);
+    var utcBase = kstToUtcMs(date, 0);
+    var offs = TIMEZONES.map(function (c) {
+      return c.base ? 9 * 3600000 : tzOffsetMinutes(c.id, utcBase + 12 * 3600000) * 60000;
+    });
+    var counts = [], cityLists = [];
+    for (var t = 0; t < 1440; t += 30) {
+      var utc = utcBase + t * 60000;
+      var list = [];
+      if (workFromLocalMs(utc + offs[0])) {
+        for (var i = 0; i < TIMEZONES.length; i++) {
+          if (workFromLocalMs(utc + offs[i])) list.push(TIMEZONES[i].city);
+        }
+      }
+      counts.push(list.length);
+      cityLists.push(list);
+    }
+    var max = 0;
+    for (var k = 0; k < counts.length; k++) if (counts[k] > max) max = counts[k];
+    if (max < 2) return { startMin: -1, endMin: -1, count: max, cities: [], timeRange: '', label: '' };
+    var first = counts.indexOf(max);
+    var last = first;
+    while (last + 1 < counts.length && counts[last + 1] === max) last += 1;
+    var startMin = first * 30, endMin = (last + 1) * 30;
+    var range = minutesToHHMM(startMin) + '–' + minutesToHHMM(endMin);
+    return {
+      startMin: startMin, endMin: endMin, count: max, cities: cityLists[first],
+      timeRange: range, label: range + ' (' + max + '곳)'
+    };
+  }
+
+  function meetingAt(dateISO, minutesOfDay) {
+    var p = parseISODate(dateISO);
+    if (!p) return { ok: false, error: '날짜를 YYYY-MM-DD 형식으로 입력해 주세요.' };
+    var m = Number(minutesOfDay);
+    if (!isFinite(m) || m < 0 || m >= 1440) return { ok: false, error: '시간을 00:00~23:59 사이로 선택해 주세요.' };
+    m = Math.round(m);
+    var date = toISODate(p.y, p.m, p.d);
+    var utcMs = kstToUtcMs(date, m);
+    var baseCity = TIMEZONES[0];
+    var baseInfo = tzCityInfo(baseCity, utcMs);
+    var rows = [{
+      key: baseCity.id, city: baseCity.city, country: baseCity.country, id: baseCity.id, base: true,
+      info: baseInfo, overlapNow: true, ranges: [], overlapText: '기준', overlapSummary: ''
+    }];
+    var overlapNowCount = 0, workCount = baseInfo.work ? 1 : 0;
+    for (var i = 1; i < TIMEZONES.length; i++) {
+      var c = TIMEZONES[i];
+      var info = tzCityInfo(c, utcMs);
+      var ranges = computeOverlapRanges(date, c);
+      var txt = overlapRangeText(ranges);
+      var nowOverlap = !!(baseInfo.work && info.work);
+      if (info.work) workCount += 1;
+      if (nowOverlap) overlapNowCount += 1;
+      rows.push({
+        key: c.id, city: c.city, country: c.country, id: c.id, base: false,
+        info: info, overlapNow: nowOverlap, ranges: ranges,
+        overlapText: txt, overlapSummary: txt ? (txt + ' 겹침') : '겹침 없음'
+      });
+    }
+    var best = bestOverlapSlot(date);
+    var wd = weekdayISO(date);
+    return {
+      ok: true, dateISO: date, weekday: wd, weekdayLabel: weekdayLabel(wd),
+      minutes: m, timeLabel: minutesToHHMM(m), utcMs: utcMs,
+      rows: rows, workCount: workCount, overlapNowCount: overlapNowCount,
+      cityCount: TIMEZONES.length, best: best,
+      seoul: rows[0].info
+    };
+  }
+
+  function meetingCopyText(meeting, markdown) {
+    if (!meeting || !meeting.ok) return '';
+    var rows = meeting.rows;
+    var base = rows[0];
+    var dateLine = meeting.dateISO + ' (' + meeting.weekdayLabel + ')';
+    if (!markdown) {
+      var lines = [];
+      lines.push('[회의 시간 비교] ' + dateLine + ' 서울 ' + meeting.timeLabel + ' (' + base.info.abbr + ', ' + base.info.offsetLabel + ') 기준');
+      rows.forEach(function (r) {
+        var tail = r.base ? ' · 기준' : (' · 서울과 ' + (r.overlapNow ? '지금 겹침' : '지금 겹침 없음') + (r.overlapText && r.overlapText !== '기준' ? ' — 겹치는 시간 ' + r.overlapText : ''));
+        lines.push('· ' + r.city + ' (' + r.info.abbr + ', ' + r.info.offsetLabel + '): ' + r.info.dateShort + ' (' + r.info.weekdayLabel + ') ' + r.info.time + ' — ' + r.info.statusLabel + tail);
+      });
+      lines.push('· 지금 근무시간인 도시: ' + meeting.workCount + '곳 / ' + meeting.cityCount + '곳');
+      lines.push('· 서울과 지금 겹치는 도시: ' + meeting.overlapNowCount + '곳');
+      if (meeting.best && meeting.best.count >= 2) {
+        lines.push('· 겹치는 도시가 가장 많은 서울 시간: ' + meeting.best.label + (meeting.best.cities && meeting.best.cities.length ? ' — ' + meeting.best.cities.join(', ') : ''));
+      } else {
+        lines.push('· 서울 근무시간 안에 2곳 이상 겹치는 시간이 없어요');
+      }
+      return lines.join('\n');
+    }
+    var md = ['### 회의 시간 비교 — ' + dateLine + ' 서울 ' + meeting.timeLabel + ' 기준', '',
+      '| 도시 | 현지 시각 | 시간대 | 근무 | 서울과 겹치는 시간 |',
+      '|---|---|---|---|---|'];
+    rows.forEach(function (r) {
+      md.push('| ' + r.city + ' | ' + r.info.dateShort + ' (' + r.info.weekdayLabel + ') ' + r.info.time + ' | ' + r.info.abbr + ' ' + r.info.offsetLabel + ' | ' + r.info.statusLabel + ' | ' + (r.base ? '기준' : (r.overlapText || '없음')) + ' |');
+    });
+    md.push('');
+    md.push('- 지금 근무시간인 도시: ' + meeting.workCount + '곳 / ' + meeting.cityCount + '곳');
+    md.push('- 서울과 지금 겹치는 도시: ' + meeting.overlapNowCount + '곳');
+    if (meeting.best && meeting.best.count >= 2) {
+      md.push('- 겹치는 도시가 가장 많은 서울 시간: **' + meeting.best.label + '**' + (meeting.best.cities && meeting.best.cities.length ? ' — ' + meeting.best.cities.join(', ') : ''));
+    } else {
+      md.push('- 서울 근무시간 안에 2곳 이상 겹치는 시간이 없어요');
+    }
+    return md.join('\n');
+  }
+
+  function kstNowParts(date) {
+    var ms = (date instanceof Date) ? date.getTime() : Date.now();
+    var p = tzParts(ms, 'Asia/Seoul');
+    var minutes = p.hh * 60 + p.mm;
+    return {
+      utcMs: ms, dateISO: p.dateISO, weekday: p.dow, weekdayLabel: weekdayLabel(p.dow),
+      minutes: minutes, timeLabel: minutesToHHMM(minutes), time: pad2(p.hh) + ':' + pad2(p.mm)
+    };
+  }
+
+  function roundMinutesToStep(minutes, step) {
+    step = step || 30;
+    return Math.round(minutes / step) * step % 1440;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 공개 API */
+  /* ------------------------------------------------------------------ */
+  var api = {
+    APP: APP,
+    MAX_DDAYS: MAX_DDAYS,
+    MAX_TITLE: MAX_TITLE,
+    MAX_NOTE: MAX_NOTE,
+    MAX_CUSTOM_HOLIDAYS: MAX_CUSTOM_HOLIDAYS,
+    MAX_BUSINESS_N: MAX_BUSINESS_N,
+    WORK_START: WORK_START,
+    WORK_END: WORK_END,
+    SLOT_STEP: SLOT_STEP,
+    WEEK_LABELS: WEEK_LABELS,
+    HOLIDAY_YEAR_MIN: HOLIDAY_YEAR_MIN,
+    HOLIDAY_YEAR_MAX: HOLIDAY_YEAR_MAX,
+    HOLIDAYS: HOLIDAYS,
+    TIMEZONES: TIMEZONES,
+    DDAY_SORT_MODES: DDAY_SORT_MODES,
+    pad2: pad2,
+    isLeapYear: isLeapYear,
+    daysInMonth: daysInMonth,
+    parseISODate: parseISODate,
+    toISODate: toISODate,
+    isoToUTC: isoToUTC,
+    weekdayISO: weekdayISO,
+    addDaysISO: addDaysISO,
+    diffDaysISO: diffDaysISO,
+    todayISOFromDate: todayISOFromDate,
+    weekdayLabel: weekdayLabel,
+    formatDateWithWeekday: formatDateWithWeekday,
+    formatKoreanDate: formatKoreanDate,
+    fmtNum: fmtNum,
+    isHolidayYear: isHolidayYear,
+    inHolidayRange: inHolidayRange,
+    builtinHoliday: builtinHoliday,
+    normalizeCustomHolidays: normalizeCustomHolidays,
+    addCustomHoliday: addCustomHoliday,
+    removeCustomHoliday: removeCustomHoliday,
+    customHolidayMap: customHolidayMap,
+    findHoliday: findHoliday,
+    isWeekendISO: isWeekendISO,
+    isBusinessDay: isBusinessDay,
+    holidayCoverageWarning: holidayCoverageWarning,
+    addBusinessDays: addBusinessDays,
+    countBusinessDays: countBusinessDays,
+    addResultText: addResultText,
+    countResultText: countResultText,
+    ddayInfo: ddayInfo,
+    validateDdayInput: validateDdayInput,
+    buildDday: buildDday,
+    normalizeDdays: normalizeDdays,
+    addDday: addDday,
+    removeDday: removeDday,
+    toggleDdayPin: toggleDdayPin,
+    sortDdays: sortDdays,
+    exportDdays: exportDdays,
+    importDdays: importDdays,
+    sampleDdays: sampleDdays,
+    ddayCopyText: ddayCopyText,
+    tzParts: tzParts,
+    tzOffsetMinutes: tzOffsetMinutes,
+    standardOffsetMinutes: standardOffsetMinutes,
+    formatOffset: formatOffset,
+    minutesToHHMM: minutesToHHMM,
+    parseHHMM: parseHHMM,
+    kstToUtcMs: kstToUtcMs,
+    tzCityInfo: tzCityInfo,
+    computeOverlapRanges: computeOverlapRanges,
+    overlapRangeText: overlapRangeText,
+    bestOverlapSlot: bestOverlapSlot,
+    meetingAt: meetingAt,
+    meetingCopyText: meetingCopyText,
+    kstNowParts: kstNowParts,
+    roundMinutesToStep: roundMinutesToStep
+  };
+
+  root.WorkdayTzCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* 근무일·D-DAY·타임존 계산기 — 팝업 로직 */
+(function () {
+  'use strict';
+
+  var core = window.WorkdayTzCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {};
+
+  var IDS = ['headerToday', 'calcCard', 'calcModeAdd', 'calcModeCount', 'addPanel', 'countPanel',
+    'addStart', 'addN', 'addDir', 'includeStart', 'addResultMain', 'addResultDetail', 'addSkipList', 'addStatus',
+    'addCopyBtn', 'addMdCopyBtn', 'holidayWarn',
+    'countStart', 'countEnd', 'countResultMain', 'countResultDetail', 'countHolidayList', 'countStatus',
+    'countCopyBtn', 'countMdCopyBtn',
+    'customDate', 'customName', 'addCustomBtn', 'customList', 'customEmpty', 'customCount', 'customStatus',
+    'ddayCard', 'ddayCount', 'ddaySort', 'ddayTitle', 'ddayDate', 'ddayNote', 'ddayPin', 'addDdayBtn',
+    'ddayStatus', 'ddayList', 'ddayEmpty', 'fillSampleBtn', 'exportDdayBtn', 'importDdayBtn', 'importDdayFile',
+    'copyDdayBtn', 'copyDdayMdBtn', 'clearDdaysBtn',
+    'meetCard', 'meetBadge', 'meetDate', 'meetSlider', 'meetTimeLabel', 'meetNowBtn', 'meetSummary',
+    'meetList', 'meetBest', 'meetCopyBtn', 'meetMdCopyBtn', 'meetStatus', 'toast'];
+
+  var STORAGE_DDAYS = 'wtc_ddays';
+  var STORAGE_CUSTOM = 'wtc_custom_holidays';
+
+  var state = {
+    today: '',
+    custom: [],
+    ddays: [],
+    confirmDeleteId: '',
+    confirmClearDdays: false,
+    addResult: null,
+    countResult: null,
+    meeting: null
+  };
+
+  var toastTimer = null;
+
+  function cacheEls() { IDS.forEach(function (id) { els[id] = $(id); }); }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* ---------------- 저장소 ---------------- */
+  function storageGet(keys) {
+    return new Promise(function (resolve) {
+      try {
+        if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+          var p = chrome.storage.local.get(keys);
+          if (p && typeof p.then === 'function') {
+            p.then(function (d) { resolve(d || {}); }, function () { resolve({}); });
+            return;
+          }
+          chrome.storage.local.get(keys, function (d) { resolve(d || {}); });
+          return;
+        }
+      } catch (e) {}
+      resolve({});
+    });
+  }
+
+  function storageSet(payload) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        var p = chrome.storage.local.set(payload);
+        if (p && typeof p.then === 'function') p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function persistDdays() {
+    var payload = {};
+    payload[STORAGE_DDAYS] = state.ddays;
+    storageSet(payload);
+  }
+
+  function persistCustom() {
+    var payload = {};
+    payload[STORAGE_CUSTOM] = state.custom;
+    storageSet(payload);
+  }
+
+  /* ---------------- 상태 문구 · 토스트 ---------------- */
+  function setStatus(el, text, isErr) {
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('err', !!isErr);
+  }
+
+  function setWarn(text) {
+    els.holidayWarn.textContent = text || '';
+    els.holidayWarn.hidden = !text;
+  }
+
+  function showToast(text, isErr) {
+    els.toast.textContent = text || '';
+    els.toast.classList.toggle('err', !!isErr);
+    els.toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.hidden = true; }, 2600);
+  }
+
+  /* ---------------- 복사 · 다운로드 ---------------- */
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      var fallback = function () {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand && document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(!!ok);
+        } catch (e) { resolve(false); }
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+          return;
+        }
+      } catch (e) {}
+      fallback();
+    });
+  }
+
+  function doCopy(text, statusEl, label, emptyMsg) {
+    if (!text) {
+      setStatus(statusEl, emptyMsg || '복사할 내용이 없어요.', true);
+      showToast(emptyMsg || '복사할 내용이 없어요', true);
+      return;
+    }
+    copyText(text).then(function (ok) {
+      if (ok) {
+        setStatus(statusEl, '✓ ' + label + ' 복사됨 · ' + core.fmtNum(text.length) + '자', false);
+        showToast('✓ 클립보드에 복사됨');
+      } else {
+        setStatus(statusEl, '복사에 실패했어요 — 내용을 직접 선택해 복사해 주세요.', true);
+        showToast('복사 실패', true);
+      }
+    });
+  }
+
+  function downloadText(filename, text) {
+    try {
+      var blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        if (a.parentNode) a.parentNode.removeChild(a);
+      }, 1000);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------------- 1. 영업일 계산 ---------------- */
+  function getCalcMode() { return els.calcModeCount.checked ? 'count' : 'add'; }
+
+  function applyCalcMode() {
+    var mode = getCalcMode();
+    els.addPanel.hidden = mode !== 'add';
+    els.countPanel.hidden = mode !== 'count';
+    runCalc();
+  }
+
+  function skipLineFromRes(res) {
+    if (!res || !res.ok || res.n === 0) return '';
+    var parts = [];
+    if (res.skippedWeekend > 0) parts.push('주말 ' + res.skippedWeekend + '일');
+    if (res.skippedHoliday > 0) parts.push((res.skippedCustom > 0 ? '공휴일·휴무일 ' : '공휴일 ') + res.skippedHoliday + '일');
+    if (!parts.length) return '건너뛴 날 없음';
+    var hol = [];
+    res.skippedList.forEach(function (s) { if (s.type !== 'weekend') hol.push(s.date + ' ' + s.name); });
+    var holText = hol.slice(0, 4).join(', ');
+    if (hol.length > 4) holText += ' 외 ' + (hol.length - 4) + '일';
+    return '건너뛴 날: ' + parts.join(' · ') + (holText ? ' — ' + holText : '');
+  }
+
+  function runAddCalc() {
+    var nRaw = els.addN.value;
+    var n = (nRaw === '' ? NaN : Number(nRaw));
+    if (els.addDir.value === 'before') n = -n;
+    var res = core.addBusinessDays(els.addStart.value, n, {
+      custom: state.custom,
+      includeStart: els.includeStart.checked
+    });
+    state.addResult = res;
+    if (!res.ok) {
+      els.addResultMain.className = 'result-main err';
+      els.addResultMain.textContent = res.error;
+      els.addResultDetail.textContent = '';
+      els.addSkipList.textContent = '';
+      setWarn('');
+      return;
+    }
+    els.addResultMain.className = 'result-main';
+    els.addResultMain.textContent = core.formatDateWithWeekday(res.endDate);
+    var abs = Math.abs(res.n);
+    if (res.n === 0) els.addResultDetail.textContent = '0영업일 — 시작일 그대로';
+    else if (res.includeStart) els.addResultDetail.textContent = '시작일 포함 — 시작일부터 ' + (res.direction === 'before' ? '거꾸로 ' : '') + abs + '번째 영업일';
+    else els.addResultDetail.textContent = (res.direction === 'before' ? '시작일 전날부터 거꾸로 ' : '시작일 다음 날부터 ') + abs + '번째 영업일 (시작일 미포함)';
+    els.addSkipList.textContent = skipLineFromRes(res);
+    setWarn(core.holidayCoverageWarning(res.startDate, res.endDate));
+  }
+
+  function runCountCalc() {
+    var res = core.countBusinessDays(els.countStart.value, els.countEnd.value, state.custom);
+    state.countResult = res;
+    if (!res.ok) {
+      els.countResultMain.className = 'result-main err';
+      els.countResultMain.textContent = res.error;
+      els.countResultDetail.textContent = '';
+      els.countHolidayList.textContent = '';
+      setWarn('');
+      return;
+    }
+    els.countResultMain.className = 'result-main count';
+    els.countResultMain.textContent = '영업일 ' + core.fmtNum(res.businessDays) + '일';
+    var det = '주말 ' + res.weekendDays + '일 · ' + (res.customHolidayDays > 0 ? '공휴일·휴무일 ' : '공휴일 ') + res.holidayDays + '일 · 전체 ' + res.totalDays + '일';
+    if (res.swapped) det += ' · 날짜를 바꿔 계산했어요';
+    els.countResultDetail.textContent = det;
+    els.countHolidayList.textContent = res.holidays.length ? ('공휴일: ' + res.holidays.map(function (h) {
+      return h.date + ' ' + h.name + (h.custom ? ' (휴무일)' : '');
+    }).join(', ')) : '';
+    setWarn(core.holidayCoverageWarning(res.startDate, res.endDate));
+  }
+
+  function runCalc() {
+    if (getCalcMode() === 'add') runAddCalc(); else runCountCalc();
+  }
+
+  /* ---------------- 내 휴무일 ---------------- */
+  function renderCustomList() {
+    els.customCount.textContent = state.custom.length + '개';
+    els.customEmpty.hidden = state.custom.length > 0;
+    els.customList.innerHTML = state.custom.map(function (c) {
+      return '<li class="custom-item" data-date="' + esc(c.date) + '">' +
+        '<span class="custom-tag">휴무</span>' +
+        '<span class="custom-name">' + esc(c.name) + '</span>' +
+        '<span class="custom-date-txt">' + esc(core.formatDateWithWeekday(c.date)) + '</span>' +
+        '<button class="custom-del" type="button" data-del="' + esc(c.date) + '" aria-label="휴무일 삭제">✕</button>' +
+        '</li>';
+    }).join('');
+  }
+
+  function onAddCustom() {
+    var r = core.addCustomHoliday(state.custom, els.customDate.value, els.customName.value);
+    if (!r.ok) {
+      setStatus(els.customStatus, r.error, true);
+      showToast(r.error, true);
+      return;
+    }
+    state.custom = r.list;
+    persistCustom();
+    renderCustomList();
+    runCalc();
+    els.customName.value = '';
+    setStatus(els.customStatus, '✓ 휴무일 추가됨 — ' + r.date + ' ' + r.name, false);
+    showToast('✓ 휴무일 추가됨');
+  }
+
+  function onCustomListClick(e) {
+    var btn = e.target.closest('button[data-del]');
+    if (!btn) return;
+    var date = btn.getAttribute('data-del');
+    state.custom = core.removeCustomHoliday(state.custom, date);
+    persistCustom();
+    renderCustomList();
+    runCalc();
+    setStatus(els.customStatus, '✓ 휴무일 삭제됨 — ' + date, false);
+    showToast('✓ 휴무일 삭제됨');
+  }
+
+  /* ---------------- 2. D-DAY 보관함 ---------------- */
+  function findDday(id) {
+    for (var i = 0; i < state.ddays.length; i++) if (state.ddays[i].id === id) return state.ddays[i];
+    return null;
+  }
+
+  function renderDdays() {
+    var sorted = core.sortDdays(state.ddays, state.today, els.ddaySort.value || 'dday');
+    els.ddayCount.textContent = state.ddays.length + '건';
+    els.ddayEmpty.hidden = state.ddays.length > 0;
+    els.clearDdaysBtn.hidden = state.ddays.length === 0;
+    if (state.confirmClearDdays) {
+      els.clearDdaysBtn.textContent = '정말 삭제?';
+      els.clearDdaysBtn.classList.add('confirm');
+    } else {
+      els.clearDdaysBtn.textContent = '전체 삭제';
+      els.clearDdaysBtn.classList.remove('confirm');
+    }
+    els.ddayList.innerHTML = sorted.map(function (x) {
+      var info = core.ddayInfo(x.date, state.today);
+      var confirming = state.confirmDeleteId === x.id;
+      var cls = 'dday-item' + (x.pinned ? ' pinned' : '') + (info.kind === 'past' ? ' past' : '') + (confirming ? ' confirm' : '');
+      return '<li class="' + cls + '" data-id="' + esc(x.id) + '">' +
+        '<button class="pin-btn' + (x.pinned ? ' on' : '') + '" type="button" data-pin="' + esc(x.id) + '" title="' + (x.pinned ? '고정 해제' : '핀 고정') + '" aria-pressed="' + (x.pinned ? 'true' : 'false') + '">📌</button>' +
+        '<div class="dday-main">' +
+          '<div class="dday-top"><span class="dday-badge ' + info.kind + '">' + esc(info.badge) + '</span><span class="dday-title">' + esc(x.title) + '</span></div>' +
+          '<div class="dday-meta">' + esc(core.formatDateWithWeekday(x.date)) + (x.note ? ' · ' + esc(x.note) : '') + '</div>' +
+        '</div>' +
+        '<button class="dday-del' + (confirming ? ' confirm' : '') + '" type="button" data-del="' + esc(x.id) + '">' + (confirming ? '정말 삭제?' : '✕') + '</button>' +
+      '</li>';
+    }).join('');
+  }
+
+  function onAddDday() {
+    if (state.ddays.length >= core.MAX_DDAYS) {
+      setStatus(els.ddayStatus, 'D-DAY는 최대 ' + core.MAX_DDAYS + '개까지 저장할 수 있어요.', true);
+      showToast('최대 ' + core.MAX_DDAYS + '개까지 저장할 수 있어요', true);
+      return;
+    }
+    var built = core.buildDday({
+      title: els.ddayTitle.value,
+      date: els.ddayDate.value,
+      note: els.ddayNote.value,
+      pinned: els.ddayPin.checked
+    }, new Date());
+    if (!built.ok) {
+      setStatus(els.ddayStatus, built.error, true);
+      showToast(built.error, true);
+      return;
+    }
+    state.confirmDeleteId = '';
+    state.confirmClearDdays = false;
+    state.ddays = core.addDday(state.ddays, built.dday);
+    persistDdays();
+    renderDdays();
+    var info = core.ddayInfo(built.dday.date, state.today);
+    els.ddayTitle.value = '';
+    els.ddayNote.value = '';
+    els.ddayPin.checked = false;
+    els.ddayDate.value = state.today;
+    setStatus(els.ddayStatus, '✓ 추가됨 — ' + built.dday.title + ' · ' + info.badge, false);
+    showToast('✓ D-DAY 추가됨');
+  }
+
+  function onDdayListClick(e) {
+    var pinBtn = e.target.closest('button[data-pin]');
+    if (pinBtn) {
+      var pid = pinBtn.getAttribute('data-pin');
+      var item = findDday(pid);
+      if (!item) return;
+      state.confirmDeleteId = '';
+      state.confirmClearDdays = false;
+      var wasPinned = item.pinned;
+      state.ddays = core.toggleDdayPin(state.ddays, pid);
+      persistDdays();
+      renderDdays();
+      setStatus(els.ddayStatus, (wasPinned ? '✓ 고정 해제 — ' : '✓ 핀 고정 — ') + item.title, false);
+      showToast(wasPinned ? '✓ 고정 해제' : '✓ 핀 고정');
+      return;
+    }
+    var delBtn = e.target.closest('button[data-del]');
+    if (delBtn) {
+      var did = delBtn.getAttribute('data-del');
+      var d = findDday(did);
+      if (!d) return;
+      if (state.confirmDeleteId !== did) {
+        state.confirmDeleteId = did;
+        state.confirmClearDdays = false;
+        renderDdays();
+        setStatus(els.ddayStatus, '한 번 더 누르면 삭제돼요 — ' + d.title, false);
+        return;
+      }
+      state.confirmDeleteId = '';
+      state.ddays = core.removeDday(state.ddays, did);
+      persistDdays();
+      renderDdays();
+      setStatus(els.ddayStatus, '✓ 삭제됨 — ' + d.title, false);
+      showToast('✓ D-DAY 삭제됨');
+    }
+  }
+
+  function onDdaySortChange() {
+    state.confirmDeleteId = '';
+    state.confirmClearDdays = false;
+    renderDdays();
+    var opt = els.ddaySort.options[els.ddaySort.selectedIndex];
+    if (opt) setStatus(els.ddayStatus, '정렬: ' + opt.textContent, false);
+  }
+
+  function onFillSample() {
+    var samples = core.sampleDdays(new Date());
+    samples.forEach(function (s) { state.ddays = core.addDday(state.ddays, s); });
+    state.confirmDeleteId = '';
+    state.confirmClearDdays = false;
+    persistDdays();
+    renderDdays();
+    setStatus(els.ddayStatus, '✓ 예시 D-DAY ' + samples.length + '건 불러옴 (같은 예시는 중복되지 않아요)', false);
+    showToast('✓ 예시 D-DAY 불러옴');
+  }
+
+  function onExportDday() {
+    if (!state.ddays.length) {
+      setStatus(els.ddayStatus, '내보낼 D-DAY가 없어요.', true);
+      showToast('내보낼 D-DAY가 없어요', true);
+      return;
+    }
+    var json = core.exportDdays(state.ddays, new Date());
+    var filename = 'dday-list-' + state.today + '.json';
+    if (!downloadText(filename, json)) {
+      setStatus(els.ddayStatus, '내보내기에 실패했어요.', true);
+      showToast('내보내기 실패', true);
+      return;
+    }
+    setStatus(els.ddayStatus, '✓ JSON 내보내기 — ' + state.ddays.length + '건 (' + filename + ')', false);
+    showToast('✓ JSON 내보내기 완료');
+  }
+
+  function onImportFileChosen(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var res = core.importDdays(String(reader.result || ''), state.ddays);
+      if (!res.ok) {
+        setStatus(els.ddayStatus, res.error, true);
+        showToast('불러오기 실패 — JSON 형식을 확인해 주세요', true);
+      } else {
+        state.confirmDeleteId = '';
+        state.confirmClearDdays = false;
+        state.ddays = res.ddays;
+        persistDdays();
+        renderDdays();
+        setStatus(els.ddayStatus, '✓ D-DAY ' + res.added + '건 추가 · ' + res.skipped + '건 건너뜀', false);
+        showToast('✓ ' + res.added + '건 추가 · ' + res.skipped + '건 건너뜀');
+      }
+      els.importDdayFile.value = '';
+    };
+    reader.onerror = function () {
+      setStatus(els.ddayStatus, '파일을 읽지 못했어요.', true);
+      showToast('파일 읽기 실패', true);
+      els.importDdayFile.value = '';
+    };
+    reader.readAsText(file);
+  }
+
+  function onClearDdays() {
+    if (!state.ddays.length) return;
+    if (!state.confirmClearDdays) {
+      state.confirmClearDdays = true;
+      state.confirmDeleteId = '';
+      renderDdays();
+      setStatus(els.ddayStatus, '한 번 더 누르면 D-DAY가 모두 삭제됩니다.', false);
+      return;
+    }
+    state.confirmClearDdays = false;
+    state.confirmDeleteId = '';
+    state.ddays = [];
+    persistDdays();
+    renderDdays();
+    setStatus(els.ddayStatus, '✓ D-DAY 전체 삭제됨', false);
+    showToast('✓ D-DAY 전체 삭제됨');
+  }
+
+  /* ---------------- 3. 세계 타임존 회의 시간 ---------------- */
+  function renderMeeting() {
+    var dateISO = els.meetDate.value;
+    var minutes = Number(els.meetSlider.value);
+    els.meetTimeLabel.textContent = core.minutesToHHMM(minutes);
+    var meeting = core.meetingAt(dateISO, minutes);
+    state.meeting = meeting;
+    if (!meeting.ok) {
+      els.meetSummary.textContent = meeting.error;
+      els.meetSummary.classList.add('err');
+      els.meetBadge.textContent = '—';
+      els.meetList.innerHTML = '';
+      els.meetBest.textContent = '';
+      return;
+    }
+    els.meetSummary.classList.remove('err');
+    els.meetSummary.textContent = meeting.dateISO + ' (' + meeting.weekdayLabel + ') ' + meeting.timeLabel + ' KST 기준 · 근무시간 ' + meeting.workCount + '곳 · 서울과 지금 겹침 ' + meeting.overlapNowCount + '곳';
+    els.meetBadge.textContent = '근무 ' + meeting.workCount + '곳';
+    els.meetList.innerHTML = meeting.rows.map(function (r) {
+      var i = r.info;
+      var ovClass = r.base ? 'base' : (r.overlapNow ? 'yes' : 'no');
+      var ovText = r.base ? '기준' : (r.overlapNow ? ('겹침 ' + r.overlapText) : (r.overlapText ? ('지금은 밖 · ' + r.overlapText) : '겹침 없음'));
+      return '<div class="tz-row' + (r.base ? ' base' : '') + ' status-' + i.status + '" data-tz="' + esc(r.id) + '">' +
+        '<div class="tz-left">' +
+          '<div class="tz-city"><b>' + esc(r.city) + '</b><span class="tz-country">' + esc(r.country) + '</span></div>' +
+          '<div class="tz-code">' + esc(i.abbr) + ' · ' + esc(i.offsetLabel) + (i.dstActive ? '<span class="dst-chip">서머타임</span>' : '') + '</div>' +
+        '</div>' +
+        '<div class="tz-mid"><div class="tz-clock">' + esc(i.time) + '</div><div class="tz-date">' + esc(i.dateShort) + ' (' + esc(i.weekdayLabel) + ')</div></div>' +
+        '<div class="tz-right"><span class="tz-badge ' + i.status + '">' + esc(i.statusLabel) + '</span><span class="tz-overlap ' + ovClass + '">' + esc(ovText) + '</span></div>' +
+      '</div>';
+    }).join('');
+    var best = meeting.best;
+    if (best && best.count >= 2) {
+      els.meetBest.textContent = '겹치는 도시가 가장 많은 서울 시간: ' + best.label + (best.cities.length ? ' — ' + best.cities.join(', ') : '');
+    } else if (!meeting.seoul.work) {
+      els.meetBest.textContent = '서울이 주말/업무 외 시간이라 겹치는 시간이 없어요. 평일을 골라 보세요.';
+    } else {
+      els.meetBest.textContent = '서울 근무시간 안에 2곳 이상 겹치는 시간이 없어요.';
+    }
+  }
+
+  function onMeetNow() {
+    var kp = core.kstNowParts(new Date());
+    els.meetDate.value = kp.dateISO;
+    els.meetSlider.value = String(core.roundMinutesToStep(kp.minutes, 30));
+    renderMeeting();
+    setStatus(els.meetStatus, '✓ 지금 시각으로 맞췄어요 — ' + els.meetTimeLabel.textContent, false);
+    showToast('✓ 지금 시각으로 맞췄어요');
+  }
+
+  /* ---------------- 초기화 · 이벤트 ---------------- */
+  function buildStaticOptions() {
+    els.ddaySort.innerHTML = core.DDAY_SORT_MODES.map(function (m) {
+      return '<option value="' + esc(m.id) + '">' + esc(m.label) + '</option>';
+    }).join('');
+    els.ddaySort.value = 'dday';
+  }
+
+  function initDefaults() {
+    var now = new Date();
+    var kp = core.kstNowParts(now);
+    state.today = kp.dateISO;
+    els.headerToday.textContent = '오늘 ' + state.today.slice(5).replace('-', '/') + ' (' + core.weekdayLabel(kp.weekday) + ')';
+
+    els.calcModeAdd.checked = true;
+    els.addStart.value = state.today;
+    els.addN.value = '5';
+    els.addDir.value = 'after';
+    els.includeStart.checked = false;
+    els.countStart.value = state.today;
+    els.countEnd.value = core.addDaysISO(state.today, 14);
+
+    els.customDate.value = '';
+    els.customName.value = '';
+
+    els.ddayTitle.value = '';
+    els.ddayNote.value = '';
+    els.ddayPin.checked = false;
+    els.ddayDate.value = state.today;
+    els.ddaySort.value = 'dday';
+
+    els.meetDate.value = state.today;
+    els.meetSlider.value = String(core.roundMinutesToStep(kp.minutes, 30));
+
+    renderCustomList();
+    applyCalcMode();
+    renderDdays();
+    renderMeeting();
+  }
+
+  function bindEvents() {
+    els.calcModeAdd.addEventListener('change', applyCalcMode);
+    els.calcModeCount.addEventListener('change', applyCalcMode);
+    ['addStart', 'addN', 'addDir', 'includeStart'].forEach(function (id) {
+      els[id].addEventListener('input', runCalc);
+      els[id].addEventListener('change', runCalc);
+    });
+    ['countStart', 'countEnd'].forEach(function (id) {
+      els[id].addEventListener('input', runCalc);
+      els[id].addEventListener('change', runCalc);
+    });
+    els.addCopyBtn.addEventListener('click', function () {
+      doCopy(core.addResultText(state.addResult, false), els.addStatus, '결과 텍스트', '계산 결과가 없어요.');
+    });
+    els.addMdCopyBtn.addEventListener('click', function () {
+      doCopy(core.addResultText(state.addResult, true), els.addStatus, '마크다운', '계산 결과가 없어요.');
+    });
+    els.countCopyBtn.addEventListener('click', function () {
+      doCopy(core.countResultText(state.countResult, false), els.countStatus, '결과 텍스트', '계산 결과가 없어요.');
+    });
+    els.countMdCopyBtn.addEventListener('click', function () {
+      doCopy(core.countResultText(state.countResult, true), els.countStatus, '마크다운', '계산 결과가 없어요.');
+    });
+
+    els.addCustomBtn.addEventListener('click', onAddCustom);
+    els.customList.addEventListener('click', onCustomListClick);
+
+    els.addDdayBtn.addEventListener('click', onAddDday);
+    els.ddayList.addEventListener('click', onDdayListClick);
+    els.ddaySort.addEventListener('change', onDdaySortChange);
+    els.fillSampleBtn.addEventListener('click', onFillSample);
+    els.exportDdayBtn.addEventListener('click', onExportDday);
+    els.importDdayBtn.addEventListener('click', function () { els.importDdayFile.click(); });
+    els.importDdayFile.addEventListener('change', onImportFileChosen);
+    els.copyDdayBtn.addEventListener('click', function () {
+      doCopy(core.ddayCopyText(state.ddays, state.today, false), els.ddayStatus, 'D-DAY 텍스트', '복사할 D-DAY가 없어요.');
+    });
+    els.copyDdayMdBtn.addEventListener('click', function () {
+      doCopy(core.ddayCopyText(state.ddays, state.today, true), els.ddayStatus, 'D-DAY 마크다운', '복사할 D-DAY가 없어요.');
+    });
+    els.clearDdaysBtn.addEventListener('click', onClearDdays);
+
+    els.meetDate.addEventListener('input', renderMeeting);
+    els.meetDate.addEventListener('change', renderMeeting);
+    els.meetSlider.addEventListener('input', renderMeeting);
+    els.meetSlider.addEventListener('change', renderMeeting);
+    els.meetNowBtn.addEventListener('click', onMeetNow);
+    els.meetCopyBtn.addEventListener('click', function () {
+      doCopy(core.meetingCopyText(state.meeting, false), els.meetStatus, '회의 시간 텍스트', '회의 시간 결과가 없어요.');
+    });
+    els.meetMdCopyBtn.addEventListener('click', function () {
+      doCopy(core.meetingCopyText(state.meeting, true), els.meetStatus, '마크다운', '회의 시간 결과가 없어요.');
+    });
+  }
+
+  function init() {
+    cacheEls();
+    buildStaticOptions();
+    bindEvents();
+    storageGet([STORAGE_DDAYS, STORAGE_CUSTOM]).then(function (d) {
+      state.ddays = core.normalizeDdays(d && d[STORAGE_DDAYS]);
+      state.custom = core.normalizeCustomHolidays(d && d[STORAGE_CUSTOM]);
+      initDefaults();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

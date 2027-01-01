@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블로그 글자수 체커 — 공백 제외 글자수·태그 8~10개·키워드 반복 검사 (티스토리 1,500자)</title>
+<meta name="description" content="티스토리·네이버 블로그 원고를 붙여넣으면 공백 제외 글자수, 1,500자·2,200자 달성도, 태그 개수(8~10개)·중복 검사, 주요 키워드 빈도 TOP 5를 실시간으로 확인합니다. 설치·회원가입 없이 브라우저 안에서만 처리합니다.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://big-storage.github.io/dev-tools/blog-text-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dev Tools">
+<meta property="og:url" content="https://big-storage.github.io/dev-tools/blog-text-checker/">
+<meta property="og:title" content="블로그 글자수 체커 — 공백 제외 글자수·태그 8~10개·키워드 반복 검사 (티스토리 1,500자)">
+<meta property="og:description" content="티스토리·네이버 블로그 원고를 붙여넣으면 공백 제외 글자수, 1,500자·2,200자 달성도, 태그 개수(8~10개)·중복 검사, 주요 키워드 빈도 TOP 5를 실시간으로 확인합니다. 설치·회원가입 없이 브라우저 안에서만 처리합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="블로그 글자수 체커 — 공백 제외 글자수·태그 8~10개·키워드 반복 검사 (티스토리 1,500자)">
+<meta name="twitter:description" content="티스토리·네이버 블로그 원고를 붙여넣으면 공백 제외 글자수, 1,500자·2,200자 달성도, 태그 개수(8~10개)·중복 검사, 주요 키워드 빈도 TOP 5를 실시간으로 확인합니다. 설치·회원가입 없이 브라우저 안에서만 처리합니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='28' font-weight='bold' fill='white' text-anchor='middle'%3E✍️%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "블로그 글자수 체커",
+  "url": "https://big-storage.github.io/dev-tools/blog-text-checker/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "description": "티스토리·네이버 블로그 원고를 붙여넣으면 공백 제외 글자수, 1,500자·2,200자 달성도, 태그 개수(8~10개)·중복 검사, 주요 키워드 빈도 TOP 5를 실시간으로 확인합니다. 설치·회원가입 없이 브라우저 안에서만 처리합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+
+/* ===== Dev Tools hub chrome (shared on every converted tool page) ===== */
+:root{
+  --dt-ink:#111827;--dt-dim:#4b5563;--dt-line:#e2e4ee;--dt-surface:#ffffff;--dt-brand:#4f46e5;--dt-brand2:#7c3aed;
+}
+@media (prefers-color-scheme: dark){
+  :root{--dt-ink:#eef2ff;--dt-dim:#a5a1c2;--dt-line:#2c2a4a;--dt-surface:#17162a;--dt-brand:#a5b4fc;--dt-brand2:#c4b5fd;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+.dt-top{position:sticky;top:0;z-index:50;background:var(--dt-surface);border-bottom:1px solid var(--dt-line)}
+.dt-top-in{max-width:1060px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;gap:14px}
+.dt-brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--dt-ink);text-decoration:none;letter-spacing:-.02em;font-size:15px;line-height:1.1}
+.dt-logo{width:28px;height:28px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-family:var(--mono,monospace);font-size:13px;font-weight:700}
+.dt-brand small{display:block;font-size:10px;font-weight:500;color:var(--dt-dim);line-height:1.2}
+.dt-nav{margin-left:auto;display:flex;gap:16px;font-size:13px}
+.dt-nav a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-nav a:hover{color:var(--dt-ink)}
+.dt-crumbs{max-width:1060px;margin:0 auto;padding:14px 16px 0;font-size:12.5px;color:var(--dt-dim);display:flex;gap:6px;align-items:center;flex-wrap:wrap;line-height:1.5}
+.dt-crumbs a{color:var(--dt-brand);text-decoration:none;font-weight:700}
+.dt-crumbs a:hover{text-decoration:underline}
+.dt-shell{width:100%;margin:0 auto;padding:12px 12px 0}
+.dt-lede{margin:0 0 12px;font-size:13.5px;line-height:1.65;color:var(--dt-dim);word-break:keep-all}
+.dt-app{background:var(--bg,#fff);border:1px solid var(--dt-line);border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.10);text-align:left;width:100%}
+.dt-app .hd{border-radius:15px 15px 0 0}
+.dt-app .top{border-radius:15px 15px 0 0}
+.dt-foot{margin-top:24px;border-top:1px solid var(--dt-line);padding:18px 16px 30px;font-size:12.5px;color:var(--dt-dim)}
+.dt-foot-in{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.dt-foot a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-foot a:hover{color:var(--dt-ink);text-decoration:underline}
+.dt-spacer{flex:1}
+@media (max-width:560px){
+  .dt-nav{display:none}
+  .dt-brand small{display:none}
+  .dt-top-in{height:50px;padding:0 12px}
+  .dt-crumbs{padding:10px 12px 0}
+  .dt-shell{padding:10px 8px 0}
+  .dt-lede{font-size:12.5px;margin-bottom:10px}
+  .dt-app{border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+  .dt-app .hd{border-radius:13px 13px 0 0}
+  .dt-foot-in{gap:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+:root {
+  --brand-900: #1e2a5a;
+  --brand-700: #1d4ed8;
+  --brand-600: #2563eb;
+  --brand-50: #eef4ff;
+  --ink: #1c2434;
+  --muted: #67738a;
+  --line: #dce3ef;
+  --bg: #f4f7fc;
+  --card: #ffffff;
+  --ok: #15803d;
+  --ok-bg: #e8f7ee;
+  --warn: #b45309;
+  --warn-bg: #fff5e6;
+  --danger: #b91c1c;
+  --danger-bg: #fdecec;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  width: 420px;
+  max-height: 600px;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wrap { padding: 14px 14px 12px; }
+
+.top { margin-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 9px; }
+.brand-icon { border-radius: 8px; flex: none; }
+.brand h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--brand-900);
+}
+.tagline { margin: 1px 0 0; font-size: 11px; color: var(--muted); font-weight: 500; }
+
+.toolbar { display: flex; gap: 7px; }
+.btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid #bcd0f5;
+  background: #ffffff;
+  color: var(--brand-700);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn:hover { background: var(--brand-50); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { flex: 1; background: var(--brand-600); border-color: var(--brand-600); color: #fff; }
+.btn.primary:hover { background: var(--brand-700); }
+.btn.ghost { flex: 0 0 74px; color: var(--muted); border-color: var(--line); }
+.btn.ghost:hover { background: #eef2f8; }
+
+.status { min-height: 16px; margin: 5px 2px 6px; font-size: 11px; color: var(--muted); }
+.status.ok { color: var(--ok); font-weight: 600; }
+.status.warn { color: var(--warn); font-weight: 600; }
+
+.draft, .tags-input {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  padding: 9px 10px;
+  outline: none;
+  resize: vertical;
+  line-height: 1.55;
+}
+.draft { min-height: 118px; }
+.tags-input { min-height: 52px; font-size: 12.5px; }
+.draft::placeholder, .tags-input::placeholder { color: #9aa7bb; }
+.draft:focus, .tags-input:focus {
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .13);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  gap: 7px;
+  margin-top: 9px;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.main-stat {
+  background: var(--brand-50);
+  border-color: #bfd3fb;
+}
+.stat-label { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.main-stat .stat-label { color: var(--brand-700); }
+.stat-value { display: flex; align-items: baseline; gap: 2px; white-space: nowrap; }
+.stat strong { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.main-stat strong { font-size: 19px; color: var(--brand-900); }
+.stat-unit { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+
+.progress-box {
+  margin-top: 9px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.prog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.prog-name { font-size: 11.5px; color: #40506b; font-weight: 600; }
+.prog-name b { color: var(--ink); font-weight: 800; }
+.prog-state { font-size: 11px; font-weight: 800; color: var(--brand-700); }
+.prog.is-done .prog-state { color: var(--ok); }
+.bar {
+  height: 9px;
+  border-radius: 999px;
+  background: #e8edf6;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
+  transition: width .18s ease;
+}
+.bar-fill.rec { background: linear-gradient(90deg, #6366f1, #4f46e5); }
+.prog.is-done .bar-fill { background: linear-gradient(90deg, #22c55e, #16a34a); }
+.prog-note { margin: 4px 0 0; font-size: 10.5px; color: var(--muted); }
+.prog.is-done .prog-note { color: var(--ok); font-weight: 600; }
+
+.panel {
+  margin-top: 9px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px 11px;
+}
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+.panel h2 { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+
+.badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #eef1f6;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.low { background: var(--warn-bg); color: var(--warn); }
+.badge.high { background: var(--danger-bg); color: var(--danger); }
+
+.tag-detail { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
+.tag-issues {
+  margin: 6px 0 0;
+  padding: 7px 9px 7px 22px;
+  background: var(--warn-bg);
+  border: 1px solid #f3ddb4;
+  border-radius: 8px;
+  font-size: 11px;
+  color: #8a4b06;
+}
+.tag-issues li { margin: 1px 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--brand-50);
+  border: 1px solid #c9dafc;
+  color: var(--brand-700);
+  font-size: 11px;
+  font-weight: 700;
+  max-width: 100%;
+  word-break: break-all;
+}
+.chip.has-issue { background: var(--warn-bg); border-color: #f0d39d; color: var(--warn); }
+.chip.duplicate { background: #eef1f6; border-color: #d3dae6; color: var(--muted); text-decoration: line-through; }
+.chip.special { background: var(--danger-bg); border-color: #f3c4c4; color: var(--danger); }
+
+.kw-meta { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+.kw-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.kw-item { display: flex; align-items: center; gap: 7px; }
+.kw-rank {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.kw-word { flex: 0 1 92px; font-size: 12px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kw-bar { flex: 1; height: 7px; border-radius: 999px; background: #e8edf6; overflow: hidden; min-width: 30px; }
+.kw-bar-fill { height: 100%; border-radius: 999px; background: #60a5fa; }
+.kw-item.high .kw-bar-fill { background: #f59e0b; }
+.kw-stat { flex: none; font-size: 10.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kw-item.high .kw-stat { color: var(--warn); font-weight: 700; }
+.kw-flag {
+  flex: none;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+.kw-empty { font-size: 11.5px; color: #8695ab; padding: 2px 0; }
+.kw-note { margin: 8px 0 0; font-size: 10.5px; color: #8695ab; }
+
+.foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.foot p { margin: 0; font-size: 10.5px; color: #7c8ba1; line-height: 1.5; word-break: keep-all; }
+
+</style>
+<style>
+
+/* ===== Web conversion overrides (full-page responsive layout) ===== */
+html, body { margin: 0; padding: 0; }
+body {
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  display: flex;
+  flex-direction: column;
+}
+.dt-shell { max-width: 560px; }
+.dt-app { flex: 0 0 auto; }
+
+</style>
+</head>
+<body>
+<header class="dt-top">
+  <div class="dt-top-in">
+    <a class="dt-brand" href="../" aria-label="Dev Tools 전체 도구">
+      <span class="dt-logo" aria-hidden="true">{}</span>
+      <span>Dev Tools<small>Free browser utilities</small></span>
+    </a>
+    <nav class="dt-nav" aria-label="사이트">
+      <a href="../#tools">전체 도구</a>
+      <a href="../privacy/">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+<div class="dt-crumbs">
+  <a href="../">← Dev Tools 전체 도구</a>
+  <span aria-hidden="true">›</span>
+  <span>블로그 글자수 체커</span>
+</div>
+<div class="dt-shell">
+  <p class="dt-lede">블로그 원고를 붙여넣으면 공백 제외 글자수, 티스토리 최소 1,500자·권장 2,200자 달성도, 태그 8~10개 검사, 주요 키워드 반복까지 한 화면에서 실시간으로 확인합니다.</p>
+  <div class="dt-app">
+
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <img class="brand-icon" src="data:image/png;base64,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" alt="" width="30" height="30">
+        <div>
+          <h1>블로그 글자수 체커</h1>
+          <p class="tagline">공백 제외 글자수 · 태그 · 키워드 반복 검사</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button type="button" id="load-selection" class="btn primary">선택 텍스트 불러오기</button>
+      <button type="button" id="clear-btn" class="btn ghost">지우기</button>
+    </div>
+    <p class="status" id="status-msg" role="status" aria-live="polite"></p>
+
+    <label class="sr-only" for="draft">본문 텍스트</label>
+    <textarea id="draft" class="draft" rows="7" spellcheck="false"
+      placeholder="본문을 붙여넣거나 입력하세요.&#10;이 페이지나 본문에서 텍스트를 선택한 뒤 '선택 텍스트 불러오기'를 누르면 바로 가져와요."></textarea>
+
+    <section class="stats" aria-label="글자수 통계">
+      <div class="stat main-stat">
+        <span class="stat-label">공백 제외</span>
+        <span class="stat-value"><strong id="stat-nospace">0</strong><span class="stat-unit">자</span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">공백 포함</span>
+        <span class="stat-value"><strong id="stat-withspace">0</strong><span class="stat-unit">자</span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">단어</span>
+        <span class="stat-value"><strong id="stat-words">0</strong><span class="stat-unit">개</span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">문단</span>
+        <span class="stat-value"><strong id="stat-paragraphs">0</strong><span class="stat-unit">개</span></span>
+      </div>
+    </section>
+
+    <section class="progress-box" aria-label="티스토리 글자수 기준">
+      <div class="prog">
+        <div class="prog-head">
+          <span class="prog-name">티스토리 최소 <b>1,500자</b></span>
+          <span class="prog-state" id="min-state">0%</span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="bar-min"></div></div>
+        <p class="prog-note" id="min-note">1,500자 남았어요</p>
+      </div>
+      <div class="prog">
+        <div class="prog-head">
+          <span class="prog-name">권장 <b>2,200자</b></span>
+          <span class="prog-state" id="rec-state">0%</span>
+        </div>
+        <div class="bar"><div class="bar-fill rec" id="bar-rec"></div></div>
+        <p class="prog-note" id="rec-note">2,200자 남았어요</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="태그 검사">
+      <div class="panel-head">
+        <h2>태그 검사</h2>
+        <span class="badge" id="tag-badge">태그 0개</span>
+      </div>
+      <label class="sr-only" for="tags">태그 목록</label>
+      <textarea id="tags" class="tags-input" rows="2" spellcheck="false"
+        placeholder="#육아템, 육아용품, 신생아준비 (쉼표 또는 #으로 구분)"></textarea>
+      <p class="tag-detail" id="tag-detail">태그를 8~10개 넣으면 적정이에요.</p>
+      <ul class="tag-issues" id="tag-issues" hidden></ul>
+      <div class="chips" id="tag-chips"></div>
+    </section>
+
+    <section class="panel" aria-label="주요 키워드">
+      <div class="panel-head">
+        <h2>주요 키워드 TOP 5</h2>
+        <span class="kw-meta" id="keyword-meta">단어 0개</span>
+      </div>
+      <ol class="kw-list" id="keyword-list"></ol>
+      <p class="kw-note">한 단어가 전체의 5% 이상이면 반복(어뷰징)을 점검해 보세요.</p>
+    </section>
+
+    <footer class="foot">
+      <p>입력한 원고와 태그는 이 브라우저에만 저장돼요. '선택 텍스트 불러오기'는 버튼을 누른 순간 이 페이지에서 선택한 텍스트만 읽고, 어디로도 전송하지 않습니다.</p>
+    </footer>
+  </main>
+  
+  </div>
+</div>
+<footer class="dt-foot">
+  <div class="dt-foot-in">
+    <span>© 2026 Dev Tools · 브라우저 안에서만 실행되는 무료 도구 · 입력값 외부 전송 0</span>
+    <span class="dt-spacer"></span>
+    <a href="../">← 전체 도구로 돌아가기</a>
+    <a href="../privacy/">개인정보처리방침</a>
+  </div>
+</footer>
+<script>
+/* Dev Tools web storage shim: maps chrome.storage.local onto this browser's localStorage
+   under a per-tool prefix so the converted tool keeps every setting on this device only. */
+(function () {
+  'use strict';
+  var PREFIX = 'devtools.blog-text-checker.';
+  function store() { try { return window.localStorage; } catch (e) { return null; } }
+  var memory = {};
+  function readKey(key) {
+    var s = store();
+    if (s) { try { var raw = s.getItem(PREFIX + key); if (raw !== null) return JSON.parse(raw); } catch (e) {} }
+    return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : undefined;
+  }
+  function writeKey(key, value) {
+    memory[key] = value;
+    var s = store();
+    if (s) { try { s.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) {} }
+  }
+  function removeKey(key) {
+    delete memory[key];
+    var s = store();
+    if (s) { try { s.removeItem(PREFIX + key); } catch (e) {} }
+  }
+  function collect(keys) {
+    var out = {};
+    function put(k) { var v = readKey(k); if (v !== undefined) out[k] = v; }
+    if (keys === null || keys === undefined) {
+      var s = store();
+      if (s) { for (var i = 0; i < s.length; i++) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) put(name.slice(PREFIX.length)); } }
+      Object.keys(memory).forEach(put);
+    } else if (typeof keys === 'string') { put(keys); }
+    else if (Array.isArray(keys)) { keys.forEach(put); }
+    else if (typeof keys === 'object') {
+      Object.keys(keys).forEach(function (k) { var v = readKey(k); out[k] = v === undefined ? keys[k] : v; });
+    }
+    return out;
+  }
+  function localGet(keys, cb) {
+    var out = collect(keys);
+    if (typeof cb === 'function') { try { cb(out); } catch (e) {} return; }
+    return Promise.resolve(out);
+  }
+  function localSet(obj, cb) {
+    try { Object.keys(obj || {}).forEach(function (k) { writeKey(k, obj[k]); }); } catch (e) {}
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localRemove(keys, cb) {
+    (Array.isArray(keys) ? keys : [keys]).forEach(function (k) { removeKey(k); });
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localClear(cb) {
+    var s = store();
+    if (s) { try { for (var i = s.length - 1; i >= 0; i--) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) s.removeItem(name); } } catch (e) {} }
+    memory = {};
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  var api = { get: localGet, set: localSet, remove: localRemove, clear: localClear };
+  try {
+    window.chrome = window.chrome || {};
+    if (!window.chrome.storage) window.chrome.storage = { local: api };
+    else if (!window.chrome.storage.local) window.chrome.storage.local = api;
+  } catch (e) { /* keep storage-less fallbacks working */ }
+})();
+
+</script>
+<script>
+/*!
+ * Blog Text Checker — core logic (pure functions, no DOM / no chrome API)
+ * 공백 제외 글자수·단어/문단 수, 태그 검사, 주요 키워드 빈도를 계산한다.
+ */
+(function (root, factory) {
+  'use strict';
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.BlogTextCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var WS_RE = /[\s\u200B-\u200D\uFEFF]/g;
+  var TISTORY_MIN = 1500;
+  var TISTORY_RECOMMEND = 2200;
+  var TAG_MIN = 8;
+  var TAG_MAX = 10;
+  var KEYWORD_HIGH_PCT = 5;
+
+  // 조사·접속사처럼 키워드 빈도에서 빼도 되는 기능어만 담는다. (주제어는 남긴다)
+  var STOPWORDS = {
+    '그리고': 1, '하지만': 1, '그래서': 1, '그런데': 1, '그러나': 1, '또한': 1, '특히': 1,
+    '정말': 1, '너무': 1, '매우': 1, '아주': 1, '가장': 1, '많은': 1, '많이': 1, '모든': 1,
+    '있다': 1, '없다': 1, '있는': 1, '없는': 1, '있습니다': 1, '없습니다': 1, '합니다': 1,
+    '됩니다': 1, '입니다': 1, '이다': 1, '아니다': 1, '위해': 1, '통해': 1, '대한': 1,
+    '경우': 1, '때문': 1, '때는': 1, '이번': 1, '오늘': 1, '지금': 1, '우리': 1, '여러분': 1,
+    '생각': 1, '하나': 1, '등등': 1, '또는': 1, '이런': 1, '그런': 1, '저런': 1, '이렇게': 1,
+    '그렇게': 1, '저렇게': 1, '여기': 1, '거기': 1, '저기': 1, '모두': 1, '다시': 1, '함께': 1,
+    '직접': 1, '사실': 1, '실제': 1, '관련': 1, '내용': 1, '방법': 1, '이야기': 1, '부분': 1,
+    '정도': 1, '이상': 1, '이하': 1, '이내': 1, '이후': 1, '이전': 1, '그냥': 1, '조금': 1,
+    '약간': 1, '진짜': 1, '완전': 1, '대박': 1, '있는지': 1, '없는지': 1, '하는': 1, '되는': 1,
+    '같은': 1, '다른': 1, '어떤': 1, '무엇': 1, '어떻게': 1, '왜냐하면': 1, '때문에': 1,
+    'the': 1, 'and': 1, 'for': 1, 'are': 1, 'but': 1, 'with': 1, 'you': 1, 'your': 1,
+    'this': 1, 'that': 1, 'have': 1, 'from': 1, 'not': 1, 'was': 1, 'can': 1, 'will': 1,
+    'its': 1, 'they': 1, 'their': 1, 'there': 1, 'what': 1, 'when': 1, 'which': 1, 'about': 1,
+    'into': 1, 'than': 1, 'then': 1, 'them': 1, 'these': 1, 'those': 1, 'she': 1, 'her': 1,
+    'his': 1, 'him': 1, 'how': 1, 'why': 1, 'all': 1, 'any': 1, 'may': 1, 'our': 1, 'out': 1,
+    'too': 1, 'use': 1, 'get': 1, 'has': 1, 'had': 1, 'who': 1, 'did': 1, 'does': 1,
+    'done': 1, 'just': 1, 'more': 1, 'most': 1, 'some': 1, 'such': 1, 'only': 1, 'also': 1,
+    'very': 1, 'been': 1, 'being': 1, 'were': 1, 'would': 1, 'could': 1, 'should': 1,
+    'over': 1, 'under': 1, 'between': 1, 'after': 1, 'before': 1, 'during': 1, 'while': 1,
+    'where': 1, 'like': 1, 'one': 1, 'two': 1, 'is': 1, 'in': 1, 'on': 1, 'of': 1, 'to': 1,
+    'it': 1, 'be': 1, 'as': 1, 'at': 1, 'by': 1, 'or': 1, 'an': 1, 'if': 1, 'so': 1, 'we': 1
+  };
+
+  var KO_SUFFIXES = [
+    '에서는', '으로는', '까지는', '부터는', '이라고', '이라는', '에서도', '으로도',
+    '에서', '으로', '까지', '부터', '에게', '한테', '처럼', '보다', '라도', '이나', '든지', '마다', '조차'
+  ];
+
+  function has(obj, key) {
+    return Object.prototype.hasOwnProperty.call(obj, key);
+  }
+
+  function toText(value) {
+    return value === null || value === undefined ? '' : String(value);
+  }
+
+  function codePointLength(str) {
+    return Array.from(str).length;
+  }
+
+  /** 공백(줄바꿈·탭·전각 공백·제로폭 포함)을 제외한 글자 수 */
+  function countNoSpace(text) {
+    return codePointLength(toText(text).replace(WS_RE, ''));
+  }
+
+  /** 공백을 포함한 글자 수 (이모지 등 서로게이트 쌍도 1자로 셈) */
+  function countWithSpace(text) {
+    return codePointLength(toText(text));
+  }
+
+  /** 글자·단어·문단 통계와 티스토리 기준 달성도 */
+  function analyzeText(text) {
+    var raw = toText(text).replace(/\r\n?/g, '\n');
+    var noSpace = countNoSpace(raw);
+    var withSpace = countWithSpace(raw);
+    var trimmed = raw.trim();
+    var words = trimmed ? trimmed.split(/\s+/).filter(function (w) { return /\S/.test(w); }).length : 0;
+    var paragraphs = raw.split('\n').map(function (line) { return line.trim(); }).filter(Boolean).length;
+    var lines = raw === '' ? 0 : raw.split('\n').length;
+    var minPct = Math.min(100, Math.round((noSpace / TISTORY_MIN) * 1000) / 10);
+    var recPct = Math.min(100, Math.round((noSpace / TISTORY_RECOMMEND) * 1000) / 10);
+    return {
+      charsNoSpace: noSpace,
+      charsWithSpace: withSpace,
+      words: words,
+      paragraphs: paragraphs,
+      lines: lines,
+      min: TISTORY_MIN,
+      recommend: TISTORY_RECOMMEND,
+      minPct: minPct,
+      recommendPct: recPct,
+      minRemain: Math.max(0, TISTORY_MIN - noSpace),
+      recommendRemain: Math.max(0, TISTORY_RECOMMEND - noSpace),
+      minReached: noSpace >= TISTORY_MIN,
+      recommendReached: noSpace >= TISTORY_RECOMMEND
+    };
+  }
+
+  /** "#태그" 또는 쉼표·줄바꿈으로 구분된 태그 목록을 배열로 나눈다. */
+  function parseTagList(raw) {
+    var text = toText(raw).replace(/\u00A0/g, ' ').trim();
+    if (!text) return [];
+    var segments = text.split(/[,\n\r]+/);
+    var tags = [];
+    segments.forEach(function (seg) {
+      var s = seg.trim();
+      if (!s) return;
+      if (s.indexOf('#') !== -1) {
+        s.split('#').forEach(function (part) {
+          var t = part.trim();
+          if (t) tags.push(t);
+        });
+      } else {
+        tags.push(s);
+      }
+    });
+    return tags;
+  }
+
+  /** 태그 개수(8~10개 적정)·중복·공백·특수문자·길이를 검사한다. */
+  function analyzeTags(raw) {
+    var tags = parseTagList(raw);
+    var seen = {};
+    var duplicates = [];
+    var spaceTags = [];
+    var specialTags = [];
+    var tooLongTags = [];
+    var items = tags.map(function (tag) {
+      var key = tag.toLowerCase();
+      var isDup = has(seen, key);
+      if (!isDup) seen[key] = true;
+      var hasSpace = /\s/.test(tag);
+      var specials = tag.replace(/\s/g, '').match(/[^\p{L}\p{N}_]/gu) || [];
+      var isTooLong = codePointLength(tag) > 30;
+      var issues = [];
+      if (isDup) { issues.push('duplicate'); duplicates.push(tag); }
+      if (hasSpace) { issues.push('space'); spaceTags.push(tag); }
+      if (specials.length) { issues.push('special'); specialTags.push(tag); }
+      if (isTooLong) { issues.push('too_long'); tooLongTags.push(tag); }
+      return { tag: tag, issues: issues, duplicate: isDup, hasSpace: hasSpace, hasSpecial: specials.length > 0, tooLong: isTooLong };
+    });
+    var count = tags.length;
+    var status = count === 0 ? 'empty' : (count < TAG_MIN ? 'low' : (count > TAG_MAX ? 'high' : 'ok'));
+    return {
+      tags: items,
+      count: count,
+      uniqueCount: Object.keys(seen).length,
+      min: TAG_MIN,
+      max: TAG_MAX,
+      status: status,
+      missing: count < TAG_MIN ? TAG_MIN - count : 0,
+      excess: count > TAG_MAX ? count - TAG_MAX : 0,
+      duplicates: duplicates,
+      spaceTags: spaceTags,
+      specialTags: specialTags,
+      tooLongTags: tooLongTags
+    };
+  }
+
+  function stripKoreanSuffix(token) {
+    for (var i = 0; i < KO_SUFFIXES.length; i++) {
+      var suf = KO_SUFFIXES[i];
+      if (token.length > suf.length + 1 && token.slice(-suf.length) === suf) {
+        return token.slice(0, -suf.length);
+      }
+    }
+    return token;
+  }
+
+  /** 주요 키워드 TOP N (기능어 제외, 한글 조사 일부 정리) */
+  function keywordFrequency(text, topN) {
+    var limit = topN && topN > 0 ? topN : 5;
+    var raw = toText(text);
+    var tokens = raw.match(/[\uAC00-\uD7A3]{2,}|[A-Za-z][A-Za-z0-9]{1,}/g) || [];
+    var counts = {};
+    var displays = {};
+    var firstIndex = {};
+    var order = [];
+    var total = 0;
+
+    tokens.forEach(function (token) {
+      var word = /^[A-Za-z]/.test(token) ? token.toLowerCase() : stripKoreanSuffix(token);
+      if (!word || has(STOPWORDS, word)) return;
+      if (/^[A-Za-z]/.test(word) && has(STOPWORDS, word)) return;
+      if (!has(counts, word)) {
+        counts[word] = 0;
+        displays[word] = token;
+        firstIndex[word] = order.length;
+        order.push(word);
+      }
+      counts[word] += 1;
+      total += 1;
+    });
+
+    var list = order.map(function (word) {
+      var pct = total > 0 ? Math.round((counts[word] / total) * 1000) / 10 : 0;
+      return {
+        word: word,
+        display: /^[A-Za-z]/.test(word) ? displays[word] : word,
+        count: counts[word],
+        pct: pct,
+        ratio: total > 0 ? counts[word] / total : 0,
+        high: pct >= KEYWORD_HIGH_PCT && counts[word] >= 2
+      };
+    });
+    list.sort(function (a, b) {
+      if (b.count !== a.count) return b.count - a.count;
+      return firstIndex[a.word] - firstIndex[b.word];
+    });
+    return {
+      top: list.slice(0, limit),
+      totalTokens: total,
+      highPct: KEYWORD_HIGH_PCT
+    };
+  }
+
+  return {
+    TISTORY_MIN: TISTORY_MIN,
+    TISTORY_RECOMMEND: TISTORY_RECOMMEND,
+    TAG_MIN: TAG_MIN,
+    TAG_MAX: TAG_MAX,
+    KEYWORD_HIGH_PCT: KEYWORD_HIGH_PCT,
+    countNoSpace: countNoSpace,
+    countWithSpace: countWithSpace,
+    analyzeText: analyzeText,
+    parseTagList: parseTagList,
+    analyzeTags: analyzeTags,
+    keywordFrequency: keywordFrequency
+  };
+});
+
+</script>
+<script>
+/*!
+ * Blog Text Checker — popup
+ * 실시간 공백제외 글자수·태그 검사·키워드 빈도 + 현재 페이지 선택 텍스트 불러오기
+ */
+(function () {
+  'use strict';
+
+  var Core = window.BlogTextCore;
+  var SAVE_DELAY = 350;
+  var saveTimer = null;
+  var els = {};
+  var ready = false;
+
+  var storage = (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local)
+    ? {
+        get: function (keys, cb) { chrome.storage.local.get(keys, cb); },
+        set: function (obj) { chrome.storage.local.set(obj); }
+      }
+    : {
+        get: function (keys, cb) {
+          var out = {};
+          keys.forEach(function (k) {
+            try {
+              var raw = window.localStorage.getItem('btc:' + k);
+              if (raw !== null) out[k] = JSON.parse(raw);
+            } catch (e) { /* ignore */ }
+          });
+          cb(out);
+        },
+        set: function (obj) {
+          Object.keys(obj).forEach(function (k) {
+            try { window.localStorage.setItem('btc:' + k, JSON.stringify(obj[k])); } catch (e) { /* ignore */ }
+          });
+        }
+      };
+
+  function $(id) { return document.getElementById(id); }
+
+  function fmt(n) {
+    return Number(n || 0).toLocaleString('ko-KR');
+  }
+
+  function setStatus(message, tone) {
+    els.status.textContent = message || '';
+    els.status.className = 'status' + (tone ? ' ' + tone : '');
+  }
+
+  function renderText() {
+    var stats = Core.analyzeText(els.draft.value);
+    els.statNoSpace.textContent = fmt(stats.charsNoSpace);
+    els.statWithSpace.textContent = fmt(stats.charsWithSpace);
+    els.statWords.textContent = fmt(stats.words);
+    els.statParagraphs.textContent = fmt(stats.paragraphs);
+
+    els.barMin.style.width = stats.minPct + '%';
+    els.barRec.style.width = stats.recommendPct + '%';
+    els.minState.textContent = stats.minReached ? '달성 ✓' : stats.minPct + '%';
+    els.recState.textContent = stats.recommendReached ? '달성 ✓' : stats.recommendPct + '%';
+    els.minProg.classList.toggle('is-done', stats.minReached);
+    els.recProg.classList.toggle('is-done', stats.recommendReached);
+    els.minNote.textContent = stats.minReached
+      ? '1,500자 달성 ✓ (현재 ' + fmt(stats.charsNoSpace) + '자)'
+      : fmt(stats.minRemain) + '자 남았어요';
+    els.recNote.textContent = stats.recommendReached
+      ? '권장 2,200자 달성 ✓'
+      : fmt(stats.recommendRemain) + '자 남았어요';
+
+    renderKeywords();
+  }
+
+  function renderTags() {
+    var info = Core.analyzeTags(els.tags.value);
+    var badge = els.tagBadge;
+
+    if (info.status === 'empty') {
+      badge.textContent = '태그 0개';
+      badge.className = 'badge';
+      els.tagDetail.textContent = '태그를 8~10개 넣으면 적정이에요.';
+    } else if (info.status === 'low') {
+      badge.textContent = '태그 ' + info.count + '개 · ' + info.missing + '개 부족';
+      badge.className = 'badge low';
+      els.tagDetail.textContent = '8~10개 기준으로 ' + info.missing + '개 더 필요해요.';
+    } else if (info.status === 'high') {
+      badge.textContent = '태그 ' + info.count + '개 · ' + info.excess + '개 초과';
+      badge.className = 'badge high';
+      els.tagDetail.textContent = '티스토리 기준 10개를 넘었어요. ' + info.excess + '개를 줄여 주세요.';
+    } else {
+      badge.textContent = '태그 ' + info.count + '개 · 적정';
+      badge.className = 'badge ok';
+      els.tagDetail.textContent = '8~10개 기준에 딱 맞아요.';
+    }
+
+    var issues = [];
+    if (info.duplicates.length) issues.push('중복 태그 ' + info.duplicates.length + '개: ' + info.duplicates.join(', '));
+    if (info.specialTags.length) issues.push('특수문자 포함 ' + info.specialTags.length + '개: ' + info.specialTags.join(', '));
+    if (info.spaceTags.length) issues.push('공백 포함 ' + info.spaceTags.length + '개: ' + info.spaceTags.join(', '));
+    if (info.tooLongTags.length) issues.push('30자 초과 ' + info.tooLongTags.length + '개: ' + info.tooLongTags.join(', '));
+
+    els.tagIssues.innerHTML = '';
+    if (issues.length) {
+      issues.forEach(function (text) {
+        var li = document.createElement('li');
+        li.textContent = text;
+        els.tagIssues.appendChild(li);
+      });
+      els.tagIssues.hidden = false;
+    } else {
+      els.tagIssues.hidden = true;
+    }
+
+    els.tagChips.innerHTML = '';
+    info.tags.forEach(function (item) {
+      var chip = document.createElement('span');
+      chip.className = 'chip';
+      if (item.hasSpecial) chip.className = 'chip special';
+      else if (item.hasSpace || item.tooLong) chip.className = 'chip has-issue';
+      else if (item.duplicate) chip.className = 'chip duplicate';
+      var names = [];
+      if (item.duplicate) names.push('중복');
+      if (item.hasSpace) names.push('공백 포함');
+      if (item.hasSpecial) names.push('특수문자 포함');
+      if (item.tooLong) names.push('30자 초과');
+      chip.textContent = '#' + item.tag;
+      chip.title = names.length ? names.join(', ') : '정상 태그';
+      els.tagChips.appendChild(chip);
+    });
+  }
+
+  function renderKeywords() {
+    var info = Core.keywordFrequency(els.draft.value, 5);
+    els.keywordMeta.textContent = '단어 ' + fmt(info.totalTokens) + '개 분석';
+    els.keywordList.innerHTML = '';
+
+    if (!info.top.length) {
+      var empty = document.createElement('li');
+      empty.className = 'kw-empty';
+      empty.textContent = '본문을 입력하면 자주 쓰인 단어를 보여 드려요.';
+      els.keywordList.appendChild(empty);
+      return;
+    }
+
+    var maxCount = info.top[0].count || 1;
+    info.top.forEach(function (item, idx) {
+      var li = document.createElement('li');
+      li.className = 'kw-item' + (item.high ? ' high' : '');
+
+      var rank = document.createElement('span');
+      rank.className = 'kw-rank';
+      rank.textContent = String(idx + 1);
+
+      var word = document.createElement('span');
+      word.className = 'kw-word';
+      word.textContent = item.display;
+      word.title = item.display;
+
+      var bar = document.createElement('span');
+      bar.className = 'kw-bar';
+      var fill = document.createElement('span');
+      fill.className = 'kw-bar-fill';
+      fill.style.display = 'block';
+      fill.style.width = Math.max(6, Math.round((item.count / maxCount) * 100)) + '%';
+      bar.appendChild(fill);
+
+      var stat = document.createElement('span');
+      stat.className = 'kw-stat';
+      stat.textContent = item.count + '회 · ' + item.pct + '%';
+
+      li.appendChild(rank);
+      li.appendChild(word);
+      li.appendChild(bar);
+      li.appendChild(stat);
+      if (item.high) {
+        var flag = document.createElement('span');
+        flag.className = 'kw-flag';
+        flag.textContent = '반복 주의';
+        li.appendChild(flag);
+      }
+      els.keywordList.appendChild(li);
+    });
+  }
+
+  function updateAll() {
+    if (!ready) return;
+    renderText();
+    renderTags();
+  }
+
+  function scheduleSave() {
+    if (!ready) return;
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      saveTimer = null;
+      storage.set({ btcDraft: els.draft.value, btcTags: els.tags.value });
+    }, SAVE_DELAY);
+  }
+
+  function grabSelectionInPage() {
+    var sel = '';
+    try {
+      sel = window.getSelection ? String(window.getSelection()) : '';
+    } catch (e) { /* ignore */ }
+    if (!sel || !sel.trim()) {
+      var el = document.activeElement;
+      if (el && typeof el.value === 'string' && typeof el.selectionStart === 'number' && typeof el.selectionEnd === 'number') {
+        sel = el.value.slice(el.selectionStart, el.selectionEnd) || '';
+      }
+    }
+    return sel;
+  }
+
+  function loadSelectedText() {
+    /* web version: read the selection inside this page instead of the active tab */
+    var localPicked = '';
+    try {
+      localPicked = window.getSelection ? String(window.getSelection()) : '';
+      var activeEl = document.activeElement;
+      if ((!localPicked || !localPicked.trim()) && activeEl && typeof activeEl.value === 'string' && typeof activeEl.selectionStart === 'number' && typeof activeEl.selectionEnd === 'number') {
+        localPicked = activeEl.value.slice(activeEl.selectionStart, activeEl.selectionEnd) || '';
+      }
+    } catch (e) { localPicked = ''; }
+    if (!localPicked || !localPicked.trim()) {
+      setStatus('본문이나 페이지에서 텍스트를 먼저 선택한 뒤 다시 눌러 주세요.', 'warn');
+      return;
+    }
+    var localClean = localPicked.replace(/\u00A0/g, ' ').replace(/\r\n?/g, '\n').trim();
+    els.draft.value = localClean;
+    updateAll();
+    scheduleSave();
+    setStatus('선택한 텍스트 ' + fmt(Core.countNoSpace(localClean)) + '자(공백 제외)를 불러왔어요.', 'ok');
+    return;
+    /* ---------- original extension (activeTab) path kept for reference ---------- */
+    if (typeof chrome === 'undefined' || !chrome.tabs || !chrome.scripting) {
+      setStatus('확장 프로그램으로 설치한 뒤 사용할 수 있어요.', 'warn');
+      return;
+    }
+    setStatus('현재 페이지에서 선택한 텍스트를 읽는 중…', '');
+    chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
+      var tab = tabs && tabs[0];
+      if (!tab || !tab.id) {
+        setStatus('활성 탭을 찾을 수 없어요.', 'warn');
+        return;
+      }
+      var handle = function (results) {
+        var texts = (results || []).map(function (r) {
+          return (r && typeof r.result === 'string') ? r.result : '';
+        });
+        var picked = '';
+        for (var i = 0; i < texts.length; i++) {
+          if (texts[i] && texts[i].trim()) { picked = texts[i]; break; }
+        }
+        if (!picked) {
+          setStatus('페이지에서 텍스트를 먼저 선택한 뒤 다시 눌러 주세요.', 'warn');
+          return;
+        }
+        var clean = picked.replace(/\u00A0/g, ' ').replace(/\r\n?/g, '\n').trim();
+        els.draft.value = clean;
+        updateAll();
+        scheduleSave();
+        setStatus('선택한 텍스트 ' + fmt(Core.countNoSpace(clean)) + '자(공백 제외)를 불러왔어요.', 'ok');
+      };
+      var fallback = function () {
+        chrome.scripting.executeScript({ target: { tabId: tab.id }, func: grabSelectionInPage }, function (results) {
+          if (chrome.runtime && chrome.runtime.lastError) {
+            setStatus('이 페이지에서는 선택 텍스트를 읽을 수 없어요. (chrome:// 페이지 등은 지원되지 않아요)', 'warn');
+            return;
+          }
+          handle(results);
+        });
+      };
+      try {
+        chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: grabSelectionInPage }, function (results) {
+          if (chrome.runtime && chrome.runtime.lastError || !results || !results.length) {
+            fallback();
+            return;
+          }
+          handle(results);
+        });
+      } catch (e) {
+        fallback();
+      }
+    });
+  }
+
+  function bindEvents() {
+    els.draft.addEventListener('input', function () {
+      updateAll();
+      scheduleSave();
+    });
+    els.tags.addEventListener('input', function () {
+      renderTags();
+      scheduleSave();
+    });
+    els.loadSelection.addEventListener('click', loadSelectedText);
+    els.clearBtn.addEventListener('click', function () {
+      els.draft.value = '';
+      els.tags.value = '';
+      updateAll();
+      scheduleSave();
+      setStatus('입력한 내용을 지웠어요.', '');
+      els.draft.focus();
+    });
+  }
+
+  function init() {
+    els.draft = $('draft');
+    els.tags = $('tags');
+    els.status = $('status-msg');
+    els.statNoSpace = $('stat-nospace');
+    els.statWithSpace = $('stat-withspace');
+    els.statWords = $('stat-words');
+    els.statParagraphs = $('stat-paragraphs');
+    els.barMin = $('bar-min');
+    els.barRec = $('bar-rec');
+    els.minState = $('min-state');
+    els.recState = $('rec-state');
+    els.minNote = $('min-note');
+    els.recNote = $('rec-note');
+    els.minProg = els.barMin.closest('.prog');
+    els.recProg = els.barRec.closest('.prog');
+    els.tagBadge = $('tag-badge');
+    els.tagDetail = $('tag-detail');
+    els.tagIssues = $('tag-issues');
+    els.tagChips = $('tag-chips');
+    els.keywordList = $('keyword-list');
+    els.keywordMeta = $('keyword-meta');
+    els.loadSelection = $('load-selection');
+    els.clearBtn = $('clear-btn');
+
+    storage.get(['btcDraft', 'btcTags'], function (got) {
+      if (got && typeof got.btcDraft === 'string') els.draft.value = got.btcDraft;
+      if (got && typeof got.btcTags === 'string') els.tags.value = got.btcTags;
+      ready = true;
+      bindEvents();
+      updateAll();
+    });
+  }
+
+  // 테스트에서 주입 함수(grabSelectionInPage)를 그대로 검증할 수 있도록 노출한다.
+  window.__btcHooks = { grabSelectionInPage: grabSelectionInPage };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>

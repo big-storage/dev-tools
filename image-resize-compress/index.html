@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 리사이즈·압축·WebP/JPEG/PNG 변환기 — 용량 비교·EXIF 제거·ZIP 일괄 저장</title>
+<meta name="description" content="여러 장의 이미지를 한 번에 WebP·JPEG·PNG로 리사이즈·압축하며 용량 비교, EXIF 자동 제거, 블로그·쇼핑몰 규격 프리셋, ZIP 일괄 저장까지 브라우저 안에서 처리합니다. 사진이 서버로 업로드되지 않습니다.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://big-storage.github.io/dev-tools/image-resize-compress/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dev Tools">
+<meta property="og:url" content="https://big-storage.github.io/dev-tools/image-resize-compress/">
+<meta property="og:title" content="이미지 리사이즈·압축·WebP/JPEG/PNG 변환기 — 용량 비교·EXIF 제거·ZIP 일괄 저장">
+<meta property="og:description" content="여러 장의 이미지를 한 번에 WebP·JPEG·PNG로 리사이즈·압축하며 용량 비교, EXIF 자동 제거, 블로그·쇼핑몰 규격 프리셋, ZIP 일괄 저장까지 브라우저 안에서 처리합니다. 사진이 서버로 업로드되지 않습니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이미지 리사이즈·압축·WebP/JPEG/PNG 변환기 — 용량 비교·EXIF 제거·ZIP 일괄 저장">
+<meta name="twitter:description" content="여러 장의 이미지를 한 번에 WebP·JPEG·PNG로 리사이즈·압축하며 용량 비교, EXIF 자동 제거, 블로그·쇼핑몰 규격 프리셋, ZIP 일괄 저장까지 브라우저 안에서 처리합니다. 사진이 서버로 업로드되지 않습니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='28' font-weight='bold' fill='white' text-anchor='middle'%3E▣%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "이미지 리사이즈·압축·포맷 변환기",
+  "url": "https://big-storage.github.io/dev-tools/image-resize-compress/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "description": "여러 장의 이미지를 한 번에 WebP·JPEG·PNG로 리사이즈·압축하며 용량 비교, EXIF 자동 제거, 블로그·쇼핑몰 규격 프리셋, ZIP 일괄 저장까지 브라우저 안에서 처리합니다. 사진이 서버로 업로드되지 않습니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+
+/* ===== Dev Tools hub chrome (shared on every converted tool page) ===== */
+:root{
+  --dt-ink:#111827;--dt-dim:#4b5563;--dt-line:#e2e4ee;--dt-surface:#ffffff;--dt-brand:#4f46e5;--dt-brand2:#7c3aed;
+}
+@media (prefers-color-scheme: dark){
+  :root{--dt-ink:#eef2ff;--dt-dim:#a5a1c2;--dt-line:#2c2a4a;--dt-surface:#17162a;--dt-brand:#a5b4fc;--dt-brand2:#c4b5fd;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+.dt-top{position:sticky;top:0;z-index:50;background:var(--dt-surface);border-bottom:1px solid var(--dt-line)}
+.dt-top-in{max-width:1060px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;gap:14px}
+.dt-brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--dt-ink);text-decoration:none;letter-spacing:-.02em;font-size:15px;line-height:1.1}
+.dt-logo{width:28px;height:28px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-family:var(--mono,monospace);font-size:13px;font-weight:700}
+.dt-brand small{display:block;font-size:10px;font-weight:500;color:var(--dt-dim);line-height:1.2}
+.dt-nav{margin-left:auto;display:flex;gap:16px;font-size:13px}
+.dt-nav a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-nav a:hover{color:var(--dt-ink)}
+.dt-crumbs{max-width:1060px;margin:0 auto;padding:14px 16px 0;font-size:12.5px;color:var(--dt-dim);display:flex;gap:6px;align-items:center;flex-wrap:wrap;line-height:1.5}
+.dt-crumbs a{color:var(--dt-brand);text-decoration:none;font-weight:700}
+.dt-crumbs a:hover{text-decoration:underline}
+.dt-shell{width:100%;margin:0 auto;padding:12px 12px 0}
+.dt-lede{margin:0 0 12px;font-size:13.5px;line-height:1.65;color:var(--dt-dim);word-break:keep-all}
+.dt-app{background:var(--bg,#fff);border:1px solid var(--dt-line);border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.10);text-align:left;width:100%}
+.dt-app .hd{border-radius:15px 15px 0 0}
+.dt-app .top{border-radius:15px 15px 0 0}
+.dt-foot{margin-top:24px;border-top:1px solid var(--dt-line);padding:18px 16px 30px;font-size:12.5px;color:var(--dt-dim)}
+.dt-foot-in{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.dt-foot a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-foot a:hover{color:var(--dt-ink);text-decoration:underline}
+.dt-spacer{flex:1}
+@media (max-width:560px){
+  .dt-nav{display:none}
+  .dt-brand small{display:none}
+  .dt-top-in{height:50px;padding:0 12px}
+  .dt-crumbs{padding:10px 12px 0}
+  .dt-shell{padding:10px 8px 0}
+  .dt-lede{font-size:12.5px;margin-bottom:10px}
+  .dt-app{border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+  .dt-app .hd{border-radius:13px 13px 0 0}
+  .dt-foot-in{gap:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+:root {
+  --accent: #c026d3;
+  --accent-dark: #a21caf;
+  --accent-soft: #fdf4ff;
+  --primary-bg: #c026d3;
+  --primary-ink: #ffffff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-line: #bbf7d0;
+  --bad: #b91c1c;
+  --bad-bg: #fee2e2;
+  --bad-line: #fecaca;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --ink: #1f1235;
+  --muted: #6b7280;
+  --line: #ece3f1;
+  --bg: #f8f5fb;
+  --card: #ffffff;
+  --input-bg: #ffffff;
+  --chip: #fbe8fe;
+  --result-bg: #fdf4ff;
+  --drop-bg: #fcf7fe;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #e879f9;
+    --accent-dark: #f0abfc;
+    --accent-soft: #3a1142;
+    --primary-bg: #c026d3;
+    --primary-ink: #ffffff;
+    --ok: #4ade80;
+    --ok-bg: #06301b;
+    --ok-line: #166534;
+    --bad: #fca5a5;
+    --bad-bg: #3b1212;
+    --bad-line: #7f1d1d;
+    --warn: #fcd34d;
+    --warn-bg: #3a2a06;
+    --ink: #f7ecfb;
+    --muted: #a8a0b8;
+    --line: #382341;
+    --bg: #140d1a;
+    --card: #1d1325;
+    --input-bg: #261a30;
+    --chip: #34183d;
+    --result-bg: #2a1432;
+    --drop-bg: #23162c;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+body {
+  width: 420px;
+  max-height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.hd {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #d946ef, #86198f);
+  color: #fff;
+}
+.hd-icon {
+  width: 38px; height: 38px; flex: 0 0 auto; border-radius: 11px;
+  background: rgba(255, 255, 255, .22);
+  display: flex; align-items: center; justify-content: center;
+}
+.hd-glyph { font-size: 20px; font-weight: 900; line-height: 1; }
+.hd-text { min-width: 0; flex: 1 1 auto; }
+.hd h1 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd p { margin: 1px 0 0; font-size: 10px; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.tabs { display: flex; gap: 4px; padding: 8px 10px 0; }
+.tab {
+  flex: 1 1 0; border: 1px solid transparent; border-bottom: none;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12px; font-weight: 800;
+  padding: 7px 4px; border-radius: 10px 10px 0 0; cursor: pointer;
+  transition: background 80ms ease-out, color 80ms ease-out;
+}
+.tab:hover { color: var(--accent-dark); }
+.tab.active {
+  background: var(--card); color: var(--accent-dark);
+  border-color: var(--line);
+  box-shadow: 0 -1px 2px rgba(134, 25, 143, .06);
+}
+.tab[aria-selected="true"] { color: var(--accent-dark); }
+
+main { padding: 8px 10px 2px; display: flex; flex-direction: column; gap: 9px; }
+.panel { display: flex; flex-direction: column; gap: 9px; }
+.panel[hidden] { display: none; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 10px 11px;
+  box-shadow: 0 1px 2px rgba(134, 25, 143, .05);
+  min-width: 0;
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; min-height: 18px; }
+.card-head h2 { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
+.head-badge {
+  font-size: 10px; font-weight: 800; color: var(--accent-dark);
+  background: var(--accent-soft); border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 99px; white-space: nowrap; font-family: var(--mono);
+}
+.hint { margin: 6px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.45; }
+
+/* 드래그앤드롭 */
+.card#dropCard { padding: 8px; }
+.drop-zone {
+  border: 1.5px dashed var(--accent);
+  border-radius: 11px;
+  background: var(--drop-bg);
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 80ms ease-out, border-color 80ms ease-out;
+}
+.drop-zone:hover, .drop-zone:focus-visible { background: var(--accent-soft); outline: none; }
+.drop-zone.dragover { background: var(--accent-soft); border-color: var(--accent-dark); border-style: solid; }
+.drop-icon {
+  width: 30px; height: 30px; margin: 0 auto 5px; border-radius: 99px;
+  background: var(--primary-bg); color: var(--primary-ink);
+  font-size: 20px; font-weight: 800; line-height: 30px;
+}
+.drop-title { font-size: 12.5px; font-weight: 800; color: var(--accent-dark); }
+.drop-sub { margin-top: 2px; font-size: 10px; color: var(--muted); }
+
+/* 세그먼트 */
+.seg { display: flex; gap: 4px; padding: 3px; background: var(--chip); border-radius: 10px; }
+.seg-btn {
+  flex: 1 1 0; border: none; background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12px; font-weight: 800;
+  padding: 6px 4px; border-radius: 8px; cursor: pointer;
+}
+.seg-btn:hover { color: var(--accent-dark); }
+.seg-btn.active, .seg-btn[aria-pressed="true"] {
+  background: var(--primary-bg); color: var(--primary-ink);
+  box-shadow: 0 1px 2px rgba(134, 25, 143, .25);
+}
+
+/* 품질 슬라이더 */
+.quality-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+.quality-row .field-label { flex: 0 0 auto; margin: 0; }
+.slider { flex: 1 1 auto; min-width: 0; accent-color: var(--accent); height: 18px; cursor: pointer; }
+.quality-val {
+  flex: 0 0 auto; min-width: 42px; text-align: center;
+  font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--accent-dark);
+  background: var(--accent-soft); border: 1px solid var(--line); border-radius: 8px; padding: 2px 5px;
+}
+
+/* 입력 */
+.field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.field-label { display: block; font-size: 9.5px; font-weight: 800; color: var(--muted); margin: 7px 0 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mode-field .field-label { margin-top: 9px; }
+.input-wrap { display: flex; align-items: center; gap: 3px; min-width: 0; }
+.input-wrap .text-input { flex: 1 1 auto; min-width: 0; }
+.unit { flex: 0 0 auto; font-size: 10px; font-weight: 700; color: var(--muted); }
+.text-input, .select-input {
+  width: 100%; min-width: 0;
+  font-family: inherit; font-size: 12px; font-weight: 600;
+  color: var(--ink); background: var(--input-bg);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 6px 8px; outline: none;
+}
+.text-input:focus, .select-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.text-input.invalid { border-color: var(--bad); background: var(--bad-bg); }
+.mode-input { margin-top: 7px; }
+.mode-input[hidden] { display: none; }
+.mode-crop { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 5px; }
+.crop-x { padding-bottom: 8px; font-weight: 800; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.grid3 { display: grid; grid-template-columns: 1.1fr 0.9fr 0.9fr; gap: 6px; align-items: end; }
+
+/* 프리셋 pill */
+.pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.pill {
+  border: 1px solid var(--line); background: var(--chip); color: var(--accent-dark);
+  font-family: inherit; font-size: 10.5px; font-weight: 800;
+  padding: 4px 9px; border-radius: 99px; cursor: pointer; white-space: nowrap;
+}
+.pill:hover { border-color: var(--accent); }
+.pill.active { background: var(--primary-bg); color: var(--primary-ink); border-color: var(--primary-bg); }
+.exif-note { margin-top: 8px; }
+
+/* 요약 카드 */
+.summary-grid { display: grid; grid-template-columns: 1fr auto 1fr 1fr; align-items: center; gap: 5px; }
+.summary-grid.hist-grid { grid-template-columns: 1fr 1fr; }
+.sum-cell {
+  display: flex; flex-direction: column; gap: 1px; min-width: 0;
+  background: var(--result-bg); border: 1px solid var(--line); border-radius: 9px; padding: 5px 7px;
+}
+.sum-label { font-size: 9px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.sum-val { font-family: var(--mono); font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sum-val.saved { color: var(--ok); }
+.sum-val.saved.neg { color: var(--bad); }
+.sum-arrow { font-size: 13px; font-weight: 800; color: var(--muted); }
+
+/* 버튼 */
+.btn {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  font-family: inherit; font-size: 12px; font-weight: 800;
+  padding: 7px 10px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent-dark); }
+.btn.primary { background: var(--primary-bg); color: var(--primary-ink); border-color: var(--primary-bg); }
+.btn.primary:hover { filter: brightness(1.05); color: var(--primary-ink); }
+.btn.tiny { font-size: 11px; padding: 5px 9px; }
+.btn.block { width: 100%; margin-top: 7px; }
+.btn.danger { color: var(--bad); border-color: var(--bad-line); background: var(--bad-bg); }
+.btn.danger.confirm { background: var(--bad); color: #fff; border-color: var(--bad); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.action-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+
+/* 빈 상태 */
+.empty-card { text-align: center; padding: 18px 12px; }
+.empty-main { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); }
+.empty-card .hint { margin-top: 4px; }
+
+/* 변환 항목 */
+.item-list { display: flex; flex-direction: column; gap: 7px; }
+.item {
+  display: flex; gap: 8px; align-items: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 8px; min-width: 0;
+  box-shadow: 0 1px 2px rgba(134, 25, 143, .05);
+}
+.item.error { border-color: var(--bad-line); background: var(--bad-bg); }
+.item-thumb {
+  width: 46px; height: 46px; flex: 0 0 auto; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--chip);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.item-body { flex: 1 1 auto; min-width: 0; }
+.item-name { font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item-meta { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.item-compare { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 3px; font-family: var(--mono); font-size: 10px; }
+.item-dims { color: var(--muted); }
+.item-arrow { color: var(--muted); }
+.item-out { font-weight: 800; }
+.badge-pct {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 800;
+  padding: 1px 5px; border-radius: 99px; border: 1px solid var(--ok-line); background: var(--ok-bg); color: var(--ok);
+}
+.badge-pct.neg { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-line); }
+.item-actions { display: flex; flex-direction: column; gap: 3px; flex: 0 0 auto; }
+.item-btn {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  font-family: inherit; font-size: 10px; font-weight: 800;
+  padding: 4px 7px; border-radius: 7px; cursor: pointer; white-space: nowrap;
+}
+.item-btn.dl { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--line); }
+.item-btn.dl:hover { border-color: var(--accent); }
+.item-btn.rm { color: var(--muted); }
+.item-btn.rm:hover { color: var(--bad); border-color: var(--bad-line); }
+.item-btn:disabled { opacity: .4; cursor: not-allowed; }
+.item-err { font-size: 10.5px; color: var(--bad); font-weight: 700; margin-top: 2px; }
+.item-status { font-size: 10px; color: var(--accent-dark); font-weight: 700; margin-top: 2px; }
+
+/* 프리셋 목록 */
+.preset-list { display: flex; flex-direction: column; gap: 5px; }
+.preset-row {
+  display: flex; align-items: center; gap: 7px;
+  border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px;
+  background: var(--card); min-width: 0;
+}
+.preset-row:hover { border-color: var(--accent); }
+.preset-info { flex: 1 1 auto; min-width: 0; }
+.preset-name { font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preset-spec { font-size: 9.5px; color: var(--muted); font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preset-row .btn.tiny { flex: 0 0 auto; }
+.preset-actions { display: flex; gap: 4px; flex: 0 0 auto; }
+.preset-form { margin-top: 7px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--result-bg); }
+.preset-form .field-label { margin-top: 5px; }
+
+/* 이력 */
+.hist-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; max-height: 168px; overflow-y: auto; }
+.hist-row {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+  border: 1px solid var(--line); border-radius: 8px; padding: 5px 7px; background: var(--card);
+}
+.hist-info { flex: 1 1 auto; min-width: 0; }
+.hist-name { font-size: 10.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hist-meta { font-size: 9.5px; color: var(--muted); font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hist-time { flex: 0 0 auto; font-size: 9px; color: var(--muted); font-family: var(--mono); }
+
+.status { margin: 6px 0 0; min-height: 0; font-size: 10.5px; font-weight: 700; color: var(--ok); }
+.status:empty { display: none; }
+.status.err { color: var(--bad); }
+
+/* 토스트 */
+.toast {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  max-width: 360px; padding: 8px 14px; border-radius: 99px;
+  background: #1f1235; color: #fff; font-size: 11.5px; font-weight: 800;
+  box-shadow: 0 6px 18px rgba(31, 18, 53, .3); z-index: 50; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.toast.err { background: #991b1b; }
+.toast[hidden] { display: none; }
+
+</style>
+<style>
+
+/* ===== Web conversion overrides (full-page responsive layout) ===== */
+html, body { margin: 0; padding: 0; }
+body {
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  display: flex;
+  flex-direction: column;
+}
+.dt-shell { max-width: 640px; }
+.dt-app { flex: 0 0 auto; }
+
+</style>
+</head>
+<body>
+<header class="dt-top">
+  <div class="dt-top-in">
+    <a class="dt-brand" href="../" aria-label="Dev Tools 전체 도구">
+      <span class="dt-logo" aria-hidden="true">{}</span>
+      <span>Dev Tools<small>Free browser utilities</small></span>
+    </a>
+    <nav class="dt-nav" aria-label="사이트">
+      <a href="../#tools">전체 도구</a>
+      <a href="../privacy/">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+<div class="dt-crumbs">
+  <a href="../">← Dev Tools 전체 도구</a>
+  <span aria-hidden="true">›</span>
+  <span>이미지 리사이즈·압축·포맷 변환기</span>
+</div>
+<div class="dt-shell">
+  <p class="dt-lede">여러 장의 이미지를 한 번에 WebP·JPEG·PNG로 리사이즈·압축하고 원본과 용량을 비교합니다. EXIF 자동 제거, 규격 프리셋, ZIP 일괄 저장까지 모든 처리는 브라우저 안에서만 이루어집니다.</p>
+  <div class="dt-app">
+
+  <header class="hd">
+    <div class="hd-icon" aria-hidden="true"><span class="hd-glyph">▣</span></div>
+    <div class="hd-text">
+      <h1>이미지 리사이즈·압축 변환기</h1>
+      <p>WebP · JPEG · PNG · 용량 비교 · ZIP 일괄 저장</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="이미지 변환기 탭">
+    <button id="tabConvert" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="panelConvert" data-tab="convert">변환·압축</button>
+    <button id="tabPresets" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panelPresets" data-tab="presets">프리셋·규격</button>
+    <button id="tabHistory" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panelHistory" data-tab="history">이력·설정</button>
+  </nav>
+
+  <main>
+    <!-- ============================ 변환·압축 ============================ -->
+    <section id="panelConvert" class="panel" role="tabpanel" aria-labelledby="tabConvert">
+      <section class="card" id="dropCard">
+        <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="이미지 끌어다 놓기 또는 클릭해서 선택">
+          <div class="drop-icon" aria-hidden="true">＋</div>
+          <div class="drop-title">이미지를 끌어다 놓거나 눌러서 선택</div>
+          <div class="drop-sub">PNG · JPG · WebP · GIF · BMP · 여러 장 한 번에 · 최대 8000px</div>
+        </div>
+        <input id="fileInput" class="sr-only" type="file" accept="image/*" multiple aria-label="이미지 파일 선택">
+      </section>
+
+      <section class="card" id="settingsCard">
+        <div class="card-head"><h2>출력 설정</h2><span class="head-badge">100% 로컬</span></div>
+        <div class="seg" role="group" aria-label="출력 포맷">
+          <button id="fmtWebp" class="seg-btn active" type="button" aria-pressed="true" data-format="webp">WebP</button>
+          <button id="fmtJpeg" class="seg-btn" type="button" aria-pressed="false" data-format="jpeg">JPEG</button>
+          <button id="fmtPng" class="seg-btn" type="button" aria-pressed="false" data-format="png">PNG</button>
+        </div>
+
+        <div class="quality-row">
+          <label class="field-label" for="qualitySlider">품질</label>
+          <input id="qualitySlider" class="slider" type="range" min="10" max="100" step="1" value="82" aria-label="품질 %">
+          <span id="qualityVal" class="quality-val">82%</span>
+        </div>
+        <p id="qualityNote" class="hint" hidden>PNG는 무손실이라 품질 값이 적용되지 않아요.</p>
+
+        <div class="field mode-field">
+          <label class="field-label" for="resizeMode">크기 조정</label>
+          <select id="resizeMode" class="select-input" aria-label="크기 조정 방식">
+            <option value="original">원본 유지</option>
+            <option value="width">가로 픽셀 고정</option>
+            <option value="long">긴 변 고정</option>
+            <option value="percent">비율 %</option>
+            <option value="square">정사각 1:1 크롭</option>
+            <option value="crop">W×H 중앙 크롭</option>
+          </select>
+        </div>
+
+        <div id="modeFieldWidth" class="mode-input" hidden>
+          <label class="field"><span class="field-label">가로 (px)</span>
+            <span class="input-wrap"><input id="widthInput" class="text-input" type="number" min="1" max="8000" step="1" value="1200" inputmode="numeric" aria-label="가로 픽셀"><span class="unit">px</span></span>
+          </label>
+        </div>
+        <div id="modeFieldLong" class="mode-input" hidden>
+          <label class="field"><span class="field-label">긴 변 (px)</span>
+            <span class="input-wrap"><input id="longInput" class="text-input" type="number" min="1" max="8000" step="1" value="1200" inputmode="numeric" aria-label="긴 변 픽셀"><span class="unit">px</span></span>
+          </label>
+        </div>
+        <div id="modeFieldPercent" class="mode-input" hidden>
+          <label class="field"><span class="field-label">비율 (%)</span>
+            <span class="input-wrap"><input id="percentInput" class="text-input" type="number" min="1" max="400" step="1" value="50" inputmode="numeric" aria-label="비율"><span class="unit">%</span></span>
+          </label>
+        </div>
+        <div id="modeFieldSquare" class="mode-input" hidden>
+          <label class="field"><span class="field-label">정사각 한 변 (px)</span>
+            <span class="input-wrap"><input id="squareInput" class="text-input" type="number" min="1" max="8000" step="1" value="1080" inputmode="numeric" aria-label="정사각 크기"><span class="unit">px</span></span>
+          </label>
+        </div>
+        <div id="modeFieldCrop" class="mode-input mode-crop" hidden>
+          <label class="field"><span class="field-label">가로 (px)</span>
+            <input id="cropWInput" class="text-input" type="number" min="1" max="8000" step="1" value="1280" inputmode="numeric" aria-label="크롭 가로">
+          </label>
+          <span class="crop-x" aria-hidden="true">×</span>
+          <label class="field"><span class="field-label">세로 (px)</span>
+            <input id="cropHInput" class="text-input" type="number" min="1" max="8000" step="1" value="720" inputmode="numeric" aria-label="크롭 세로">
+          </label>
+        </div>
+
+        <div class="pill-row" id="quickRow" role="group" aria-label="빠른 크기 프리셋">
+          <button class="pill qw" type="button" data-width="1200">1200px</button>
+          <button class="pill qw" type="button" data-width="1080">1080px</button>
+          <button class="pill qw" type="button" data-width="800">800px</button>
+          <button class="pill qw" type="button" data-width="720">720px</button>
+          <button class="pill qsquare" id="qSquare" type="button" data-square="1080">정사각 1:1</button>
+        </div>
+        <p class="hint exif-note" id="exifNote">EXIF(GPS·촬영정보·카메라) 메타데이터는 Canvas 재인코딩으로 자동 제거돼요. 원본은 서버로 전송되지 않아요.</p>
+      </section>
+
+      <section class="card" id="summaryCard" hidden>
+        <div class="card-head"><h2>변환 요약</h2><span id="sumCount" class="head-badge">0장</span></div>
+        <div class="summary-grid">
+          <div class="sum-cell"><span class="sum-label">원본 합계</span><span id="sumOrig" class="sum-val">—</span></div>
+          <div class="sum-arrow" aria-hidden="true">→</div>
+          <div class="sum-cell"><span class="sum-label">변환 합계</span><span id="sumOut" class="sum-val">—</span></div>
+          <div class="sum-cell"><span class="sum-label">절감</span><span id="sumSaved" class="sum-val saved">—</span></div>
+        </div>
+        <p id="sumDetail" class="hint">—</p>
+        <div class="action-row">
+          <button id="zipAllBtn" class="btn primary" type="button">전체 ZIP 다운로드</button>
+          <button id="clearAllBtn" class="btn" type="button">목록 비우기</button>
+        </div>
+      </section>
+
+      <section class="card empty-card" id="emptyState">
+        <p class="empty-main">아직 변환한 이미지가 없어요</p>
+        <p class="hint">위에 이미지를 올리면 원본과 변환 후의 용량·해상도·절감률을 바로 비교해 드려요.</p>
+      </section>
+
+      <section id="itemList" class="item-list" aria-live="polite"></section>
+    </section>
+
+    <!-- ============================ 프리셋·규격 ============================ -->
+    <section id="panelPresets" class="panel" role="tabpanel" aria-labelledby="tabPresets" hidden>
+      <section class="card" id="builtinCard">
+        <div class="card-head"><h2>자주 쓰는 규격 프리셋</h2><span class="head-badge">원클릭 적용</span></div>
+        <div id="builtinList" class="preset-list"></div>
+      </section>
+
+      <section class="card" id="customCard">
+        <div class="card-head"><h2>내 프리셋</h2><span id="customCount" class="head-badge">0건 / 20건</span></div>
+        <div class="action-row">
+          <button id="fillFromCurrentBtn" class="btn tiny" type="button">현재 변환 설정 불러오기</button>
+        </div>
+        <div class="preset-form">
+          <label class="field"><span class="field-label">프리셋 이름</span>
+            <input id="presetName" class="text-input" type="text" maxlength="30" autocomplete="off" placeholder="예: 쿠팡 상세 860px" aria-label="프리셋 이름">
+          </label>
+          <div class="grid2">
+            <label class="field"><span class="field-label">크기 방식</span>
+              <select id="presetMode" class="select-input" aria-label="프리셋 크기 방식">
+                <option value="original">원본 유지</option>
+                <option value="width">가로 픽셀 고정</option>
+                <option value="long">긴 변 고정</option>
+                <option value="percent">비율 %</option>
+                <option value="square">정사각 1:1 크롭</option>
+                <option value="crop">W×H 중앙 크롭</option>
+              </select>
+            </label>
+            <label class="field"><span class="field-label">포맷</span>
+              <select id="presetFormat" class="select-input" aria-label="프리셋 포맷">
+                <option value="webp">WebP</option>
+                <option value="jpeg">JPEG</option>
+                <option value="png">PNG</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid3">
+            <label class="field" id="presetValueWrap"><span id="presetValueLabel" class="field-label">값 (px)</span>
+              <input id="presetValueInput" class="text-input" type="number" min="1" max="8000" step="1" value="800" inputmode="numeric" aria-label="프리셋 크기 값">
+            </label>
+            <label class="field" id="presetCropWWrap" hidden><span class="field-label">크롭 가로</span>
+              <input id="presetCropW" class="text-input" type="number" min="1" max="8000" step="1" value="1280" inputmode="numeric" aria-label="프리셋 크롭 가로">
+            </label>
+            <label class="field" id="presetCropHWrap" hidden><span class="field-label">크롭 세로</span>
+              <input id="presetCropH" class="text-input" type="number" min="1" max="8000" step="1" value="720" inputmode="numeric" aria-label="프리셋 크롭 세로">
+            </label>
+            <label class="field"><span class="field-label">품질 %</span>
+              <input id="presetQuality" class="text-input" type="number" min="10" max="100" step="1" value="82" inputmode="numeric" aria-label="프리셋 품질">
+            </label>
+          </div>
+          <button id="presetAddBtn" class="btn primary block" type="button">내 프리셋 추가</button>
+          <p id="presetStatus" class="status" role="status" aria-live="polite"></p>
+        </div>
+        <p id="customEmpty" class="hint">저장한 내 프리셋이 아직 없어요. 최대 20개까지 만들 수 있어요.</p>
+        <div id="customList" class="preset-list"></div>
+      </section>
+    </section>
+
+    <!-- ============================ 이력·설정 ============================ -->
+    <section id="panelHistory" class="panel" role="tabpanel" aria-labelledby="tabHistory" hidden>
+      <section class="card" id="historyCard">
+        <div class="card-head"><h2>최근 변환 이력</h2><span id="histCount" class="head-badge">0건 / 30건</span></div>
+        <div class="summary-grid hist-grid">
+          <div class="sum-cell"><span class="sum-label">평균 절감률</span><span id="histAvg" class="sum-val saved">—</span></div>
+          <div class="sum-cell"><span class="sum-label">총 절감 용량</span><span id="histTotal" class="sum-val">—</span></div>
+        </div>
+        <p class="hint">파일명·포맷·용량·절감률만 저장해요. 이미지 내용(바이트)은 저장하지 않아요.</p>
+        <p id="histEmpty" class="hint">아직 변환 이력이 없어요.</p>
+        <div id="histList" class="hist-list"></div>
+        <div class="action-row">
+          <button id="clearHistBtn" class="btn tiny danger" type="button">이력 전체 삭제</button>
+        </div>
+      </section>
+
+      <section class="card" id="defaultCard">
+        <div class="card-head"><h2>기본값 설정</h2><span class="head-badge">새 변환에 적용</span></div>
+        <div class="grid2">
+          <label class="field"><span class="field-label">기본 포맷</span>
+            <select id="defFormat" class="select-input" aria-label="기본 출력 포맷">
+              <option value="webp">WebP</option>
+              <option value="jpeg">JPEG</option>
+              <option value="png">PNG</option>
+            </select>
+          </label>
+          <label class="field"><span class="field-label">기본 품질 (%)</span>
+            <input id="defQuality" class="text-input" type="number" min="10" max="100" step="1" value="82" inputmode="numeric" aria-label="기본 품질">
+          </label>
+        </div>
+        <div class="action-row">
+          <button id="defSaveBtn" class="btn tiny primary" type="button">기본값 저장</button>
+        </div>
+        <p id="defStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" id="backupCard">
+        <div class="card-head"><h2>프리셋 백업</h2><span class="head-badge">JSON</span></div>
+        <p class="hint">내가 만든 프리셋을 JSON 파일로 내보내거나 불러올 수 있어요. 같은 이름·ID는 건너뛰어요.</p>
+        <div class="action-row">
+          <button id="exportBtn" class="btn tiny" type="button">JSON 내보내기</button>
+          <button id="importBtn" class="btn tiny" type="button">JSON 불러오기</button>
+          <input id="importFile" class="sr-only" type="file" accept=".json,application/json" aria-label="프리셋 JSON 파일 선택">
+        </div>
+        <p id="backupStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" id="resetCard">
+        <div class="card-head"><h2>전체 초기화</h2></div>
+        <p class="hint">이력·내 프리셋·기본값 설정을 모두 지워요. 두 번 눌러 확인해요.</p>
+        <div class="action-row">
+          <button id="resetAllBtn" class="btn tiny danger" type="button">전체 초기화</button>
+        </div>
+        <p id="resetStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  
+  </div>
+</div>
+<footer class="dt-foot">
+  <div class="dt-foot-in">
+    <span>© 2026 Dev Tools · 브라우저 안에서만 실행되는 무료 도구 · 입력값 외부 전송 0</span>
+    <span class="dt-spacer"></span>
+    <a href="../">← 전체 도구로 돌아가기</a>
+    <a href="../privacy/">개인정보처리방침</a>
+  </div>
+</footer>
+<script>
+/* Dev Tools web storage shim: maps chrome.storage.local onto this browser's localStorage
+   under a per-tool prefix so the converted tool keeps every setting on this device only. */
+(function () {
+  'use strict';
+  var PREFIX = 'devtools.image-resize-compress.';
+  function store() { try { return window.localStorage; } catch (e) { return null; } }
+  var memory = {};
+  function readKey(key) {
+    var s = store();
+    if (s) { try { var raw = s.getItem(PREFIX + key); if (raw !== null) return JSON.parse(raw); } catch (e) {} }
+    return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : undefined;
+  }
+  function writeKey(key, value) {
+    memory[key] = value;
+    var s = store();
+    if (s) { try { s.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) {} }
+  }
+  function removeKey(key) {
+    delete memory[key];
+    var s = store();
+    if (s) { try { s.removeItem(PREFIX + key); } catch (e) {} }
+  }
+  function collect(keys) {
+    var out = {};
+    function put(k) { var v = readKey(k); if (v !== undefined) out[k] = v; }
+    if (keys === null || keys === undefined) {
+      var s = store();
+      if (s) { for (var i = 0; i < s.length; i++) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) put(name.slice(PREFIX.length)); } }
+      Object.keys(memory).forEach(put);
+    } else if (typeof keys === 'string') { put(keys); }
+    else if (Array.isArray(keys)) { keys.forEach(put); }
+    else if (typeof keys === 'object') {
+      Object.keys(keys).forEach(function (k) { var v = readKey(k); out[k] = v === undefined ? keys[k] : v; });
+    }
+    return out;
+  }
+  function localGet(keys, cb) {
+    var out = collect(keys);
+    if (typeof cb === 'function') { try { cb(out); } catch (e) {} return; }
+    return Promise.resolve(out);
+  }
+  function localSet(obj, cb) {
+    try { Object.keys(obj || {}).forEach(function (k) { writeKey(k, obj[k]); }); } catch (e) {}
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localRemove(keys, cb) {
+    (Array.isArray(keys) ? keys : [keys]).forEach(function (k) { removeKey(k); });
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localClear(cb) {
+    var s = store();
+    if (s) { try { for (var i = s.length - 1; i >= 0; i--) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) s.removeItem(name); } } catch (e) {} }
+    memory = {};
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  var api = { get: localGet, set: localSet, remove: localRemove, clear: localClear };
+  try {
+    window.chrome = window.chrome || {};
+    if (!window.chrome.storage) window.chrome.storage = { local: api };
+    else if (!window.chrome.storage.local) window.chrome.storage.local = api;
+  } catch (e) { /* keep storage-less fallbacks working */ }
+})();
+
+</script>
+<script>
+/* 이미지 리사이즈·압축·포맷 변환기 — 순수 로직 (DOM · chrome API 의존 없음) */
+(function (root) {
+  'use strict';
+
+  var APP = 'image-resize-compress';
+  var MAX_HISTORY = 30;
+  var MAX_CUSTOM_PRESETS = 20;
+  var MAX_PRESET_NAME = 30;
+  var MIN_QUALITY = 10;
+  var MAX_QUALITY = 100;
+  var DEFAULT_QUALITY = 82;
+  var DEFAULT_FORMAT = 'webp';
+  var MIN_DIMENSION = 1;
+  var MAX_DIMENSION = 8000;
+  var MIN_PERCENT = 1;
+  var MAX_PERCENT = 400;
+
+  var STORAGE_KEYS = {
+    settings: 'irc_settings',
+    presets: 'irc_presets',
+    history: 'irc_history'
+  };
+
+  var FORMATS = [
+    { id: 'webp', label: 'WebP', mime: 'image/webp', ext: 'webp' },
+    { id: 'jpeg', label: 'JPEG', mime: 'image/jpeg', ext: 'jpg' },
+    { id: 'png', label: 'PNG', mime: 'image/png', ext: 'png' }
+  ];
+
+  var MODES = [
+    { id: 'original', label: '원본 유지' },
+    { id: 'width', label: '가로 픽셀 고정' },
+    { id: 'long', label: '긴 변 고정' },
+    { id: 'percent', label: '비율 %' },
+    { id: 'square', label: '정사각 1:1 크롭' },
+    { id: 'crop', label: 'W×H 중앙 크롭' }
+  ];
+
+  var DEFAULT_SETTINGS = {
+    format: 'webp',
+    quality: 82,
+    mode: 'original',
+    width: 1200,
+    longEdge: 1200,
+    percent: 50,
+    square: 1080,
+    cropW: 1280,
+    cropH: 720
+  };
+
+  var BUILTIN_PRESETS = [
+    { id: 'blog800', name: '블로그 본문 800px', mode: 'width', value: 800, format: 'webp', quality: 82 },
+    { id: 'blog1200', name: '블로그 본문 1200px', mode: 'width', value: 1200, format: 'webp', quality: 82 },
+    { id: 'insta1080', name: '정사각 피드 1080', mode: 'square', value: 1080, format: 'jpeg', quality: 85 },
+    { id: 'thumb1280', name: '썸네일 1280×720', mode: 'crop', cropW: 1280, cropH: 720, format: 'jpeg', quality: 85 },
+    { id: 'icon512', name: '웹 아이콘 512×512', mode: 'square', value: 512, format: 'png', quality: 100 },
+    { id: 'mail600', name: '이메일 첨부 600px', mode: 'width', value: 600, format: 'jpeg', quality: 78 },
+    { id: 'product1000', name: '상세페이지 1000px', mode: 'long', value: 1000, format: 'webp', quality: 82 },
+    { id: 'webpOnly', name: '원본 크기 · WebP 변환', mode: 'original', value: 0, format: 'webp', quality: 82 }
+  ];
+
+  /* ---------------- 작은 유틸 ---------------- */
+  function toInt(v) {
+    var n = Math.round(Number(v));
+    return isFinite(n) ? n : NaN;
+  }
+
+  function boundInt(v, min, max, fallback) {
+    var n = toInt(v);
+    if (!isFinite(n)) return fallback;
+    if (n < min) return min;
+    if (n > max) return max;
+    return n;
+  }
+
+  function boundNum(v, min, max, fallback) {
+    var n = Number(v);
+    if (!isFinite(n)) return fallback;
+    if (n < min) return min;
+    if (n > max) return max;
+    return n;
+  }
+
+  function round1(n) {
+    return Math.round(n * 10) / 10;
+  }
+
+  function hashString(str) {
+    var s = String(str == null ? '' : str);
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+    }
+    var hex = h.toString(16);
+    while (hex.length < 8) hex = '0' + hex;
+    return hex;
+  }
+
+  /* ---------------- 포맷 · 품질 · 방식 ---------------- */
+  function getFormat(id) {
+    for (var i = 0; i < FORMATS.length; i++) {
+      if (FORMATS[i].id === id) return FORMATS[i];
+    }
+    return null;
+  }
+
+  function normalizeFormat(id) {
+    return getFormat(id) ? id : DEFAULT_FORMAT;
+  }
+
+  function formatMime(id) {
+    var f = getFormat(id);
+    return f ? f.mime : FORMATS[0].mime;
+  }
+
+  function formatExt(id) {
+    var f = getFormat(id);
+    return f ? f.ext : FORMATS[0].ext;
+  }
+
+  function formatLabel(id) {
+    var f = getFormat(id);
+    return f ? f.label : FORMATS[0].label;
+  }
+
+  function clampQuality(v) {
+    if (v === null || v === undefined || v === '' || typeof v === 'boolean') return DEFAULT_QUALITY;
+    var n = Number(v);
+    if (!isFinite(n)) return DEFAULT_QUALITY;
+    n = Math.round(n);
+    if (n < MIN_QUALITY) return MIN_QUALITY;
+    if (n > MAX_QUALITY) return MAX_QUALITY;
+    return n;
+  }
+
+  function validateQuality(v) {
+    var n = (v === null || v === undefined || v === '' || typeof v === 'boolean') ? NaN : Number(v);
+    if (!isFinite(n)) return { ok: false, value: DEFAULT_QUALITY, error: '품질은 숫자로 입력해 주세요.' };
+    if (n < MIN_QUALITY || n > MAX_QUALITY) {
+      return { ok: false, value: clampQuality(n), error: '품질은 10~100% 사이로 입력해 주세요.' };
+    }
+    return { ok: true, value: Math.round(n), error: '' };
+  }
+
+  function isValidMode(id) {
+    for (var i = 0; i < MODES.length; i++) {
+      if (MODES[i].id === id) return true;
+    }
+    return false;
+  }
+
+  function modeLabel(id) {
+    for (var i = 0; i < MODES.length; i++) {
+      if (MODES[i].id === id) return MODES[i].label;
+    }
+    return MODES[0].label;
+  }
+
+  /* ---------------- 파일명 · 원본 포맷 ---------------- */
+  function replaceExt(name, ext) {
+    var s = String(name == null ? '' : name).trim();
+    s = s.replace(/[\\/:*?"<>|]+/g, '_');
+    var dot = s.lastIndexOf('.');
+    var base = dot > 0 ? s.slice(0, dot) : s;
+    base = base.replace(/^\.+/, '').trim();
+    if (!base) base = 'image';
+    var e = String(ext == null ? '' : ext).replace(/^\.+/, '').trim();
+    if (!e) e = 'webp';
+    return base + '.' + e;
+  }
+
+  function formatFromName(name, mime) {
+    var s = String(name == null ? '' : name).toLowerCase();
+    var dot = s.lastIndexOf('.');
+    var ext = dot >= 0 ? s.slice(dot + 1) : '';
+    var map = {
+      png: 'PNG', jpg: 'JPG', jpeg: 'JPG', jfif: 'JPG', webp: 'WEBP', gif: 'GIF',
+      bmp: 'BMP', avif: 'AVIF', svg: 'SVG', ico: 'ICO', tif: 'TIFF', tiff: 'TIFF'
+    };
+    if (map[ext]) return map[ext];
+    var m = String(mime == null ? '' : mime).toLowerCase();
+    var mmap = {
+      'image/png': 'PNG', 'image/jpeg': 'JPG', 'image/jpg': 'JPG', 'image/webp': 'WEBP',
+      'image/gif': 'GIF', 'image/bmp': 'BMP', 'image/x-ms-bmp': 'BMP', 'image/avif': 'AVIF',
+      'image/svg+xml': 'SVG', 'image/tiff': 'TIFF'
+    };
+    if (mmap[m]) return mmap[m];
+    return 'IMG';
+  }
+
+  /* ---------------- 크기 계산 ---------------- */
+  function calcTargetSize(origW, origH, settings) {
+    var w = toInt(origW);
+    var h = toInt(origH);
+    if (!isFinite(w) || !isFinite(h) || w < 1 || h < 1) {
+      return { ok: false, error: '이미지 크기를 읽을 수 없어요.' };
+    }
+    var s = settings || {};
+    var mode = isValidMode(s.mode) ? s.mode : 'original';
+    var res = { ok: true, mode: mode, srcX: 0, srcY: 0, srcW: w, srcH: h, width: w, height: h, cropped: false };
+
+    if (mode === 'original') {
+      return res;
+    }
+    if (mode === 'width') {
+      var tw = toInt(s.width);
+      if (!isFinite(tw) || tw < MIN_DIMENSION || tw > MAX_DIMENSION) {
+        return { ok: false, error: '가로 픽셀은 1~8000 사이로 입력해 주세요.' };
+      }
+      res.width = tw;
+      res.height = Math.max(1, Math.round(h * tw / w));
+      return res;
+    }
+    if (mode === 'long') {
+      var tl = toInt(s.longEdge);
+      if (!isFinite(tl) || tl < MIN_DIMENSION || tl > MAX_DIMENSION) {
+        return { ok: false, error: '긴 변은 1~8000 사이로 입력해 주세요.' };
+      }
+      if (w >= h) {
+        res.width = tl;
+        res.height = Math.max(1, Math.round(h * tl / w));
+      } else {
+        res.height = tl;
+        res.width = Math.max(1, Math.round(w * tl / h));
+      }
+      return res;
+    }
+    if (mode === 'percent') {
+      var p = Number(s.percent);
+      if (!isFinite(p) || p < MIN_PERCENT || p > MAX_PERCENT) {
+        return { ok: false, error: '비율은 1~400% 사이로 입력해 주세요.' };
+      }
+      res.width = Math.max(1, Math.round(w * p / 100));
+      res.height = Math.max(1, Math.round(h * p / 100));
+      return res;
+    }
+    if (mode === 'square') {
+      var side = toInt(s.square);
+      if (!isFinite(side) || side < MIN_DIMENSION || side > MAX_DIMENSION) {
+        return { ok: false, error: '정사각 크기는 1~8000 사이로 입력해 주세요.' };
+      }
+      var m = Math.min(w, h);
+      res.srcW = m;
+      res.srcH = m;
+      res.srcX = Math.floor((w - m) / 2);
+      res.srcY = Math.floor((h - m) / 2);
+      res.width = side;
+      res.height = side;
+      res.cropped = true;
+      return res;
+    }
+    if (mode === 'crop') {
+      var cw = toInt(s.cropW);
+      var ch = toInt(s.cropH);
+      if (!isFinite(cw) || !isFinite(ch) || cw < MIN_DIMENSION || ch < MIN_DIMENSION || cw > MAX_DIMENSION || ch > MAX_DIMENSION) {
+        return { ok: false, error: '크롭 크기 W·H는 1~8000 사이로 입력해 주세요.' };
+      }
+      var ratio = cw / ch;
+      var sw, sh;
+      if (w / h > ratio) {
+        sh = h;
+        sw = Math.min(w, Math.max(1, Math.round(h * ratio)));
+      } else {
+        sw = w;
+        sh = Math.min(h, Math.max(1, Math.round(w / ratio)));
+      }
+      res.srcW = sw;
+      res.srcH = sh;
+      res.srcX = Math.floor((w - sw) / 2);
+      res.srcY = Math.floor((h - sh) / 2);
+      res.width = cw;
+      res.height = ch;
+      res.cropped = true;
+      return res;
+    }
+    return { ok: false, error: '알 수 없는 크기 조정 방식이에요.' };
+  }
+
+  /* ---------------- 용량 · 절감률 · 표시 포맷 ---------------- */
+  function calcSavings(origBytes, outBytes) {
+    var o = Number(origBytes);
+    var n = Number(outBytes);
+    if (!isFinite(o) || !isFinite(n) || o <= 0) return 0;
+    return round1((1 - n / o) * 100);
+  }
+
+  function fmtBytes(n) {
+    var v = Number(n);
+    if (!isFinite(v) || v < 0) v = 0;
+    if (v < 1024) return Math.round(v) + ' B';
+    if (v < 1024 * 1024) {
+      var kb = v / 1024;
+      return (kb >= 10 ? kb.toFixed(0) : kb.toFixed(1)) + ' KB';
+    }
+    if (v < 1024 * 1024 * 1024) {
+      var mb = v / (1024 * 1024);
+      return (mb >= 10 ? mb.toFixed(0) : mb.toFixed(1)) + ' MB';
+    }
+    return (v / (1024 * 1024 * 1024)).toFixed(1) + ' GB';
+  }
+
+  function fmtSavedPct(p) {
+    var v = Number(p);
+    if (!isFinite(v) || Math.abs(v) < 0.05) return '0%';
+    if (v > 0) return '-' + v.toFixed(1) + '%';
+    return '+' + Math.abs(v).toFixed(1) + '%';
+  }
+
+  function fmtDims(w, h) {
+    return String(Math.round(Number(w) || 0)) + '×' + String(Math.round(Number(h) || 0));
+  }
+
+  function todayISO(date) {
+    var d = date instanceof Date ? date : new Date();
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1);
+    var day = String(d.getDate());
+    if (m.length < 2) m = '0' + m;
+    if (day.length < 2) day = '0' + day;
+    return y + '-' + m + '-' + day;
+  }
+
+  /* ---------------- 설정 정규화 ---------------- */
+  function normalizeSettings(s) {
+    var out = {};
+    for (var k in DEFAULT_SETTINGS) {
+      if (Object.prototype.hasOwnProperty.call(DEFAULT_SETTINGS, k)) out[k] = DEFAULT_SETTINGS[k];
+    }
+    if (s && typeof s === 'object') {
+      out.format = normalizeFormat(s.format);
+      out.quality = clampQuality(s.quality);
+      out.mode = isValidMode(s.mode) ? s.mode : 'original';
+      out.width = boundInt(s.width, MIN_DIMENSION, MAX_DIMENSION, DEFAULT_SETTINGS.width);
+      out.longEdge = boundInt(s.longEdge, MIN_DIMENSION, MAX_DIMENSION, DEFAULT_SETTINGS.longEdge);
+      out.percent = boundNum(s.percent, MIN_PERCENT, MAX_PERCENT, DEFAULT_SETTINGS.percent);
+      out.square = boundInt(s.square, MIN_DIMENSION, MAX_DIMENSION, DEFAULT_SETTINGS.square);
+      out.cropW = boundInt(s.cropW, MIN_DIMENSION, MAX_DIMENSION, DEFAULT_SETTINGS.cropW);
+      out.cropH = boundInt(s.cropH, MIN_DIMENSION, MAX_DIMENSION, DEFAULT_SETTINGS.cropH);
+    }
+    return out;
+  }
+
+  /* ---------------- 프리셋 ---------------- */
+  function describePreset(p) {
+    if (!p || typeof p !== 'object') return '';
+    var mode = p.mode;
+    var head;
+    if (mode === 'width') head = '가로 ' + toInt(p.value) + 'px';
+    else if (mode === 'long') head = '긴 변 ' + toInt(p.value) + 'px';
+    else if (mode === 'percent') head = '비율 ' + Number(p.value) + '%';
+    else if (mode === 'square') head = '정사각 ' + toInt(p.value) + '×' + toInt(p.value) + ' 크롭';
+    else if (mode === 'crop') head = toInt(p.cropW) + '×' + toInt(p.cropH) + ' 중앙 크롭';
+    else head = '원본 유지';
+    return head + ' · ' + formatLabel(p.format) + ' · 품질 ' + clampQuality(p.quality);
+  }
+
+  function getBuiltinPreset(id) {
+    for (var i = 0; i < BUILTIN_PRESETS.length; i++) {
+      if (BUILTIN_PRESETS[i].id === id) return BUILTIN_PRESETS[i];
+    }
+    return null;
+  }
+
+  function presetToSettings(base, preset) {
+    var out = normalizeSettings(base);
+    if (!preset || typeof preset !== 'object') return out;
+    out.format = normalizeFormat(preset.format);
+    out.quality = clampQuality(preset.quality);
+    if (isValidMode(preset.mode)) out.mode = preset.mode;
+    if (preset.mode === 'width') out.width = boundInt(preset.value, MIN_DIMENSION, MAX_DIMENSION, out.width);
+    else if (preset.mode === 'long') out.longEdge = boundInt(preset.value, MIN_DIMENSION, MAX_DIMENSION, out.longEdge);
+    else if (preset.mode === 'percent') out.percent = boundNum(preset.value, MIN_PERCENT, MAX_PERCENT, out.percent);
+    else if (preset.mode === 'square') out.square = boundInt(preset.value, MIN_DIMENSION, MAX_DIMENSION, out.square);
+    else if (preset.mode === 'crop') {
+      out.cropW = boundInt(preset.cropW, MIN_DIMENSION, MAX_DIMENSION, out.cropW);
+      out.cropH = boundInt(preset.cropH, MIN_DIMENSION, MAX_DIMENSION, out.cropH);
+    }
+    return out;
+  }
+
+  function createCustomPreset(id, name, settings) {
+    var n = String(name == null ? '' : name).trim().replace(/\s+/g, ' ');
+    if (!n) return { ok: false, error: '프리셋 이름을 입력해 주세요.' };
+    if (n.length > MAX_PRESET_NAME) return { ok: false, error: '이름은 30자 이하로 입력해 주세요.' };
+    var raw = settings || {};
+    if (!getFormat(raw.format)) return { ok: false, error: '출력 포맷을 선택해 주세요.' };
+    var qv = Number(raw.quality);
+    if (!isFinite(qv) || qv < MIN_QUALITY || qv > MAX_QUALITY) {
+      return { ok: false, error: '품질은 10~100% 사이로 입력해 주세요.' };
+    }
+    if (!isValidMode(raw.mode)) return { ok: false, error: '크기 방식을 선택해 주세요.' };
+    var p = {
+      name: n,
+      mode: raw.mode,
+      format: raw.format,
+      quality: Math.round(qv),
+      value: 0
+    };
+    if (raw.mode === 'width' || raw.mode === 'long' || raw.mode === 'square') {
+      var v = toInt(raw[raw.mode === 'width' ? 'width' : (raw.mode === 'long' ? 'longEdge' : 'square')]);
+      if (!isFinite(v) || v < MIN_DIMENSION || v > MAX_DIMENSION) {
+        return { ok: false, error: '크기 값은 1~8000 사이로 입력해 주세요.' };
+      }
+      p.value = v;
+    } else if (raw.mode === 'percent') {
+      var pv = Number(raw.percent);
+      if (!isFinite(pv) || pv < MIN_PERCENT || pv > MAX_PERCENT) {
+        return { ok: false, error: '비율은 1~400% 사이로 입력해 주세요.' };
+      }
+      p.value = pv;
+    } else if (raw.mode === 'crop') {
+      var cw = toInt(raw.cropW);
+      var ch = toInt(raw.cropH);
+      if (!isFinite(cw) || !isFinite(ch) || cw < MIN_DIMENSION || ch < MIN_DIMENSION || cw > MAX_DIMENSION || ch > MAX_DIMENSION) {
+        return { ok: false, error: '크롭 크기 W·H는 1~8000 사이로 입력해 주세요.' };
+      }
+      p.value = 0;
+      p.cropW = cw;
+      p.cropH = ch;
+    }
+    var pid = String(id == null ? '' : id).trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+    if (!pid) pid = 'cp_' + hashString(n + '|' + p.mode + '|' + p.format + '|' + p.quality);
+    p.id = pid;
+    return { ok: true, preset: p, error: '' };
+  }
+
+  function normalizePreset(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var name = String(raw.name == null ? '' : raw.name).trim().replace(/\s+/g, ' ').slice(0, MAX_PRESET_NAME);
+    if (!name) return null;
+    if (!isValidMode(raw.mode)) return null;
+    var format = getFormat(raw.format) ? raw.format : null;
+    if (!format) return null;
+    var quality = clampQuality(raw.quality);
+    var p = {
+      id: String(raw.id == null ? '' : raw.id).trim().replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40),
+      name: name,
+      mode: raw.mode,
+      format: format,
+      quality: quality,
+      value: 0
+    };
+    if (raw.mode === 'width' || raw.mode === 'long' || raw.mode === 'square') {
+      var v = toInt(raw.value);
+      if (!isFinite(v) || v < MIN_DIMENSION || v > MAX_DIMENSION) return null;
+      p.value = v;
+    } else if (raw.mode === 'percent') {
+      var pv = Number(raw.value);
+      if (!isFinite(pv) || pv < MIN_PERCENT || pv > MAX_PERCENT) return null;
+      p.value = pv;
+    } else if (raw.mode === 'crop') {
+      var cw = toInt(raw.cropW);
+      var ch = toInt(raw.cropH);
+      if (!isFinite(cw) || !isFinite(ch) || cw < MIN_DIMENSION || ch < MIN_DIMENSION || cw > MAX_DIMENSION || ch > MAX_DIMENSION) return null;
+      p.value = 0;
+      p.cropW = cw;
+      p.cropH = ch;
+    }
+    if (!p.id) p.id = 'imp_' + hashString(p.name + '|' + p.mode + '|' + p.format + '|' + p.quality);
+    return p;
+  }
+
+  function normalizeCustomPresets(arr) {
+    var out = [];
+    if (!Array.isArray(arr)) return out;
+    var ids = {};
+    var names = {};
+    for (var i = 0; i < arr.length && out.length < MAX_CUSTOM_PRESETS; i++) {
+      var p = normalizePreset(arr[i]);
+      if (!p) continue;
+      if (ids[p.id]) continue;
+      var key = p.name.toLowerCase();
+      if (names[key]) continue;
+      ids[p.id] = true;
+      names[key] = true;
+      out.push(p);
+    }
+    return out;
+  }
+
+  function addCustomPreset(list, preset) {
+    var cur = normalizeCustomPresets(list);
+    var p = normalizePreset(preset);
+    if (!p) return { ok: false, list: cur, error: '프리셋 값이 올바르지 않아요.' };
+    var key = p.name.toLowerCase();
+    for (var i = 0; i < cur.length; i++) {
+      if (cur[i].name.toLowerCase() === key) {
+        return { ok: false, list: cur, error: '같은 이름의 프리셋이 이미 있어요.' };
+      }
+    }
+    if (cur.length >= MAX_CUSTOM_PRESETS) {
+      return { ok: false, list: cur, error: '프리셋은 최대 20개까지 저장할 수 있어요.' };
+    }
+    cur.unshift(p);
+    return { ok: true, list: cur, preset: p, error: '' };
+  }
+
+  function removeCustomPreset(list, id) {
+    var cur = normalizeCustomPresets(list);
+    var out = [];
+    for (var i = 0; i < cur.length; i++) {
+      if (cur[i].id !== id) out.push(cur[i]);
+    }
+    return out;
+  }
+
+  function exportPresetsJSON(list, date) {
+    var d = date instanceof Date ? date : new Date();
+    var presets = normalizeCustomPresets(list);
+    return JSON.stringify({
+      app: APP,
+      type: 'presets',
+      version: 1,
+      exportedAt: d.toISOString(),
+      presets: presets
+    }, null, 2);
+  }
+
+  function importPresetsJSON(text, existing) {
+    var cur = normalizeCustomPresets(existing);
+    var out = { ok: false, error: '', presets: cur, added: 0, skipped: 0 };
+    var parsed;
+    try {
+      parsed = JSON.parse(String(text == null ? '' : text));
+    } catch (e) {
+      out.error = 'JSON 파일을 읽지 못했어요.';
+      return out;
+    }
+    var arr;
+    if (Array.isArray(parsed)) arr = parsed;
+    else if (parsed && typeof parsed === 'object' && Array.isArray(parsed.presets)) {
+      if (parsed.app && parsed.app !== APP) {
+        out.error = '이 확장의 프리셋 파일이 아니에요.';
+        return out;
+      }
+      arr = parsed.presets;
+    } else {
+      out.error = '프리셋 목록을 찾을 수 없어요.';
+      return out;
+    }
+    var ids = {};
+    var names = {};
+    for (var j = 0; j < cur.length; j++) {
+      ids[cur[j].id] = true;
+      names[cur[j].name.toLowerCase()] = true;
+    }
+    for (var i = 0; i < arr.length; i++) {
+      var p = normalizePreset(arr[i]);
+      if (!p) { out.skipped += 1; continue; }
+      var key = p.name.toLowerCase();
+      if (ids[p.id] || names[key] || cur.length >= MAX_CUSTOM_PRESETS) { out.skipped += 1; continue; }
+      ids[p.id] = true;
+      names[key] = true;
+      cur.push(p);
+      out.added += 1;
+    }
+    out.ok = true;
+    out.presets = cur;
+    return out;
+  }
+
+  /* ---------------- 이력 ---------------- */
+  function buildHistoryEntry(data) {
+    data = data || {};
+    var srcBytes = Math.max(0, Math.round(Number(data.srcBytes) || 0));
+    var outBytes = Math.max(0, Math.round(Number(data.outBytes) || 0));
+    var name = String(data.name == null ? 'image' : data.name).slice(0, 80);
+    var at = String(data.at == null ? '' : data.at);
+    var id = String(data.id == null ? '' : data.id).trim();
+    if (!id) id = 'h_' + hashString(name + '|' + at);
+    return {
+      id: id.slice(0, 60),
+      name: name,
+      srcFormat: String(data.srcFormat == null ? 'IMG' : data.srcFormat).toUpperCase().slice(0, 8),
+      outFormat: String(data.outFormat == null ? 'IMG' : data.outFormat).toUpperCase().slice(0, 8),
+      srcBytes: srcBytes,
+      outBytes: outBytes,
+      srcWidth: Math.max(0, Math.round(Number(data.srcWidth) || 0)),
+      srcHeight: Math.max(0, Math.round(Number(data.srcHeight) || 0)),
+      outWidth: Math.max(0, Math.round(Number(data.outWidth) || 0)),
+      outHeight: Math.max(0, Math.round(Number(data.outHeight) || 0)),
+      savedPct: calcSavings(srcBytes, outBytes),
+      at: at
+    };
+  }
+
+  function normalizeHistory(arr) {
+    var out = [];
+    if (!Array.isArray(arr)) return out;
+    for (var i = 0; i < arr.length && out.length < MAX_HISTORY; i++) {
+      var e = arr[i];
+      if (!e || typeof e !== 'object' || typeof e.name !== 'string') continue;
+      out.push(buildHistoryEntry(e));
+    }
+    return out;
+  }
+
+  function addHistory(list, entry) {
+    var cur = normalizeHistory(list);
+    var e = buildHistoryEntry(entry);
+    var out = [];
+    for (var i = 0; i < cur.length; i++) {
+      if (cur[i].name !== e.name) out.push(cur[i]);
+    }
+    out.unshift(e);
+    return out.slice(0, MAX_HISTORY);
+  }
+
+  function historyStats(list) {
+    var cur = Array.isArray(list) ? list : [];
+    var count = 0, src = 0, out = 0, pct = 0;
+    for (var i = 0; i < cur.length; i++) {
+      var e = cur[i];
+      if (!e || typeof e !== 'object') continue;
+      count += 1;
+      src += Number(e.srcBytes) || 0;
+      out += Number(e.outBytes) || 0;
+      pct += Number(e.savedPct) || 0;
+    }
+    return {
+      count: count,
+      totalSrcBytes: src,
+      totalOutBytes: out,
+      totalSavedBytes: src - out,
+      avgSavedPct: count ? round1(pct / count) : 0
+    };
+  }
+
+  /* ---------------- ZIP (무압축 STORE, 순수 JS) ---------------- */
+  var CRC_TABLE = null;
+  function crcTable() {
+    if (CRC_TABLE) return CRC_TABLE;
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) {
+        c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      t[n] = c >>> 0;
+    }
+    CRC_TABLE = t;
+    return t;
+  }
+
+  function crc32(bytes) {
+    var data = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes || []);
+    var t = crcTable();
+    var c = 0xffffffff;
+    for (var i = 0; i < data.length; i++) {
+      c = t[(c ^ data[i]) & 0xff] ^ (c >>> 8);
+    }
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  function utf8Bytes(str) {
+    var s = String(str == null ? '' : str);
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(s);
+    var out = [];
+    for (var i = 0; i < s.length; i++) {
+      var code = s.charCodeAt(i);
+      if (code < 0x80) out.push(code);
+      else if (code < 0x800) out.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+      else out.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+    }
+    return new Uint8Array(out);
+  }
+
+  function dosDateTime(date) {
+    var d = date instanceof Date ? date : new Date();
+    var year = d.getFullYear();
+    if (year < 1980) year = 1980;
+    var time = (d.getHours() << 11) | (d.getMinutes() << 5) | Math.floor(d.getSeconds() / 2);
+    var day = ((year - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    return { time: time & 0xffff, date: day & 0xffff };
+  }
+
+  function buildZipStore(files, date) {
+    var list = Array.isArray(files) ? files : [];
+    var dt = dosDateTime(date);
+    var localParts = [];
+    var centralParts = [];
+    var offset = 0;
+    var centralSize = 0;
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i] || {};
+      var nameBytes = utf8Bytes(String(f.name == null ? ('file' + i) : f.name));
+      var data = f.data instanceof Uint8Array ? f.data : new Uint8Array(f.data || []);
+      var crc = crc32(data);
+
+      var lh = new Uint8Array(30 + nameBytes.length);
+      var lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, dt.time, true);
+      lv.setUint16(12, dt.date, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.length, true);
+      lv.setUint32(22, data.length, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+      localParts.push(lh, data);
+
+      var cd = new Uint8Array(46 + nameBytes.length);
+      var cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dt.time, true);
+      cv.setUint16(14, dt.date, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      cd.set(nameBytes, 46);
+      centralParts.push(cd);
+      centralSize += cd.length;
+      offset += lh.length + data.length;
+    }
+
+    var eocd = new Uint8Array(22);
+    var ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, list.length & 0xffff, true);
+    ev.setUint16(10, list.length & 0xffff, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    var total = offset + centralSize + 22;
+    var out = new Uint8Array(total);
+    var pos = 0;
+    var p;
+    for (p = 0; p < localParts.length; p++) { out.set(localParts[p], pos); pos += localParts[p].length; }
+    for (p = 0; p < centralParts.length; p++) { out.set(centralParts[p], pos); pos += centralParts[p].length; }
+    out.set(eocd, pos);
+    return out;
+  }
+
+  var api = {
+    APP: APP,
+    MAX_HISTORY: MAX_HISTORY,
+    MAX_CUSTOM_PRESETS: MAX_CUSTOM_PRESETS,
+    MAX_PRESET_NAME: MAX_PRESET_NAME,
+    MIN_QUALITY: MIN_QUALITY,
+    MAX_QUALITY: MAX_QUALITY,
+    DEFAULT_QUALITY: DEFAULT_QUALITY,
+    DEFAULT_FORMAT: DEFAULT_FORMAT,
+    MIN_DIMENSION: MIN_DIMENSION,
+    MAX_DIMENSION: MAX_DIMENSION,
+    MIN_PERCENT: MIN_PERCENT,
+    MAX_PERCENT: MAX_PERCENT,
+    STORAGE_KEYS: STORAGE_KEYS,
+    FORMATS: FORMATS,
+    MODES: MODES,
+    DEFAULT_SETTINGS: DEFAULT_SETTINGS,
+    BUILTIN_PRESETS: BUILTIN_PRESETS,
+    hashString: hashString,
+    getFormat: getFormat,
+    normalizeFormat: normalizeFormat,
+    formatMime: formatMime,
+    formatExt: formatExt,
+    formatLabel: formatLabel,
+    clampQuality: clampQuality,
+    validateQuality: validateQuality,
+    isValidMode: isValidMode,
+    modeLabel: modeLabel,
+    replaceExt: replaceExt,
+    formatFromName: formatFromName,
+    calcTargetSize: calcTargetSize,
+    calcSavings: calcSavings,
+    fmtBytes: fmtBytes,
+    fmtSavedPct: fmtSavedPct,
+    fmtDims: fmtDims,
+    todayISO: todayISO,
+    normalizeSettings: normalizeSettings,
+    describePreset: describePreset,
+    getBuiltinPreset: getBuiltinPreset,
+    presetToSettings: presetToSettings,
+    createCustomPreset: createCustomPreset,
+    normalizePreset: normalizePreset,
+    normalizeCustomPresets: normalizeCustomPresets,
+    addCustomPreset: addCustomPreset,
+    removeCustomPreset: removeCustomPreset,
+    exportPresetsJSON: exportPresetsJSON,
+    importPresetsJSON: importPresetsJSON,
+    buildHistoryEntry: buildHistoryEntry,
+    normalizeHistory: normalizeHistory,
+    addHistory: addHistory,
+    historyStats: historyStats,
+    crc32: crc32,
+    utf8Bytes: utf8Bytes,
+    dosDateTime: dosDateTime,
+    buildZipStore: buildZipStore
+  };
+
+  if (root) root.ImageResizeCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : (typeof globalScope !== 'undefined' ? globalScope : this));
+
+</script>
+<script>
+/* 이미지 리사이즈·압축·포맷 변환기 — 팝업 로직 */
+(function () {
+  'use strict';
+
+  var core = window.ImageResizeCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {};
+
+  var IDS = ['tabConvert', 'tabPresets', 'tabHistory', 'panelConvert', 'panelPresets', 'panelHistory',
+    'dropCard', 'dropZone', 'fileInput', 'settingsCard',
+    'fmtWebp', 'fmtJpeg', 'fmtPng', 'qualitySlider', 'qualityVal', 'qualityNote',
+    'resizeMode', 'modeFieldWidth', 'widthInput', 'modeFieldLong', 'longInput',
+    'modeFieldPercent', 'percentInput', 'modeFieldSquare', 'squareInput',
+    'modeFieldCrop', 'cropWInput', 'cropHInput', 'quickRow', 'qSquare', 'exifNote',
+    'summaryCard', 'sumCount', 'sumOrig', 'sumOut', 'sumSaved', 'sumDetail', 'zipAllBtn', 'clearAllBtn',
+    'emptyState', 'itemList',
+    'builtinCard', 'builtinList', 'customCard', 'customCount', 'fillFromCurrentBtn',
+    'presetName', 'presetMode', 'presetFormat', 'presetValueWrap', 'presetValueLabel', 'presetValueInput',
+    'presetCropWWrap', 'presetCropW', 'presetCropHWrap', 'presetCropH', 'presetQuality',
+    'presetAddBtn', 'presetStatus', 'customEmpty', 'customList',
+    'historyCard', 'histCount', 'histAvg', 'histTotal', 'histEmpty', 'histList', 'clearHistBtn',
+    'defaultCard', 'defFormat', 'defQuality', 'defSaveBtn', 'defStatus',
+    'backupCard', 'exportBtn', 'importBtn', 'importFile', 'backupStatus',
+    'resetCard', 'resetAllBtn', 'resetStatus', 'toast'];
+
+  var KEYS = core.STORAGE_KEYS;
+  var memoryStore = {};
+  var idCounter = 0;
+
+  var state = {
+    activeTab: 'convert',
+    settings: core.normalizeSettings(null),
+    defaults: { format: core.DEFAULT_FORMAT, quality: core.DEFAULT_QUALITY },
+    items: [],
+    presets: [],
+    history: [],
+    confirmClearHist: false,
+    confirmDelPresetId: '',
+    confirmReset: false,
+    convertSeq: 0,
+    convertTimer: null,
+    toastTimer: null,
+    confirmTimer: null
+  };
+
+  function cacheEls() { IDS.forEach(function (id) { els[id] = $(id); }); }
+
+  /* ---------------- 저장소 (chrome.storage.local · 없으면 메모리) ---------------- */
+  function storageGet(keys) {
+    return new Promise(function (resolve) {
+      try {
+        if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+          var p = chrome.storage.local.get(keys);
+          if (p && typeof p.then === 'function') {
+            p.then(function (d) { resolve(d || {}); }, function () { resolve({}); });
+            return;
+          }
+          chrome.storage.local.get(keys, function (d) { resolve(d || {}); });
+          return;
+        }
+      } catch (e) {}
+      var out = {};
+      (Array.isArray(keys) ? keys : [keys]).forEach(function (k) {
+        if (Object.prototype.hasOwnProperty.call(memoryStore, k)) out[k] = memoryStore[k];
+      });
+      resolve(out);
+    });
+  }
+
+  function storageSet(payload) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        var p = chrome.storage.local.set(payload);
+        if (p && typeof p.then === 'function') p.catch(function () {});
+        return;
+      }
+    } catch (e) {}
+    Object.keys(payload).forEach(function (k) { memoryStore[k] = payload[k]; });
+  }
+
+  function storageRemove(keys) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        var p = chrome.storage.local.remove(keys);
+        if (p && typeof p.then === 'function') p.catch(function () {});
+        return;
+      }
+    } catch (e) {}
+    (Array.isArray(keys) ? keys : [keys]).forEach(function (k) { delete memoryStore[k]; });
+  }
+
+  function persistHistory() {
+    var payload = {};
+    payload[KEYS.history] = state.history;
+    storageSet(payload);
+  }
+  function persistPresets() {
+    var payload = {};
+    payload[KEYS.presets] = state.presets;
+    storageSet(payload);
+  }
+  function persistDefaults() {
+    var payload = {};
+    payload[KEYS.settings] = { format: state.defaults.format, quality: state.defaults.quality };
+    storageSet(payload);
+  }
+
+  /* ---------------- 상태 문구 · 토스트 ---------------- */
+  function setStatus(el, text, isErr) {
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('err', !!isErr);
+  }
+
+  function showToast(text, isErr) {
+    els.toast.textContent = text || '';
+    els.toast.classList.toggle('err', !!isErr);
+    els.toast.hidden = false;
+    if (state.toastTimer) clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(function () { els.toast.hidden = true; }, 2400);
+  }
+
+  /* ---------------- 탭 ---------------- */
+  var TAB_MAP = [
+    ['convert', 'tabConvert', 'panelConvert'],
+    ['presets', 'tabPresets', 'panelPresets'],
+    ['history', 'tabHistory', 'panelHistory']
+  ];
+
+  function switchTab(id) {
+    state.activeTab = id;
+    TAB_MAP.forEach(function (t) {
+      var on = t[0] === id;
+      els[t[1]].classList.toggle('active', on);
+      els[t[1]].setAttribute('aria-selected', on ? 'true' : 'false');
+      els[t[2]].hidden = !on;
+    });
+    resetConfirmations();
+    if (id === 'presets') renderCustomPresets();
+    if (id === 'history') {
+      els.defFormat.value = state.defaults.format;
+      els.defQuality.value = String(state.defaults.quality);
+    }
+  }
+
+  function resetConfirmations() {
+    state.confirmClearHist = false;
+    state.confirmDelPresetId = '';
+    state.confirmReset = false;
+    els.clearHistBtn.textContent = '이력 전체 삭제';
+    els.clearHistBtn.classList.remove('confirm');
+    els.resetAllBtn.textContent = '전체 초기화';
+    els.resetAllBtn.classList.remove('confirm');
+    if (state.confirmTimer) { clearTimeout(state.confirmTimer); state.confirmTimer = null; }
+  }
+
+  function armConfirm(key, btn, idleText, confirmText) {
+    if (state.confirmTimer) { clearTimeout(state.confirmTimer); state.confirmTimer = null; }
+    if (state[key]) {
+      state[key] = false;
+      btn.textContent = idleText;
+      btn.classList.remove('confirm');
+      return true;
+    }
+    // 다른 확인 상태는 정리
+    if (key !== 'confirmClearHist' && state.confirmClearHist) {
+      state.confirmClearHist = false;
+      els.clearHistBtn.textContent = '이력 전체 삭제';
+      els.clearHistBtn.classList.remove('confirm');
+    }
+    if (key !== 'confirmReset' && state.confirmReset) {
+      state.confirmReset = false;
+      els.resetAllBtn.textContent = '전체 초기화';
+      els.resetAllBtn.classList.remove('confirm');
+    }
+    if (key !== 'confirmDelPresetId' && state.confirmDelPresetId) {
+      state.confirmDelPresetId = '';
+      renderCustomPresets();
+    }
+    state[key] = true;
+    btn.textContent = confirmText;
+    btn.classList.add('confirm');
+    state.confirmTimer = setTimeout(function () {
+      state[key] = (key === 'confirmDelPresetId') ? '' : false;
+      if (key === 'confirmDelPresetId') renderCustomPresets();
+      else { btn.textContent = idleText; btn.classList.remove('confirm'); }
+      state.confirmTimer = null;
+    }, 3000);
+    return false;
+  }
+
+  /* ---------------- 설정 UI 동기화 ---------------- */
+  function updateModeVisibility() {
+    var mode = state.settings.mode;
+    els.modeFieldWidth.hidden = mode !== 'width';
+    els.modeFieldLong.hidden = mode !== 'long';
+    els.modeFieldPercent.hidden = mode !== 'percent';
+    els.modeFieldSquare.hidden = mode !== 'square';
+    els.modeFieldCrop.hidden = mode !== 'crop';
+  }
+
+  function updateFormatUI() {
+    var f = state.settings.format;
+    [['webp', 'fmtWebp'], ['jpeg', 'fmtJpeg'], ['png', 'fmtPng']].forEach(function (pair) {
+      var on = pair[0] === f;
+      els[pair[1]].classList.toggle('active', on);
+      els[pair[1]].setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    els.qualityNote.hidden = f !== 'png';
+    els.qualitySlider.disabled = f === 'png';
+  }
+
+  function updateQuickActive() {
+    var s = state.settings;
+    var pills = els.quickRow.querySelectorAll('.pill');
+    for (var i = 0; i < pills.length; i++) {
+      var b = pills[i];
+      var on = false;
+      if (b.classList.contains('qw')) on = s.mode === 'width' && Number(b.getAttribute('data-width')) === Number(s.width);
+      else if (b.classList.contains('qsquare')) on = s.mode === 'square' && Number(s.square) === Number(b.getAttribute('data-square'));
+      b.classList.toggle('active', on);
+    }
+  }
+
+  function writeSettingsToControls() {
+    var s = state.settings;
+    els.qualitySlider.value = String(s.quality);
+    els.qualityVal.textContent = s.quality + '%';
+    els.resizeMode.value = s.mode;
+    els.widthInput.value = String(s.width);
+    els.longInput.value = String(s.longEdge);
+    els.percentInput.value = String(s.percent);
+    els.squareInput.value = String(s.square);
+    els.cropWInput.value = String(s.cropW);
+    els.cropHInput.value = String(s.cropH);
+    [els.widthInput, els.longInput, els.percentInput, els.squareInput, els.cropWInput, els.cropHInput].forEach(function (el) {
+      el.classList.remove('invalid');
+    });
+    updateFormatUI();
+    updateModeVisibility();
+    updateQuickActive();
+  }
+
+  function readNum(el, min, max, prev) {
+    var raw = String(el.value).trim();
+    var n = Number(raw);
+    if (raw === '' || !isFinite(n) || n < min || n > max) {
+      el.classList.add('invalid');
+      return prev;
+    }
+    el.classList.remove('invalid');
+    return n;
+  }
+
+  function syncSettingsFromControls() {
+    var s = state.settings;
+    s.quality = core.clampQuality(els.qualitySlider.value);
+    s.mode = els.resizeMode.value;
+    s.width = readNum(els.widthInput, core.MIN_DIMENSION, core.MAX_DIMENSION, s.width);
+    s.longEdge = readNum(els.longInput, core.MIN_DIMENSION, core.MAX_DIMENSION, s.longEdge);
+    s.percent = readNum(els.percentInput, core.MIN_PERCENT, core.MAX_PERCENT, s.percent);
+    s.square = readNum(els.squareInput, core.MIN_DIMENSION, core.MAX_DIMENSION, s.square);
+    s.cropW = readNum(els.cropWInput, core.MIN_DIMENSION, core.MAX_DIMENSION, s.cropW);
+    s.cropH = readNum(els.cropHInput, core.MIN_DIMENSION, core.MAX_DIMENSION, s.cropH);
+    state.settings = core.normalizeSettings(s);
+    els.qualityVal.textContent = state.settings.quality + '%';
+    updateQuickActive();
+  }
+
+  /* ---------------- 파일 추가 · 변환 ---------------- */
+  function nextId() {
+    idCounter += 1;
+    return 'it_' + Date.now().toString(36) + '_' + idCounter;
+  }
+
+  function loadItem(file) {
+    return new Promise(function (resolve) {
+      var base = {
+        id: nextId(),
+        name: file.name || 'image',
+        file: file,
+        bitmap: null,
+        srcW: 0,
+        srcH: 0,
+        srcBytes: file.size || 0,
+        srcFormat: core.formatFromName(file.name, file.type),
+        outBlob: null,
+        outUrl: '',
+        outName: '',
+        outW: 0,
+        outH: 0,
+        outBytes: 0,
+        savedPct: 0,
+        status: 'pending',
+        error: ''
+      };
+      if (typeof createImageBitmap !== 'function') {
+        base.status = 'error';
+        base.error = '이 브라우저에서는 이미지 변환을 지원하지 않아요.';
+        resolve(base);
+        return;
+      }
+      createImageBitmap(file).then(function (bmp) {
+        base.bitmap = bmp;
+        base.srcW = bmp.width;
+        base.srcH = bmp.height;
+        resolve(base);
+      }, function () {
+        base.status = 'error';
+        base.error = '이미지를 불러올 수 없어요 (지원하지 않는 형식이거나 손상된 파일).';
+        resolve(base);
+      });
+    });
+  }
+
+  function addFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    Promise.all(files.map(loadItem)).then(function (loaded) {
+      state.items = loaded.concat(state.items);
+      renderItemList();
+      convertAll(true);
+    });
+  }
+
+  function convertItem(item, settings) {
+    return new Promise(function (resolve, reject) {
+      var target = core.calcTargetSize(item.srcW, item.srcH, settings);
+      if (!target.ok) { reject(new Error(target.error)); return; }
+      var canvas = document.createElement('canvas');
+      canvas.width = target.width;
+      canvas.height = target.height;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) { reject(new Error('캔버스를 만들 수 없어요.')); return; }
+      if (settings.format === 'jpeg') {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, target.width, target.height);
+      }
+      ctx.imageSmoothingEnabled = true;
+      if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+      try {
+        ctx.drawImage(item.bitmap, target.srcX, target.srcY, target.srcW, target.srcH, 0, 0, target.width, target.height);
+      } catch (e) {
+        reject(new Error('이미지를 그리지 못했어요.'));
+        return;
+      }
+      var mime = core.formatMime(settings.format);
+      var q = settings.format === 'png' ? undefined : settings.quality / 100;
+      canvas.toBlob(function (blob) {
+        if (!blob) { reject(new Error('이 형식으로 변환하지 못했어요.')); return; }
+        if (item.outUrl) { try { URL.revokeObjectURL(item.outUrl); } catch (e) {} }
+        item.outBlob = blob;
+        item.outUrl = URL.createObjectURL(blob);
+        item.outName = core.replaceExt(item.name, core.formatExt(settings.format));
+        item.outW = target.width;
+        item.outH = target.height;
+        item.outBytes = blob.size;
+        item.savedPct = core.calcSavings(item.srcBytes, blob.size);
+        item.outFormat = settings.format;
+        item.error = '';
+        item.status = 'done';
+        resolve();
+      }, mime, q);
+    });
+  }
+
+  async function convertAll(record) {
+    var seq = ++state.convertSeq;
+    var settings = core.normalizeSettings(state.settings);
+    document.documentElement.dataset.converting = '1';
+    document.documentElement.dataset.convertSeq = String(seq);
+    var historyChanged = false;
+    var snapshot = state.items.slice();
+    for (var i = 0; i < snapshot.length; i++) {
+      var item = snapshot[i];
+      if (!item.bitmap) continue;
+      if (state.items.indexOf(item) === -1) continue;
+      if (seq !== state.convertSeq) return;
+      item.status = 'converting';
+      item.error = '';
+      updateItemCard(item);
+      try {
+        await convertItem(item, settings);
+        if (seq !== state.convertSeq) return;
+        if (record) {
+          var entry = core.buildHistoryEntry({
+            id: 'h_' + item.id,
+            name: item.name,
+            srcFormat: item.srcFormat,
+            outFormat: core.formatLabel(settings.format).toUpperCase(),
+            srcBytes: item.srcBytes,
+            outBytes: item.outBytes,
+            srcWidth: item.srcW,
+            srcHeight: item.srcH,
+            outWidth: item.outW,
+            outHeight: item.outH,
+            at: new Date().toISOString()
+          });
+          state.history = core.addHistory(state.history, entry);
+          historyChanged = true;
+        }
+      } catch (e) {
+        item.status = 'error';
+        item.error = (e && e.message) ? e.message : '변환하지 못했어요.';
+      }
+      updateItemCard(item);
+    }
+    if (seq !== state.convertSeq) return;
+    if (historyChanged) {
+      persistHistory();
+      renderHistory();
+    }
+    renderSummary();
+    document.documentElement.dataset.converting = '0';
+  }
+
+  function scheduleReconvert() {
+    if (state.convertTimer) clearTimeout(state.convertTimer);
+    state.convertTimer = setTimeout(function () {
+      state.convertTimer = null;
+      if (state.items.length) convertAll(true);
+      else renderSummary();
+    }, 120);
+  }
+
+  /* ---------------- 변환 목록 렌더 ---------------- */
+  function makeEl(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function buildItemCard(item) {
+    var card = makeEl('div', 'item' + (item.status === 'error' ? ' error' : ''));
+    card.setAttribute('data-id', item.id);
+    card.setAttribute('data-status', item.status);
+    card.setAttribute('data-out-name', item.outName || '');
+
+    var thumb = makeEl('div', 'item-thumb');
+    if (item.outUrl) {
+      var img = document.createElement('img');
+      img.src = item.outUrl;
+      img.alt = '변환 미리보기';
+      img.className = 'item-thumb-img';
+      thumb.appendChild(img);
+    } else if (item.status === 'error') {
+      thumb.textContent = '!';
+    } else {
+      thumb.textContent = '…';
+    }
+    card.appendChild(thumb);
+
+    var body = makeEl('div', 'item-body');
+    body.appendChild(makeEl('div', 'item-name', item.outName || item.name));
+    body.appendChild(makeEl('div', 'item-meta', '원본 ' + item.name));
+
+    if (item.status === 'done') {
+      var comp = makeEl('div', 'item-compare');
+      comp.appendChild(makeEl('span', 'item-dims', core.fmtBytes(item.srcBytes) + ' · ' + core.fmtDims(item.srcW, item.srcH)));
+      comp.appendChild(makeEl('span', 'item-arrow', '→'));
+      comp.appendChild(makeEl('span', 'item-out', core.fmtBytes(item.outBytes) + ' · ' + core.fmtDims(item.outW, item.outH)));
+      var pctText = core.fmtSavedPct(item.savedPct);
+      var badge = makeEl('span', 'badge-pct' + (item.savedPct < 0 ? ' neg' : ''), pctText);
+      comp.appendChild(badge);
+      body.appendChild(comp);
+    } else if (item.status === 'error') {
+      body.appendChild(makeEl('div', 'item-err', item.error || '변환하지 못했어요.'));
+    } else {
+      body.appendChild(makeEl('div', 'item-status', '변환 중…'));
+    }
+    card.appendChild(body);
+
+    var actions = makeEl('div', 'item-actions');
+    var dl = makeEl('button', 'item-btn dl', '저장');
+    dl.type = 'button';
+    dl.setAttribute('aria-label', (item.outName || item.name) + ' 저장');
+    dl.disabled = !item.outBlob || item.status !== 'done';
+    dl.addEventListener('click', function () { downloadItem(item); });
+    actions.appendChild(dl);
+    var rm = makeEl('button', 'item-btn rm', '×');
+    rm.type = 'button';
+    rm.setAttribute('aria-label', item.name + ' 목록에서 제거');
+    rm.addEventListener('click', function () { removeItem(item.id); });
+    actions.appendChild(rm);
+    card.appendChild(actions);
+    return card;
+  }
+
+  function renderItemList() {
+    els.itemList.textContent = '';
+    state.items.forEach(function (item) { els.itemList.appendChild(buildItemCard(item)); });
+    els.emptyState.hidden = state.items.length > 0;
+    renderSummary();
+  }
+
+  function updateItemCard(item) {
+    var old = els.itemList.querySelector('.item[data-id="' + item.id + '"]');
+    if (!old) { renderItemList(); return; }
+    var fresh = buildItemCard(item);
+    old.parentNode.replaceChild(fresh, old);
+    renderSummary();
+  }
+
+  function renderSummary() {
+    var done = state.items.filter(function (it) { return it.status === 'done' && it.outBlob; });
+    els.summaryCard.hidden = state.items.length === 0;
+    var src = 0, out = 0;
+    done.forEach(function (it) { src += it.srcBytes; out += it.outBytes; });
+    var pct = core.calcSavings(src, out);
+    els.sumCount.textContent = done.length + '장';
+    els.sumOrig.textContent = core.fmtBytes(src);
+    els.sumOut.textContent = core.fmtBytes(out);
+    els.sumSaved.textContent = done.length ? core.fmtSavedPct(pct) : '—';
+    els.sumSaved.classList.toggle('neg', done.length > 0 && pct < 0);
+    if (done.length) {
+      var savedBytes = src - out;
+      els.sumDetail.textContent = savedBytes >= 0
+        ? core.fmtBytes(savedBytes) + ' 절약 · 평균 ' + pct.toFixed(1) + '% 감소'
+        : core.fmtBytes(Math.abs(savedBytes)) + ' 증가 · 이 설정은 용량이 늘어요';
+    } else {
+      els.sumDetail.textContent = state.items.length ? '변환 중…' : '—';
+    }
+    els.zipAllBtn.disabled = done.length === 0;
+  }
+
+  function removeItem(id) {
+    var kept = [];
+    state.items.forEach(function (item) {
+      if (item.id === id) {
+        try { if (item.bitmap && item.bitmap.close) item.bitmap.close(); } catch (e) {}
+        try { if (item.outUrl) URL.revokeObjectURL(item.outUrl); } catch (e) {}
+      } else {
+        kept.push(item);
+      }
+    });
+    state.items = kept;
+    if (state.convertTimer) { clearTimeout(state.convertTimer); state.convertTimer = null; }
+    renderItemList();
+  }
+
+  function clearAllItems() {
+    if (state.convertTimer) { clearTimeout(state.convertTimer); state.convertTimer = null; }
+    state.items.forEach(function (item) {
+      try { if (item.bitmap && item.bitmap.close) item.bitmap.close(); } catch (e) {}
+      try { if (item.outUrl) URL.revokeObjectURL(item.outUrl); } catch (e) {}
+    });
+    state.items = [];
+    state.convertSeq += 1;
+    document.documentElement.dataset.converting = '0';
+    document.documentElement.dataset.convertSeq = String(state.convertSeq);
+    renderItemList();
+  }
+
+  /* ---------------- 다운로드 ---------------- */
+  function triggerDownload(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+  }
+
+  function downloadItem(item) {
+    if (!item.outBlob || item.status !== 'done') return;
+    triggerDownload(item.outBlob, item.outName);
+    showToast('✓ 저장: ' + item.outName);
+  }
+
+  function uniqueZipName(name, used) {
+    var key = name.toLowerCase();
+    if (!used[key]) { used[key] = 1; return name; }
+    var dot = name.lastIndexOf('.');
+    var base = dot > 0 ? name.slice(0, dot) : name;
+    var ext = dot > 0 ? name.slice(dot) : '';
+    var n = used[key] + 1;
+    var candidate = base + '-' + n + ext;
+    while (used[candidate.toLowerCase()]) { n += 1; candidate = base + '-' + n + ext; }
+    used[key] = n;
+    used[candidate.toLowerCase()] = 1;
+    return candidate;
+  }
+
+  async function downloadZip() {
+    var done = state.items.filter(function (it) { return it.outBlob && it.status === 'done'; });
+    if (!done.length) { showToast('변환된 이미지가 없어요', true); return; }
+    try {
+      var files = [];
+      var used = {};
+      for (var i = 0; i < done.length; i++) {
+        var buf = await done[i].outBlob.arrayBuffer();
+        files.push({ name: uniqueZipName(done[i].outName, used), data: new Uint8Array(buf) });
+      }
+      var bytes = core.buildZipStore(files, new Date());
+      var blob = new Blob([bytes], { type: 'application/zip' });
+      var zipName = 'converted-images-' + core.todayISO(new Date()) + '.zip';
+      triggerDownload(blob, zipName);
+      showToast('✓ ZIP 저장: ' + zipName + ' (' + files.length + '장)');
+    } catch (e) {
+      showToast('ZIP을 만들지 못했어요', true);
+    }
+  }
+
+  /* ---------------- 프리셋 ---------------- */
+  function renderBuiltinPresets() {
+    els.builtinList.textContent = '';
+    core.BUILTIN_PRESETS.forEach(function (p) {
+      var row = makeEl('div', 'preset-row');
+      row.setAttribute('data-id', p.id);
+      row.setAttribute('data-builtin', '1');
+      var info = makeEl('div', 'preset-info');
+      info.appendChild(makeEl('div', 'preset-name', p.name));
+      info.appendChild(makeEl('div', 'preset-spec', core.describePreset(p)));
+      row.appendChild(info);
+      var apply = makeEl('button', 'btn tiny primary preset-apply', '적용');
+      apply.type = 'button';
+      apply.addEventListener('click', function () { applyPreset(p); });
+      row.appendChild(apply);
+      els.builtinList.appendChild(row);
+    });
+  }
+
+  function renderCustomPresets() {
+    els.customList.textContent = '';
+    els.customCount.textContent = state.presets.length + '건 / ' + core.MAX_CUSTOM_PRESETS + '건';
+    els.customEmpty.hidden = state.presets.length > 0;
+    state.presets.forEach(function (p) {
+      var row = makeEl('div', 'preset-row custom');
+      row.setAttribute('data-id', p.id);
+      var info = makeEl('div', 'preset-info');
+      info.appendChild(makeEl('div', 'preset-name', p.name));
+      info.appendChild(makeEl('div', 'preset-spec', core.describePreset(p)));
+      row.appendChild(info);
+      var acts = makeEl('div', 'preset-actions');
+      var apply = makeEl('button', 'btn tiny primary preset-apply', '적용');
+      apply.type = 'button';
+      apply.addEventListener('click', function () { applyPreset(p); });
+      acts.appendChild(apply);
+      var confirming = state.confirmDelPresetId === p.id;
+      var del = makeEl('button', 'btn tiny danger preset-del' + (confirming ? ' confirm' : ''), confirming ? '확인?' : '삭제');
+      del.type = 'button';
+      del.addEventListener('click', function () {
+        if (state.confirmDelPresetId !== p.id) {
+          state.confirmDelPresetId = p.id;
+          renderCustomPresets();
+          if (state.confirmTimer) clearTimeout(state.confirmTimer);
+          state.confirmTimer = setTimeout(function () {
+            state.confirmDelPresetId = '';
+            state.confirmTimer = null;
+            if (state.activeTab === 'presets') renderCustomPresets();
+          }, 3000);
+          return;
+        }
+        if (state.confirmTimer) { clearTimeout(state.confirmTimer); state.confirmTimer = null; }
+        state.confirmDelPresetId = '';
+        state.presets = core.removeCustomPreset(state.presets, p.id);
+        persistPresets();
+        renderCustomPresets();
+        setStatus(els.presetStatus, '프리셋을 삭제했어요.');
+        showToast('✓ 프리셋 삭제: ' + p.name);
+      });
+      acts.appendChild(del);
+      row.appendChild(acts);
+      els.customList.appendChild(row);
+    });
+  }
+
+  function applyPreset(preset) {
+    state.settings = core.presetToSettings(state.settings, preset);
+    writeSettingsToControls();
+    switchTab('convert');
+    if (state.items.length) scheduleReconvert();
+    showToast('✓ 프리셋 적용: ' + preset.name);
+  }
+
+  function updatePresetFormFields() {
+    var mode = els.presetMode.value;
+    var crop = mode === 'crop';
+    var noVal = mode === 'original';
+    els.presetValueWrap.hidden = crop || noVal;
+    els.presetCropWWrap.hidden = !crop;
+    els.presetCropHWrap.hidden = !crop;
+    els.presetValueLabel.textContent = mode === 'percent' ? '비율 (%)' : '값 (px)';
+    els.presetValueInput.max = mode === 'percent' ? '400' : '8000';
+  }
+
+  function fillPresetFormFromCurrent() {
+    var s = state.settings;
+    els.presetMode.value = s.mode;
+    els.presetFormat.value = s.format;
+    els.presetQuality.value = String(s.quality);
+    if (s.mode === 'width') els.presetValueInput.value = String(s.width);
+    else if (s.mode === 'long') els.presetValueInput.value = String(s.longEdge);
+    else if (s.mode === 'percent') els.presetValueInput.value = String(s.percent);
+    else if (s.mode === 'square') els.presetValueInput.value = String(s.square);
+    els.presetCropW.value = String(s.cropW);
+    els.presetCropH.value = String(s.cropH);
+    updatePresetFormFields();
+    setStatus(els.presetStatus, '현재 변환 설정을 불러왔어요. 이름을 넣고 추가하세요.');
+  }
+
+  function addPresetFromForm() {
+    var name = els.presetName.value;
+    var vq = core.validateQuality(els.presetQuality.value);
+    if (!vq.ok) { setStatus(els.presetStatus, vq.error, true); return; }
+    var mode = els.presetMode.value;
+    var s = { mode: mode, format: els.presetFormat.value, quality: vq.value };
+    if (mode === 'width') s.width = Number(els.presetValueInput.value);
+    else if (mode === 'long') s.longEdge = Number(els.presetValueInput.value);
+    else if (mode === 'percent') s.percent = Number(els.presetValueInput.value);
+    else if (mode === 'square') s.square = Number(els.presetValueInput.value);
+    else if (mode === 'crop') { s.cropW = Number(els.presetCropW.value); s.cropH = Number(els.presetCropH.value); }
+    var id = 'cp_' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 46656).toString(36);
+    var made = core.createCustomPreset(id, name, s);
+    if (!made.ok) { setStatus(els.presetStatus, made.error, true); return; }
+    var res = core.addCustomPreset(state.presets, made.preset);
+    if (!res.ok) { setStatus(els.presetStatus, res.error, true); return; }
+    state.presets = res.list;
+    state.confirmDelPresetId = '';
+    persistPresets();
+    renderCustomPresets();
+    els.presetName.value = '';
+    setStatus(els.presetStatus, '프리셋을 추가했어요: ' + made.preset.name);
+    showToast('✓ 프리셋 추가: ' + made.preset.name);
+  }
+
+  /* ---------------- 이력 · 설정 ---------------- */
+  function fmtHistoryTime(at) {
+    var d = new Date(at);
+    if (!at || isNaN(d.getTime())) return '';
+    var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    return p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
+
+  function renderHistory() {
+    var stats = core.historyStats(state.history);
+    els.histCount.textContent = state.history.length + '건 / ' + core.MAX_HISTORY + '건';
+    els.histAvg.textContent = stats.count ? core.fmtSavedPct(stats.avgSavedPct) : '—';
+    els.histAvg.classList.toggle('neg', stats.count > 0 && stats.avgSavedPct < 0);
+    els.histTotal.textContent = stats.count ? core.fmtBytes(Math.abs(stats.totalSavedBytes)) + (stats.totalSavedBytes < 0 ? ' 증가' : ' 절약') : '—';
+    els.histEmpty.hidden = state.history.length > 0;
+    els.histList.textContent = '';
+    state.history.forEach(function (e) {
+      var row = makeEl('div', 'hist-row');
+      row.setAttribute('data-id', e.id);
+      var info = makeEl('div', 'hist-info');
+      info.appendChild(makeEl('div', 'hist-name', e.name));
+      var meta = e.srcFormat + ' ' + core.fmtBytes(e.srcBytes) + ' → ' + e.outFormat + ' ' + core.fmtBytes(e.outBytes)
+        + ' · ' + core.fmtSavedPct(e.savedPct) + ' · ' + core.fmtDims(e.outWidth, e.outHeight);
+      info.appendChild(makeEl('div', 'hist-meta', meta));
+      row.appendChild(info);
+      row.appendChild(makeEl('span', 'hist-time', fmtHistoryTime(e.at)));
+      els.histList.appendChild(row);
+    });
+    if (state.history.length === 0) {
+      els.clearHistBtn.textContent = '이력 전체 삭제';
+      els.clearHistBtn.classList.remove('confirm');
+      state.confirmClearHist = false;
+    }
+  }
+
+  function renderAll() {
+    writeSettingsToControls();
+    renderBuiltinPresets();
+    renderCustomPresets();
+    renderHistory();
+    renderItemList();
+    els.defFormat.value = state.defaults.format;
+    els.defQuality.value = String(state.defaults.quality);
+    updatePresetFormFields();
+  }
+
+  /* ---------------- 이벤트 연결 ---------------- */
+  function bindEvents() {
+    els.tabConvert.addEventListener('click', function () { switchTab('convert'); });
+    els.tabPresets.addEventListener('click', function () { switchTab('presets'); });
+    els.tabHistory.addEventListener('click', function () { switchTab('history'); });
+
+    // 드롭존
+    els.dropZone.addEventListener('click', function () { els.fileInput.click(); });
+    els.dropZone.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); els.fileInput.click(); }
+    });
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      els.dropZone.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); els.dropZone.classList.add('dragover'); });
+    });
+    ['dragleave', 'dragend'].forEach(function (ev) {
+      els.dropZone.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); els.dropZone.classList.remove('dragover'); });
+    });
+    els.dropZone.addEventListener('drop', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      els.dropZone.classList.remove('dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
+    });
+    window.addEventListener('dragover', function (e) { e.preventDefault(); });
+    window.addEventListener('drop', function (e) { e.preventDefault(); });
+    els.fileInput.addEventListener('change', function () {
+      var files = els.fileInput.files;
+      if (files && files.length) addFiles(files);
+      els.fileInput.value = '';
+    });
+
+    // 포맷 세그먼트
+    [['fmtWebp', 'webp'], ['fmtJpeg', 'jpeg'], ['fmtPng', 'png']].forEach(function (pair) {
+      els[pair[0]].addEventListener('click', function () {
+        state.settings.format = pair[1];
+        updateFormatUI();
+        scheduleReconvert();
+      });
+    });
+
+    // 품질
+    els.qualitySlider.addEventListener('input', function () {
+      state.settings.quality = core.clampQuality(els.qualitySlider.value);
+      els.qualityVal.textContent = state.settings.quality + '%';
+      scheduleReconvert();
+    });
+
+    // 크기 방식
+    els.resizeMode.addEventListener('change', function () {
+      state.settings.mode = els.resizeMode.value;
+      updateModeVisibility();
+      updateQuickActive();
+      scheduleReconvert();
+    });
+    [els.widthInput, els.longInput, els.percentInput, els.squareInput, els.cropWInput, els.cropHInput].forEach(function (el) {
+      el.addEventListener('input', function () { syncSettingsFromControls(); scheduleReconvert(); });
+      el.addEventListener('change', function () { syncSettingsFromControls(); scheduleReconvert(); });
+    });
+
+    // 빠른 크기 pill
+    var pills = els.quickRow.querySelectorAll('.pill');
+    for (var i = 0; i < pills.length; i++) {
+      (function (b) {
+        b.addEventListener('click', function () {
+          if (b.classList.contains('qw')) {
+            state.settings.mode = 'width';
+            state.settings.width = Number(b.getAttribute('data-width'));
+          } else {
+            state.settings.mode = 'square';
+            state.settings.square = Number(b.getAttribute('data-square'));
+          }
+          writeSettingsToControls();
+          scheduleReconvert();
+        });
+      })(pills[i]);
+    }
+
+    // 요약 버튼
+    els.zipAllBtn.addEventListener('click', downloadZip);
+    els.clearAllBtn.addEventListener('click', function () {
+      clearAllItems();
+      showToast('목록을 비웠어요');
+    });
+
+    // 프리셋 폼
+    els.fillFromCurrentBtn.addEventListener('click', fillPresetFormFromCurrent);
+    els.presetMode.addEventListener('change', updatePresetFormFields);
+    els.presetAddBtn.addEventListener('click', addPresetFromForm);
+
+    // 이력·설정
+    els.clearHistBtn.addEventListener('click', function () {
+      if (!armConfirm('confirmClearHist', els.clearHistBtn, '이력 전체 삭제', '한 번 더 누르면 삭제')) return;
+      state.history = [];
+      persistHistory();
+      renderHistory();
+      showToast('✓ 변환 이력을 삭제했어요');
+    });
+    els.defSaveBtn.addEventListener('click', function () {
+      var vq = core.validateQuality(els.defQuality.value);
+      if (!vq.ok) { setStatus(els.defStatus, vq.error, true); return; }
+      state.defaults = { format: core.normalizeFormat(els.defFormat.value), quality: vq.value };
+      persistDefaults();
+      state.settings.format = state.defaults.format;
+      state.settings.quality = state.defaults.quality;
+      writeSettingsToControls();
+      setStatus(els.defStatus, '기본값을 저장했어요: ' + core.formatLabel(state.defaults.format) + ' · 품질 ' + state.defaults.quality + '%');
+      showToast('✓ 기본값 저장 완료');
+      scheduleReconvert();
+    });
+    els.exportBtn.addEventListener('click', function () {
+      try {
+        var json = core.exportPresetsJSON(state.presets, new Date());
+        var blob = new Blob([json], { type: 'application/json' });
+        var fname = 'image-resize-presets-' + core.todayISO(new Date()) + '.json';
+        triggerDownload(blob, fname);
+        setStatus(els.backupStatus, 'JSON 파일을 내보냈어요 (' + state.presets.length + '개 프리셋)');
+        showToast('✓ 프리셋 JSON 저장');
+      } catch (e) {
+        setStatus(els.backupStatus, '내보내지 못했어요.', true);
+      }
+    });
+    els.importBtn.addEventListener('click', function () { els.importFile.click(); });
+    els.importFile.addEventListener('change', function () {
+      var file = els.importFile.files && els.importFile.files[0];
+      els.importFile.value = '';
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var res = core.importPresetsJSON(String(reader.result || ''), state.presets);
+        if (!res.ok) { setStatus(els.backupStatus, res.error, true); return; }
+        state.presets = res.presets;
+        state.confirmDelPresetId = '';
+        persistPresets();
+        renderCustomPresets();
+        setStatus(els.backupStatus, res.added + '개 추가 · ' + res.skipped + '개 건너뜀');
+        showToast('✓ 프리셋 ' + res.added + '개를 불러왔어요');
+      };
+      reader.onerror = function () { setStatus(els.backupStatus, '파일을 읽지 못했어요.', true); };
+      reader.readAsText(file);
+    });
+    els.resetAllBtn.addEventListener('click', function () {
+      if (!armConfirm('confirmReset', els.resetAllBtn, '전체 초기화', '한 번 더 누르면 초기화')) return;
+      storageRemove([KEYS.settings, KEYS.presets, KEYS.history]);
+      memoryStore = {};
+      state.presets = [];
+      state.history = [];
+      state.defaults = { format: core.DEFAULT_FORMAT, quality: core.DEFAULT_QUALITY };
+      state.settings = core.normalizeSettings(null);
+      clearAllItems();
+      renderAll();
+      setStatus(els.resetStatus, '이력·프리셋·설정을 모두 초기화했어요.');
+      showToast('✓ 전체 초기화 완료');
+    });
+  }
+
+  /* ---------------- 시작 ---------------- */
+  function init() {
+    cacheEls();
+    bindEvents();
+    storageGet([KEYS.settings, KEYS.presets, KEYS.history]).then(function (d) {
+      var saved = (d && d[KEYS.settings]) || {};
+      state.defaults = { format: core.normalizeFormat(saved.format), quality: core.clampQuality(saved.quality) };
+      state.settings = core.normalizeSettings({ format: state.defaults.format, quality: state.defaults.quality });
+      state.presets = core.normalizeCustomPresets(d && d[KEYS.presets]);
+      state.history = core.normalizeHistory(d && d[KEYS.history]);
+      renderAll();
+      document.documentElement.dataset.converting = '0';
+      document.documentElement.dataset.convertSeq = '0';
+      document.documentElement.dataset.ready = '1';
+    });
+  }
+
+  init();
+})();
+
+</script>
+</body>
+</html>

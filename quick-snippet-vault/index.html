@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빠른 문구·템플릿 보관함 — {{변수}} 자동 치환 · 원클릭 복사</title>
+<meta name="description" content="자주 쓰는 이메일·문의 답변·블로그 문구 템플릿을 저장하고 {{이름}} 같은 변수를 채워 원클릭으로 복사합니다. 태그·검색·즐겨찾기, CSV·JSON 백업까지 브라우저 로컬에서만 동작합니다.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://big-storage.github.io/dev-tools/quick-snippet-vault/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dev Tools">
+<meta property="og:url" content="https://big-storage.github.io/dev-tools/quick-snippet-vault/">
+<meta property="og:title" content="빠른 문구·템플릿 보관함 — {{변수}} 자동 치환 · 원클릭 복사">
+<meta property="og:description" content="자주 쓰는 이메일·문의 답변·블로그 문구 템플릿을 저장하고 {{이름}} 같은 변수를 채워 원클릭으로 복사합니다. 태그·검색·즐겨찾기, CSV·JSON 백업까지 브라우저 로컬에서만 동작합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="빠른 문구·템플릿 보관함 — {{변수}} 자동 치환 · 원클릭 복사">
+<meta name="twitter:description" content="자주 쓰는 이메일·문의 답변·블로그 문구 템플릿을 저장하고 {{이름}} 같은 변수를 채워 원클릭으로 복사합니다. 태그·검색·즐겨찾기, CSV·JSON 백업까지 브라우저 로컬에서만 동작합니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='28' font-weight='bold' fill='white' text-anchor='middle'%3E⚡%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "빠른 문구·템플릿 보관함",
+  "url": "https://big-storage.github.io/dev-tools/quick-snippet-vault/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "description": "자주 쓰는 이메일·문의 답변·블로그 문구 템플릿을 저장하고 {{이름}} 같은 변수를 채워 원클릭으로 복사합니다. 태그·검색·즐겨찾기, CSV·JSON 백업까지 브라우저 로컬에서만 동작합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+
+/* ===== Dev Tools hub chrome (shared on every converted tool page) ===== */
+:root{
+  --dt-ink:#111827;--dt-dim:#4b5563;--dt-line:#e2e4ee;--dt-surface:#ffffff;--dt-brand:#4f46e5;--dt-brand2:#7c3aed;
+}
+@media (prefers-color-scheme: dark){
+  :root{--dt-ink:#eef2ff;--dt-dim:#a5a1c2;--dt-line:#2c2a4a;--dt-surface:#17162a;--dt-brand:#a5b4fc;--dt-brand2:#c4b5fd;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+.dt-top{position:sticky;top:0;z-index:50;background:var(--dt-surface);border-bottom:1px solid var(--dt-line)}
+.dt-top-in{max-width:1060px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;gap:14px}
+.dt-brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--dt-ink);text-decoration:none;letter-spacing:-.02em;font-size:15px;line-height:1.1}
+.dt-logo{width:28px;height:28px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-family:var(--mono,monospace);font-size:13px;font-weight:700}
+.dt-brand small{display:block;font-size:10px;font-weight:500;color:var(--dt-dim);line-height:1.2}
+.dt-nav{margin-left:auto;display:flex;gap:16px;font-size:13px}
+.dt-nav a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-nav a:hover{color:var(--dt-ink)}
+.dt-crumbs{max-width:1060px;margin:0 auto;padding:14px 16px 0;font-size:12.5px;color:var(--dt-dim);display:flex;gap:6px;align-items:center;flex-wrap:wrap;line-height:1.5}
+.dt-crumbs a{color:var(--dt-brand);text-decoration:none;font-weight:700}
+.dt-crumbs a:hover{text-decoration:underline}
+.dt-shell{width:100%;margin:0 auto;padding:12px 12px 0}
+.dt-lede{margin:0 0 12px;font-size:13.5px;line-height:1.65;color:var(--dt-dim);word-break:keep-all}
+.dt-app{background:var(--bg,#fff);border:1px solid var(--dt-line);border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.10);text-align:left;width:100%}
+.dt-app .hd{border-radius:15px 15px 0 0}
+.dt-app .top{border-radius:15px 15px 0 0}
+.dt-foot{margin-top:24px;border-top:1px solid var(--dt-line);padding:18px 16px 30px;font-size:12.5px;color:var(--dt-dim)}
+.dt-foot-in{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.dt-foot a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-foot a:hover{color:var(--dt-ink);text-decoration:underline}
+.dt-spacer{flex:1}
+@media (max-width:560px){
+  .dt-nav{display:none}
+  .dt-brand small{display:none}
+  .dt-top-in{height:50px;padding:0 12px}
+  .dt-crumbs{padding:10px 12px 0}
+  .dt-shell{padding:10px 8px 0}
+  .dt-lede{font-size:12.5px;margin-bottom:10px}
+  .dt-app{border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+  .dt-app .hd{border-radius:13px 13px 0 0}
+  .dt-foot-in{gap:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+:root {
+  --accent: #4f46e5;
+  --accent-dark: #3730a3;
+  --accent-soft: #eef2ff;
+  --primary-bg: #4f46e5;
+  --primary-ink: #ffffff;
+  --ok: #15803d;
+  --bad: #b91c1c;
+  --warn: #b45309;
+  --ink: #1e1b2e;
+  --muted: #6b687f;
+  --line: #e5e4ee;
+  --bg: #f5f5fb;
+  --card: #ffffff;
+  --input-bg: #ffffff;
+  --chip: #f1f0fa;
+  --pre-bg: #f7f7fc;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #818cf8;
+    --accent-dark: #c7d2fe;
+    --accent-soft: #1e1b4b;
+    --ok: #4ade80;
+    --bad: #fca5a5;
+    --warn: #fbbf24;
+    --ink: #f1f0f7;
+    --muted: #a5a1c2;
+    --line: #2d2a45;
+    --bg: #131220;
+    --card: #1c1a2e;
+    --input-bg: #232038;
+    --chip: #2a2742;
+    --pre-bg: #17152a;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+body {
+  width: 400px;
+  max-height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hd {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 14px;
+  background: linear-gradient(135deg, #6366f1, #3730a3);
+  color: #fff;
+}
+.hd-badge {
+  width: 34px; height: 34px; flex: 0 0 auto; border-radius: 10px;
+  background: rgba(255, 255, 255, .2);
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.hd-text { min-width: 0; flex: 1 1 auto; }
+.hd h1 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd p { margin: 1px 0 0; font-size: 11px; opacity: .9; }
+.hd-count {
+  flex: 0 0 auto; font-size: 10.5px; font-weight: 700;
+  background: rgba(255, 255, 255, .18); padding: 3px 8px; border-radius: 99px; white-space: nowrap;
+}
+
+main { padding: 10px; display: flex; flex-direction: column; gap: 9px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 11px 12px;
+  box-shadow: 0 1px 2px rgba(28, 25, 70, .05);
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.card-head h2 { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); }
+.page-label { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+
+.text-input {
+  width: 100%;
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px;
+  font-family: inherit; font-size: 12px; color: var(--ink); background: var(--input-bg);
+}
+.text-input::placeholder { color: var(--muted); opacity: .8; }
+.text-input:focus { outline: 2px solid rgba(79, 70, 229, .22); border-color: var(--accent); }
+.text-input.invalid { border-color: var(--bad); background: #fef2f2; }
+select.text-input { cursor: pointer; }
+textarea.text-input { resize: vertical; min-height: 96px; line-height: 1.55; }
+
+.filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.filter-row .text-input { padding: 5px 7px; font-size: 11.5px; }
+
+.list-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 7px; min-height: 16px; }
+.count-label { font-size: 11px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
+#listStatus { text-align: right; }
+
+.status { font-size: 11px; font-weight: 700; color: var(--ok); word-break: keep-all; }
+.status:empty { display: none; }
+.status.err { color: var(--bad); }
+
+.hint { margin: 6px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.hint:empty { display: none; }
+.hint[hidden] { display: none; }
+
+/* 문구 목록 */
+.snippet-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.snippet-list:empty { display: none; }
+.snippet {
+  border: 1px solid var(--line); border-radius: 10px; padding: 8px 9px;
+  background: var(--card); min-width: 0;
+}
+.snippet.pinned { border-color: #c7d2fe; background: var(--accent-soft); }
+.sn-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pin-btn {
+  flex: 0 0 auto; border: none; background: transparent; cursor: pointer;
+  font-size: 15px; line-height: 1; padding: 2px 2px; color: var(--muted); border-radius: 6px;
+}
+.pin-btn.on { color: #d97706; }
+.pin-btn:hover { background: rgba(79, 70, 229, .1); }
+.sn-title { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cat-tag { flex: 0 0 auto; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
+.sn-body {
+  margin: 5px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  word-break: break-word;
+}
+.sn-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.tag { font-size: 10px; font-weight: 700; color: var(--accent-dark); background: var(--chip); padding: 1px 6px; border-radius: 99px; }
+.sn-meta { display: flex; flex-wrap: wrap; gap: 3px 8px; margin-top: 5px; font-size: 10.5px; color: var(--muted); }
+.sn-vars { font-weight: 700; color: var(--accent-dark); word-break: break-all; }
+.sn-vars.none { color: var(--muted); font-weight: 600; }
+.sn-uses { white-space: nowrap; }
+.sn-actions { display: flex; gap: 5px; margin-top: 7px; flex-wrap: wrap; }
+
+/* 변수 인라인 패널 */
+.var-panel {
+  margin-top: 8px; padding: 8px; border-radius: 9px;
+  background: var(--pre-bg); border: 1px dashed #c7d2fe;
+}
+.var-title { font-size: 10.5px; font-weight: 800; color: var(--accent-dark); margin-bottom: 6px; }
+.var-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.var-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.var-field > span { font-size: 10px; font-weight: 700; color: var(--muted); word-break: break-all; }
+.var-field > span em { font-style: normal; font-size: 9px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 0 4px; margin-left: 2px; }
+.var-input { padding: 5px 6px; font-size: 11.5px; }
+.var-preview-label { font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 7px; }
+.var-preview {
+  margin: 3px 0 0; padding: 6px 7px; border-radius: 7px; background: var(--card);
+  border: 1px solid var(--line); font-family: var(--mono); font-size: 10.5px; line-height: 1.45;
+  color: var(--ink); white-space: pre-wrap; word-break: break-word; max-height: 110px; overflow-y: auto;
+}
+.var-panel .action-row { margin-top: 7px; }
+
+/* 폼 */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.field > span { font-size: 10px; font-weight: 700; color: var(--muted); }
+.field.span2 { grid-column: span 2; }
+.form-vars {
+  margin-top: 7px; font-size: 10.5px; color: var(--accent-dark); font-weight: 700;
+  background: var(--accent-soft); border-radius: 7px; padding: 5px 8px; word-break: break-all;
+}
+.form-vars[hidden] { display: none; }
+.pin-check { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer; }
+.pin-check input { accent-color: var(--accent); }
+#formError { margin: 6px 0 0; }
+#formError:empty { display: none; }
+#formCard .action-row { margin-top: 8px; }
+
+.action-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.btn {
+  border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px;
+  font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
+  background: var(--card); color: var(--ink);
+  transition: transform 80ms ease-out, filter 80ms ease-out, background 80ms ease-out;
+}
+.btn:hover { background: var(--chip); }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--primary-bg); border-color: transparent; color: var(--primary-ink); }
+.btn.primary:hover { filter: brightness(1.08); background: var(--primary-bg); }
+.btn.tiny { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+.btn.danger { color: var(--bad); border-color: #fecaca; }
+.btn.danger:hover { background: #fef2f2; }
+.btn.confirm { background: var(--bad); border-color: transparent; color: #fff; }
+.btn.confirm:hover { background: var(--bad); filter: brightness(1.07); }
+.btn[hidden] { display: none; }
+label.btn { display: inline-block; }
+
+.ft { padding: 6px 12px 12px; text-align: center; font-size: 10px; color: var(--muted); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  background: #1e1b4b; color: #fff; font-size: 11.5px; font-weight: 700;
+  padding: 7px 13px; border-radius: 99px; box-shadow: 0 6px 18px rgba(30, 27, 75, .3);
+  max-width: 340px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 10;
+}
+.toast[hidden] { display: none; }
+.toast.err { background: var(--bad); }
+
+</style>
+<style>
+
+/* ===== Web conversion overrides (full-page responsive layout) ===== */
+html, body { margin: 0; padding: 0; }
+body {
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  display: flex;
+  flex-direction: column;
+}
+.dt-shell { max-width: 560px; }
+.dt-app { flex: 0 0 auto; }
+
+</style>
+</head>
+<body>
+<header class="dt-top">
+  <div class="dt-top-in">
+    <a class="dt-brand" href="../" aria-label="Dev Tools 전체 도구">
+      <span class="dt-logo" aria-hidden="true">{}</span>
+      <span>Dev Tools<small>Free browser utilities</small></span>
+    </a>
+    <nav class="dt-nav" aria-label="사이트">
+      <a href="../#tools">전체 도구</a>
+      <a href="../privacy/">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+<div class="dt-crumbs">
+  <a href="../">← Dev Tools 전체 도구</a>
+  <span aria-hidden="true">›</span>
+  <span>빠른 문구·템플릿 보관함</span>
+</div>
+<div class="dt-shell">
+  <p class="dt-lede">자주 쓰는 문구와 템플릿을 저장하고 {{변수}}를 채워 원클릭으로 복사하세요. 태그·검색·즐겨찾기와 CSV·JSON 백업을 지원하며 데이터는 이 브라우저에만 저장됩니다.</p>
+  <div class="dt-app">
+
+  <header class="hd">
+    <div class="hd-badge">⚡</div>
+    <div class="hd-text">
+      <h1>빠른 문구·템플릿 보관함</h1>
+      <p>변수 {{ }} 자동 치환 · 원클릭 복사</p>
+    </div>
+    <span id="headerCount" class="hd-count">문구 0개</span>
+  </header>
+
+  <main>
+    <section class="card" id="listCard">
+      <input id="searchInput" class="text-input" type="search" autocomplete="off" placeholder="제목·본문·태그 검색" aria-label="문구 검색">
+      <div class="filter-row">
+        <select id="categoryFilter" class="text-input" aria-label="카테고리 필터"></select>
+        <select id="sortSelect" class="text-input" aria-label="정렬"></select>
+      </div>
+      <div class="list-head">
+        <span id="listCount" class="count-label">0개</span>
+        <span id="listStatus" class="status" role="status" aria-live="polite"></span>
+      </div>
+      <ul id="snippetList" class="snippet-list"></ul>
+      <p id="listEmpty" class="hint" hidden></p>
+    </section>
+
+    <section class="card" id="formCard">
+      <div class="card-head">
+        <h2 id="formTitle">문구 추가</h2>
+        <span id="formMode" class="page-label"></span>
+      </div>
+      <div class="grid2">
+        <label class="field span2">
+          <span>제목 *</span>
+          <input id="fTitle" class="text-input" type="text" maxlength="80" autocomplete="off" placeholder="예: 업무 회신 인사">
+        </label>
+        <label class="field">
+          <span>카테고리</span>
+          <select id="fCategory" class="text-input"></select>
+        </label>
+        <label class="field">
+          <span>태그 (쉼표 구분)</span>
+          <input id="fTags" class="text-input" type="text" maxlength="120" autocomplete="off" placeholder="예: 인사, 회신">
+        </label>
+        <label class="field span2">
+          <span>본문 * — {{변수명}}을 넣으면 복사할 때 입력칸이 자동으로 열려요</span>
+          <textarea id="fBody" class="text-input" rows="5" maxlength="5000" placeholder="안녕하세요, {{이름}}님. {{오늘}} 기준으로 안내드립니다."></textarea>
+        </label>
+      </div>
+      <div id="formVars" class="form-vars" hidden></div>
+      <label class="pin-check">
+        <input id="fPinned" type="checkbox">
+        <span>★ 즐겨찾기 고정</span>
+      </label>
+      <p id="formError" class="status err" role="alert"></p>
+      <div class="action-row">
+        <button id="formSubmit" class="btn primary" type="button">문구 추가</button>
+        <button id="formCancel" class="btn" type="button" hidden>수정 취소</button>
+        <span id="formStatus" class="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="card" id="backupCard">
+      <div class="card-head">
+        <h2>백업 · 내보내기</h2>
+        <span id="backupStatus" class="status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="action-row">
+        <button id="exportJsonBtn" class="btn tiny" type="button">JSON 내보내기</button>
+        <label class="btn tiny" for="importFile">JSON 불러오기</label>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+        <button id="exportCsvBtn" class="btn tiny" type="button">CSV 내보내기</button>
+      </div>
+      <p class="hint">JSON은 모든 문구를 담으며 불러오면 기존 목록에 합칩니다(같은 ID는 건너뜀). CSV는 엑셀에서 바로 열리는 UTF-8 BOM 형식입니다.</p>
+    </section>
+  </main>
+
+  <footer class="ft">모든 데이터는 브라우저 안에만 저장 · 외부 전송 없음</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  
+  </div>
+</div>
+<footer class="dt-foot">
+  <div class="dt-foot-in">
+    <span>© 2026 Dev Tools · 브라우저 안에서만 실행되는 무료 도구 · 입력값 외부 전송 0</span>
+    <span class="dt-spacer"></span>
+    <a href="../">← 전체 도구로 돌아가기</a>
+    <a href="../privacy/">개인정보처리방침</a>
+  </div>
+</footer>
+<script>
+/* Dev Tools web storage shim: maps chrome.storage.local onto this browser's localStorage
+   under a per-tool prefix so the converted tool keeps every setting on this device only. */
+(function () {
+  'use strict';
+  var PREFIX = 'devtools.quick-snippet-vault.';
+  function store() { try { return window.localStorage; } catch (e) { return null; } }
+  var memory = {};
+  function readKey(key) {
+    var s = store();
+    if (s) { try { var raw = s.getItem(PREFIX + key); if (raw !== null) return JSON.parse(raw); } catch (e) {} }
+    return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : undefined;
+  }
+  function writeKey(key, value) {
+    memory[key] = value;
+    var s = store();
+    if (s) { try { s.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) {} }
+  }
+  function removeKey(key) {
+    delete memory[key];
+    var s = store();
+    if (s) { try { s.removeItem(PREFIX + key); } catch (e) {} }
+  }
+  function collect(keys) {
+    var out = {};
+    function put(k) { var v = readKey(k); if (v !== undefined) out[k] = v; }
+    if (keys === null || keys === undefined) {
+      var s = store();
+      if (s) { for (var i = 0; i < s.length; i++) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) put(name.slice(PREFIX.length)); } }
+      Object.keys(memory).forEach(put);
+    } else if (typeof keys === 'string') { put(keys); }
+    else if (Array.isArray(keys)) { keys.forEach(put); }
+    else if (typeof keys === 'object') {
+      Object.keys(keys).forEach(function (k) { var v = readKey(k); out[k] = v === undefined ? keys[k] : v; });
+    }
+    return out;
+  }
+  function localGet(keys, cb) {
+    var out = collect(keys);
+    if (typeof cb === 'function') { try { cb(out); } catch (e) {} return; }
+    return Promise.resolve(out);
+  }
+  function localSet(obj, cb) {
+    try { Object.keys(obj || {}).forEach(function (k) { writeKey(k, obj[k]); }); } catch (e) {}
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localRemove(keys, cb) {
+    (Array.isArray(keys) ? keys : [keys]).forEach(function (k) { removeKey(k); });
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localClear(cb) {
+    var s = store();
+    if (s) { try { for (var i = s.length - 1; i >= 0; i--) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) s.removeItem(name); } } catch (e) {} }
+    memory = {};
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  var api = { get: localGet, set: localSet, remove: localRemove, clear: localClear };
+  try {
+    window.chrome = window.chrome || {};
+    if (!window.chrome.storage) window.chrome.storage = { local: api };
+    else if (!window.chrome.storage.local) window.chrome.storage.local = api;
+  } catch (e) { /* keep storage-less fallbacks working */ }
+})();
+
+</script>
+<script>
+/* 빠른 문구·템플릿 보관함 — 순수 로직
+ * (변수 추출/치환 · 기본 날짜 치환 · 카테고리/태그 · CRUD · 핀 · 사용 기록 · 검색/필터/정렬 · JSON/CSV 백업·복원)
+ * 외부 통신 없음. DOM/Chrome API에 의존하지 않아 Node·브라우저 단위 테스트에서 그대로 실행된다.
+ */
+(function (root) {
+  'use strict';
+
+  var APP = 'quick-snippet-vault';
+  var EXPORT_VERSION = 1;
+  var MAX_TITLE = 80;
+  var MAX_BODY = 5000;
+  var MAX_TAGS = 8;
+  var MAX_TAG_LEN = 20;
+
+  var CATEGORIES = [
+    { id: 'email', label: '업무 메일', color: '#4f46e5' },
+    { id: 'messenger', label: '메신저·보고', color: '#0284c7' },
+    { id: 'blog', label: '블로그·SNS', color: '#db2777' },
+    { id: 'code', label: '코드·마크다운', color: '#059669' },
+    { id: 'etc', label: '기타', color: '#78716c' }
+  ];
+  var CATEGORY_IDS = CATEGORIES.map(function (c) { return c.id; });
+  var DEFAULT_CATEGORY = 'etc';
+
+  var SORTS = [
+    { id: 'pinned', label: '고정 우선' },
+    { id: 'frequent', label: '자주 쓴 순' },
+    { id: 'recent', label: '최근 쓴 순' },
+    { id: 'title', label: '이름 순' }
+  ];
+
+  var AUTO_VARIABLE_NAMES = ['오늘', '내일'];
+
+  /* 첫 설치 기본 프리셋 6종 (개인정보 0건 · 수정·삭제 가능) */
+  var DEFAULT_PRESETS = [
+    {
+      id: 'preset-email-reply',
+      title: '업무 회신 인사',
+      category: 'email',
+      tags: ['인사', '회신'],
+      pinned: true,
+      body: '안녕하세요, {{이름}}님.\n\n문의하신 {{안건}} 관련하여 내용 확인했습니다.\n{{오늘}} 기준으로 확인한 결과를 정리해 드리며, 추가로 궁금하신 점이 있으면 편하게 연락 주세요.\n\n감사합니다.\n{{보낸이}} 드림'
+    },
+    {
+      id: 'preset-schedule',
+      title: '일정 조율 요청',
+      category: 'email',
+      tags: ['일정', '회의'],
+      pinned: false,
+      body: '안녕하세요, {{이름}}님.\n{{안건}} 관련해 미팅 일정을 조율하고자 연락드립니다.\n\n가능한 시간대를 알려 주시면 맞춰 진행하겠습니다.\n- 1순위: {{후보1}}\n- 2순위: {{후보2}}\n\n회신 기한은 {{내일}}까지 부탁드립니다. 감사합니다.'
+    },
+    {
+      id: 'preset-meeting-notes',
+      title: '회의록 기본 틀',
+      category: 'messenger',
+      tags: ['회의록', '보고'],
+      pinned: false,
+      body: '[회의록] {{회의명}}\n■ 일시: {{오늘}} {{시간}}\n■ 참석: {{참석자}}\n■ 안건\n1. {{안건1}}\n2. {{안건2}}\n■ 결정 사항\n- \n■ 후속 조치\n- 담당: {{담당자}} / 기한: {{기한}}'
+    },
+    {
+      id: 'preset-blog-outro',
+      title: '블로그 마무리 인사',
+      category: 'blog',
+      tags: ['블로그', '마무리'],
+      pinned: false,
+      body: '오늘도 읽어 주셔서 감사합니다 😊\n이 글이 도움이 되셨다면 공감과 댓글 한 번 부탁드려요.\n{{주제}}에 대해 궁금한 점은 댓글로 남겨 주시면 {{내일}} 확인 후 답변드리겠습니다.\n\n다음 글에서 또 만나요!'
+    },
+    {
+      id: 'preset-customer-inquiry',
+      title: '고객 문의 정중 안내',
+      category: 'email',
+      tags: ['고객', '안내'],
+      pinned: false,
+      body: '고객님, 안녕하세요. {{회사명}}입니다.\n문의해 주셔서 감사합니다.\n\n접수하신 문의({{문의내용}})는 확인 후 영업일 기준 {{처리일}} 이내에 순차적으로 안내드리고 있습니다.\n기다려 주셔서 감사합니다.'
+    },
+    {
+      id: 'preset-code-review',
+      title: '코드 리뷰 체크리스트',
+      category: 'code',
+      tags: ['코드리뷰', '체크리스트'],
+      pinned: false,
+      body: '## 코드 리뷰 체크리스트 — {{대상}}\n- [ ] 요구사항을 모두 충족했나요?\n- [ ] 함수·변수 이름이 역할을 드러내나요?\n- [ ] 빈 값·오류 처리가 빠지지 않았나요?\n- [ ] 불필요한 로그·주석이 남아 있나요?\n- [ ] 테스트를 추가하거나 통과했나요?\n\n리뷰어: {{리뷰어}} / {{날짜}}'
+    }
+  ];
+
+  var VAR_RE_SOURCE = '\\{\\{\\s*([^{}]+?)\\s*\\}\\}';
+
+  /* ---------------- 기본 유틸 ---------------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function toDate(v) {
+    if (v instanceof Date) return v;
+    if (v == null) return new Date();
+    var d = new Date(v);
+    return isNaN(d.getTime()) ? new Date() : d;
+  }
+
+  function ymdLocal(v) {
+    var d = toDate(v);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function hmLocal(v) {
+    var d = toDate(v);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function addDays(v, n) {
+    var d = new Date(toDate(v).getTime());
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+
+  function formatDateTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return ymdLocal(d) + ' ' + hmLocal(d);
+  }
+
+  function isoNow(now) {
+    var d = toDate(now);
+    return d.toISOString();
+  }
+
+  function sanitizeIso(v) {
+    if (!v) return null;
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return null;
+    return d.toISOString();
+  }
+
+  /* ---------------- 카테고리 ---------------- */
+  function categoryInfo(id) {
+    for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i];
+    for (var j = 0; j < CATEGORIES.length; j++) if (CATEGORIES[j].id === DEFAULT_CATEGORY) return CATEGORIES[j];
+    return CATEGORIES[CATEGORIES.length - 1];
+  }
+  function categoryLabel(id) { return categoryInfo(id).label; }
+  function categoryColor(id) { return categoryInfo(id).color; }
+
+  /* ---------------- 변수 ---------------- */
+  function isAutoVariable(name) {
+    return AUTO_VARIABLE_NAMES.indexOf(String(name)) !== -1;
+  }
+
+  /* {{오늘}} → YYYY-MM-DD, {{내일}} → 다음 날 YYYY-MM-DD, 그 외는 '' */
+  function autoValue(name, now) {
+    var d = toDate(now);
+    if (name === '오늘') return ymdLocal(d);
+    if (name === '내일') return ymdLocal(addDays(d, 1));
+    return '';
+  }
+
+  /* 본문에 나온 변수 이름을 처음 등장한 순서대로 중복 없이 뽑는다. */
+  function extractVariables(text) {
+    var out = [];
+    if (typeof text !== 'string' || !text) return out;
+    var re = new RegExp(VAR_RE_SOURCE, 'g');
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      var name = m[1].trim();
+      if (name && out.indexOf(name) === -1) out.push(name);
+      if (m.index === re.lastIndex) re.lastIndex++;
+    }
+    return out;
+  }
+
+  /* values[name] 이 비어 있지 않으면 치환, 비었으면 원래 자리표시자를 그대로 둔다. */
+  function applyVariables(body, values) {
+    var text = String(body == null ? '' : body);
+    var vals = values || {};
+    return text.replace(new RegExp(VAR_RE_SOURCE, 'g'), function (match, inner) {
+      var name = String(inner).trim();
+      if (Object.prototype.hasOwnProperty.call(vals, name)) {
+        var v = vals[name];
+        if (v !== undefined && v !== null && String(v) !== '') return String(v);
+      }
+      return match;
+    });
+  }
+
+  function missingVariables(body, values) {
+    var vals = values || {};
+    return extractVariables(body).filter(function (name) {
+      return !Object.prototype.hasOwnProperty.call(vals, name) ||
+        vals[name] === undefined || vals[name] === null || String(vals[name]) === '';
+    });
+  }
+
+  /* 본문에서 자동 변수(오늘/내일)의 기본값을 채운 값 객체를 만든다. */
+  function defaultVarValues(body, now) {
+    var out = {};
+    extractVariables(body).forEach(function (name) {
+      if (isAutoVariable(name)) out[name] = autoValue(name, now);
+      else out[name] = '';
+    });
+    return out;
+  }
+
+  /* ---------------- 태그 ---------------- */
+  function splitTags(input) {
+    var raw = [];
+    if (Array.isArray(input)) {
+      input.forEach(function (t) {
+        String(t == null ? '' : t).split(/[,，]/).forEach(function (x) { raw.push(x); });
+      });
+    } else {
+      raw = String(input == null ? '' : input).split(/[,，]/);
+    }
+    var out = [];
+    raw.forEach(function (t) {
+      var s = String(t).trim().replace(/^#+/, '').trim();
+      if (s) out.push(s);
+    });
+    return out;
+  }
+
+  function parseTags(input) {
+    var parts = splitTags(input);
+    var out = [], seen = {};
+    for (var i = 0; i < parts.length; i++) {
+      var t = parts[i].slice(0, MAX_TAG_LEN);
+      var key = t.toLowerCase();
+      if (!seen[key]) {
+        seen[key] = true;
+        out.push(t);
+      }
+      if (out.length >= MAX_TAGS) break;
+    }
+    return out;
+  }
+
+  /* ---------------- 정규화 · 검증 ---------------- */
+  function normalizeItem(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var title = String(raw.title == null ? '' : raw.title).trim().slice(0, MAX_TITLE);
+    var body = String(raw.body == null ? '' : raw.body).replace(/\r\n?/g, '\n').trim().slice(0, MAX_BODY);
+    if (!title || !body) return null;
+    var category = CATEGORY_IDS.indexOf(raw.category) !== -1 ? raw.category : DEFAULT_CATEGORY;
+    var uses = Number(raw.uses);
+    if (!isFinite(uses) || uses < 0) uses = 0;
+    uses = Math.floor(uses);
+    var createdAt = sanitizeIso(raw.createdAt);
+    var updatedAt = sanitizeIso(raw.updatedAt) || createdAt;
+    return {
+      id: raw.id == null ? '' : String(raw.id),
+      title: title,
+      category: category,
+      body: body,
+      tags: parseTags(raw.tags),
+      pinned: !!raw.pinned,
+      uses: uses,
+      lastUsedAt: sanitizeIso(raw.lastUsedAt),
+      createdAt: createdAt,
+      updatedAt: updatedAt
+    };
+  }
+
+  function makeId(existing) {
+    var list = existing || [];
+    var id = '';
+    var tries = 0;
+    do {
+      id = 'snip-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      tries++;
+    } while (findItem(list, id) && tries < 50);
+    return id;
+  }
+
+  function normalizeItems(arr) {
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var it = normalizeItem(arr[i]);
+      if (!it) continue;
+      if (!it.id) it.id = makeId(out);
+      out.push(it);
+    }
+    return out;
+  }
+
+  function validateDraft(draft) {
+    var d = draft || {};
+    var errors = [];
+    var title = String(d.title == null ? '' : d.title).trim();
+    var body = String(d.body == null ? '' : d.body).replace(/\r\n?/g, '\n').trim();
+    if (!title) errors.push({ field: 'title', message: '제목을 입력해 주세요.' });
+    else if (title.length > MAX_TITLE) errors.push({ field: 'title', message: '제목은 ' + MAX_TITLE + '자 이내로 입력해 주세요.' });
+    if (!body) errors.push({ field: 'body', message: '본문을 입력해 주세요.' });
+    else if (body.length > MAX_BODY) errors.push({ field: 'body', message: '본문은 ' + MAX_BODY.toLocaleString('en-US') + '자 이내로 입력해 주세요.' });
+
+    var category = d.category == null || d.category === '' ? DEFAULT_CATEGORY : String(d.category);
+    if (CATEGORY_IDS.indexOf(category) === -1) errors.push({ field: 'category', message: '카테고리를 선택해 주세요.' });
+
+    var parts = splitTags(d.tags);
+    if (parts.length > MAX_TAGS) {
+      errors.push({ field: 'tags', message: '태그는 최대 ' + MAX_TAGS + '개까지 넣을 수 있어요.' });
+    } else {
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].length > MAX_TAG_LEN) {
+          errors.push({ field: 'tags', message: '태그는 하나에 ' + MAX_TAG_LEN + '자 이내로 입력해 주세요.' });
+          break;
+        }
+      }
+    }
+
+    if (errors.length) return { ok: false, errors: errors };
+    return {
+      ok: true,
+      errors: [],
+      value: { title: title, body: body, category: category, tags: parseTags(parts), pinned: !!d.pinned }
+    };
+  }
+
+  /* ---------------- CRUD ---------------- */
+  function findItem(items, id) {
+    if (!Array.isArray(items)) return null;
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i];
+    return null;
+  }
+
+  function addItem(items, draft, now) {
+    var base = Array.isArray(items) ? items : [];
+    var v = validateDraft(draft);
+    if (!v.ok) return { ok: false, errors: v.errors };
+    var ts = isoNow(now);
+    var item = {
+      id: makeId(base),
+      title: v.value.title,
+      category: v.value.category,
+      body: v.value.body,
+      tags: v.value.tags,
+      pinned: v.value.pinned,
+      uses: 0,
+      lastUsedAt: null,
+      createdAt: ts,
+      updatedAt: ts
+    };
+    return { ok: true, item: item, items: base.concat([item]) };
+  }
+
+  function updateItem(items, id, draft, now) {
+    var base = Array.isArray(items) ? items : [];
+    var v = validateDraft(draft);
+    if (!v.ok) return { ok: false, errors: v.errors };
+    var found = null;
+    var out = [];
+    for (var i = 0; i < base.length; i++) {
+      var it = base[i];
+      if (it.id !== id) { out.push(it); continue; }
+      found = {
+        id: it.id,
+        title: v.value.title,
+        category: v.value.category,
+        body: v.value.body,
+        tags: v.value.tags,
+        pinned: v.value.pinned,
+        uses: it.uses || 0,
+        lastUsedAt: it.lastUsedAt || null,
+        createdAt: it.createdAt || null,
+        updatedAt: isoNow(now)
+      };
+      out.push(found);
+    }
+    if (!found) return { ok: false, errors: [{ field: 'id', message: '문구를 찾을 수 없어요.' }] };
+    return { ok: true, item: found, items: out };
+  }
+
+  function removeItem(items, id) {
+    var base = Array.isArray(items) ? items : [];
+    var removed = false;
+    var out = base.filter(function (it) {
+      if (it.id === id) { removed = true; return false; }
+      return true;
+    });
+    return { items: out, removed: removed };
+  }
+
+  function togglePin(items, id, now) {
+    var base = Array.isArray(items) ? items : [];
+    var changed = null;
+    var out = base.map(function (it) {
+      if (it.id !== id) return it;
+      changed = {
+        id: it.id,
+        title: it.title,
+        category: it.category,
+        body: it.body,
+        tags: (it.tags || []).slice(),
+        pinned: !it.pinned,
+        uses: it.uses || 0,
+        lastUsedAt: it.lastUsedAt || null,
+        createdAt: it.createdAt || null,
+        updatedAt: isoNow(now)
+      };
+      return changed;
+    });
+    return { items: out, item: changed };
+  }
+
+  function recordUse(items, id, now) {
+    var base = Array.isArray(items) ? items : [];
+    var changed = null;
+    var out = base.map(function (it) {
+      if (it.id !== id) return it;
+      changed = {
+        id: it.id,
+        title: it.title,
+        category: it.category,
+        body: it.body,
+        tags: (it.tags || []).slice(),
+        pinned: !!it.pinned,
+        uses: (Number(it.uses) || 0) + 1,
+        lastUsedAt: isoNow(now),
+        createdAt: it.createdAt || null,
+        updatedAt: it.updatedAt || null
+      };
+      return changed;
+    });
+    return { items: out, item: changed };
+  }
+
+  /* ---------------- 검색 · 필터 · 정렬 ---------------- */
+  function filterItems(items, opts) {
+    var o = opts || {};
+    var q = String(o.query == null ? '' : o.query).trim().toLowerCase();
+    var cat = o.category || '';
+    return (items || []).filter(function (it) {
+      if (cat && it.category !== cat) return false;
+      if (!q) return true;
+      var hay = [it.title, it.body, (it.tags || []).join(' '), categoryLabel(it.category)].join('\n').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function cmpTitle(a, b) {
+    var r = String(a.title).localeCompare(String(b.title), 'ko');
+    if (r !== 0) return r;
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  }
+
+  function cmpLastUsedDesc(a, b) {
+    var at = a.lastUsedAt ? Date.parse(a.lastUsedAt) : null;
+    var bt = b.lastUsedAt ? Date.parse(b.lastUsedAt) : null;
+    if (at === null && bt === null) return 0;
+    if (at === null) return 1;
+    if (bt === null) return -1;
+    return bt - at;
+  }
+
+  function sortItems(items, sortId) {
+    var list = (items || []).slice();
+    var id = sortId || 'pinned';
+    list.sort(function (a, b) {
+      if (id === 'title') return cmpTitle(a, b);
+      if (id === 'frequent') {
+        return ((b.uses || 0) - (a.uses || 0)) || cmpLastUsedDesc(a, b) || cmpTitle(a, b);
+      }
+      if (id === 'recent') {
+        return cmpLastUsedDesc(a, b) || ((b.uses || 0) - (a.uses || 0)) || cmpTitle(a, b);
+      }
+      var ap = a.pinned ? 0 : 1, bp = b.pinned ? 0 : 1;
+      if (ap !== bp) return ap - bp;
+      return ((b.uses || 0) - (a.uses || 0)) || cmpLastUsedDesc(a, b) || cmpTitle(a, b);
+    });
+    return list;
+  }
+
+  function stats(items) {
+    var list = items || [];
+    var pinned = 0, uses = 0;
+    list.forEach(function (it) {
+      if (it.pinned) pinned += 1;
+      uses += (Number(it.uses) || 0);
+    });
+    return { total: list.length, pinned: pinned, totalUses: uses };
+  }
+
+  function bodyPreview(body, maxLen) {
+    var limit = maxLen == null ? 90 : maxLen;
+    var s = String(body == null ? '' : body).replace(/\s+/g, ' ').trim();
+    if (s.length <= limit) return s;
+    return s.slice(0, limit - 1).trim() + '…';
+  }
+
+  /* ---------------- CSV · JSON 백업 ---------------- */
+  function csvCell(value) {
+    var s = value == null ? '' : String(value);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function buildCsv(items, now) {
+    var header = ['제목', '카테고리', '태그', '고정', '사용 횟수', '최근 사용', '본문'];
+    var lines = [header.map(csvCell).join(',')];
+    (items || []).forEach(function (it) {
+      lines.push([
+        it.title,
+        categoryLabel(it.category),
+        (it.tags || []).join('; '),
+        it.pinned ? 'Y' : 'N',
+        String(it.uses || 0),
+        formatDateTime(it.lastUsedAt),
+        it.body
+      ].map(csvCell).join(','));
+    });
+    return '\uFEFF' + lines.join('\r\n') + '\r\n';
+  }
+
+  function cleanForExport(it) {
+    return {
+      id: it.id,
+      title: it.title,
+      category: it.category,
+      body: it.body,
+      tags: (it.tags || []).slice(),
+      pinned: !!it.pinned,
+      uses: it.uses || 0,
+      lastUsedAt: it.lastUsedAt || null,
+      createdAt: it.createdAt || null,
+      updatedAt: it.updatedAt || null
+    };
+  }
+
+  function buildExport(items, exportedAt) {
+    return {
+      app: APP,
+      version: EXPORT_VERSION,
+      exportedAt: exportedAt || new Date().toISOString(),
+      items: (items || []).map(cleanForExport)
+    };
+  }
+
+  function toJson(items, exportedAt) {
+    return JSON.stringify(buildExport(items, exportedAt), null, 2);
+  }
+
+  function parseImport(text) {
+    if (typeof text !== 'string' || !text.trim()) return { ok: false, error: 'empty' };
+    var data;
+    try {
+      data = JSON.parse(text);
+    } catch (e) {
+      return { ok: false, error: 'invalid-json' };
+    }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return { ok: false, error: 'invalid-format' };
+    if (data.app !== APP) return { ok: false, error: 'wrong-app' };
+    if (!Array.isArray(data.items) || data.items.length === 0) return { ok: false, error: 'no-items' };
+    var items = [], invalid = 0;
+    for (var i = 0; i < data.items.length; i++) {
+      var it = normalizeItem(data.items[i]);
+      if (it) items.push(it);
+      else invalid += 1;
+    }
+    return { ok: true, items: items, invalid: invalid, exportedAt: data.exportedAt || null };
+  }
+
+  function mergeImport(existing, incoming) {
+    var out = Array.isArray(existing) ? existing.slice() : [];
+    var added = 0, skipped = 0;
+    (incoming || []).forEach(function (raw) {
+      var it = normalizeItem(raw);
+      if (!it) return;
+      if (it.id && findItem(out, it.id)) { skipped += 1; return; }
+      if (!it.id) it.id = makeId(out);
+      out.push(it);
+      added += 1;
+    });
+    return { items: out, added: added, skipped: skipped };
+  }
+
+  /* ---------------- 기본 프리셋 ---------------- */
+  function makeDefaultItems(now) {
+    var ts = isoNow(now);
+    return DEFAULT_PRESETS.map(function (p) {
+      return {
+        id: p.id,
+        title: p.title,
+        category: p.category,
+        body: p.body,
+        tags: p.tags.slice(),
+        pinned: !!p.pinned,
+        uses: 0,
+        lastUsedAt: null,
+        createdAt: ts,
+        updatedAt: ts
+      };
+    });
+  }
+
+  var api = {
+    APP: APP,
+    EXPORT_VERSION: EXPORT_VERSION,
+    MAX_TITLE: MAX_TITLE,
+    MAX_BODY: MAX_BODY,
+    MAX_TAGS: MAX_TAGS,
+    MAX_TAG_LEN: MAX_TAG_LEN,
+    CATEGORIES: CATEGORIES,
+    SORTS: SORTS,
+    AUTO_VARIABLE_NAMES: AUTO_VARIABLE_NAMES,
+    DEFAULT_PRESETS: DEFAULT_PRESETS,
+    pad2: pad2,
+    toDate: toDate,
+    ymdLocal: ymdLocal,
+    hmLocal: hmLocal,
+    addDays: addDays,
+    formatDateTime: formatDateTime,
+    isoNow: isoNow,
+    sanitizeIso: sanitizeIso,
+    categoryInfo: categoryInfo,
+    categoryLabel: categoryLabel,
+    categoryColor: categoryColor,
+    isAutoVariable: isAutoVariable,
+    autoValue: autoValue,
+    extractVariables: extractVariables,
+    applyVariables: applyVariables,
+    missingVariables: missingVariables,
+    defaultVarValues: defaultVarValues,
+    splitTags: splitTags,
+    parseTags: parseTags,
+    normalizeItem: normalizeItem,
+    normalizeItems: normalizeItems,
+    makeId: makeId,
+    validateDraft: validateDraft,
+    findItem: findItem,
+    addItem: addItem,
+    updateItem: updateItem,
+    removeItem: removeItem,
+    togglePin: togglePin,
+    recordUse: recordUse,
+    filterItems: filterItems,
+    sortItems: sortItems,
+    stats: stats,
+    bodyPreview: bodyPreview,
+    csvCell: csvCell,
+    buildCsv: buildCsv,
+    cleanForExport: cleanForExport,
+    buildExport: buildExport,
+    toJson: toJson,
+    parseImport: parseImport,
+    mergeImport: mergeImport,
+    makeDefaultItems: makeDefaultItems
+  };
+
+  root.QuickSnippetCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* 빠른 문구·템플릿 보관함 — 팝업 로직 */
+(function () {
+  'use strict';
+
+  var core = window.QuickSnippetCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {};
+
+  var IDS = ['headerCount', 'searchInput', 'categoryFilter', 'sortSelect', 'listCount', 'listStatus',
+    'snippetList', 'listEmpty',
+    'formTitle', 'formMode', 'fTitle', 'fCategory', 'fTags', 'fBody', 'formVars', 'fPinned',
+    'formError', 'formSubmit', 'formCancel', 'formStatus',
+    'backupStatus', 'exportJsonBtn', 'importFile', 'exportCsvBtn', 'toast'];
+
+  var STORAGE_KEY = 'qsv_items';
+
+  var state = {
+    items: [],
+    query: '',
+    category: '',
+    sort: 'pinned',
+    editingId: null,
+    confirmDelete: null,
+    varOpenId: null,
+    varValues: {}
+  };
+
+  var toastTimer = null;
+
+  function cacheEls() { IDS.forEach(function (id) { els[id] = $(id); }); }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function nowDate() { return new Date(); }
+
+  /* ---------------- 저장소 ---------------- */
+  function storageGet(keys) {
+    return new Promise(function (resolve) {
+      try {
+        if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+          var p = chrome.storage.local.get(keys);
+          if (p && typeof p.then === 'function') {
+            p.then(function (d) { resolve(d || {}); }, function () { resolve({}); });
+            return;
+          }
+          chrome.storage.local.get(keys, function (d) { resolve(d || {}); });
+          return;
+        }
+      } catch (e) {}
+      resolve({});
+    });
+  }
+
+  function storageSet(payload) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        var p = chrome.storage.local.set(payload);
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function saveItems() {
+    var payload = {};
+    payload[STORAGE_KEY] = state.items;
+    storageSet(payload);
+  }
+
+  /* ---------------- 상태 문구 ---------------- */
+  function setStatus(el, text, isErr) {
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('err', !!isErr);
+  }
+
+  function showToast(text, isErr) {
+    els.toast.textContent = text || '';
+    els.toast.classList.toggle('err', !!isErr);
+    els.toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.hidden = true; }, 2600);
+  }
+
+  /* ---------------- 복사 ---------------- */
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      var fallback = function () {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand && document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(!!ok);
+        } catch (e) { resolve(false); }
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+          return;
+        }
+      } catch (e) {}
+      fallback();
+    });
+  }
+
+  /* ---------------- 렌더 ---------------- */
+  function varPanelHtml(it, vars) {
+    var rows = vars.map(function (v) {
+      var val = Object.prototype.hasOwnProperty.call(state.varValues, v) ? state.varValues[v] : '';
+      var auto = core.isAutoVariable(v);
+      return '<label class="var-field">' +
+        '<span>{{' + esc(v) + '}}' + (auto ? ' <em>자동</em>' : '') + '</span>' +
+        '<input type="text" class="text-input var-input" data-var="' + esc(v) + '" value="' + esc(val) + '" ' +
+        'placeholder="' + esc(auto ? '날짜' : v + ' 입력') + '" autocomplete="off">' +
+        '</label>';
+    }).join('');
+    var preview = core.applyVariables(it.body, state.varValues);
+    return '<div class="var-panel" data-panel="' + esc(it.id) + '">' +
+      '<div class="var-title">변수 ' + vars.length + '개를 채우면 본문이 완성돼요</div>' +
+      '<div class="var-grid">' + rows + '</div>' +
+      '<div class="var-preview-label">결과 미리보기</div>' +
+      '<pre class="var-preview" data-preview="' + esc(it.id) + '">' + esc(preview) + '</pre>' +
+      '<div class="action-row">' +
+        '<button type="button" class="btn tiny primary" data-act="copyFilled" data-id="' + esc(it.id) + '">치환 복사</button>' +
+        '<button type="button" class="btn tiny" data-act="closeVars" data-id="' + esc(it.id) + '">닫기</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function snippetHtml(it) {
+    var cat = core.categoryInfo(it.category);
+    var vars = core.extractVariables(it.body);
+    var deleting = state.confirmDelete === it.id;
+    var open = state.varOpenId === it.id;
+    var tags = (it.tags || []).map(function (t) {
+      return '<span class="tag">#' + esc(t) + '</span>';
+    }).join('');
+    var varSummary = vars.length
+      ? '<span class="sn-vars">변수 ' + vars.length + '개 · ' + vars.map(function (v) { return '{{' + esc(v) + '}}'; }).join(' ') + '</span>'
+      : '<span class="sn-vars none">변수 없음</span>';
+    var useSummary = '<span class="sn-uses">사용 ' + (it.uses || 0) + '회' +
+      (it.lastUsedAt ? ' · 최근 ' + esc(core.formatDateTime(it.lastUsedAt)) : '') + '</span>';
+    var copyLabel = vars.length ? '변수 채우고 복사' : '복사';
+    return '<li class="snippet' + (it.pinned ? ' pinned' : '') + '" data-id="' + esc(it.id) + '">' +
+      '<div class="sn-top">' +
+        '<button type="button" class="pin-btn' + (it.pinned ? ' on' : '') + '" data-act="pin" data-id="' + esc(it.id) + '" ' +
+          'aria-pressed="' + (it.pinned ? 'true' : 'false') + '" aria-label="즐겨찾기 고정" title="' + (it.pinned ? '고정 해제' : '고정') + '">' +
+          (it.pinned ? '★' : '☆') + '</button>' +
+        '<div class="sn-title">' + esc(it.title) + '</div>' +
+        '<span class="cat-tag" style="color:' + esc(cat.color) + ';background:' + esc(cat.color) + '1f">' + esc(cat.label) + '</span>' +
+      '</div>' +
+      '<p class="sn-body">' + esc(core.bodyPreview(it.body, 110)) + '</p>' +
+      (tags ? '<div class="sn-tags">' + tags + '</div>' : '') +
+      '<div class="sn-meta">' + varSummary + useSummary + '</div>' +
+      '<div class="sn-actions">' +
+        '<button type="button" class="btn tiny primary" data-act="copy" data-id="' + esc(it.id) + '">' + copyLabel + '</button>' +
+        '<button type="button" class="btn tiny" data-act="edit" data-id="' + esc(it.id) + '">수정</button>' +
+        '<button type="button" class="btn tiny ' + (deleting ? 'confirm' : 'danger') + '" data-act="del" data-id="' + esc(it.id) + '">' +
+          (deleting ? '정말 삭제?' : '삭제') + '</button>' +
+      '</div>' +
+      (open ? varPanelHtml(it, vars) : '') +
+    '</li>';
+  }
+
+  function renderHeader() {
+    var st = core.stats(state.items);
+    els.headerCount.textContent = '문구 ' + st.total + '개';
+  }
+
+  function renderList() {
+    var filtered = core.filterItems(state.items, { query: state.query, category: state.category });
+    var visible = core.sortItems(filtered, state.sort);
+    els.snippetList.innerHTML = visible.map(snippetHtml).join('');
+
+    var total = state.items.length;
+    if (total === 0) els.listCount.textContent = '0개';
+    else if (visible.length === total) els.listCount.textContent = total + '개';
+    else els.listCount.textContent = visible.length + ' / ' + total + '개';
+
+    if (total === 0) {
+      els.listEmpty.hidden = false;
+      els.listEmpty.textContent = '아직 저장한 문구가 없어요. 아래에서 첫 문구를 추가해 보세요.';
+    } else if (visible.length === 0) {
+      els.listEmpty.hidden = false;
+      els.listEmpty.textContent = '조건에 맞는 문구가 없어요.';
+    } else {
+      els.listEmpty.hidden = true;
+      els.listEmpty.textContent = '';
+    }
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderList();
+  }
+
+  /* ---------------- 변수 패널 · 복사 처리 ---------------- */
+  function openVariablePanel(it) {
+    var vars = core.extractVariables(it.body);
+    state.varOpenId = it.id;
+    state.varValues = core.defaultVarValues(it.body, nowDate());
+    state.confirmDelete = null;
+    renderList();
+    setStatus(els.listStatus, '변수 ' + vars.length + '개를 채운 뒤 [치환 복사]를 누르세요.', false);
+    var panel = els.snippetList.querySelector('.var-panel[data-panel="' + it.id + '"]');
+    if (panel) {
+      var firstInput = panel.querySelector('input.var-input');
+      if (firstInput) {
+        try { firstInput.focus(); } catch (e) {}
+      }
+      try { panel.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+    }
+  }
+
+  function finishCopy(it, text, replacedCount) {
+    return copyText(text).then(function (ok) {
+      if (!ok) {
+        setStatus(els.listStatus, '클립보드에 복사하지 못했어요.', true);
+        showToast('클립보드에 복사하지 못했어요.', true);
+        return;
+      }
+      var res = core.recordUse(state.items, it.id, nowDate());
+      state.items = res.items;
+      saveItems();
+      state.varOpenId = null;
+      state.varValues = {};
+      renderAll();
+      var msg = replacedCount
+        ? '✓ 복사됨: ' + it.title + ' (변수 ' + replacedCount + '개 치환)'
+        : '✓ 복사됨: ' + it.title;
+      setStatus(els.listStatus, msg, false);
+      showToast('✓ 클립보드에 복사됨', false);
+    });
+  }
+
+  function onCopy(id) {
+    var it = core.findItem(state.items, id);
+    if (!it) return;
+    var vars = core.extractVariables(it.body);
+    if (vars.length) {
+      openVariablePanel(it);
+      return;
+    }
+    state.confirmDelete = null;
+    finishCopy(it, it.body, 0);
+  }
+
+  function onCopyFilled(id) {
+    var it = core.findItem(state.items, id);
+    if (!it) return;
+    var vars = core.extractVariables(it.body);
+    var text = core.applyVariables(it.body, state.varValues);
+    var missing = core.missingVariables(it.body, state.varValues);
+    finishCopy(it, text, vars.length - missing.length);
+  }
+
+  /* ---------------- 폼 ---------------- */
+  function clearFormError() {
+    setStatus(els.formError, '', true);
+    ['fTitle', 'fBody', 'fCategory', 'fTags'].forEach(function (id) {
+      if (els[id]) els[id].classList.remove('invalid');
+    });
+  }
+
+  function markFieldError(field) {
+    var map = { title: 'fTitle', body: 'fBody', category: 'fCategory', tags: 'fTags' };
+    if (map[field] && els[map[field]]) els[map[field]].classList.add('invalid');
+  }
+
+  function updateFormVars() {
+    var vars = core.extractVariables(els.fBody.value);
+    if (!vars.length) {
+      els.formVars.hidden = true;
+      els.formVars.textContent = '';
+      return;
+    }
+    els.formVars.hidden = false;
+    els.formVars.textContent = '감지된 변수 ' + vars.length + '개: ' + vars.map(function (v) { return '{{' + v + '}}'; }).join(' ');
+  }
+
+  function setFormModeUi() {
+    var editing = !!state.editingId;
+    els.formTitle.textContent = editing ? '문구 수정' : '문구 추가';
+    els.formSubmit.textContent = editing ? '수정 저장' : '문구 추가';
+    els.formCancel.hidden = !editing;
+    els.formMode.textContent = editing ? '수정 중' : '';
+  }
+
+  function resetForm() {
+    state.editingId = null;
+    els.fTitle.value = '';
+    els.fCategory.value = core.CATEGORIES[core.CATEGORIES.length - 1].id;
+    els.fTags.value = '';
+    els.fBody.value = '';
+    els.fPinned.checked = false;
+    updateFormVars();
+    setFormModeUi();
+    clearFormError();
+  }
+
+  function collectForm() {
+    return {
+      title: els.fTitle.value,
+      category: els.fCategory.value,
+      tags: els.fTags.value,
+      body: els.fBody.value,
+      pinned: els.fPinned.checked
+    };
+  }
+
+  function beginEdit(id) {
+    var it = core.findItem(state.items, id);
+    if (!it) return;
+    state.editingId = id;
+    state.confirmDelete = null;
+    state.varOpenId = null;
+    state.varValues = {};
+    els.fTitle.value = it.title;
+    els.fCategory.value = it.category;
+    els.fTags.value = (it.tags || []).join(', ');
+    els.fBody.value = it.body;
+    els.fPinned.checked = !!it.pinned;
+    updateFormVars();
+    setFormModeUi();
+    clearFormError();
+    setStatus(els.formStatus, '', false);
+    setStatus(els.listStatus, '', false);
+    renderList();
+    try { els.fTitle.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  }
+
+  function submitForm() {
+    clearFormError();
+    setStatus(els.formStatus, '', false);
+    var draft = collectForm();
+    var wasEditing = !!state.editingId;
+    var res = wasEditing
+      ? core.updateItem(state.items, state.editingId, draft, nowDate())
+      : core.addItem(state.items, draft, nowDate());
+    if (!res.ok) {
+      var first = res.errors[0];
+      setStatus(els.formError, first.message, true);
+      markFieldError(first.field);
+      return;
+    }
+    state.items = res.items;
+    saveItems();
+    var msg = wasEditing ? '✓ 수정됨: ' + res.item.title : '✓ 추가됨: ' + res.item.title;
+    resetForm();
+    renderAll();
+    setStatus(els.formStatus, msg, false);
+  }
+
+  /* ---------------- 목록 조작 ---------------- */
+  function onListClick(e) {
+    var btn = e.target && e.target.closest ? e.target.closest('button[data-act]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    var act = btn.getAttribute('data-act');
+
+    if (act === 'pin') {
+      var pinRes = core.togglePin(state.items, id, nowDate());
+      if (!pinRes.item) return;
+      state.items = pinRes.items;
+      state.confirmDelete = null;
+      saveItems();
+      renderList();
+      setStatus(els.listStatus, (pinRes.item.pinned ? '★ 고정됨: ' : '☆ 고정 해제: ') + pinRes.item.title, false);
+      return;
+    }
+    if (act === 'edit') {
+      beginEdit(id);
+      return;
+    }
+    if (act === 'del') {
+      if (state.confirmDelete === id) {
+        var target = core.findItem(state.items, id);
+        var res = core.removeItem(state.items, id);
+        state.items = res.items;
+        state.confirmDelete = null;
+        if (state.varOpenId === id) { state.varOpenId = null; state.varValues = {}; }
+        saveItems();
+        if (state.editingId === id) resetForm();
+        renderAll();
+        setStatus(els.listStatus, '✓ 삭제됨: ' + (target ? target.title : ''), false);
+      } else {
+        state.confirmDelete = id;
+        setStatus(els.listStatus, '한 번 더 누르면 삭제됩니다.', false);
+        renderList();
+      }
+      return;
+    }
+    if (act === 'copy') {
+      onCopy(id);
+      return;
+    }
+    if (act === 'copyFilled') {
+      onCopyFilled(id);
+      return;
+    }
+    if (act === 'closeVars') {
+      state.varOpenId = null;
+      state.varValues = {};
+      renderList();
+      setStatus(els.listStatus, '', false);
+    }
+  }
+
+  function onListInput(e) {
+    var input = e.target && e.target.closest ? e.target.closest('input.var-input') : null;
+    if (!input) return;
+    var panel = input.closest('.var-panel');
+    if (!panel) return;
+    var id = panel.getAttribute('data-panel');
+    var name = input.getAttribute('data-var');
+    var it = core.findItem(state.items, id);
+    if (!it) return;
+    state.varValues[name] = input.value;
+    var pre = panel.querySelector('.var-preview');
+    if (pre) pre.textContent = core.applyVariables(it.body, state.varValues);
+  }
+
+  /* ---------------- 백업 ---------------- */
+  function dateStamp() {
+    return core.ymdLocal(nowDate());
+  }
+
+  function downloadText(filename, text, mime) {
+    var blob = new Blob([text], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function exportJson() {
+    if (!state.items.length) {
+      setStatus(els.backupStatus, '내보낼 문구가 없어요.', true);
+      return;
+    }
+    var json = core.toJson(state.items, nowDate().toISOString());
+    downloadText('quick-snippets-' + dateStamp() + '.json', json, 'application/json');
+    setStatus(els.backupStatus, '✓ JSON 백업 다운로드됨 (' + state.items.length + '개)', false);
+  }
+
+  function exportCsv() {
+    if (!state.items.length) {
+      setStatus(els.backupStatus, '내보낼 문구가 없어요.', true);
+      return;
+    }
+    var ordered = core.sortItems(state.items, state.sort);
+    var csv = core.buildCsv(ordered, nowDate());
+    downloadText('quick-snippets-' + dateStamp() + '.csv', csv, 'text/csv;charset=utf-8');
+    setStatus(els.backupStatus, '✓ CSV 다운로드됨 (' + state.items.length + '개)', false);
+  }
+
+  function importErrorMessage(code) {
+    if (code === 'invalid-json') return 'JSON 파일을 해석할 수 없어요.';
+    if (code === 'empty') return '파일이 비어 있어요.';
+    if (code === 'no-items') return '불러올 문구가 없어요.';
+    if (code === 'wrong-app') return '빠른 문구·템플릿 보관함 백업 파일이 아니에요.';
+    return '문구 백업 형식이 아니에요.';
+  }
+
+  function onImportFile() {
+    var file = els.importFile.files && els.importFile.files[0];
+    if (!file) return;
+    file.text().then(function (text) {
+      els.importFile.value = '';
+      var parsed = core.parseImport(text);
+      if (!parsed.ok) {
+        setStatus(els.backupStatus, importErrorMessage(parsed.error), true);
+        return;
+      }
+      var merged = core.mergeImport(state.items, parsed.items);
+      state.items = merged.items;
+      state.confirmDelete = null;
+      state.varOpenId = null;
+      state.varValues = {};
+      saveItems();
+      var msg = '✓ ' + merged.added + '개 불러옴 · 중복 ' + merged.skipped + '개 건너뜀';
+      if (parsed.invalid) msg += ' · 잘못된 항목 ' + parsed.invalid + '개 제외';
+      renderAll();
+      setStatus(els.backupStatus, msg, false);
+    }, function () {
+      setStatus(els.backupStatus, '파일을 읽지 못했어요.', true);
+    });
+  }
+
+  /* ---------------- 초기화 ---------------- */
+  function buildStaticOptions() {
+    els.fCategory.innerHTML = core.CATEGORIES.map(function (c) {
+      return '<option value="' + esc(c.id) + '">' + esc(c.label) + '</option>';
+    }).join('');
+    els.categoryFilter.innerHTML = '<option value="">전체 카테고리</option>' + core.CATEGORIES.map(function (c) {
+      return '<option value="' + esc(c.id) + '">' + esc(c.label) + '</option>';
+    }).join('');
+    els.sortSelect.innerHTML = core.SORTS.map(function (s) {
+      return '<option value="' + esc(s.id) + '">' + esc(s.label) + '</option>';
+    }).join('');
+    els.sortSelect.value = state.sort;
+  }
+
+  function bindEvents() {
+    els.snippetList.addEventListener('click', onListClick);
+    els.snippetList.addEventListener('input', onListInput);
+    els.searchInput.addEventListener('input', function () {
+      state.query = els.searchInput.value;
+      state.confirmDelete = null;
+      renderList();
+    });
+    els.categoryFilter.addEventListener('change', function () {
+      state.category = els.categoryFilter.value;
+      state.confirmDelete = null;
+      renderList();
+    });
+    els.sortSelect.addEventListener('change', function () {
+      state.sort = els.sortSelect.value;
+      state.confirmDelete = null;
+      renderList();
+    });
+    els.formSubmit.addEventListener('click', submitForm);
+    els.formCancel.addEventListener('click', function () {
+      resetForm();
+      setStatus(els.formStatus, '', false);
+    });
+    els.fBody.addEventListener('input', updateFormVars);
+    [els.fTitle, els.fBody, els.fCategory, els.fTags].forEach(function (el) {
+      el.addEventListener('input', function () { el.classList.remove('invalid'); });
+    });
+    els.exportJsonBtn.addEventListener('click', exportJson);
+    els.exportCsvBtn.addEventListener('click', exportCsv);
+    els.importFile.addEventListener('change', onImportFile);
+  }
+
+  function init() {
+    cacheEls();
+    buildStaticOptions();
+    bindEvents();
+    storageGet([STORAGE_KEY]).then(function (d) {
+      if (d && Object.prototype.hasOwnProperty.call(d, STORAGE_KEY) && Array.isArray(d[STORAGE_KEY])) {
+        state.items = core.normalizeItems(d[STORAGE_KEY]);
+      } else {
+        state.items = core.makeDefaultItems(nowDate());
+        saveItems();
+      }
+      resetForm();
+      renderAll();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

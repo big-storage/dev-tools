@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON ↔ CSV 변환기 · JSON 정렬·압축 · 마크다운 표 — JSON·CSV 포매터</title>
+<meta name="description" content="JSON을 예쁘게 정렬·압축하고 키를 알파벳순으로 정리하며, JSON 배열 ↔ CSV(RFC 4180)·마크다운 표로 양방향 변환합니다. 구문 오류 줄·칸 안내, 중첩 객체 평탄화, 수식 인젝션 방지까지 브라우저 안에서 처리합니다.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://big-storage.github.io/dev-tools/json-csv-formatter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dev Tools">
+<meta property="og:url" content="https://big-storage.github.io/dev-tools/json-csv-formatter/">
+<meta property="og:title" content="JSON ↔ CSV 변환기 · JSON 정렬·압축 · 마크다운 표 — JSON·CSV 포매터">
+<meta property="og:description" content="JSON을 예쁘게 정렬·압축하고 키를 알파벳순으로 정리하며, JSON 배열 ↔ CSV(RFC 4180)·마크다운 표로 양방향 변환합니다. 구문 오류 줄·칸 안내, 중첩 객체 평탄화, 수식 인젝션 방지까지 브라우저 안에서 처리합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON ↔ CSV 변환기 · JSON 정렬·압축 · 마크다운 표 — JSON·CSV 포매터">
+<meta name="twitter:description" content="JSON을 예쁘게 정렬·압축하고 키를 알파벳순으로 정리하며, JSON 배열 ↔ CSV(RFC 4180)·마크다운 표로 양방향 변환합니다. 구문 오류 줄·칸 안내, 중첩 객체 평탄화, 수식 인젝션 방지까지 브라우저 안에서 처리합니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='28' font-weight='bold' fill='white' text-anchor='middle'%3E{ }%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JSON·CSV 포매터 & 표 변환기",
+  "url": "https://big-storage.github.io/dev-tools/json-csv-formatter/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "description": "JSON을 예쁘게 정렬·압축하고 키를 알파벳순으로 정리하며, JSON 배열 ↔ CSV(RFC 4180)·마크다운 표로 양방향 변환합니다. 구문 오류 줄·칸 안내, 중첩 객체 평탄화, 수식 인젝션 방지까지 브라우저 안에서 처리합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+
+/* ===== Dev Tools hub chrome (shared on every converted tool page) ===== */
+:root{
+  --dt-ink:#111827;--dt-dim:#4b5563;--dt-line:#e2e4ee;--dt-surface:#ffffff;--dt-brand:#4f46e5;--dt-brand2:#7c3aed;
+}
+@media (prefers-color-scheme: dark){
+  :root{--dt-ink:#eef2ff;--dt-dim:#a5a1c2;--dt-line:#2c2a4a;--dt-surface:#17162a;--dt-brand:#a5b4fc;--dt-brand2:#c4b5fd;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+.dt-top{position:sticky;top:0;z-index:50;background:var(--dt-surface);border-bottom:1px solid var(--dt-line)}
+.dt-top-in{max-width:1060px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;gap:14px}
+.dt-brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--dt-ink);text-decoration:none;letter-spacing:-.02em;font-size:15px;line-height:1.1}
+.dt-logo{width:28px;height:28px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-family:var(--mono,monospace);font-size:13px;font-weight:700}
+.dt-brand small{display:block;font-size:10px;font-weight:500;color:var(--dt-dim);line-height:1.2}
+.dt-nav{margin-left:auto;display:flex;gap:16px;font-size:13px}
+.dt-nav a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-nav a:hover{color:var(--dt-ink)}
+.dt-crumbs{max-width:1060px;margin:0 auto;padding:14px 16px 0;font-size:12.5px;color:var(--dt-dim);display:flex;gap:6px;align-items:center;flex-wrap:wrap;line-height:1.5}
+.dt-crumbs a{color:var(--dt-brand);text-decoration:none;font-weight:700}
+.dt-crumbs a:hover{text-decoration:underline}
+.dt-shell{width:100%;margin:0 auto;padding:12px 12px 0}
+.dt-lede{margin:0 0 12px;font-size:13.5px;line-height:1.65;color:var(--dt-dim);word-break:keep-all}
+.dt-app{background:var(--bg,#fff);border:1px solid var(--dt-line);border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.10);text-align:left;width:100%}
+.dt-app .hd{border-radius:15px 15px 0 0}
+.dt-app .top{border-radius:15px 15px 0 0}
+.dt-foot{margin-top:24px;border-top:1px solid var(--dt-line);padding:18px 16px 30px;font-size:12.5px;color:var(--dt-dim)}
+.dt-foot-in{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.dt-foot a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-foot a:hover{color:var(--dt-ink);text-decoration:underline}
+.dt-spacer{flex:1}
+@media (max-width:560px){
+  .dt-nav{display:none}
+  .dt-brand small{display:none}
+  .dt-top-in{height:50px;padding:0 12px}
+  .dt-crumbs{padding:10px 12px 0}
+  .dt-shell{padding:10px 8px 0}
+  .dt-lede{font-size:12.5px;margin-bottom:10px}
+  .dt-app{border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+  .dt-app .hd{border-radius:13px 13px 0 0}
+  .dt-foot-in{gap:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+:root {
+  --accent: #0e7490;
+  --accent-dark: #155e75;
+  --accent-soft: #ecfeff;
+  --primary-bg: #0e7490;
+  --primary-ink: #ffffff;
+  --ok: #15803d;
+  --bad: #b91c1c;
+  --warn: #b45309;
+  --ink: #10202b;
+  --muted: #5f7381;
+  --line: #dde7ec;
+  --bg: #f3f8fa;
+  --card: #ffffff;
+  --input-bg: #ffffff;
+  --chip: #e8f4f8;
+  --pre-bg: #f4f9fb;
+  --code-bg: #f7fafc;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #22d3ee;
+    --accent-dark: #a5f3fc;
+    --accent-soft: #083344;
+    --ok: #4ade80;
+    --bad: #fca5a5;
+    --warn: #fbbf24;
+    --ink: #eaf4f8;
+    --muted: #93a9b6;
+    --line: #21333d;
+    --bg: #0c161c;
+    --card: #122029;
+    --input-bg: #162731;
+    --chip: #1a303c;
+    --pre-bg: #0f1d25;
+    --code-bg: #0f1d25;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+body {
+  width: 420px;
+  max-height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hd {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 14px;
+  background: linear-gradient(135deg, #0891b2, #155e75);
+  color: #fff;
+}
+.hd-badge {
+  width: 36px; height: 36px; flex: 0 0 auto; border-radius: 10px;
+  background: rgba(255, 255, 255, .2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 13px; font-weight: 800; letter-spacing: -1px;
+}
+.hd-text { min-width: 0; flex: 1 1 auto; }
+.hd h1 { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd p { margin: 1px 0 0; font-size: 10.5px; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd-count {
+  flex: 0 0 auto; font-size: 10.5px; font-weight: 700;
+  background: rgba(255, 255, 255, .18); padding: 3px 8px; border-radius: 99px; white-space: nowrap;
+}
+
+main { padding: 10px; display: flex; flex-direction: column; gap: 9px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 11px 12px;
+  box-shadow: 0 1px 2px rgba(15, 50, 70, .05);
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; min-height: 18px; }
+.card-head h2 { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
+.head-right { display: flex; align-items: center; gap: 6px; }
+.page-label { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
+
+.text-input {
+  width: 100%;
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px;
+  font-family: inherit; font-size: 12px; color: var(--ink); background: var(--input-bg);
+}
+.text-input::placeholder { color: var(--muted); opacity: .82; }
+.text-input:focus { outline: 2px solid rgba(14, 116, 144, .22); border-color: var(--accent); }
+.text-input.invalid { border-color: var(--bad); background: #fef2f2; }
+select.text-input { cursor: pointer; padding: 5px 6px; font-size: 11.5px; }
+
+.toolbar { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 7px; }
+.toolbar select.text-input { flex: 1 1 118px; min-width: 0; }
+.toolbar .btn.tiny { white-space: nowrap; }
+
+.code-area {
+  font-family: var(--mono); font-size: 11px; line-height: 1.5;
+  resize: vertical; min-height: 96px; white-space: pre; overflow: auto;
+  background: var(--code-bg);
+}
+.output-area { min-height: 110px; }
+.code-area.invalid { border-color: var(--bad); }
+
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 5px; min-height: 14px; }
+.meta { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.meta.kind { font-weight: 700; color: var(--accent-dark); overflow: hidden; text-overflow: ellipsis; }
+
+.status { font-size: 11px; font-weight: 700; color: var(--ok); word-break: keep-all; }
+.status:empty { display: none; }
+.status.err { color: var(--bad); }
+
+.hint { margin: 6px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.hint:empty { display: none; }
+.hint[hidden] { display: none; }
+
+.action-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+.fmt-row { margin-top: 8px; }
+.fmt-row select.text-input { flex: 0 0 124px; }
+.opt-row { gap: 4px 12px; margin-top: 6px; }
+.check-inline { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.check-inline input { accent-color: var(--accent); margin: 0; }
+
+.btn {
+  border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px;
+  font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
+  background: var(--card); color: var(--ink);
+  transition: transform 80ms ease-out, filter 80ms ease-out, background 80ms ease-out;
+}
+.btn:hover { background: var(--chip); }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--primary-bg); border-color: transparent; color: var(--primary-ink); }
+.btn.primary:hover { filter: brightness(1.08); background: var(--primary-bg); }
+.btn.tiny { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+.btn.danger { color: var(--bad); border-color: #fecaca; }
+.btn.danger:hover { background: #fef2f2; }
+.btn.confirm { background: var(--bad); border-color: transparent; color: #fff; }
+.btn.confirm:hover { background: var(--bad); filter: brightness(1.07); }
+.btn[hidden] { display: none; }
+label.btn { display: inline-block; }
+
+/* 오류 상자 */
+.error-box {
+  margin-top: 7px; padding: 8px 9px; border-radius: 9px;
+  background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d;
+}
+.error-box[hidden] { display: none; }
+.error-title { font-size: 11px; font-weight: 800; }
+.error-msg { font-size: 11px; margin-top: 2px; word-break: keep-all; }
+.error-detail {
+  margin: 6px 0 0; padding: 5px 6px; border-radius: 6px; background: #fff;
+  font-family: var(--mono); font-size: 10px; line-height: 1.35; overflow-x: auto;
+  color: #1f2937; white-space: pre;
+}
+@media (prefers-color-scheme: dark) {
+  .error-box { background: #3b1212; border-color: #7f1d1d; color: #fecaca; }
+  .error-detail { background: #1b1010; color: #fde2e2; }
+  .btn.danger { border-color: #7f1d1d; }
+  .btn.danger:hover { background: #3b1212; }
+  .text-input.invalid { background: #3b1212; }
+}
+
+/* 경로 검색 */
+#keySearch { margin-top: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.chips[hidden] { display: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--accent-soft); color: var(--accent-dark);
+  border: 1px solid #a5e3ee; border-radius: 99px; padding: 2px 4px 2px 8px;
+  font-family: var(--mono); font-size: 10px; font-weight: 700; max-width: 100%;
+}
+.chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 250px; }
+.chip button {
+  border: none; background: transparent; color: inherit; cursor: pointer;
+  font-size: 11px; font-weight: 800; line-height: 1; padding: 2px 4px; border-radius: 99px;
+}
+.chip button:hover { background: rgba(14, 116, 144, .15); }
+.chips-row { margin-top: 5px; }
+.chips-row:empty { display: none; }
+
+.path-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 196px; overflow-y: auto; }
+.path-list:empty { display: none; }
+.path-item {
+  width: 100%; display: flex; align-items: center; gap: 6px; text-align: left;
+  border: 1px solid var(--line); border-radius: 8px; padding: 5px 7px;
+  background: var(--card); color: var(--ink); cursor: pointer; font-family: inherit;
+  min-width: 0;
+}
+.path-item:hover { background: var(--chip); }
+.path-item.selected { border-color: var(--accent); background: var(--accent-soft); }
+.path-name { flex: 1 1 auto; min-width: 0; font-family: var(--mono); font-size: 10.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.path-preview { flex: 0 1 auto; max-width: 130px; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.path-type { flex: 0 0 auto; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 5px; background: var(--chip); color: var(--accent-dark); }
+.path-check { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: var(--accent); width: 10px; text-align: center; }
+
+/* 이력 */
+.history-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.history-list:empty { display: none; }
+.history-item {
+  display: flex; align-items: center; gap: 6px; padding: 5px 7px;
+  border: 1px solid var(--line); border-radius: 8px; min-width: 0;
+}
+.his-main { flex: 1 1 auto; min-width: 0; }
+.his-top { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.his-op { font-size: 11px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
+.his-time { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.his-detail { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.his-size { font-size: 10px; color: var(--muted); white-space: nowrap; margin-top: 1px; overflow: hidden; text-overflow: ellipsis; }
+.his-del {
+  flex: 0 0 auto; border: none; background: transparent; cursor: pointer;
+  color: var(--muted); font-size: 12px; font-weight: 800; padding: 3px 5px; border-radius: 6px; line-height: 1;
+}
+.his-del:hover { background: #fef2f2; color: var(--bad); }
+.count-label { font-size: 10.5px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
+#historyEmpty[hidden] { display: none; }
+#historyStatus { margin-top: 4px; }
+
+.ft { padding: 6px 12px 12px; text-align: center; font-size: 10px; color: var(--muted); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  background: #0b3b4a; color: #fff; font-size: 11.5px; font-weight: 700;
+  padding: 7px 13px; border-radius: 99px; box-shadow: 0 6px 18px rgba(11, 59, 74, .3);
+  max-width: 360px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 10;
+}
+.toast[hidden] { display: none; }
+.toast.err { background: var(--bad); }
+
+</style>
+<style>
+
+/* ===== Web conversion overrides (full-page responsive layout) ===== */
+html, body { margin: 0; padding: 0; }
+body {
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  display: flex;
+  flex-direction: column;
+}
+.dt-shell { max-width: 640px; }
+.dt-app { flex: 0 0 auto; }
+
+</style>
+</head>
+<body>
+<header class="dt-top">
+  <div class="dt-top-in">
+    <a class="dt-brand" href="../" aria-label="Dev Tools 전체 도구">
+      <span class="dt-logo" aria-hidden="true">{}</span>
+      <span>Dev Tools<small>Free browser utilities</small></span>
+    </a>
+    <nav class="dt-nav" aria-label="사이트">
+      <a href="../#tools">전체 도구</a>
+      <a href="../privacy/">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+<div class="dt-crumbs">
+  <a href="../">← Dev Tools 전체 도구</a>
+  <span aria-hidden="true">›</span>
+  <span>JSON·CSV 포매터 & 표 변환기</span>
+</div>
+<div class="dt-shell">
+  <p class="dt-lede">JSON 정렬·압축·키 정렬, JSON ↔ CSV(RFC 4180) 양방향 변환, 마크다운 표 변환, 구문 오류 줄·칸 위치 안내, 키 경로 검색·필터를 한 화면에서 처리합니다. 변환 내용은 서버로 전송되지 않습니다.</p>
+  <div class="dt-app">
+
+  <header class="hd">
+    <div class="hd-badge">{ }</div>
+    <div class="hd-text">
+      <h1>JSON·CSV 포매터 &amp; 표 변환기</h1>
+      <p>정렬·압축·키 정렬 · JSON ↔ CSV · 마크다운 표 · 오류 위치 안내</p>
+    </div>
+    <span id="headerCount" class="hd-count">이력 0건</span>
+  </header>
+
+  <main>
+    <section class="card" id="inputCard">
+      <div class="card-head">
+        <h2>1. 입력</h2>
+        <span id="inputStatus" class="status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="toolbar">
+        <select id="sampleSelect" class="text-input" aria-label="기본 샘플 선택"></select>
+        <button id="loadSampleBtn" class="btn tiny" type="button">샘플 불러오기</button>
+        <label class="btn tiny" for="importFile">파일 불러오기</label>
+        <input id="importFile" type="file" accept=".json,.csv,.txt,application/json,text/csv,text/plain" hidden>
+        <button id="clearInputBtn" class="btn tiny danger" type="button">지우기</button>
+      </div>
+      <textarea id="inputText" class="text-input code-area" rows="7" spellcheck="false" autocomplete="off" placeholder="JSON 또는 CSV를 붙여넣으세요. 예) {&quot;a&quot;: 1} 또는 a,b&#10;1,2"></textarea>
+      <div class="meta-row">
+        <span id="inputMeta" class="meta">0자 · 0줄</span>
+        <span id="inputKind" class="meta kind"></span>
+      </div>
+
+      <div class="action-row fmt-row">
+        <select id="indentSelect" class="text-input" aria-label="들여쓰기 선택"></select>
+        <label class="check-inline">
+          <input id="sortKeys" type="checkbox">
+          <span>키 알파벳순 정렬</span>
+        </label>
+      </div>
+      <div class="action-row">
+        <button id="prettyBtn" class="btn primary" type="button">정렬(Pretty)</button>
+        <button id="minifyBtn" class="btn" type="button">압축(Minify)</button>
+        <button id="toCsvBtn" class="btn" type="button">JSON → CSV</button>
+        <button id="toJsonBtn" class="btn" type="button">CSV → JSON</button>
+        <button id="toMdBtn" class="btn" type="button">마크다운 표 복사</button>
+      </div>
+
+      <div class="action-row opt-row">
+        <label class="check-inline">
+          <input id="flattenKeys" type="checkbox">
+          <span>중첩 객체 점 표기 평탄화</span>
+        </label>
+        <label class="check-inline">
+          <input id="formulaGuard" type="checkbox" checked>
+          <span>수식 인젝션 방지</span>
+        </label>
+        <label class="check-inline">
+          <input id="csvTyped" type="checkbox">
+          <span>CSV 숫자·불리언 자동 변환</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" id="outputCard">
+      <div class="card-head">
+        <h2>2. 결과</h2>
+        <span id="outputMeta" class="page-label">결과 없음</span>
+      </div>
+      <textarea id="outputText" class="text-input code-area output-area" rows="8" readonly spellcheck="false" aria-label="변환 결과"></textarea>
+      <div id="errorBox" class="error-box" hidden>
+        <div id="errorTitle" class="error-title"></div>
+        <div id="errorMsg" class="error-msg"></div>
+        <pre id="errorDetail" class="error-detail"></pre>
+      </div>
+      <div class="action-row">
+        <button id="copyOutputBtn" class="btn tiny" type="button">결과 복사</button>
+        <button id="downloadJsonBtn" class="btn tiny" type="button">JSON 다운로드</button>
+        <button id="downloadCsvBtn" class="btn tiny" type="button">CSV 다운로드</button>
+      </div>
+      <div class="meta-row">
+        <span id="outputStatus" class="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="card" id="pathCard">
+      <div class="card-head">
+        <h2>3. 키 검색 · 경로 필터</h2>
+        <span id="pathSummary" class="page-label"></span>
+      </div>
+      <input id="keySearch" class="text-input" type="search" autocomplete="off" placeholder="키 이름·경로 검색 (예: email, items[0].name)" aria-label="키 검색">
+      <div id="pathChips" class="chips" hidden></div>
+      <div class="action-row chips-row">
+        <button id="clearPathsBtn" class="btn tiny" type="button" hidden>경로 필터 해제</button>
+      </div>
+      <ul id="pathList" class="path-list"></ul>
+      <p id="pathEmpty" class="hint" hidden></p>
+    </section>
+
+    <section class="card" id="historyCard">
+      <div class="card-head">
+        <h2>4. 최근 변환 이력</h2>
+        <div class="head-right">
+          <span id="historyCount" class="count-label">0건</span>
+          <button id="clearHistoryBtn" class="btn tiny danger" type="button" hidden>전체 삭제</button>
+        </div>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+      <p id="historyEmpty" class="hint">아직 변환 이력이 없어요.</p>
+      <p id="historyStatus" class="status" role="status" aria-live="polite"></p>
+      <p class="hint">이력에는 변환 내용이 아닌 작업 종류·시각·글자 수만 저장됩니다. 최대 10건.</p>
+    </section>
+  </main>
+
+  <footer class="ft">모든 변환은 브라우저 안에서 처리 · 외부 전송 없음 · 설치·회원가입 없음</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  
+  </div>
+</div>
+<footer class="dt-foot">
+  <div class="dt-foot-in">
+    <span>© 2026 Dev Tools · 브라우저 안에서만 실행되는 무료 도구 · 입력값 외부 전송 0</span>
+    <span class="dt-spacer"></span>
+    <a href="../">← 전체 도구로 돌아가기</a>
+    <a href="../privacy/">개인정보처리방침</a>
+  </div>
+</footer>
+<script>
+/* Dev Tools web storage shim: maps chrome.storage.local onto this browser's localStorage
+   under a per-tool prefix so the converted tool keeps every setting on this device only. */
+(function () {
+  'use strict';
+  var PREFIX = 'devtools.json-csv-formatter.';
+  function store() { try { return window.localStorage; } catch (e) { return null; } }
+  var memory = {};
+  function readKey(key) {
+    var s = store();
+    if (s) { try { var raw = s.getItem(PREFIX + key); if (raw !== null) return JSON.parse(raw); } catch (e) {} }
+    return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : undefined;
+  }
+  function writeKey(key, value) {
+    memory[key] = value;
+    var s = store();
+    if (s) { try { s.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) {} }
+  }
+  function removeKey(key) {
+    delete memory[key];
+    var s = store();
+    if (s) { try { s.removeItem(PREFIX + key); } catch (e) {} }
+  }
+  function collect(keys) {
+    var out = {};
+    function put(k) { var v = readKey(k); if (v !== undefined) out[k] = v; }
+    if (keys === null || keys === undefined) {
+      var s = store();
+      if (s) { for (var i = 0; i < s.length; i++) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) put(name.slice(PREFIX.length)); } }
+      Object.keys(memory).forEach(put);
+    } else if (typeof keys === 'string') { put(keys); }
+    else if (Array.isArray(keys)) { keys.forEach(put); }
+    else if (typeof keys === 'object') {
+      Object.keys(keys).forEach(function (k) { var v = readKey(k); out[k] = v === undefined ? keys[k] : v; });
+    }
+    return out;
+  }
+  function localGet(keys, cb) {
+    var out = collect(keys);
+    if (typeof cb === 'function') { try { cb(out); } catch (e) {} return; }
+    return Promise.resolve(out);
+  }
+  function localSet(obj, cb) {
+    try { Object.keys(obj || {}).forEach(function (k) { writeKey(k, obj[k]); }); } catch (e) {}
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localRemove(keys, cb) {
+    (Array.isArray(keys) ? keys : [keys]).forEach(function (k) { removeKey(k); });
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localClear(cb) {
+    var s = store();
+    if (s) { try { for (var i = s.length - 1; i >= 0; i--) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) s.removeItem(name); } } catch (e) {} }
+    memory = {};
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  var api = { get: localGet, set: localSet, remove: localRemove, clear: localClear };
+  try {
+    window.chrome = window.chrome || {};
+    if (!window.chrome.storage) window.chrome.storage = { local: api };
+    else if (!window.chrome.storage.local) window.chrome.storage.local = api;
+  } catch (e) { /* keep storage-less fallbacks working */ }
+})();
+
+</script>
+<script>
+/* JSON·CSV 포매터 & 표 변환기 — 순수 로직
+ * (구문 분석·오류 위치 · 정렬/압축/키 정렬 · JSON↔CSV(RFC 4180) · 마크다운 표 · 경로 검색/필터 · 이력)
+ * 외부 통신 없음. DOM/Chrome API에 의존하지 않아 Node·브라우저 단위 테스트에서 그대로 실행된다.
+ */
+(function (root) {
+  'use strict';
+
+  var APP = 'json-csv-formatter';
+  var MAX_HISTORY = 10;
+
+  var INDENTS = [
+    { id: '2', label: '2칸 들여쓰기', value: 2 },
+    { id: '4', label: '4칸 들여쓰기', value: 4 },
+    { id: 'tab', label: '탭 들여쓰기', value: '\t' }
+  ];
+
+  var OP_LABELS = {
+    pretty: 'JSON 정렬',
+    minify: 'JSON 압축',
+    toCsv: 'JSON → CSV',
+    toJson: 'CSV → JSON',
+    markdown: '마크다운 표',
+    filter: '경로 필터'
+  };
+
+  /* 기본 샘플 3종 (가상의 데이터 · 개인정보 0건) */
+  var SAMPLE_OBJECTS = {
+    orders: [
+      {
+        orderId: 'ORD-2601-001',
+        orderedAt: '2026-12-21T09:15:00+09:00',
+        customer: { name: '김하늘', grade: 'VIP', memo: '샘플 고객' },
+        items: [
+          { name: '무선 키보드', qty: 1, price: 39000, option: '화이트' },
+          { name: 'USB-C 케이블', qty: 2, price: 6900, option: '1m' }
+        ],
+        shipping: { region: '서울', fee: 3000, paid: true },
+        total: 55800,
+        note: '문 앞에 놓아 주세요. "부재 시" 문자 부탁드려요.'
+      },
+      {
+        orderId: 'ORD-2601-002',
+        orderedAt: '2026-12-22T14:40:00+09:00',
+        customer: { name: '이바다', grade: '일반', memo: '' },
+        items: [
+          { name: '에코백', qty: 1, price: 12900, option: '베이지' }
+        ],
+        shipping: { region: '부산', fee: 3000, paid: false },
+        total: 15900,
+        note: ''
+      },
+      {
+        orderId: 'ORD-2601-003',
+        orderedAt: '2026-12-23T20:05:00+09:00',
+        customer: { name: '박서준', grade: '일반', memo: '주말 배송 희망' },
+        items: [
+          { name: '무선 키보드', qty: 1, price: 39000, option: '블랙' },
+          { name: '마우스 패드', qty: 1, price: 8900, option: '대형' },
+          { name: 'USB-C 케이블', qty: 1, price: 6900, option: '2m' }
+        ],
+        shipping: { region: '대구', fee: 0, paid: true },
+        total: 54800,
+        note: '선물 포장 요청 (리본 없이)'
+      }
+    ],
+    blogStats: {
+      blogName: '예시 살림노트',
+      period: { from: '2026-12-01', to: '2026-12-07' },
+      summary: { views: 4820, visitors: 3120, comments: 41, shares: 18 },
+      daily: [
+        { date: '2026-12-01', views: 610, visitors: 402, avgStaySec: 96 },
+        { date: '2026-12-02', views: 720, visitors: 468, avgStaySec: 102 },
+        { date: '2026-12-03', views: 655, visitors: 421, avgStaySec: 88 },
+        { date: '2026-12-04', views: 830, visitors: 540, avgStaySec: 110 },
+        { date: '2026-12-05', views: 590, visitors: 388, avgStaySec: 85 },
+        { date: '2026-12-06', views: 705, visitors: 455, avgStaySec: 94 },
+        { date: '2026-12-07', views: 710, visitors: 446, avgStaySec: 99 }
+      ],
+      topPosts: [
+        { title: '골프 입문 장비 정리', views: 1240, ratio: 0.257 },
+        { title: '중랑구 육아 지원 정리', views: 980, ratio: 0.203 },
+        { title: '코스트코 12월 세일', views: 870, ratio: 0.18 }
+      ]
+    },
+    api: {
+      status: 'ok',
+      meta: { requestId: 'req-7f3a9c21', total: 3, page: 1, limit: 20 },
+      data: {
+        items: [
+          { id: 101, title: '환율 조회 API', category: 'finance', active: true, tags: ['환율', '무료'], endpoint: '/v1/fx', stats: { calls: 1280, avgMs: 42.5 } },
+          { id: 102, title: '우편번호 검색 API', category: 'address', active: true, tags: ['주소'], endpoint: '/v1/zip', stats: { calls: 540, avgMs: 18.2 } },
+          { id: 103, title: '공휴일 캘린더 API', category: 'calendar', active: false, tags: ['공휴일', '캘린더'], endpoint: '/v1/holidays', stats: { calls: 76, avgMs: 31.9 } }
+        ]
+      }
+    }
+  };
+
+  var SAMPLES = [
+    { id: 'orders', label: '주문 내역', hint: '객체 배열 · 중첩 items', json: JSON.stringify(SAMPLE_OBJECTS.orders, null, 2) },
+    { id: 'blog-stats', label: '블로그 통계', hint: '중첩 객체 · daily 배열', json: JSON.stringify(SAMPLE_OBJECTS.blogStats, null, 2) },
+    { id: 'api', label: 'API 응답', hint: 'meta + data.items', json: JSON.stringify(SAMPLE_OBJECTS.api, null, 2) }
+  ];
+
+  /* ---------------- 기본 유틸 ---------------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function toDate(v) {
+    if (v instanceof Date) return v;
+    if (v == null) return new Date();
+    var d = new Date(v);
+    return isNaN(d.getTime()) ? new Date() : d;
+  }
+
+  function ymdLocal(v) {
+    var d = toDate(v);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function hmLocal(v) {
+    var d = toDate(v);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  function formatDateTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return ymdLocal(d) + ' ' + hmLocal(d);
+  }
+
+  function isoNow(now) {
+    return toDate(now).toISOString();
+  }
+
+  function isPlainObject(v) {
+    return v !== null && typeof v === 'object' && !Array.isArray(v);
+  }
+
+  function typeOf(v) {
+    if (v === null) return 'null';
+    if (Array.isArray(v)) return 'array';
+    return typeof v;
+  }
+
+  function cloneValue(v) {
+    if (Array.isArray(v)) return v.map(cloneValue);
+    if (isPlainObject(v)) {
+      var o = {};
+      Object.keys(v).forEach(function (k) { o[k] = cloneValue(v[k]); });
+      return o;
+    }
+    return v;
+  }
+
+  function utf8Length(str) {
+    var s = String(str == null ? '' : str);
+    var len = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 0x80) len += 1;
+      else if (c < 0x800) len += 2;
+      else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length) { len += 4; i++; }
+      else len += 3;
+    }
+    return len;
+  }
+
+  function countLines(str) {
+    var s = String(str == null ? '' : str);
+    if (s === '') return 0;
+    return s.split(/\r\n|\r|\n/).length;
+  }
+
+  /* ---------------- JSON 구문 분석 (줄·칸 위치 포함) ---------------- */
+  function posToLineCol(text, index) {
+    var line = 1;
+    var col = 1;
+    var limit = Math.min(index, text.length);
+    for (var i = 0; i < limit; i++) {
+      if (text.charAt(i) === '\n') { line++; col = 1; } else { col++; }
+    }
+    return { line: line, col: col };
+  }
+
+  function lineTextAt(text, index) {
+    var start = text.lastIndexOf('\n', index - 1) + 1;
+    var end = text.indexOf('\n', index);
+    if (end === -1) end = text.length;
+    return text.slice(start, end).replace(/\r$/, '');
+  }
+
+  function parseJson(input) {
+    if (typeof input !== 'string') input = String(input == null ? '' : input);
+    var src = input.charCodeAt(0) === 0xFEFF ? input.slice(1) : input;
+    var n = src.length;
+    var i = 0;
+    var depth = 0;
+
+    function makeError(message, index) {
+      var at = index == null ? i : Math.max(0, Math.min(index, n));
+      var lc = posToLineCol(src, at);
+      var e = new Error(message);
+      e.__jsonError = true;
+      e.error = {
+        message: message,
+        index: at,
+        line: lc.line,
+        col: lc.col,
+        lineText: lineTextAt(src, at)
+      };
+      return e;
+    }
+
+    function skipWs() {
+      while (i < n) {
+        var c = src.charCodeAt(i);
+        if (c === 32 || c === 9 || c === 10 || c === 13) i++; else break;
+      }
+    }
+
+    function parseValue() {
+      skipWs();
+      if (i >= n) throw makeError('값이 필요해요.', i);
+      var ch = src.charAt(i);
+      if (ch === '{') return parseObject();
+      if (ch === '[') return parseArray();
+      if (ch === '"') return parseString();
+      if (ch === '-' || (ch >= '0' && ch <= '9')) return parseNumber();
+      if (src.substr(i, 4) === 'true') { i += 4; return true; }
+      if (src.substr(i, 5) === 'false') { i += 5; return false; }
+      if (src.substr(i, 4) === 'null') { i += 4; return null; }
+      if (ch === 't' || ch === 'f' || ch === 'n') throw makeError('true·false·null의 철자를 확인해 주세요.', i);
+      if (ch === "'") throw makeError('문자열은 큰따옴표(")로 감싸야 해요.', i);
+      if (ch === ',' ) throw makeError('쉼표(,) 앞에 값이 빠졌어요.', i);
+      if (ch === '}') throw makeError('예상하지 못한 닫는 중괄호(})가 있어요. 값이 빠졌는지 확인해 주세요.', i);
+      if (ch === ']') throw makeError('예상하지 못한 닫는 대괄호(])가 있어요. 값이 빠졌는지 확인해 주세요.', i);
+      throw makeError('예상하지 못한 문자 "' + ch + '"가 있어요.', i);
+    }
+
+    function parseString() {
+      var start = i;
+      i++;
+      var out = '';
+      while (i < n) {
+        var ch = src.charAt(i);
+        if (ch === '"') { i++; return out; }
+        if (ch === '\\') {
+          i++;
+          if (i >= n) throw makeError('문자열이 닫히지 않았어요.', i);
+          var esc = src.charAt(i);
+          if (esc === '"') out += '"';
+          else if (esc === '\\') out += '\\';
+          else if (esc === '/') out += '/';
+          else if (esc === 'b') out += '\b';
+          else if (esc === 'f') out += '\f';
+          else if (esc === 'n') out += '\n';
+          else if (esc === 'r') out += '\r';
+          else if (esc === 't') out += '\t';
+          else if (esc === 'u') {
+            var hex = src.substr(i + 1, 4);
+            if (!/^[0-9a-fA-F]{4}$/.test(hex)) throw makeError('\\u 뒤에는 16진수 4자리가 와야 해요.', i);
+            out += String.fromCharCode(parseInt(hex, 16));
+            i += 4;
+          } else {
+            throw makeError('알 수 없는 이스케이프 \\' + esc + '예요. (\\" \\\\ \\/ \\b \\f \\n \\r \\t \\uXXXX 만 가능)', i);
+          }
+          i++;
+          continue;
+        }
+        var code = src.charCodeAt(i);
+        if (code === 10 || code === 13) throw makeError('문자열이 닫히지 않았어요. 줄바꿈은 \\n으로 적어 주세요.', i);
+        if (code < 0x20) throw makeError('문자열 안에 제어 문자는 들어갈 수 없어요.', i);
+        out += ch;
+        i++;
+      }
+      throw makeError('문자열이 닫히지 않았어요.', start);
+    }
+
+    function parseNumber() {
+      var start = i;
+      if (src.charAt(i) === '-') i++;
+      if (i >= n) throw makeError('숫자 형식이 올바르지 않아요.', start);
+      var ch = src.charAt(i);
+      if (ch === '0') {
+        i++;
+        if (i < n && src.charAt(i) >= '0' && src.charAt(i) <= '9') throw makeError('숫자 앞에 불필요한 0이 있어요.', i);
+      } else if (ch >= '1' && ch <= '9') {
+        while (i < n && src.charAt(i) >= '0' && src.charAt(i) <= '9') i++;
+      } else {
+        throw makeError('숫자 형식이 올바르지 않아요.', start);
+      }
+      if (src.charAt(i) === '.') {
+        i++;
+        if (!(src.charAt(i) >= '0' && src.charAt(i) <= '9')) throw makeError('소수점 뒤에 숫자가 필요해요.', i);
+        while (i < n && src.charAt(i) >= '0' && src.charAt(i) <= '9') i++;
+      }
+      if (src.charAt(i) === 'e' || src.charAt(i) === 'E') {
+        i++;
+        if (src.charAt(i) === '+' || src.charAt(i) === '-') i++;
+        if (!(src.charAt(i) >= '0' && src.charAt(i) <= '9')) throw makeError('지수(e) 뒤에 숫자가 필요해요.', i);
+        while (i < n && src.charAt(i) >= '0' && src.charAt(i) <= '9') i++;
+      }
+      var raw = src.slice(start, i);
+      var num = Number(raw);
+      if (!isFinite(num)) throw makeError('숫자가 너무 크거나 올바르지 않아요.', start);
+      return num;
+    }
+
+    function parseObject() {
+      depth++;
+      if (depth > 200) throw makeError('중첩이 너무 깊어요. (최대 200단계)', i);
+      i++; /* { */
+      var obj = {};
+      skipWs();
+      if (src.charAt(i) === '}') { i++; depth--; return obj; }
+      while (true) {
+        skipWs();
+        if (i >= n) throw makeError('객체가 닫히지 않았어요. 닫는 중괄호(})가 필요해요.', i);
+        var ch = src.charAt(i);
+        if (ch === '}') throw makeError('쉼표(,) 뒤에 키가 필요해요. 객체 끝의 쉼표는 지워 주세요.', i);
+        if (ch === ']') throw makeError('여는 괄호 { 와 닫는 괄호 ] 가 맞지 않아요.', i);
+        if (ch === ',') throw makeError('쉼표(,) 앞에 키가 빠졌어요.', i);
+        if (ch !== '"') {
+          if (/[A-Za-z_$]/.test(ch)) throw makeError('키는 큰따옴표로 감싸야 해요. 예: "key"', i);
+          throw makeError('키(문자열)가 필요해요.', i);
+        }
+        var key = parseString();
+        skipWs();
+        if (src.charAt(i) !== ':') {
+          if (i >= n) throw makeError('키 뒤에 콜론(:)과 값이 필요해요.', i);
+          throw makeError('키 뒤에 콜론(:)이 필요해요.', i);
+        }
+        i++;
+        skipWs();
+        if (i >= n || src.charAt(i) === '}' || src.charAt(i) === ']' || src.charAt(i) === ',') {
+          throw makeError('콜론(:) 뒤에 값이 필요해요.', i);
+        }
+        obj[key] = parseValue();
+        skipWs();
+        if (i >= n) throw makeError('객체가 닫히지 않았어요. 닫는 중괄호(})가 필요해요.', i);
+        var next = src.charAt(i);
+        if (next === ',') { i++; continue; }
+        if (next === '}') { i++; depth--; return obj; }
+        if (next === ']') throw makeError('여는 괄호 { 와 닫는 괄호 ] 가 맞지 않아요.', i);
+        if (next === '"') throw makeError('쉼표(,)가 빠졌어요.', i);
+        throw makeError('쉼표(,)가 빠졌거나 예상하지 못한 문자 "' + next + '"가 있어요.', i);
+      }
+    }
+
+    function parseArray() {
+      depth++;
+      if (depth > 200) throw makeError('중첩이 너무 깊어요. (최대 200단계)', i);
+      i++; /* [ */
+      var arr = [];
+      skipWs();
+      if (src.charAt(i) === ']') { i++; depth--; return arr; }
+      while (true) {
+        skipWs();
+        if (i >= n) throw makeError('배열이 닫히지 않았어요. 닫는 대괄호(])가 필요해요.', i);
+        var ch = src.charAt(i);
+        if (ch === ']') throw makeError('쉼표(,) 뒤에 값이 필요해요. 배열 끝의 쉼표는 지워 주세요.', i);
+        if (ch === ',') throw makeError('쉼표(,) 앞에 값이 빠졌어요.', i);
+        if (ch === '}') throw makeError('여는 괄호 [ 와 닫는 괄호 } 가 맞지 않아요.', i);
+        arr.push(parseValue());
+        skipWs();
+        if (i >= n) throw makeError('배열이 닫히지 않았어요. 닫는 대괄호(])가 필요해요.', i);
+        var next = src.charAt(i);
+        if (next === ',') { i++; continue; }
+        if (next === ']') { i++; depth--; return arr; }
+        if (next === '}') throw makeError('여는 괄호 [ 와 닫는 괄호 } 가 맞지 않아요.', i);
+        throw makeError('쉼표(,)가 빠졌어요.', i);
+      }
+    }
+
+    try {
+      skipWs();
+      if (i >= n) {
+        var lc0 = posToLineCol(src, 0);
+        return { ok: false, error: { message: '입력이 비어 있어요. JSON을 붙여넣어 주세요.', index: 0, line: lc0.line, col: lc0.col, lineText: '' } };
+      }
+      var value = parseValue();
+      skipWs();
+      if (i < n) {
+        var rest = src.slice(i, i + 12).replace(/\s+/g, ' ');
+        throw makeError('JSON 값이 끝난 뒤에 불필요한 내용이 있어요: "' + rest + '"', i);
+      }
+      return { ok: true, value: value };
+    } catch (e) {
+      if (e && e.__jsonError) return { ok: false, error: e.error };
+      throw e;
+    }
+  }
+
+  function formatError(error) {
+    if (!error) return '';
+    return '줄 ' + error.line + ' · 칸 ' + error.col + ' — ' + error.message;
+  }
+
+  function errorSnippet(text, error, maxLen) {
+    maxLen = maxLen || 60;
+    var src = String(text == null ? '' : text);
+    var line = error && error.line ? error.line : 1;
+    var col = error && error.col ? error.col : 1;
+    var lines = src.split(/\r\n|\n|\r/);
+    var lineText = lines[line - 1] != null ? lines[line - 1] : '';
+    var start = 0;
+    if (col > maxLen) start = col - 12;
+    var shown = lineText.slice(start, start + maxLen);
+    var prefix = start > 0 ? '…' : '';
+    var suffix = (start + maxLen < lineText.length) ? '…' : '';
+    var caretPos = Math.max(0, col - 1 - start);
+    var shownLine = (prefix + shown + suffix).replace(/\t/g, ' ');
+    var caretLine = new Array(prefix.length + caretPos + 1).join(' ') + '^';
+    return { lineText: shownLine, caretLine: caretLine };
+  }
+
+  /* ---------------- 정렬 · 압축 · 키 정렬 ---------------- */
+  function normalizeIndent(indent) {
+    if (indent === '\t' || indent === 'tab') return '\t';
+    if (indent === 4 || indent === '4') return 4;
+    return 2;
+  }
+
+  function indentLabel(indent) {
+    var ind = normalizeIndent(indent);
+    return ind === '\t' ? '탭 들여쓰기' : ind + '칸 들여쓰기';
+  }
+
+  function compareKeys(a, b) {
+    var la = String(a).toLowerCase();
+    var lb = String(b).toLowerCase();
+    if (la < lb) return -1;
+    if (la > lb) return 1;
+    if (a < b) return -1;
+    if (a > b) return 1;
+    return 0;
+  }
+
+  function sortKeysDeep(v) {
+    if (Array.isArray(v)) return v.map(sortKeysDeep);
+    if (isPlainObject(v)) {
+      var out = {};
+      Object.keys(v).sort(compareKeys).forEach(function (k) { out[k] = sortKeysDeep(v[k]); });
+      return out;
+    }
+    return v;
+  }
+
+  function formatJson(value, opts) {
+    opts = opts || {};
+    var indent = normalizeIndent(opts.indent);
+    var val = opts.sortKeys ? sortKeysDeep(value) : value;
+    var out = JSON.stringify(val, null, indent);
+    return out === undefined ? 'null' : out;
+  }
+
+  function minifyJson(value, opts) {
+    opts = opts || {};
+    var val = opts.sortKeys ? sortKeysDeep(value) : value;
+    var out = JSON.stringify(val);
+    return out === undefined ? 'null' : out;
+  }
+
+  function formatJsonText(text, opts) {
+    var parsed = parseJson(text);
+    if (!parsed.ok) return { ok: false, error: parsed.error };
+    opts = opts || {};
+    var out = opts.minify ? minifyJson(parsed.value, opts) : formatJson(parsed.value, opts);
+    return { ok: true, text: out, value: parsed.value };
+  }
+
+  function countKeys(value) {
+    var count = 0;
+    (function walk(v) {
+      if (Array.isArray(v)) { v.forEach(walk); return; }
+      if (isPlainObject(v)) {
+        Object.keys(v).forEach(function (k) { count++; walk(v[k]); });
+      }
+    })(value);
+    return count;
+  }
+
+  function describeValue(value) {
+    if (Array.isArray(value)) {
+      var objs = value.filter(isPlainObject).length;
+      if (value.length && objs === value.length) return '객체 배열 ' + value.length + '개';
+      if (value.length && value.every(Array.isArray)) return '배열의 배열 ' + value.length + '개';
+      return '배열 ' + value.length + '개';
+    }
+    if (isPlainObject(value)) return '객체 · 키 ' + Object.keys(value).length + '개';
+    return typeOf(value);
+  }
+
+  /* ---------------- CSV (RFC 4180) ---------------- */
+  function cellText(v) {
+    if (v === null || v === undefined) return '';
+    if (typeof v === 'string') return v;
+    if (typeof v === 'number') return isFinite(v) ? String(v) : '';
+    if (typeof v === 'boolean') return v ? 'true' : 'false';
+    if (Array.isArray(v)) {
+      var allPrim = v.every(function (x) { return x === null || typeof x !== 'object'; });
+      if (allPrim) return v.map(function (x) { return x === null ? '' : String(x); }).join('; ');
+      return JSON.stringify(v);
+    }
+    if (isPlainObject(v)) return JSON.stringify(v);
+    return String(v);
+  }
+
+  function flattenObject(obj) {
+    var out = {};
+    (function walk(o, prefix) {
+      Object.keys(o).forEach(function (k) {
+        var v = o[k];
+        var key = prefix ? prefix + '.' + k : k;
+        if (isPlainObject(v) && Object.keys(v).length > 0) walk(v, key);
+        else out[key] = v;
+      });
+    })(obj, '');
+    return out;
+  }
+
+  function buildTable(value, opts) {
+    opts = opts || {};
+    var flatten = !!opts.flatten;
+    if (Array.isArray(value)) {
+      if (value.length === 0) return { ok: true, columns: [], rows: [] };
+      var allObjects = value.every(isPlainObject);
+      var allArrays = value.every(Array.isArray);
+      var allPrim = value.every(function (x) { return x === null || typeof x !== 'object'; });
+      if (allObjects) {
+        var recs = value.map(function (x) { return flatten ? flattenObject(x) : x; });
+        var columns = [];
+        recs.forEach(function (r) {
+          Object.keys(r).forEach(function (k) { if (columns.indexOf(k) === -1) columns.push(k); });
+        });
+        var rows = recs.map(function (r) {
+          return columns.map(function (c) { return Object.prototype.hasOwnProperty.call(r, c) ? r[c] : null; });
+        });
+        return { ok: true, columns: columns, rows: rows };
+      }
+      if (allArrays) {
+        var width = value.reduce(function (m, r) { return Math.max(m, r.length); }, 0);
+        var cols = [];
+        for (var i = 0; i < width; i++) cols.push('열' + (i + 1));
+        var rws = value.map(function (r) {
+          var out = [];
+          for (var j = 0; j < width; j++) out.push(j < r.length ? r[j] : null);
+          return out;
+        });
+        return { ok: true, columns: cols, rows: rws };
+      }
+      if (allPrim) {
+        return { ok: true, columns: ['값'], rows: value.map(function (x) { return [x]; }) };
+      }
+      return { ok: false, error: '배열 안에 객체·배열·기본값이 섞여 있어 표로 바꿀 수 없어요. 같은 형태로 맞춰 주세요.' };
+    }
+    if (isPlainObject(value)) {
+      var rec = flatten ? flattenObject(value) : value;
+      var keys = Object.keys(rec);
+      return { ok: true, columns: keys, rows: [keys.map(function (k) { return rec[k]; })] };
+    }
+    return { ok: false, error: '최상위 값이 배열이나 객체여야 표로 바꿀 수 있어요.' };
+  }
+
+  var FORMULA_TRIGGERS = ['=', '+', '-', '@', '\t', '\r'];
+
+  function guardFormula(text) {
+    if (!text) return text;
+    return FORMULA_TRIGGERS.indexOf(text.charAt(0)) !== -1 ? "'" + text : text;
+  }
+
+  function csvCell(value, opts) {
+    opts = opts || {};
+    var text = cellText(value);
+    /* 수식 인젝션 방지는 문자열(및 문자열 배열)에만 적용 — 숫자 -5는 그대로 둔다 */
+    if (opts.formulaGuard && typeof value !== 'number' && typeof value !== 'boolean') {
+      text = guardFormula(text);
+    }
+    if (/[",\r\n]/.test(text)) return '"' + text.replace(/"/g, '""') + '"';
+    return text;
+  }
+
+  function jsonToCsv(value, opts) {
+    opts = opts || {};
+    var table = buildTable(value, opts);
+    if (!table.ok) return table;
+    var lines = [];
+    var includeHeader = opts.header !== false;
+    if (includeHeader && table.columns.length) {
+      lines.push(table.columns.map(function (c) { return csvCell(c, { formulaGuard: !!opts.formulaGuard }); }).join(','));
+    }
+    table.rows.forEach(function (r) {
+      lines.push(r.map(function (c) { return csvCell(c, { formulaGuard: !!opts.formulaGuard }); }).join(','));
+    });
+    return {
+      ok: true,
+      csv: lines.join('\r\n'),
+      columns: table.columns,
+      columnCount: table.columns.length,
+      rowCount: table.rows.length
+    };
+  }
+
+  function addBom(text) {
+    return '\uFEFF' + String(text == null ? '' : text);
+  }
+
+  function parseCsv(text) {
+    if (typeof text !== 'string') text = String(text == null ? '' : text);
+    var src = text.charCodeAt(0) === 0xFEFF ? text.slice(1) : text;
+    var n = src.length;
+    var i = 0;
+    var line = 1;
+    var lineStart = 0;
+    var rows = [];
+    var row = [];
+    var field = '';
+    var fieldStarted = false;
+    var rowHadQuoted = false;
+    var quoteLine = 1;
+    var quoteCol = 1;
+
+    function pushField() {
+      row.push(field);
+      field = '';
+      fieldStarted = false;
+    }
+    function pushRow() {
+      pushField();
+      var blank = row.length === 1 && row[0] === '' && !rowHadQuoted;
+      if (!blank) rows.push(row);
+      row = [];
+      rowHadQuoted = false;
+    }
+    function colAt(idx) { return idx - lineStart + 1; }
+
+    while (i < n) {
+      var ch = src.charAt(i);
+      if (ch === '"' && !fieldStarted) {
+        fieldStarted = true;
+        rowHadQuoted = true;
+        quoteLine = line;
+        quoteCol = colAt(i);
+        i++;
+        var closed = false;
+        while (i < n) {
+          var c = src.charAt(i);
+          if (c === '"') {
+            if (src.charAt(i + 1) === '"') { field += '"'; i += 2; continue; }
+            i++;
+            closed = true;
+            break;
+          }
+          if (c === '\r') {
+            if (src.charAt(i + 1) === '\n') { field += '\r\n'; i += 2; } else { field += '\r'; i++; }
+            line++;
+            lineStart = i;
+            continue;
+          }
+          if (c === '\n') { field += '\n'; i++; line++; lineStart = i; continue; }
+          field += c;
+          i++;
+        }
+        if (!closed) {
+          return {
+            ok: false,
+            error: { message: '따옴표로 감싼 칸이 닫히지 않았어요. 닫는 큰따옴표(")를 넣어 주세요.', line: quoteLine, col: quoteCol }
+          };
+        }
+        if (i < n) {
+          var nxt = src.charAt(i);
+          if (nxt === ',') { i++; pushField(); continue; }
+          if (nxt === '\r') { i++; if (src.charAt(i) === '\n') i++; line++; lineStart = i; pushRow(); continue; }
+          if (nxt === '\n') { i++; line++; lineStart = i; pushRow(); continue; }
+          return {
+            ok: false,
+            error: { message: '닫는 큰따옴표 뒤에 문자가 붙어 있어요. 쉼표나 줄바꿈만 와야 해요.', line: line, col: colAt(i) }
+          };
+        }
+        pushRow();
+        continue;
+      }
+      if (ch === ',') { i++; pushField(); continue; }
+      if (ch === '\r') { i++; if (src.charAt(i) === '\n') i++; line++; lineStart = i; pushRow(); continue; }
+      if (ch === '\n') { i++; line++; lineStart = i; pushRow(); continue; }
+      field += ch;
+      fieldStarted = true;
+      i++;
+    }
+    if (fieldStarted || row.length > 0) pushRow();
+    return { ok: true, rows: rows };
+  }
+
+  function normalizeHeaders(cells) {
+    var result = [];
+    var taken = {};
+    cells.forEach(function (raw, idx) {
+      var base = String(raw == null ? '' : raw).trim();
+      if (!base) base = '열' + (idx + 1);
+      var name = base;
+      var k = 2;
+      while (taken[name]) { name = base + '_' + k; k++; }
+      taken[name] = true;
+      result.push(name);
+    });
+    return result;
+  }
+
+  function autoType(s) {
+    if (s === '') return '';
+    if (/^-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?$/.test(s)) {
+      var num = Number(s);
+      if (isFinite(num)) return num;
+    }
+    if (s === 'true') return true;
+    if (s === 'false') return false;
+    if (s === 'null') return null;
+    return s;
+  }
+
+  function csvToJsonValue(text, opts) {
+    opts = opts || {};
+    var parsed = parseCsv(text);
+    if (!parsed.ok) return parsed;
+    var rows = parsed.rows;
+    if (rows.length === 0) {
+      return { ok: false, error: { message: 'CSV에 내용이 없어요.', line: 1, col: 1 } };
+    }
+    var header = opts.header !== false;
+    var typed = !!opts.typed;
+    if (!header) {
+      return {
+        ok: true,
+        value: rows.map(function (r) { return r.map(function (c) { return typed ? autoType(c) : c; }); }),
+        columns: rows[0].length,
+        rowCount: rows.length
+      };
+    }
+    var headers = normalizeHeaders(rows[0]);
+    var out = [];
+    for (var r = 1; r < rows.length; r++) {
+      var rowVals = rows[r];
+      var obj = {};
+      for (var c = 0; c < headers.length; c++) {
+        var raw = c < rowVals.length ? rowVals[c] : '';
+        obj[headers[c]] = typed ? autoType(raw) : raw;
+      }
+      for (var x = headers.length; x < rowVals.length; x++) {
+        var key = '열' + (x + 1);
+        var k = 2;
+        while (Object.prototype.hasOwnProperty.call(obj, key)) { key = '열' + (x + 1) + '_' + k; k++; }
+        obj[key] = typed ? autoType(rowVals[x]) : rowVals[x];
+      }
+      out.push(obj);
+    }
+    return { ok: true, value: out, columns: headers, rowCount: out.length };
+  }
+
+  /* ---------------- 마크다운 표 ---------------- */
+  function mdCell(value) {
+    return cellText(value).replace(/\|/g, '\\|').replace(/\r\n|\r|\n/g, '<br>');
+  }
+
+  function toMarkdownTable(value, opts) {
+    var table = buildTable(value, opts);
+    if (!table.ok) return table;
+    if (!table.columns.length) return { ok: false, error: '표로 바꿀 내용이 비어 있어요.' };
+    var lines = [];
+    lines.push('| ' + table.columns.map(mdCell).join(' | ') + ' |');
+    lines.push('| ' + table.columns.map(function () { return '---'; }).join(' | ') + ' |');
+    table.rows.forEach(function (r) {
+      lines.push('| ' + r.map(mdCell).join(' | ') + ' |');
+    });
+    return { ok: true, md: lines.join('\n'), columns: table.columns, rowCount: table.rows.length };
+  }
+
+  /* ---------------- 경로 검색 · 경로 필터 ---------------- */
+  function tokensToPath(tokens) {
+    var out = '';
+    (tokens || []).forEach(function (tok) {
+      if (typeof tok === 'number') out += '[' + tok + ']';
+      else if (/^[^.\[\]"]+$/.test(String(tok))) out += (out ? '.' : '') + tok;
+      else out += '["' + String(tok).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"]';
+    });
+    return out || '$';
+  }
+
+  function parsePath(path) {
+    var s = String(path == null ? '' : path).trim();
+    var tokens = [];
+    var i = 0;
+    if (s.charAt(0) === '$') i = 1;
+    while (i < s.length) {
+      var ch = s.charAt(i);
+      if (ch === '.') { i++; continue; }
+      if (ch === '[') {
+        i++;
+        if (s.charAt(i) === '"' || s.charAt(i) === "'") {
+          var q = s.charAt(i);
+          i++;
+          var key = '';
+          while (i < s.length && s.charAt(i) !== q) {
+            if (s.charAt(i) === '\\' && i + 1 < s.length) { key += s.charAt(i + 1); i += 2; }
+            else { key += s.charAt(i); i++; }
+          }
+          if (s.charAt(i) !== q) return null;
+          i++;
+          if (s.charAt(i) !== ']') return null;
+          i++;
+          tokens.push(key);
+        } else {
+          var st = i;
+          while (i < s.length && s.charAt(i) !== ']') i++;
+          if (s.charAt(i) !== ']') return null;
+          var numStr = s.slice(st, i).trim();
+          i++;
+          if (!/^[0-9]+$/.test(numStr)) return null;
+          tokens.push(parseInt(numStr, 10));
+        }
+        continue;
+      }
+      var start = i;
+      while (i < s.length && s.charAt(i) !== '.' && s.charAt(i) !== '[') i++;
+      var k = s.slice(start, i).trim();
+      if (!k) return null;
+      tokens.push(k);
+    }
+    return tokens;
+  }
+
+  function previewValue(v, max) {
+    max = max || 40;
+    if (v === null) return 'null';
+    if (typeof v === 'string') return v.length > max ? v.slice(0, max) + '…' : v;
+    if (typeof v === 'number' || typeof v === 'boolean') return String(v);
+    if (Array.isArray(v)) return '[' + v.length + '개]';
+    if (isPlainObject(v)) return '{' + Object.keys(v).length + '개 키}';
+    return String(v);
+  }
+
+  function listPaths(value, opts) {
+    opts = opts || {};
+    var maxPaths = opts.maxPaths || 500;
+    var out = [];
+    function walk(v, tokens) {
+      if (out.length >= maxPaths) return;
+      if (Array.isArray(v)) {
+        if (v.length === 0) {
+          out.push({ path: tokensToPath(tokens), key: tokens.length ? String(tokens[tokens.length - 1]) : '', type: 'array', preview: '[]', value: v });
+          return;
+        }
+        for (var i = 0; i < v.length; i++) {
+          if (out.length >= maxPaths) return;
+          walk(v[i], tokens.concat([i]));
+        }
+        return;
+      }
+      if (isPlainObject(v)) {
+        var keys = Object.keys(v);
+        if (keys.length === 0) {
+          out.push({ path: tokensToPath(tokens), key: tokens.length ? String(tokens[tokens.length - 1]) : '', type: 'object', preview: '{}', value: v });
+          return;
+        }
+        for (var j = 0; j < keys.length; j++) {
+          if (out.length >= maxPaths) return;
+          walk(v[keys[j]], tokens.concat([keys[j]]));
+        }
+        return;
+      }
+      var last = tokens.length ? tokens[tokens.length - 1] : '';
+      out.push({
+        path: tokensToPath(tokens),
+        key: typeof last === 'string' ? last : (tokens.length ? '[' + last + ']' : ''),
+        type: typeOf(v),
+        preview: previewValue(v, 44),
+        value: v
+      });
+    }
+    walk(value, []);
+    if (out.length === 0) {
+      out.push({ path: '$', key: '', type: typeOf(value), preview: previewValue(value, 44), value: value });
+    }
+    return out;
+  }
+
+  function searchPaths(value, query, opts) {
+    opts = opts || {};
+    var all = listPaths(value, { maxPaths: opts.maxPaths || 500 });
+    var q = String(query == null ? '' : query).trim().toLowerCase();
+    if (!q) return { total: all.length, matches: [], query: q };
+    var limit = opts.limit || 50;
+    var matches = [];
+    for (var i = 0; i < all.length && matches.length < limit; i++) {
+      var p = all[i];
+      if (p.path.toLowerCase().indexOf(q) !== -1 || String(p.key).toLowerCase().indexOf(q) !== -1) {
+        matches.push({ path: p.path, key: p.key, type: p.type, preview: p.preview });
+      }
+    }
+    return { total: all.length, matches: matches, query: q };
+  }
+
+  function buildTrie(paths) {
+    var rootTrie = { keep: false, kids: {}, idx: null };
+    (paths || []).forEach(function (p) {
+      var toks = Array.isArray(p) ? p : parsePath(p);
+      if (!toks) return;
+      if (toks.length === 0) { rootTrie.keep = true; return; }
+      var node = rootTrie;
+      for (var i = 0; i < toks.length; i++) {
+        var t = toks[i];
+        if (typeof t === 'number') {
+          if (!node.idx) node.idx = {};
+          if (!node.idx[t]) node.idx[t] = { keep: false, kids: {}, idx: null };
+          node = node.idx[t];
+        } else {
+          if (!node.kids[t]) node.kids[t] = { keep: false, kids: {}, idx: null };
+          node = node.kids[t];
+        }
+      }
+      node.keep = true;
+    });
+    return rootTrie;
+  }
+
+  function pruneByTrie(v, node) {
+    if (!node) return undefined;
+    if (node.keep) return cloneValue(v);
+    if (Array.isArray(v)) {
+      if (!node.idx) return undefined;
+      var out = [];
+      Object.keys(node.idx).map(Number).sort(function (a, b) { return a - b; }).forEach(function (ix) {
+        if (ix < v.length) {
+          var r = pruneByTrie(v[ix], node.idx[ix]);
+          if (r !== undefined) out.push(r);
+        }
+      });
+      return out.length ? out : undefined;
+    }
+    if (isPlainObject(v)) {
+      var obj = {};
+      var any = false;
+      Object.keys(v).forEach(function (k) {
+        if (Object.prototype.hasOwnProperty.call(node.kids, k)) {
+          var r2 = pruneByTrie(v[k], node.kids[k]);
+          if (r2 !== undefined) { obj[k] = r2; any = true; }
+        }
+      });
+      return any ? obj : undefined;
+    }
+    return undefined;
+  }
+
+  function filterByPaths(value, paths) {
+    if (!paths || !paths.length) return value;
+    var trie = buildTrie(paths);
+    var res = pruneByTrie(value, trie);
+    return res === undefined ? null : res;
+  }
+
+  /* ---------------- 변환 이력 (내용은 저장하지 않음) ---------------- */
+  function makeHistoryId(now) {
+    var d = toDate(now);
+    return 'h-' + d.getTime().toString(36) + '-' + Math.floor(Math.random() * 1e6).toString(36);
+  }
+
+  function buildHistoryEntry(op, info, now) {
+    info = info || {};
+    return {
+      id: makeHistoryId(now),
+      at: toDate(now).toISOString(),
+      op: op,
+      label: OP_LABELS[op] || String(op || ''),
+      detail: String(info.detail || '').slice(0, 80),
+      inputChars: Math.max(0, Number(info.inputChars) || 0),
+      outputChars: Math.max(0, Number(info.outputChars) || 0),
+      inputLines: Math.max(0, Number(info.inputLines) || 0),
+      outputLines: Math.max(0, Number(info.outputLines) || 0)
+    };
+  }
+
+  function normalizeHistory(list) {
+    if (!Array.isArray(list)) return [];
+    var out = [];
+    list.forEach(function (h) {
+      if (!h || typeof h !== 'object' || !h.id || !h.op) return;
+      out.push({
+        id: String(h.id),
+        at: h.at || '',
+        op: String(h.op),
+        label: OP_LABELS[h.op] || String(h.label || h.op),
+        detail: String(h.detail || '').slice(0, 80),
+        inputChars: Math.max(0, Number(h.inputChars) || 0),
+        outputChars: Math.max(0, Number(h.outputChars) || 0),
+        inputLines: Math.max(0, Number(h.inputLines) || 0),
+        outputLines: Math.max(0, Number(h.outputLines) || 0)
+      });
+    });
+    return out.slice(0, MAX_HISTORY);
+  }
+
+  function addHistory(list, entry) {
+    var arr = Array.isArray(list) ? list.slice() : [];
+    arr.unshift(entry);
+    return arr.slice(0, MAX_HISTORY);
+  }
+
+  function removeHistory(list, id) {
+    return (Array.isArray(list) ? list : []).filter(function (h) { return h.id !== id; });
+  }
+
+  function clearHistory() { return []; }
+
+  var api = {
+    APP: APP,
+    MAX_HISTORY: MAX_HISTORY,
+    INDENTS: INDENTS,
+    SAMPLES: SAMPLES,
+    OP_LABELS: OP_LABELS,
+    pad2: pad2,
+    toDate: toDate,
+    ymdLocal: ymdLocal,
+    hmLocal: hmLocal,
+    formatDateTime: formatDateTime,
+    isoNow: isoNow,
+    isPlainObject: isPlainObject,
+    typeOf: typeOf,
+    cloneValue: cloneValue,
+    utf8Length: utf8Length,
+    countLines: countLines,
+    parseJson: parseJson,
+    formatError: formatError,
+    errorSnippet: errorSnippet,
+    normalizeIndent: normalizeIndent,
+    indentLabel: indentLabel,
+    compareKeys: compareKeys,
+    sortKeysDeep: sortKeysDeep,
+    formatJson: formatJson,
+    minifyJson: minifyJson,
+    formatJsonText: formatJsonText,
+    countKeys: countKeys,
+    describeValue: describeValue,
+    cellText: cellText,
+    flattenObject: flattenObject,
+    buildTable: buildTable,
+    guardFormula: guardFormula,
+    csvCell: csvCell,
+    jsonToCsv: jsonToCsv,
+    addBom: addBom,
+    parseCsv: parseCsv,
+    normalizeHeaders: normalizeHeaders,
+    autoType: autoType,
+    csvToJsonValue: csvToJsonValue,
+    mdCell: mdCell,
+    toMarkdownTable: toMarkdownTable,
+    tokensToPath: tokensToPath,
+    parsePath: parsePath,
+    previewValue: previewValue,
+    listPaths: listPaths,
+    searchPaths: searchPaths,
+    filterByPaths: filterByPaths,
+    makeHistoryId: makeHistoryId,
+    buildHistoryEntry: buildHistoryEntry,
+    normalizeHistory: normalizeHistory,
+    addHistory: addHistory,
+    removeHistory: removeHistory,
+    clearHistory: clearHistory
+  };
+
+  root.JsonCsvCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* JSON·CSV 포매터 & 표 변환기 — 팝업 로직 */
+(function () {
+  'use strict';
+
+  var core = window.JsonCsvCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {};
+
+  var IDS = ['headerCount', 'inputCard', 'inputStatus', 'sampleSelect', 'loadSampleBtn', 'importFile', 'clearInputBtn',
+    'inputText', 'inputMeta', 'inputKind', 'indentSelect', 'sortKeys', 'prettyBtn', 'minifyBtn', 'toCsvBtn', 'toJsonBtn',
+    'toMdBtn', 'flattenKeys', 'formulaGuard', 'csvTyped',
+    'outputCard', 'outputMeta', 'outputText', 'errorBox', 'errorTitle', 'errorMsg', 'errorDetail',
+    'copyOutputBtn', 'downloadJsonBtn', 'downloadCsvBtn', 'outputStatus',
+    'pathCard', 'pathSummary', 'keySearch', 'pathChips', 'clearPathsBtn', 'pathList', 'pathEmpty',
+    'historyCard', 'historyCount', 'clearHistoryBtn', 'historyList', 'historyEmpty', 'historyStatus', 'toast'];
+
+  var STORAGE_KEY = 'jcf_history';
+
+  var state = {
+    parsed: null,        /* { ok: true, value } — 현재 작업 대상 JSON 값 (입력 JSON 또는 CSV→JSON 변환 결과) */
+    jsonSource: 'input',
+    outputText: '',
+    outputKind: '',
+    pathFilter: [],
+    history: [],
+    confirmClearHistory: false
+  };
+
+  var toastTimer = null;
+
+  function cacheEls() { IDS.forEach(function (id) { els[id] = $(id); }); }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function fmtNum(n) {
+    return String(Number(n) || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  /* ---------------- 저장소 ---------------- */
+  function storageGet(keys) {
+    return new Promise(function (resolve) {
+      try {
+        if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+          var p = chrome.storage.local.get(keys);
+          if (p && typeof p.then === 'function') {
+            p.then(function (d) { resolve(d || {}); }, function () { resolve({}); });
+            return;
+          }
+          chrome.storage.local.get(keys, function (d) { resolve(d || {}); });
+          return;
+        }
+      } catch (e) {}
+      resolve({});
+    });
+  }
+
+  function storageSet(payload) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        var p = chrome.storage.local.set(payload);
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function persistHistory() {
+    var payload = {};
+    payload[STORAGE_KEY] = state.history;
+    storageSet(payload);
+  }
+
+  /* ---------------- 상태 문구 ---------------- */
+  function setStatus(el, text, isErr) {
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('err', !!isErr);
+  }
+
+  function setOutStatus(text, isErr) { setStatus(els.outputStatus, text, isErr); }
+
+  function showToast(text, isErr) {
+    els.toast.textContent = text || '';
+    els.toast.classList.toggle('err', !!isErr);
+    els.toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.hidden = true; }, 2600);
+  }
+
+  /* ---------------- 복사 · 다운로드 ---------------- */
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      var fallback = function () {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand && document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(!!ok);
+        } catch (e) { resolve(false); }
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+          return;
+        }
+      } catch (e) {}
+      fallback();
+    });
+  }
+
+  function downloadFile(filename, text, mime) {
+    try {
+      var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------------- 옵션 · 값 ---------------- */
+  function opts() {
+    return {
+      indent: els.indentSelect.value,
+      sortKeys: els.sortKeys.checked,
+      flatten: els.flattenKeys.checked,
+      formulaGuard: els.formulaGuard.checked,
+      typed: els.csvTyped.checked
+    };
+  }
+
+  function hasJsonValue() { return !!(state.parsed && state.parsed.ok); }
+
+  function effectiveValue() {
+    if (!hasJsonValue()) return undefined;
+    if (state.pathFilter.length) return core.filterByPaths(state.parsed.value, state.pathFilter);
+    return state.parsed.value;
+  }
+
+  function updateInputMeta() {
+    var text = els.inputText.value;
+    els.inputMeta.textContent = fmtNum(text.length) + '자 · ' + core.countLines(text) + '줄';
+  }
+
+  function setOutput(text, kind, meta) {
+    state.outputText = text || '';
+    state.outputKind = kind || '';
+    els.outputText.value = state.outputText;
+    els.outputMeta.textContent = meta || '결과 없음';
+  }
+
+  function prettyMetaText(out, o, prefix) {
+    return (prefix || 'JSON') + ' · ' + core.indentLabel(o.indent) + (o.sortKeys ? ' · 키 정렬' : '') + ' · ' + core.countLines(out) + '줄';
+  }
+
+  /* ---------------- 오류 표시 ---------------- */
+  function showJsonError(text, error) {
+    var snip = core.errorSnippet(text, error);
+    els.errorTitle.textContent = 'JSON 구문 오류 · 줄 ' + error.line + ' · 칸 ' + error.col;
+    els.errorMsg.textContent = error.message;
+    els.errorDetail.textContent = snip.lineText + '\n' + snip.caretLine;
+    els.errorBox.hidden = false;
+    setOutput('', '', '결과 없음');
+    setOutStatus(core.formatError(error), true);
+    showToast('구문 오류 — 줄 ' + error.line + ' · 칸 ' + error.col, true);
+  }
+
+  function showCsvError(text, error) {
+    var snip = core.errorSnippet(text, error);
+    els.errorTitle.textContent = 'CSV 구문 오류 · 줄 ' + error.line + ' · 칸 ' + error.col;
+    els.errorMsg.textContent = error.message;
+    els.errorDetail.textContent = snip.lineText + '\n' + snip.caretLine;
+    els.errorBox.hidden = false;
+    setOutput('', '', '결과 없음');
+    setOutStatus(core.formatError(error), true);
+    showToast('CSV 오류 — 줄 ' + error.line + ' · 칸 ' + error.col, true);
+  }
+
+  /* ---------------- 이력 ---------------- */
+  function recordHistory(op, detail, inputText, outputText) {
+    var entry = core.buildHistoryEntry(op, {
+      detail: detail,
+      inputChars: String(inputText == null ? '' : inputText).length,
+      outputChars: String(outputText == null ? '' : outputText).length,
+      inputLines: core.countLines(inputText),
+      outputLines: core.countLines(outputText)
+    }, new Date());
+    state.confirmClearHistory = false;
+    state.history = core.addHistory(state.history, entry);
+    persistHistory();
+    renderHistory();
+  }
+
+  function renderHistory() {
+    els.headerCount.textContent = '이력 ' + state.history.length + '건';
+    els.historyCount.textContent = state.history.length + '건';
+    els.historyEmpty.hidden = state.history.length > 0;
+    els.clearHistoryBtn.hidden = state.history.length === 0;
+    if (!state.confirmClearHistory) {
+      els.clearHistoryBtn.textContent = '전체 삭제';
+      els.clearHistoryBtn.classList.remove('confirm');
+    }
+    els.historyList.innerHTML = state.history.map(function (h) {
+      return '<li class="history-item" data-id="' + esc(h.id) + '">' +
+        '<div class="his-main">' +
+          '<div class="his-top"><span class="his-op">' + esc(h.label) + '</span><span class="his-time">' + esc(core.formatDateTime(h.at)) + '</span></div>' +
+          '<div class="his-detail">' + esc(h.detail) + '</div>' +
+          '<div class="his-size">입력 ' + fmtNum(h.inputChars) + '자 → 출력 ' + fmtNum(h.outputChars) + '자</div>' +
+        '</div>' +
+        '<button class="his-del" type="button" data-del="' + esc(h.id) + '" aria-label="이력 삭제">✕</button>' +
+      '</li>';
+    }).join('');
+  }
+
+  function onHistoryClick(e) {
+    var btn = e.target.closest('button[data-del]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-del');
+    state.confirmClearHistory = false;
+    state.history = core.removeHistory(state.history, id);
+    persistHistory();
+    renderHistory();
+    setStatus(els.historyStatus, '✓ 이력 항목 삭제됨', false);
+    showToast('✓ 이력 삭제됨');
+  }
+
+  function onClearHistory() {
+    if (!state.confirmClearHistory) {
+      state.confirmClearHistory = true;
+      els.clearHistoryBtn.textContent = '정말 삭제?';
+      els.clearHistoryBtn.classList.add('confirm');
+      setStatus(els.historyStatus, '한 번 더 누르면 이력이 모두 삭제됩니다.', false);
+      return;
+    }
+    state.confirmClearHistory = false;
+    state.history = core.clearHistory();
+    persistHistory();
+    renderHistory();
+    setStatus(els.historyStatus, '✓ 이력 전체 삭제됨', false);
+    showToast('✓ 이력 전체 삭제됨');
+  }
+
+  /* ---------------- 키 검색 · 경로 필터 ---------------- */
+  function renderPathSection() {
+    els.pathChips.innerHTML = state.pathFilter.map(function (p, idx) {
+      return '<span class="chip"><span>' + esc(p) + '</span><button type="button" data-chip="' + idx + '" aria-label="경로 제거">✕</button></span>';
+    }).join('');
+    els.pathChips.hidden = state.pathFilter.length === 0;
+    els.clearPathsBtn.hidden = state.pathFilter.length === 0;
+
+    if (!hasJsonValue()) {
+      els.pathSummary.textContent = '';
+      els.pathList.innerHTML = '';
+      els.pathEmpty.textContent = els.inputText.value.trim()
+        ? 'JSON 입력을 불러오면 경로를 검색할 수 있어요. (CSV는 [CSV → JSON]을 먼저 누르세요)'
+        : 'JSON을 입력하면 키 경로를 찾아 드려요.';
+      els.pathEmpty.hidden = false;
+      return;
+    }
+
+    var total = core.listPaths(state.parsed.value, { maxPaths: 500 }).length;
+    var q = els.keySearch.value.trim();
+    if (!q) {
+      els.pathSummary.textContent = '경로 ' + total + '개';
+      els.pathList.innerHTML = '';
+      els.pathEmpty.textContent = '키 이름이나 경로 일부를 입력하면 일치하는 경로를 보여줘요. 경로를 누르면 그 키만 남는 필터가 켜집니다.';
+      els.pathEmpty.hidden = false;
+      return;
+    }
+
+    var res = core.searchPaths(state.parsed.value, q, { limit: 50 });
+    els.pathSummary.textContent = '경로 ' + res.total + '개 · ' + res.matches.length + '개 일치';
+    if (!res.matches.length) {
+      els.pathList.innerHTML = '';
+      els.pathEmpty.textContent = '일치하는 경로가 없어요.';
+      els.pathEmpty.hidden = false;
+      return;
+    }
+    els.pathEmpty.hidden = true;
+    els.pathList.innerHTML = res.matches.slice(0, 12).map(function (m) {
+      var sel = state.pathFilter.indexOf(m.path) !== -1;
+      return '<li><button type="button" class="path-item' + (sel ? ' selected' : '') + '" data-path="' + esc(m.path) + '">' +
+        '<span class="path-check">' + (sel ? '✓' : '+') + '</span>' +
+        '<span class="path-name">' + esc(m.path) + '</span>' +
+        '<span class="path-preview">' + esc(m.preview) + '</span>' +
+        '<span class="path-type">' + esc(m.type) + '</span>' +
+        '</button></li>';
+    }).join('');
+  }
+
+  function onPathListClick(e) {
+    var btn = e.target.closest('button[data-path]');
+    if (!btn) return;
+    var p = btn.getAttribute('data-path');
+    var idx = state.pathFilter.indexOf(p);
+    if (idx === -1) state.pathFilter.push(p);
+    else state.pathFilter.splice(idx, 1);
+    applyPathFilter();
+  }
+
+  function onPathChipsClick(e) {
+    var btn = e.target.closest('button[data-chip]');
+    if (!btn) return;
+    var idx = Number(btn.getAttribute('data-chip'));
+    if (idx >= 0 && idx < state.pathFilter.length) {
+      state.pathFilter.splice(idx, 1);
+      applyPathFilter();
+    }
+  }
+
+  function applyPathFilter() {
+    if (!hasJsonValue()) { renderPathSection(); return; }
+    var o = opts();
+    var value = effectiveValue();
+    var out = core.formatJson(value, { indent: o.indent, sortKeys: o.sortKeys });
+    els.errorBox.hidden = true;
+    if (state.pathFilter.length) {
+      setOutput(out, 'json', 'JSON · 경로 필터 ' + state.pathFilter.length + '개 · ' + core.countLines(out) + '줄');
+      setOutStatus('✓ 경로 필터 ' + state.pathFilter.length + '개 적용 · ' + core.countLines(out) + '줄', false);
+      recordHistory('filter', '경로 ' + state.pathFilter.length + '개 선택', els.inputText.value, out);
+    } else {
+      setOutput(out, 'json', prettyMetaText(out, o));
+      setOutStatus('✓ 경로 필터 해제', false);
+    }
+    renderPathSection();
+  }
+
+  /* ---------------- 입력 이벤트 ---------------- */
+  function onInputChanged() {
+    els.errorBox.hidden = true;
+    updateInputMeta();
+    state.parsed = null;
+    state.jsonSource = 'input';
+    state.pathFilter = [];
+    var text = els.inputText.value;
+    var trimmed = text.trim();
+    if (trimmed) {
+      var p = core.parseJson(text);
+      if (p.ok) {
+        state.parsed = p;
+        els.inputKind.textContent = 'JSON · ' + core.describeValue(p.value);
+        els.inputKind.classList.remove('err');
+      } else if (looksLikeCsv(trimmed)) {
+        els.inputKind.textContent = 'CSV로 보여요 — [CSV → JSON]';
+      } else {
+        els.inputKind.textContent = '';
+      }
+    } else {
+      els.inputKind.textContent = '';
+    }
+    renderPathSection();
+  }
+
+  function looksLikeCsv(trimmed) {
+    var first = trimmed.charAt(0);
+    if (first === '{' || first === '[' || first === '"') return false;
+    return trimmed.indexOf(',') !== -1 || trimmed.indexOf('\n') !== -1;
+  }
+
+  /* ---------------- 변환 동작 ---------------- */
+  function doPretty() {
+    var o = opts();
+    var text = els.inputText.value;
+    var parsed = core.parseJson(text);
+    if (!parsed.ok) return showJsonError(text, parsed.error);
+    state.parsed = parsed;
+    state.jsonSource = 'input';
+    var value = effectiveValue();
+    var out = core.formatJson(value, { indent: o.indent, sortKeys: o.sortKeys });
+    els.errorBox.hidden = true;
+    setOutput(out, 'json', prettyMetaText(out, o) + (state.pathFilter.length ? ' · 경로 필터 ' + state.pathFilter.length + '개' : ''));
+    setOutStatus('✓ 정렬 완료 · ' + core.indentLabel(o.indent) + (o.sortKeys ? ' · 키 정렬' : '') + ' · ' + core.countLines(out) + '줄', false);
+    recordHistory('pretty', core.indentLabel(o.indent) + (o.sortKeys ? ' · 키 정렬' : ''), text, out);
+    renderPathSection();
+    showToast('✓ JSON 정렬 완료');
+  }
+
+  function doMinify() {
+    var o = opts();
+    var text = els.inputText.value;
+    var parsed = core.parseJson(text);
+    if (!parsed.ok) return showJsonError(text, parsed.error);
+    state.parsed = parsed;
+    state.jsonSource = 'input';
+    var value = effectiveValue();
+    var out = core.minifyJson(value, { sortKeys: o.sortKeys });
+    els.errorBox.hidden = true;
+    setOutput(out, 'json', 'JSON 압축 · ' + fmtNum(out.length) + '자 · ' + core.countLines(out) + '줄');
+    setOutStatus('✓ 압축 완료 · ' + fmtNum(out.length) + '자', false);
+    recordHistory('minify', (o.sortKeys ? '키 정렬 · ' : '') + '공백 제거', text, out);
+    renderPathSection();
+    showToast('✓ JSON 압축 완료');
+  }
+
+  function doToCsv() {
+    var o = opts();
+    var text = els.inputText.value;
+    if (!hasJsonValue()) {
+      var parsed = core.parseJson(text);
+      if (!parsed.ok) return showJsonError(text, parsed.error);
+      state.parsed = parsed;
+      state.jsonSource = 'input';
+    }
+    var value = effectiveValue();
+    var res = core.jsonToCsv(value, { flatten: o.flatten, formulaGuard: o.formulaGuard, header: true });
+    if (!res.ok) {
+      els.errorBox.hidden = true;
+      setOutput('', '', '결과 없음');
+      setOutStatus(res.error, true);
+      showToast(res.error, true);
+      return;
+    }
+    els.errorBox.hidden = true;
+    setOutput(res.csv, 'csv', 'CSV · 행 ' + res.rowCount + ' · 열 ' + res.columnCount);
+    setOutStatus('✓ CSV 변환 완료 · ' + res.rowCount + '행 · ' + res.columnCount + '열', false);
+    recordHistory('toCsv', '행 ' + res.rowCount + ' · 열 ' + res.columnCount + (o.flatten ? ' · 점 표기' : '') + (o.formulaGuard ? ' · 수식 방지' : ''), text, res.csv);
+    showToast('✓ CSV로 변환 완료');
+  }
+
+  function doToJson() {
+    var o = opts();
+    var text = els.inputText.value;
+    var res = core.csvToJsonValue(text, { header: true, typed: o.typed });
+    if (!res.ok) return showCsvError(text, res.error);
+    state.parsed = { ok: true, value: res.value };
+    state.jsonSource = 'csv';
+    state.pathFilter = [];
+    els.inputKind.textContent = 'CSV ' + (res.rowCount + 1) + '행 → JSON';
+    var out = core.formatJson(res.value, { indent: o.indent, sortKeys: o.sortKeys });
+    els.errorBox.hidden = true;
+    setOutput(out, 'json', 'JSON · ' + core.indentLabel(o.indent) + (o.sortKeys ? ' · 키 정렬' : '') + ' · ' + res.rowCount + '행');
+    setOutStatus('✓ JSON 변환 완료 · ' + res.rowCount + '행 · ' + res.columns.length + '열', false);
+    recordHistory('toJson', '행 ' + res.rowCount + ' · 열 ' + res.columns.length + (o.typed ? ' · 자동 타입' : ''), text, out);
+    renderPathSection();
+    showToast('✓ JSON으로 변환 완료');
+  }
+
+  function doMarkdown() {
+    var o = opts();
+    var text = els.inputText.value;
+    if (!hasJsonValue()) {
+      var parsed = core.parseJson(text);
+      if (parsed.ok) {
+        state.parsed = parsed;
+        state.jsonSource = 'input';
+      } else {
+        /* CSV 입력이면 자동으로 읽어 표로 변환 */
+        var csvRes = core.csvToJsonValue(text, { header: true, typed: false });
+        if (csvRes.ok) {
+          state.parsed = { ok: true, value: csvRes.value };
+          state.jsonSource = 'csv';
+          state.pathFilter = [];
+          els.inputKind.textContent = 'CSV ' + (csvRes.rowCount + 1) + '행 → JSON';
+          renderPathSection();
+        } else {
+          return showJsonError(text, parsed.error);
+        }
+      }
+    }
+    var value = effectiveValue();
+    var res = core.toMarkdownTable(value, { flatten: o.flatten });
+    if (!res.ok) {
+      els.errorBox.hidden = true;
+      setOutput('', '', '결과 없음');
+      setOutStatus(res.error, true);
+      showToast(res.error, true);
+      return;
+    }
+    els.errorBox.hidden = true;
+    setOutput(res.md, 'md', '마크다운 표 · 행 ' + res.rowCount + ' · 열 ' + res.columns.length);
+    recordHistory('markdown', '행 ' + res.rowCount + ' · 열 ' + res.columns.length, text, res.md);
+    copyText(res.md).then(function (ok) {
+      if (ok) {
+        setOutStatus('✓ 마크다운 표 복사됨 · ' + res.rowCount + '행', false);
+        showToast('✓ 마크다운 표 복사됨');
+      } else {
+        setOutStatus('마크다운 표를 만들었지만 복사에 실패했어요. 결과에서 직접 선택해 복사하세요.', true);
+        showToast('복사 실패 — 결과에서 직접 선택하세요', true);
+      }
+    });
+  }
+
+  function doCopyOutput() {
+    if (!state.outputText) {
+      setOutStatus('복사할 결과가 없어요.', true);
+      showToast('복사할 결과가 없어요', true);
+      return;
+    }
+    copyText(state.outputText).then(function (ok) {
+      if (ok) {
+        setOutStatus('✓ 결과 복사됨 · ' + fmtNum(state.outputText.length) + '자', false);
+        showToast('✓ 클립보드에 복사됨');
+      } else {
+        setOutStatus('복사에 실패했어요. 결과 칸에서 직접 선택해 복사하세요.', true);
+        showToast('복사 실패 — 직접 선택해 복사하세요', true);
+      }
+    });
+  }
+
+  function doDownloadJson() {
+    if (!hasJsonValue()) {
+      setOutStatus('JSON을 먼저 입력해 주세요.', true);
+      showToast('JSON 입력이 필요해요', true);
+      return;
+    }
+    var o = opts();
+    var text = (state.outputKind === 'json' && state.outputText)
+      ? state.outputText
+      : core.formatJson(effectiveValue(), { indent: o.indent, sortKeys: o.sortKeys });
+    var name = 'json-formatted-' + core.ymdLocal(new Date()) + '.json';
+    if (downloadFile(name, text, 'application/json;charset=utf-8')) {
+      setOutStatus('✓ JSON 파일 다운로드됨 · ' + name, false);
+      showToast('✓ JSON 파일 저장됨');
+    } else {
+      setOutStatus('JSON 다운로드에 실패했어요.', true);
+    }
+  }
+
+  function doDownloadCsv() {
+    if (!hasJsonValue()) {
+      setOutStatus('JSON을 먼저 입력해 주세요.', true);
+      showToast('JSON 입력이 필요해요', true);
+      return;
+    }
+    var o = opts();
+    var res = core.jsonToCsv(effectiveValue(), { flatten: o.flatten, formulaGuard: o.formulaGuard, header: true });
+    if (!res.ok) {
+      setOutStatus(res.error, true);
+      showToast(res.error, true);
+      return;
+    }
+    var hadCsv = state.outputKind === 'csv';
+    els.errorBox.hidden = true;
+    setOutput(res.csv, 'csv', 'CSV · 행 ' + res.rowCount + ' · 열 ' + res.columnCount);
+    var name = 'json-to-csv-' + core.ymdLocal(new Date()) + '.csv';
+    if (downloadFile(name, core.addBom(res.csv), 'text/csv;charset=utf-8')) {
+      setOutStatus('✓ CSV 파일 다운로드됨 · ' + res.rowCount + '행 · UTF-8 BOM', false);
+      showToast('✓ CSV 파일 저장됨');
+    } else {
+      setOutStatus('CSV 다운로드에 실패했어요.', true);
+    }
+    if (!hadCsv) {
+      recordHistory('toCsv', '행 ' + res.rowCount + ' · 열 ' + res.columnCount + (o.flatten ? ' · 점 표기' : '') + (o.formulaGuard ? ' · 수식 방지' : ''), els.inputText.value, res.csv);
+    }
+  }
+
+  /* ---------------- 샘플 · 파일 ---------------- */
+  function loadSample(id) {
+    var s = core.SAMPLES.filter(function (x) { return x.id === id; })[0];
+    if (!s) return false;
+    var parsed = core.parseJson(s.json);
+    els.inputText.value = s.json;
+    els.keySearch.value = '';
+    state.pathFilter = [];
+    state.parsed = parsed.ok ? parsed : null;
+    state.jsonSource = 'input';
+    els.inputKind.textContent = parsed.ok ? ('JSON · ' + core.describeValue(parsed.value) + ' · 샘플') : '';
+    updateInputMeta();
+    els.errorBox.hidden = true;
+    var o = opts();
+    var out = core.formatJson(effectiveValue(), { indent: o.indent, sortKeys: o.sortKeys });
+    setOutput(out, 'json', prettyMetaText(out, o));
+    setOutStatus('✓ 샘플 불러옴: ' + s.label, false);
+    setStatus(els.inputStatus, '✓ 샘플: ' + s.label, false);
+    renderPathSection();
+    return true;
+  }
+
+  function onLoadSampleClick() {
+    var id = els.sampleSelect.value;
+    if (!id) {
+      setStatus(els.inputStatus, '샘플을 먼저 선택해 주세요.', true);
+      return;
+    }
+    loadSample(id);
+  }
+
+  function doClearInput() {
+    els.inputText.value = '';
+    els.keySearch.value = '';
+    els.sampleSelect.value = '';
+    state.parsed = null;
+    state.jsonSource = 'input';
+    state.pathFilter = [];
+    state.outputText = '';
+    state.outputKind = '';
+    els.outputText.value = '';
+    els.outputMeta.textContent = '결과 없음';
+    els.errorBox.hidden = true;
+    els.inputKind.textContent = '';
+    setStatus(els.inputStatus, '', false);
+    setOutStatus('', false);
+    updateInputMeta();
+    renderPathSection();
+  }
+
+  function onImportFile(ev) {
+    var input = ev.target;
+    var file = input.files && input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var text = String(reader.result || '');
+      var name = file.name || 'file';
+      els.inputText.value = text;
+      els.keySearch.value = '';
+      state.pathFilter = [];
+      els.errorBox.hidden = true;
+      updateInputMeta();
+      var o = opts();
+      var isJsonExt = /\.json$/i.test(name);
+      var isCsvExt = /\.csv$/i.test(name);
+      var first = text.replace(/^\uFEFF/, '').trim().charAt(0);
+      var jsonLike = isJsonExt || (!isCsvExt && (first === '{' || first === '['));
+      if (jsonLike) {
+        var p = core.parseJson(text);
+        if (p.ok) {
+          state.parsed = p;
+          state.jsonSource = 'input';
+          els.inputKind.textContent = 'JSON · ' + core.describeValue(p.value);
+          var out = core.formatJson(effectiveValue(), { indent: o.indent, sortKeys: o.sortKeys });
+          setOutput(out, 'json', prettyMetaText(out, o));
+          setOutStatus('✓ 파일 불러옴: ' + name, false);
+          setStatus(els.inputStatus, '✓ 파일: ' + name, false);
+        } else {
+          state.parsed = null;
+          showJsonError(text, p.error);
+        }
+      } else {
+        state.parsed = null;
+        state.jsonSource = 'input';
+        var res = core.csvToJsonValue(text, { header: true, typed: o.typed });
+        if (res.ok) {
+          state.parsed = { ok: true, value: res.value };
+          state.jsonSource = 'csv';
+          els.inputKind.textContent = 'CSV ' + (res.rowCount + 1) + '행 → JSON';
+          var out2 = core.formatJson(res.value, { indent: o.indent, sortKeys: o.sortKeys });
+          setOutput(out2, 'json', 'JSON · ' + core.indentLabel(o.indent) + (o.sortKeys ? ' · 키 정렬' : '') + ' · ' + res.rowCount + '행');
+          setOutStatus('✓ CSV 파일 불러옴 → JSON 변환 · ' + res.rowCount + '행', false);
+          setStatus(els.inputStatus, '✓ 파일: ' + name, false);
+        } else {
+          showCsvError(text, res.error);
+        }
+      }
+      renderPathSection();
+      try { input.value = ''; } catch (e) {}
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  /* ---------------- 초기화 ---------------- */
+  function buildStaticOptions() {
+    els.indentSelect.innerHTML = core.INDENTS.map(function (it) {
+      return '<option value="' + esc(it.id) + '">' + esc(it.label) + '</option>';
+    }).join('');
+    els.indentSelect.value = '2';
+    els.sampleSelect.innerHTML = '<option value="">샘플 선택…</option>' + core.SAMPLES.map(function (s) {
+      return '<option value="' + esc(s.id) + '">' + esc(s.label) + ' — ' + esc(s.hint) + '</option>';
+    }).join('');
+    els.sampleSelect.value = '';
+  }
+
+  function bindEvents() {
+    els.inputText.addEventListener('input', onInputChanged);
+    els.prettyBtn.addEventListener('click', doPretty);
+    els.minifyBtn.addEventListener('click', doMinify);
+    els.toCsvBtn.addEventListener('click', doToCsv);
+    els.toJsonBtn.addEventListener('click', doToJson);
+    els.toMdBtn.addEventListener('click', doMarkdown);
+    els.copyOutputBtn.addEventListener('click', doCopyOutput);
+    els.downloadJsonBtn.addEventListener('click', doDownloadJson);
+    els.downloadCsvBtn.addEventListener('click', doDownloadCsv);
+    els.loadSampleBtn.addEventListener('click', onLoadSampleClick);
+    els.clearInputBtn.addEventListener('click', doClearInput);
+    els.importFile.addEventListener('change', onImportFile);
+    els.keySearch.addEventListener('input', renderPathSection);
+    els.pathList.addEventListener('click', onPathListClick);
+    els.pathChips.addEventListener('click', onPathChipsClick);
+    els.clearPathsBtn.addEventListener('click', function () {
+      state.pathFilter = [];
+      applyPathFilter();
+    });
+    els.historyList.addEventListener('click', onHistoryClick);
+    els.clearHistoryBtn.addEventListener('click', onClearHistory);
+  }
+
+  function init() {
+    cacheEls();
+    buildStaticOptions();
+    bindEvents();
+    storageGet([STORAGE_KEY]).then(function (d) {
+      state.history = core.normalizeHistory(d && d[STORAGE_KEY]);
+      renderHistory();
+      var first = core.SAMPLES[0];
+      els.sampleSelect.value = first.id;
+      loadSample(first.id);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

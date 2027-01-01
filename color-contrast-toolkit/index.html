@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>색상 변환·WCAG 명암비·조화 팔레트 도구 — HEX·RGB·HSL·HSV</title>
+<meta name="description" content="HEX·RGB·HSL·HSV 색상 변환, WCAG 2.1 명암비(AA·AAA) 판정, 조화 팔레트 5종과 50~900 명도 단계, CSS·JSON 팔레트 내보내기와 보관함까지 브라우저 안에서 무료로 처리합니다.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://big-storage.github.io/dev-tools/color-contrast-toolkit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dev Tools">
+<meta property="og:url" content="https://big-storage.github.io/dev-tools/color-contrast-toolkit/">
+<meta property="og:title" content="색상 변환·WCAG 명암비·조화 팔레트 도구 — HEX·RGB·HSL·HSV">
+<meta property="og:description" content="HEX·RGB·HSL·HSV 색상 변환, WCAG 2.1 명암비(AA·AAA) 판정, 조화 팔레트 5종과 50~900 명도 단계, CSS·JSON 팔레트 내보내기와 보관함까지 브라우저 안에서 무료로 처리합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="색상 변환·WCAG 명암비·조화 팔레트 도구 — HEX·RGB·HSL·HSV">
+<meta name="twitter:description" content="HEX·RGB·HSL·HSV 색상 변환, WCAG 2.1 명암비(AA·AAA) 판정, 조화 팔레트 5종과 50~900 명도 단계, CSS·JSON 팔레트 내보내기와 보관함까지 브라우저 안에서 무료로 처리합니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='28' font-weight='bold' fill='white' text-anchor='middle'%3E🎨%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "색상 변환·명암비·팔레트 도구",
+  "url": "https://big-storage.github.io/dev-tools/color-contrast-toolkit/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "description": "HEX·RGB·HSL·HSV 색상 변환, WCAG 2.1 명암비(AA·AAA) 판정, 조화 팔레트 5종과 50~900 명도 단계, CSS·JSON 팔레트 내보내기와 보관함까지 브라우저 안에서 무료로 처리합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+
+/* ===== Dev Tools hub chrome (shared on every converted tool page) ===== */
+:root{
+  --dt-ink:#111827;--dt-dim:#4b5563;--dt-line:#e2e4ee;--dt-surface:#ffffff;--dt-brand:#4f46e5;--dt-brand2:#7c3aed;
+}
+@media (prefers-color-scheme: dark){
+  :root{--dt-ink:#eef2ff;--dt-dim:#a5a1c2;--dt-line:#2c2a4a;--dt-surface:#17162a;--dt-brand:#a5b4fc;--dt-brand2:#c4b5fd;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+.dt-top{position:sticky;top:0;z-index:50;background:var(--dt-surface);border-bottom:1px solid var(--dt-line)}
+.dt-top-in{max-width:1060px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;gap:14px}
+.dt-brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--dt-ink);text-decoration:none;letter-spacing:-.02em;font-size:15px;line-height:1.1}
+.dt-logo{width:28px;height:28px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-family:var(--mono,monospace);font-size:13px;font-weight:700}
+.dt-brand small{display:block;font-size:10px;font-weight:500;color:var(--dt-dim);line-height:1.2}
+.dt-nav{margin-left:auto;display:flex;gap:16px;font-size:13px}
+.dt-nav a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-nav a:hover{color:var(--dt-ink)}
+.dt-crumbs{max-width:1060px;margin:0 auto;padding:14px 16px 0;font-size:12.5px;color:var(--dt-dim);display:flex;gap:6px;align-items:center;flex-wrap:wrap;line-height:1.5}
+.dt-crumbs a{color:var(--dt-brand);text-decoration:none;font-weight:700}
+.dt-crumbs a:hover{text-decoration:underline}
+.dt-shell{width:100%;margin:0 auto;padding:12px 12px 0}
+.dt-lede{margin:0 0 12px;font-size:13.5px;line-height:1.65;color:var(--dt-dim);word-break:keep-all}
+.dt-app{background:var(--bg,#fff);border:1px solid var(--dt-line);border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.10);text-align:left;width:100%}
+.dt-app .hd{border-radius:15px 15px 0 0}
+.dt-app .top{border-radius:15px 15px 0 0}
+.dt-foot{margin-top:24px;border-top:1px solid var(--dt-line);padding:18px 16px 30px;font-size:12.5px;color:var(--dt-dim)}
+.dt-foot-in{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.dt-foot a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-foot a:hover{color:var(--dt-ink);text-decoration:underline}
+.dt-spacer{flex:1}
+@media (max-width:560px){
+  .dt-nav{display:none}
+  .dt-brand small{display:none}
+  .dt-top-in{height:50px;padding:0 12px}
+  .dt-crumbs{padding:10px 12px 0}
+  .dt-shell{padding:10px 8px 0}
+  .dt-lede{font-size:12.5px;margin-bottom:10px}
+  .dt-app{border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+  .dt-app .hd{border-radius:13px 13px 0 0}
+  .dt-foot-in{gap:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+:root {
+  --accent: #4f46e5;
+  --accent-dark: #3730a3;
+  --accent-soft: #eef2ff;
+  --primary-bg: #4f46e5;
+  --primary-ink: #ffffff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-line: #bbf7d0;
+  --bad: #b91c1c;
+  --bad-bg: #fee2e2;
+  --bad-line: #fecaca;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f6f5fb;
+  --card: #ffffff;
+  --input-bg: #ffffff;
+  --chip: #eef2ff;
+  --code-bg: #f8fafc;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #a5b4fc;
+    --accent-dark: #c7d2fe;
+    --accent-soft: #1e1b4b;
+    --primary-bg: #6366f1;
+    --ok: #4ade80;
+    --ok-bg: #06301b;
+    --ok-line: #166534;
+    --bad: #fca5a5;
+    --bad-bg: #3b1212;
+    --bad-line: #7f1d1d;
+    --ink: #eef2ff;
+    --muted: #9ca3af;
+    --line: #2c2a4a;
+    --bg: #0f0e1a;
+    --card: #17162a;
+    --input-bg: #1e1c36;
+    --chip: #232145;
+    --code-bg: #12111f;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+body {
+  width: 420px;
+  max-height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hd {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #6366f1, #9333ea);
+  color: #fff;
+}
+.hd-icon {
+  width: 38px; height: 38px; flex: 0 0 auto; border-radius: 11px;
+  background: rgba(255, 255, 255, .22);
+  display: flex; align-items: center; justify-content: center;
+}
+.hd-split {
+  display: block; width: 24px; height: 24px; border-radius: 50%;
+  background: linear-gradient(90deg, #111827 0 50%, #f8fafc 50% 100%);
+  border: 2px solid rgba(255, 255, 255, .85);
+}
+.hd-text { min-width: 0; flex: 1 1 auto; }
+.hd h1 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd p { margin: 1px 0 0; font-size: 10px; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd-ratio {
+  flex: 0 0 auto; font-family: var(--mono); font-size: 11px; font-weight: 800;
+  background: rgba(255, 255, 255, .2); padding: 3px 8px; border-radius: 99px; white-space: nowrap;
+}
+
+.tabs {
+  display: flex; gap: 4px; padding: 8px 10px 0;
+}
+.tab {
+  flex: 1 1 0; border: 1px solid transparent; border-bottom: none;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12px; font-weight: 800;
+  padding: 7px 4px; border-radius: 10px 10px 0 0; cursor: pointer;
+  transition: background 80ms ease-out, color 80ms ease-out;
+}
+.tab:hover { color: var(--accent-dark); }
+.tab.active {
+  background: var(--card); color: var(--accent-dark);
+  border-color: var(--line);
+  box-shadow: 0 -1px 2px rgba(30, 27, 75, .04);
+}
+.tab[aria-selected="true"] { color: var(--accent-dark); }
+
+main { padding: 8px 10px 2px; display: flex; flex-direction: column; gap: 9px; }
+.panel { display: flex; flex-direction: column; gap: 9px; }
+.panel[hidden] { display: none; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 10px 11px;
+  box-shadow: 0 1px 2px rgba(30, 27, 75, .05);
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; min-height: 18px; }
+.card-head h2 { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
+.head-badge {
+  font-size: 10px; font-weight: 800; color: var(--accent-dark);
+  background: var(--accent-soft); border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 99px; white-space: nowrap; font-family: var(--mono);
+}
+.sub-title { font-size: 11px; font-weight: 800; color: var(--accent-dark); margin-bottom: 6px; }
+
+.text-input {
+  width: 100%; min-width: 0;
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px;
+  font-family: inherit; font-size: 12px; color: var(--ink); background: var(--input-bg);
+}
+.text-input::placeholder { color: var(--muted); opacity: .82; }
+.text-input:focus { outline: 2px solid rgba(99, 102, 241, .22); border-color: var(--accent); }
+.text-input.invalid { border-color: var(--bad); background: var(--bad-bg); }
+.hex-input { font-family: var(--mono); font-size: 11.5px; font-weight: 700; padding: 5px 6px; text-transform: lowercase; }
+
+/* 변환·명암비 */
+.color-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.color-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 8px; min-width: 0; box-shadow: 0 1px 2px rgba(30, 27, 75, .05);
+}
+.cc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+.cc-label { font-size: 11px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
+.cc-label small { font-size: 9.5px; font-weight: 700; color: var(--muted); }
+.cc-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line); flex: 0 0 auto; }
+.cc-inputs { display: flex; align-items: center; gap: 4px; margin-bottom: 5px; }
+.color-picker {
+  width: 32px; height: 28px; flex: 0 0 auto; padding: 0; border: 1px solid var(--line);
+  border-radius: 7px; background: var(--input-bg); cursor: pointer;
+}
+.cc-inputs .hex-input { flex: 1 1 auto; }
+.eye-btn { flex: 0 0 auto; padding: 3px 5px !important; font-size: 9px !important; }
+.fmt-row { display: flex; align-items: center; gap: 4px; min-width: 0; line-height: 1.6; }
+.fmt-key { flex: 0 0 20px; font-size: 8.5px; font-weight: 800; color: var(--muted); }
+.fmt-val { flex: 1 1 auto; min-width: 0; font-family: var(--mono); font-size: 9.3px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.copy-btn {
+  flex: 0 0 auto; border: none; background: var(--chip); color: var(--accent-dark);
+  font-family: inherit; font-size: 8.5px; font-weight: 800; padding: 1px 5px;
+  border-radius: 5px; cursor: pointer; line-height: 1.5;
+}
+.copy-btn:hover { filter: brightness(.96); }
+
+.swap-row { display: flex; justify-content: center; }
+.swap-btn { width: 100%; font-size: 11.5px; padding: 6px 10px; border-radius: 9px; }
+
+.preset-card { padding: 8px 10px 9px; }
+.preset-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.preset-btn {
+  display: flex; align-items: center; gap: 5px; min-width: 0;
+  border: 1px solid var(--line); background: var(--card); border-radius: 8px;
+  padding: 4px 5px; cursor: pointer; font-family: inherit; color: var(--ink);
+  transition: background 80ms ease-out, border-color 80ms ease-out;
+}
+.preset-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+.preset-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+.preset-mini { display: inline-flex; flex: 0 0 auto; border-radius: 5px; overflow: hidden; border: 1px solid var(--line); }
+.preset-mini i { display: block; width: 10px; height: 16px; }
+.preset-name { font-size: 9.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.ratio-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ratio-main { min-width: 0; }
+.ratio-label { font-size: 9.5px; font-weight: 800; color: var(--muted); }
+.ratio-value { font-family: var(--mono); font-size: 25px; font-weight: 800; letter-spacing: -.8px; color: var(--accent-dark); line-height: 1.15; }
+.ratio-value.fail { color: var(--bad); }
+.ratio-summary { font-size: 10px; font-weight: 700; color: var(--muted); word-break: keep-all; }
+.swatch-pair { display: flex; flex: 0 0 auto; }
+.dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--line); }
+.dot.fg { margin-right: -8px; z-index: 1; }
+
+.badges { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 7px; }
+.badge {
+  display: flex; align-items: center; gap: 4px; min-width: 0;
+  border-radius: 8px; padding: 4px 6px; font-size: 9.5px; line-height: 1.35;
+  border: 1px solid var(--line);
+}
+.badge b { font-size: 9.5px; font-weight: 800; white-space: nowrap; }
+.badge-th { font-family: var(--mono); font-size: 8.5px; opacity: .78; white-space: nowrap; }
+.badge-verdict { margin-left: auto; font-weight: 800; font-size: 9px; white-space: nowrap; }
+.badge.pass { color: var(--ok); background: var(--ok-bg); border-color: var(--ok-line); }
+.badge.fail { color: var(--bad); background: var(--bad-bg); border-color: var(--bad-line); }
+
+.preview-card {
+  margin-top: 7px; padding: 9px 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: #ffffff; color: #000000;
+  transition: background 120ms ease-out, color 120ms ease-out;
+}
+.preview-large { margin: 0 0 3px; font-size: 17px; font-weight: 800; line-height: 1.35; }
+.preview-small { margin: 0; font-size: 11.5px; line-height: 1.5; word-break: keep-all; }
+
+.status { font-size: 10.5px; font-weight: 700; color: var(--ok); word-break: keep-all; }
+.status:empty { display: none; }
+.status.err { color: var(--bad); }
+.hint { margin: 6px 0 0; font-size: 10px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.hint:empty { display: none; }
+.hint[hidden] { display: none; }
+
+.action-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
+.action-row .status { flex: 1 1 100%; }
+.action-row .status:empty { display: none; }
+
+.btn {
+  border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px;
+  font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
+  background: var(--card); color: var(--ink);
+  transition: transform 80ms ease-out, filter 80ms ease-out, background 80ms ease-out;
+}
+.btn:hover { background: var(--chip); }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.btn.primary { background: var(--primary-bg); border-color: transparent; color: var(--primary-ink); }
+.btn.primary:hover { filter: brightness(1.08); background: var(--primary-bg); }
+.btn.tiny { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+.btn.danger { color: var(--bad); border-color: var(--bad-line); }
+.btn.danger:hover { background: var(--bad-bg); }
+.btn.confirm { background: var(--bad); border-color: transparent; color: #fff; }
+.btn.confirm:hover { background: var(--bad); filter: brightness(1.07); }
+.btn[hidden] { display: none; }
+
+/* 팔레트 */
+.base-row { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; }
+.base-row .hex-input { flex: 1 1 auto; }
+.scale-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.scale-cell {
+  height: 50px; border-radius: 8px; border: 1px solid rgba(17, 24, 39, .1);
+  padding: 3px 2px; cursor: pointer; font-family: var(--mono);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+  min-width: 0;
+}
+.scale-cell:hover { transform: translateY(-1px); box-shadow: 0 2px 5px rgba(30, 27, 75, .18); }
+.scale-cell:active { transform: scale(.97); }
+.scale-cell .scale-step { font-size: 9px; font-weight: 800; line-height: 1.25; }
+.scale-cell .scale-hex { font-size: 9px; line-height: 1.25; letter-spacing: -.2px; }
+.scale-cell.light-ink { color: #111827; }
+.scale-cell.dark-ink { color: #ffffff; }
+
+.harmony-list { display: flex; flex-direction: column; gap: 3px; }
+.harmony-row { display: flex; align-items: center; gap: 6px; min-width: 0; padding-top: 3px; border-top: 1px dashed var(--line); }
+.harmony-row:first-child { border-top: none; padding-top: 0; }
+.harmony-label { flex: 0 0 50px; font-size: 10px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
+.harmony-chips { flex: 1 1 auto; display: flex; gap: 4px; min-width: 0; }
+.harmony-chip {
+  flex: 1 1 0; min-width: 0; height: 32px; border-radius: 7px;
+  border: 1px solid rgba(17, 24, 39, .12); cursor: pointer; padding: 0 1px;
+  display: flex; align-items: flex-end; justify-content: center;
+  font-family: var(--mono); font-size: 8.2px; font-weight: 700; line-height: 1;
+  padding-bottom: 3px; transition: transform 80ms ease-out;
+}
+.harmony-chip:hover { transform: translateY(-1px); }
+.harmony-chip.dark-ink { color: #ffffff; }
+.harmony-chip.light-ink { color: #111827; }
+
+/* 보관함 */
+.toolbar { display: flex; align-items: center; gap: 5px; }
+.toolbar .text-input { flex: 1 1 auto; }
+.lib-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 220px; overflow-y: auto; }
+.lib-list:empty { display: none; }
+.lib-item {
+  display: flex; align-items: center; gap: 6px; padding: 4px 5px;
+  border: 1px solid var(--line); border-radius: 9px; background: var(--card); min-width: 0;
+}
+.lib-item.confirm { border-color: var(--bad); background: var(--bad-bg); }
+.lib-swatches { flex: 0 0 auto; display: flex; width: 34px; height: 26px; border-radius: 7px; overflow: hidden; border: 1px solid var(--line); }
+.lib-swatches i { display: block; flex: 1 1 50%; }
+.lib-swatches.single i:first-child { flex: 1 1 100%; }
+.lib-swatches.single i:last-child { display: none; }
+.lib-load {
+  flex: 1 1 auto; min-width: 0; border: none; background: transparent; cursor: pointer;
+  text-align: left; padding: 1px 2px; font-family: inherit; color: var(--ink);
+  display: flex; flex-direction: column; gap: 1px;
+}
+.lib-load:hover .lib-name { color: var(--accent); }
+.lib-name { font-size: 11px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-meta { font-family: var(--mono); font-size: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-del {
+  flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--muted);
+  font-family: inherit; font-size: 9.5px; font-weight: 800; padding: 3px 6px; border-radius: 6px; cursor: pointer;
+  white-space: nowrap;
+}
+.lib-del:hover { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-line); }
+.lib-del.confirm { background: var(--bad); color: #fff; border-color: transparent; }
+
+.ft { text-align: center; font-size: 9.5px; color: var(--muted); padding: 6px 8px 10px; word-break: keep-all; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
+  max-width: 88%; padding: 7px 13px; border-radius: 99px;
+  background: #111827; color: #ffffff; font-size: 11px; font-weight: 800;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, .28); z-index: 99;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.toast.err { background: var(--bad); }
+.toast[hidden] { display: none; }
+
+</style>
+<style>
+
+/* ===== Web conversion overrides (full-page responsive layout) ===== */
+html, body { margin: 0; padding: 0; }
+body {
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  display: flex;
+  flex-direction: column;
+}
+.dt-shell { max-width: 600px; }
+.dt-app { flex: 0 0 auto; }
+
+</style>
+</head>
+<body>
+<header class="dt-top">
+  <div class="dt-top-in">
+    <a class="dt-brand" href="../" aria-label="Dev Tools 전체 도구">
+      <span class="dt-logo" aria-hidden="true">{}</span>
+      <span>Dev Tools<small>Free browser utilities</small></span>
+    </a>
+    <nav class="dt-nav" aria-label="사이트">
+      <a href="../#tools">전체 도구</a>
+      <a href="../privacy/">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+<div class="dt-crumbs">
+  <a href="../">← Dev Tools 전체 도구</a>
+  <span aria-hidden="true">›</span>
+  <span>색상 변환·명암비·팔레트 도구</span>
+</div>
+<div class="dt-shell">
+  <p class="dt-lede">HEX·RGB·HSL·HSV 색상 변환과 WCAG 2.1 명암비(AA·AAA) 판정, 조화 팔레트 5종, 50~900 명도 단계, CSS·JSON 팔레트 내보내기와 보관함을 한 화면에서 제공합니다.</p>
+  <div class="dt-app">
+
+  <header class="hd">
+    <div class="hd-icon" aria-hidden="true"><span class="hd-split"></span></div>
+    <div class="hd-text">
+      <h1>색상 변환·명암비·팔레트 도구</h1>
+      <p>HEX·RGB·HSL·HSV 변환 · WCAG 2.1 대비 · 조화 팔레트</p>
+    </div>
+    <span id="headerRatio" class="hd-ratio" aria-live="polite">21.00 : 1</span>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="도구 탭">
+    <button id="tabConvert" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="panelConvert" data-tab="convert">변환·명암비</button>
+    <button id="tabPalette" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panelPalette" data-tab="palette">팔레트</button>
+    <button id="tabLibrary" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panelLibrary" data-tab="library">보관함</button>
+  </nav>
+
+  <main>
+    <section id="panelConvert" class="panel" role="tabpanel" aria-labelledby="tabConvert">
+      <div class="color-cards">
+        <div class="color-card" id="fgBlock">
+          <div class="cc-head">
+            <span class="cc-label">전경색 <small>(글자)</small></span>
+            <span class="cc-swatch" id="fgSwatch"></span>
+          </div>
+          <div class="cc-inputs">
+            <input id="fgPicker" class="color-picker" type="color" value="#000000" aria-label="전경색 컬러 피커">
+            <input id="fgHex" class="text-input hex-input" type="text" maxlength="7" autocomplete="off" spellcheck="false" value="#000000" aria-label="전경색 HEX">
+            <button id="fgEyeBtn" class="btn tiny eye-btn" type="button" title="화면에서 색 추출" hidden>스포이드</button>
+          </div>
+          <div class="fmt-row"><span class="fmt-key">HEX</span><span id="fgHexText" class="fmt-val">#000000</span><button id="fgCopyHex" class="copy-btn" type="button" aria-label="전경 HEX 복사">복사</button></div>
+          <div class="fmt-row"><span class="fmt-key">RGB</span><span id="fgRgb" class="fmt-val">rgb(0, 0, 0)</span><button id="fgCopyRgb" class="copy-btn" type="button" aria-label="전경 RGB 복사">복사</button></div>
+          <div class="fmt-row"><span class="fmt-key">HSL</span><span id="fgHsl" class="fmt-val">hsl(0, 0%, 0%)</span><button id="fgCopyHsl" class="copy-btn" type="button" aria-label="전경 HSL 복사">복사</button></div>
+          <div class="fmt-row"><span class="fmt-key">HSV</span><span id="fgHsv" class="fmt-val">hsv(0, 0%, 0%)</span><button id="fgCopyHsv" class="copy-btn" type="button" aria-label="전경 HSV 복사">복사</button></div>
+        </div>
+
+        <div class="color-card" id="bgBlock">
+          <div class="cc-head">
+            <span class="cc-label">배경색 <small>(바탕)</small></span>
+            <span class="cc-swatch" id="bgSwatch"></span>
+          </div>
+          <div class="cc-inputs">
+            <input id="bgPicker" class="color-picker" type="color" value="#ffffff" aria-label="배경색 컬러 피커">
+            <input id="bgHex" class="text-input hex-input" type="text" maxlength="7" autocomplete="off" spellcheck="false" value="#ffffff" aria-label="배경색 HEX">
+            <button id="bgEyeBtn" class="btn tiny eye-btn" type="button" title="화면에서 색 추출" hidden>스포이드</button>
+          </div>
+          <div class="fmt-row"><span class="fmt-key">HEX</span><span id="bgHexText" class="fmt-val">#ffffff</span><button id="bgCopyHex" class="copy-btn" type="button" aria-label="배경 HEX 복사">복사</button></div>
+          <div class="fmt-row"><span class="fmt-key">RGB</span><span id="bgRgb" class="fmt-val">rgb(255, 255, 255)</span><button id="bgCopyRgb" class="copy-btn" type="button" aria-label="배경 RGB 복사">복사</button></div>
+          <div class="fmt-row"><span class="fmt-key">HSL</span><span id="bgHsl" class="fmt-val">hsl(0, 0%, 100%)</span><button id="bgCopyHsl" class="copy-btn" type="button" aria-label="배경 HSL 복사">복사</button></div>
+          <div class="fmt-row"><span class="fmt-key">HSV</span><span id="bgHsv" class="fmt-val">hsv(0, 0%, 100%)</span><button id="bgCopyHsv" class="copy-btn" type="button" aria-label="배경 HSV 복사">복사</button></div>
+        </div>
+      </div>
+
+      <div class="swap-row">
+        <button id="swapBtn" class="btn swap-btn" type="button">⇄ 전경/배경 교환</button>
+      </div>
+
+      <div class="card preset-card">
+        <div class="sub-title">프리셋 조합</div>
+        <div id="presetRow" class="preset-row"></div>
+      </div>
+
+      <section class="card" id="contrastCard">
+        <div class="ratio-head">
+          <div class="ratio-main">
+            <div class="ratio-label">WCAG 2.1 명암비</div>
+            <div id="ratioValue" class="ratio-value">21.00 : 1</div>
+            <div id="ratioSummary" class="ratio-summary">AAA 통과 — 일반 글씨도 충분히 읽혀요</div>
+          </div>
+          <div class="swatch-pair" aria-hidden="true"><span id="pairFgDot" class="dot fg"></span><span id="pairBgDot" class="dot bg"></span></div>
+        </div>
+        <div id="contrastBadges" class="badges">
+          <div id="badgeAaNormal" class="badge pass"><b>AA 일반</b><span class="badge-th">4.5:1</span><span class="badge-verdict">✓ 통과</span></div>
+          <div id="badgeAaLarge" class="badge pass"><b>AA 큰 글씨</b><span class="badge-th">3.0:1</span><span class="badge-verdict">✓ 통과</span></div>
+          <div id="badgeAaaNormal" class="badge pass"><b>AAA 일반</b><span class="badge-th">7.0:1</span><span class="badge-verdict">✓ 통과</span></div>
+          <div id="badgeAaaLarge" class="badge pass"><b>AAA 큰 글씨</b><span class="badge-th">4.5:1</span><span class="badge-verdict">✓ 통과</span></div>
+        </div>
+        <div id="previewCard" class="preview-card">
+          <p id="previewLarge" class="preview-large">큰 글씨 미리보기 (18pt Bold)</p>
+          <p id="previewSmall" class="preview-small">이 문장은 현재 전경색과 배경색으로 표시됩니다. 본문 글씨의 가독성을 확인해 보세요.</p>
+        </div>
+        <div class="action-row">
+          <button id="contrastCopyBtn" class="btn tiny primary" type="button">명암비 결과 복사</button>
+          <span id="contrastStatus" class="status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </section>
+
+    <section id="panelPalette" class="panel" role="tabpanel" aria-labelledby="tabPalette" hidden>
+      <section class="card">
+        <div class="card-head"><h2>기준 색 · 명도 단계</h2><span class="head-badge">50~900</span></div>
+        <div class="base-row">
+          <input id="palettePicker" class="color-picker" type="color" value="#3b82f6" aria-label="기준 색 컬러 피커">
+          <input id="paletteHex" class="text-input hex-input" type="text" maxlength="7" autocomplete="off" spellcheck="false" value="#3b82f6" aria-label="기준 색 HEX">
+          <button id="paletteEyeBtn" class="btn tiny eye-btn" type="button" title="화면에서 색 추출" hidden>스포이드</button>
+        </div>
+        <div id="scaleGrid" class="scale-grid"></div>
+        <p class="hint">칸을 누르면 HEX가 복사돼요 · 500이 기준 색이에요</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>조화 팔레트 5종</h2><span id="harmonyBase" class="head-badge">#3b82f6</span></div>
+        <div id="harmonyList" class="harmony-list"></div>
+        <p class="hint">색 칩을 누르면 HEX가 복사돼요 · 보색 · 유사색 · 삼각 · 분할보색 · 단색</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>팔레트 내보내기</h2></div>
+        <div class="action-row">
+          <button id="copyCssBtn" class="btn tiny primary" type="button">CSS 변수 복사</button>
+          <button id="copyJsonBtn" class="btn tiny" type="button">JSON 복사</button>
+          <button id="copyHexBtn" class="btn tiny" type="button">HEX 목록 복사</button>
+        </div>
+        <p id="paletteStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <section id="panelLibrary" class="panel" role="tabpanel" aria-labelledby="tabLibrary" hidden>
+      <section class="card">
+        <div class="card-head"><h2>보관함</h2><span id="libCount" class="head-badge">0건 / 40건</span></div>
+        <div class="toolbar">
+          <input id="libName" class="text-input" type="text" maxlength="40" autocomplete="off" placeholder="이름 (예: 브랜드 메인 컬러)" aria-label="보관 이름">
+        </div>
+        <div class="action-row">
+          <button id="savePairBtn" class="btn tiny primary" type="button">현재 전경·배경 저장</button>
+          <button id="saveColorBtn" class="btn tiny" type="button">현재 기준 색 저장</button>
+        </div>
+        <p id="libStatus" class="status" role="status" aria-live="polite"></p>
+        <ul id="libList" class="lib-list"></ul>
+        <p id="libEmpty" class="hint">저장한 색이 없어요. 이름을 넣고 [현재 전경·배경 저장]이나 [현재 기준 색 저장]을 누르면 여기에 모아 둘 수 있어요.</p>
+        <div class="action-row">
+          <button id="exportLibBtn" class="btn tiny" type="button">JSON 내보내기</button>
+          <button id="importLibBtn" class="btn tiny" type="button">JSON 불러오기</button>
+          <input id="importLibFile" type="file" accept="application/json,.json" hidden>
+          <button id="clearLibBtn" class="btn tiny danger" type="button" hidden>전체 삭제</button>
+        </div>
+        <p class="hint">보관함은 이 브라우저(브라우저 로컬 저장소(localStorage))에만 저장되고 외부로 전송되지 않아요 · 항목을 누르면 바로 불러와요</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="ft">모든 변환·계산은 브라우저 안에서 · 외부 전송 없음 · 설치·회원가입 없음</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  
+  </div>
+</div>
+<footer class="dt-foot">
+  <div class="dt-foot-in">
+    <span>© 2026 Dev Tools · 브라우저 안에서만 실행되는 무료 도구 · 입력값 외부 전송 0</span>
+    <span class="dt-spacer"></span>
+    <a href="../">← 전체 도구로 돌아가기</a>
+    <a href="../privacy/">개인정보처리방침</a>
+  </div>
+</footer>
+<script>
+/* Dev Tools web storage shim: maps chrome.storage.local onto this browser's localStorage
+   under a per-tool prefix so the converted tool keeps every setting on this device only. */
+(function () {
+  'use strict';
+  var PREFIX = 'devtools.color-contrast-toolkit.';
+  function store() { try { return window.localStorage; } catch (e) { return null; } }
+  var memory = {};
+  function readKey(key) {
+    var s = store();
+    if (s) { try { var raw = s.getItem(PREFIX + key); if (raw !== null) return JSON.parse(raw); } catch (e) {} }
+    return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : undefined;
+  }
+  function writeKey(key, value) {
+    memory[key] = value;
+    var s = store();
+    if (s) { try { s.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) {} }
+  }
+  function removeKey(key) {
+    delete memory[key];
+    var s = store();
+    if (s) { try { s.removeItem(PREFIX + key); } catch (e) {} }
+  }
+  function collect(keys) {
+    var out = {};
+    function put(k) { var v = readKey(k); if (v !== undefined) out[k] = v; }
+    if (keys === null || keys === undefined) {
+      var s = store();
+      if (s) { for (var i = 0; i < s.length; i++) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) put(name.slice(PREFIX.length)); } }
+      Object.keys(memory).forEach(put);
+    } else if (typeof keys === 'string') { put(keys); }
+    else if (Array.isArray(keys)) { keys.forEach(put); }
+    else if (typeof keys === 'object') {
+      Object.keys(keys).forEach(function (k) { var v = readKey(k); out[k] = v === undefined ? keys[k] : v; });
+    }
+    return out;
+  }
+  function localGet(keys, cb) {
+    var out = collect(keys);
+    if (typeof cb === 'function') { try { cb(out); } catch (e) {} return; }
+    return Promise.resolve(out);
+  }
+  function localSet(obj, cb) {
+    try { Object.keys(obj || {}).forEach(function (k) { writeKey(k, obj[k]); }); } catch (e) {}
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localRemove(keys, cb) {
+    (Array.isArray(keys) ? keys : [keys]).forEach(function (k) { removeKey(k); });
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localClear(cb) {
+    var s = store();
+    if (s) { try { for (var i = s.length - 1; i >= 0; i--) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) s.removeItem(name); } } catch (e) {} }
+    memory = {};
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  var api = { get: localGet, set: localSet, remove: localRemove, clear: localClear };
+  try {
+    window.chrome = window.chrome || {};
+    if (!window.chrome.storage) window.chrome.storage = { local: api };
+    else if (!window.chrome.storage.local) window.chrome.storage.local = api;
+  } catch (e) { /* keep storage-less fallbacks working */ }
+})();
+
+</script>
+<script>
+/* 색상 변환·명암비·팔레트 도구 — 순수 로직
+ * (HEX/RGB/HSL/HSV 양방향 변환 · sRGB 상대 휘도 · WCAG 2.1 명암비/등급 · 조화 팔레트 5종 · 50~900 명도 단계 · 포맷터 · 보관함 데이터)
+ * 외부 통신 없음. DOM/Chrome API에 의존하지 않아 Node·브라우저 단위 테스트에서 그대로 실행된다.
+ */
+(function (root) {
+  'use strict';
+
+  var APP = 'color-contrast-toolkit';
+  var MAX_SAVED = 40;
+  var MAX_NAME = 40;
+
+  /* WCAG 2.1 명암비 기준 */
+  var WCAG = { AA_NORMAL: 4.5, AA_LARGE: 3.0, AAA_NORMAL: 7.0, AAA_LARGE: 4.5 };
+
+  var BADGES = [
+    { id: 'aaNormal', label: 'AA 일반', threshold: 4.5, thresholdText: '4.5:1' },
+    { id: 'aaLarge', label: 'AA 큰 글씨', threshold: 3.0, thresholdText: '3.0:1' },
+    { id: 'aaaNormal', label: 'AAA 일반', threshold: 7.0, thresholdText: '7.0:1' },
+    { id: 'aaaLarge', label: 'AAA 큰 글씨', threshold: 4.5, thresholdText: '4.5:1' }
+  ];
+
+  /* 50~900 명도 단계: 500은 기준색, 50~400은 흰색 혼합(틴트), 600~900은 검은색 혼합(셰이드) */
+  var SCALE_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+  var TINT_MIX = { 50: 0.92, 100: 0.82, 200: 0.64, 300: 0.46, 400: 0.24 };
+  var SHADE_MIX = { 600: 0.16, 700: 0.34, 800: 0.52, 900: 0.68 };
+
+  var HARMONY_TYPES = [
+    { id: 'complementary', label: '보색' },
+    { id: 'analogous', label: '유사색' },
+    { id: 'triadic', label: '삼각' },
+    { id: 'split', label: '분할보색' },
+    { id: 'mono', label: '단색' }
+  ];
+
+  var PRESETS = [
+    { id: 'mono', name: '고대비 블랙/화이트', fg: '#000000', bg: '#ffffff' },
+    { id: 'navy', name: '다크 네이비/스카이', fg: '#e0f2fe', bg: '#0f172a' },
+    { id: 'yellow', name: '브랜드 옐로우/차콜', fg: '#facc15', bg: '#1f2937' },
+    { id: 'gray', name: '소프트 그레이/블루', fg: '#334155', bg: '#e0f2fe' }
+  ];
+
+  function clamp(n, min, max) { return n < min ? min : (n > max ? max : n); }
+  function round(n, digits) {
+    var f = Math.pow(10, digits == null ? 2 : digits);
+    return Math.round(n * f) / f;
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ---------------- HEX · RGB ---------------- */
+  function normalizeHex(input) {
+    if (typeof input !== 'string') return null;
+    var s = input.trim();
+    if (s.charAt(0) === '#') s = s.slice(1);
+    if (!/^[0-9a-fA-F]{3}$/.test(s) && !/^[0-9a-fA-F]{6}$/.test(s)) return null;
+    if (s.length === 3) s = s.charAt(0) + s.charAt(0) + s.charAt(1) + s.charAt(1) + s.charAt(2) + s.charAt(2);
+    return '#' + s.toLowerCase();
+  }
+
+  function isValidHex(input) { return normalizeHex(input) !== null; }
+
+  function hexToRgb(hex) {
+    var h = normalizeHex(hex);
+    if (!h) return null;
+    return {
+      r: parseInt(h.slice(1, 3), 16),
+      g: parseInt(h.slice(3, 5), 16),
+      b: parseInt(h.slice(5, 7), 16)
+    };
+  }
+
+  function clampByte(v) {
+    var n = Math.round(Number(v));
+    if (!isFinite(n)) n = 0;
+    return clamp(n, 0, 255);
+  }
+
+  function validRgb(rgb) {
+    return !!rgb && typeof rgb === 'object' &&
+      typeof rgb.r === 'number' && isFinite(rgb.r) &&
+      typeof rgb.g === 'number' && isFinite(rgb.g) &&
+      typeof rgb.b === 'number' && isFinite(rgb.b);
+  }
+
+  function rgbToHex(rgb) {
+    if (!validRgb(rgb)) return null;
+    var r = clampByte(rgb.r), g = clampByte(rgb.g), b = clampByte(rgb.b);
+    return '#' + [r, g, b].map(function (v) { return (v < 16 ? '0' : '') + v.toString(16); }).join('');
+  }
+
+  /* ---------------- RGB ↔ HSL ---------------- */
+  function rgbToHsl(rgb) {
+    if (!validRgb(rgb)) return null;
+    var r = clamp(rgb.r, 0, 255) / 255;
+    var g = clamp(rgb.g, 0, 255) / 255;
+    var b = clamp(rgb.b, 0, 255) / 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b);
+    var h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    h = round(((h % 360) + 360) % 360, 2);
+    if (h === 360) h = 0;
+    return { h: h, s: round(s * 100, 2), l: round(l * 100, 2) };
+  }
+
+  function hue2rgb(p, q, t) {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  }
+
+  function validHsl(hsl) {
+    return !!hsl && typeof hsl === 'object' &&
+      typeof hsl.h === 'number' && isFinite(hsl.h) &&
+      typeof hsl.s === 'number' && isFinite(hsl.s) &&
+      typeof hsl.l === 'number' && isFinite(hsl.l);
+  }
+
+  function hslToRgb(hsl) {
+    if (!validHsl(hsl)) return null;
+    var h = ((hsl.h % 360) + 360) % 360 / 360;
+    var s = clamp(hsl.s, 0, 100) / 100;
+    var l = clamp(hsl.l, 0, 100) / 100;
+    if (s === 0) {
+      var v = clampByte(l * 255);
+      return { r: v, g: v, b: v };
+    }
+    var q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    var p = 2 * l - q;
+    return {
+      r: clampByte(hue2rgb(p, q, h + 1 / 3) * 255),
+      g: clampByte(hue2rgb(p, q, h) * 255),
+      b: clampByte(hue2rgb(p, q, h - 1 / 3) * 255)
+    };
+  }
+
+  /* ---------------- RGB ↔ HSV ---------------- */
+  function rgbToHsv(rgb) {
+    if (!validRgb(rgb)) return null;
+    var r = clamp(rgb.r, 0, 255) / 255;
+    var g = clamp(rgb.g, 0, 255) / 255;
+    var b = clamp(rgb.b, 0, 255) / 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b);
+    var d = max - min;
+    var h = 0;
+    if (d !== 0) {
+      if (max === r) h = ((g - b) / d + (g < b ? 6 : 0));
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    var s = max === 0 ? 0 : d / max;
+    h = round(((h % 360) + 360) % 360, 2);
+    if (h === 360) h = 0;
+    return { h: h, s: round(s * 100, 2), v: round(max * 100, 2) };
+  }
+
+  function validHsv(hsv) {
+    return !!hsv && typeof hsv === 'object' &&
+      typeof hsv.h === 'number' && isFinite(hsv.h) &&
+      typeof hsv.s === 'number' && isFinite(hsv.s) &&
+      typeof hsv.v === 'number' && isFinite(hsv.v);
+  }
+
+  function hsvToRgb(hsv) {
+    if (!validHsv(hsv)) return null;
+    var h = ((hsv.h % 360) + 360) % 360;
+    var s = clamp(hsv.s, 0, 100) / 100;
+    var v = clamp(hsv.v, 0, 100) / 100;
+    var c = v * s;
+    var x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    var m = v - c;
+    var r1 = 0, g1 = 0, b1 = 0;
+    if (h < 60) { r1 = c; g1 = x; }
+    else if (h < 120) { r1 = x; g1 = c; }
+    else if (h < 180) { g1 = c; b1 = x; }
+    else if (h < 240) { g1 = x; b1 = c; }
+    else if (h < 300) { r1 = x; b1 = c; }
+    else { r1 = c; b1 = x; }
+    return {
+      r: clampByte((r1 + m) * 255),
+      g: clampByte((g1 + m) * 255),
+      b: clampByte((b1 + m) * 255)
+    };
+  }
+
+  function hexToHsl(hex) { return rgbToHsl(hexToRgb(hex)); }
+  function hexToHsv(hex) { return rgbToHsv(hexToRgb(hex)); }
+  function hslToHex(hsl) { return rgbToHex(hslToRgb(hsl)); }
+  function hsvToHex(hsv) { return rgbToHex(hsvToRgb(hsv)); }
+
+  /* ---------------- 표시용 포맷 ---------------- */
+  function formatHex(hex) { return normalizeHex(hex) || ''; }
+  function formatRgb(rgb) {
+    if (!validRgb(rgb)) return '';
+    return 'rgb(' + clampByte(rgb.r) + ', ' + clampByte(rgb.g) + ', ' + clampByte(rgb.b) + ')';
+  }
+  function formatHsl(hsl) {
+    if (!validHsl(hsl)) return '';
+    return 'hsl(' + Math.round(((hsl.h % 360) + 360) % 360) + ', ' + Math.round(hsl.s) + '%, ' + Math.round(hsl.l) + '%)';
+  }
+  function formatHsv(hsv) {
+    if (!validHsv(hsv)) return '';
+    return 'hsv(' + Math.round(((hsv.h % 360) + 360) % 360) + ', ' + Math.round(hsv.s) + '%, ' + Math.round(hsv.v) + '%)';
+  }
+
+  function toAllFormats(hex) {
+    var h = normalizeHex(hex);
+    if (!h) return null;
+    var rgb = hexToRgb(h);
+    var hsl = rgbToHsl(rgb);
+    var hsv = rgbToHsv(rgb);
+    return {
+      hex: h,
+      rgb: rgb, hsl: hsl, hsv: hsv,
+      rgbText: formatRgb(rgb),
+      hslText: formatHsl(hsl),
+      hsvText: formatHsv(hsv)
+    };
+  }
+
+  /* ---------------- WCAG 2.1 상대 휘도 · 명암비 ---------------- */
+  function srgbToLinear(channel) {
+    var c = clamp(Number(channel), 0, 255) / 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }
+
+  function relativeLuminance(rgb) {
+    if (!validRgb(rgb)) return null;
+    return 0.2126 * srgbToLinear(rgb.r) + 0.7152 * srgbToLinear(rgb.g) + 0.0722 * srgbToLinear(rgb.b);
+  }
+
+  function relativeLuminanceHex(hex) { return relativeLuminance(hexToRgb(hex)); }
+
+  function contrastRatioRgb(rgbA, rgbB) {
+    var la = relativeLuminance(rgbA), lb = relativeLuminance(rgbB);
+    if (la === null || lb === null) return null;
+    var hi = Math.max(la, lb), lo = Math.min(la, lb);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+
+  function contrastRatio(hexA, hexB) {
+    var a = hexToRgb(hexA), b = hexToRgb(hexB);
+    if (!a || !b) return null;
+    return contrastRatioRgb(a, b);
+  }
+
+  function formatRatio(ratio) {
+    if (typeof ratio !== 'number' || !isFinite(ratio)) return '';
+    return ratio.toFixed(2) + ' : 1';
+  }
+
+  function contrastReport(fgHex, bgHex) {
+    var fg = normalizeHex(fgHex), bg = normalizeHex(bgHex);
+    if (!fg || !bg) return { valid: false, error: 'HEX 색상을 확인해 주세요.' };
+    var ratio = contrastRatio(fg, bg);
+    var checks = {
+      aaNormal: ratio >= WCAG.AA_NORMAL,
+      aaLarge: ratio >= WCAG.AA_LARGE,
+      aaaNormal: ratio >= WCAG.AAA_NORMAL,
+      aaaLarge: ratio >= WCAG.AAA_LARGE
+    };
+    var badges = BADGES.map(function (b) {
+      return { id: b.id, label: b.label, threshold: b.threshold, thresholdText: b.thresholdText, pass: checks[b.id] };
+    });
+    var level, summary;
+    if (checks.aaaNormal) { level = 'AAA'; summary = 'AAA 통과 — 일반 글씨도 충분히 읽혀요'; }
+    else if (checks.aaNormal) { level = 'AA'; summary = 'AA 통과 — 일반 글씨까지 읽혀요'; }
+    else if (checks.aaLarge) { level = 'AA_LARGE'; summary = '큰 글씨만 통과 — 본문 글씨로는 부족해요'; }
+    else { level = 'FAIL'; summary = '미달 — 글자와 배경을 더 대비시켜 주세요'; }
+    return {
+      valid: true, fg: fg, bg: bg, ratio: ratio, ratioText: formatRatio(ratio),
+      checks: checks, badges: badges, level: level, summary: summary
+    };
+  }
+
+  function getPreset(id) {
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) return PRESETS[i];
+    return null;
+  }
+
+  /* ---------------- 색 혼합 · 50~900 명도 단계 ---------------- */
+  function mixRgb(a, b, t) {
+    var f = clamp(t, 0, 1);
+    return {
+      r: a.r * (1 - f) + b.r * f,
+      g: a.g * (1 - f) + b.g * f,
+      b: a.b * (1 - f) + b.b * f
+    };
+  }
+
+  function mixHex(hexA, hexB, t) {
+    var a = hexToRgb(hexA), b = hexToRgb(hexB);
+    if (!a || !b) return null;
+    return rgbToHex(mixRgb(a, b, t));
+  }
+
+  function generateScale(hex) {
+    var base = normalizeHex(hex);
+    if (!base) return null;
+    var baseRgb = hexToRgb(base);
+    var white = { r: 255, g: 255, b: 255 };
+    var black = { r: 0, g: 0, b: 0 };
+    var out = [];
+    for (var i = 0; i < SCALE_STEPS.length; i++) {
+      var step = SCALE_STEPS[i];
+      var h;
+      if (step === 500) h = base;
+      else if (step < 500) h = rgbToHex(mixRgb(baseRgb, white, TINT_MIX[step]));
+      else h = rgbToHex(mixRgb(baseRgb, black, SHADE_MIX[step]));
+      out.push({ step: step, hex: h });
+    }
+    return out;
+  }
+
+  /* ---------------- 조화 팔레트 5종 ---------------- */
+  function rotateHue(h, deg) { return (((h + deg) % 360) + 360) % 360; }
+
+  function harmonyColors(hex, type) {
+    var base = normalizeHex(hex);
+    if (!base) return null;
+    var hsl = hexToHsl(base);
+    var h = hsl.h, s = hsl.s, l = hsl.l;
+    function at(hue) { return rgbToHex(hslToRgb({ h: round(hue, 2), s: s, l: l })); }
+    switch (type) {
+      case 'complementary':
+        return [base, at(rotateHue(h, 180))];
+      case 'analogous':
+        return [at(rotateHue(h, -60)), at(rotateHue(h, -30)), base, at(rotateHue(h, 30)), at(rotateHue(h, 60))];
+      case 'triadic':
+        return [base, at(rotateHue(h, 120)), at(rotateHue(h, 240))];
+      case 'split':
+        return [base, at(rotateHue(h, 150)), at(rotateHue(h, 210))];
+      case 'mono': {
+        var ls = [clamp(l + 24, 6, 96), clamp(l + 12, 6, 96), l, clamp(l - 12, 6, 96), clamp(l - 24, 6, 96)];
+        return ls.map(function (lv, i) {
+          if (i === 2) return base;
+          return rgbToHex(hslToRgb({ h: h, s: s, l: round(lv, 2) }));
+        });
+      }
+      default:
+        return null;
+    }
+  }
+
+  function harmonyPalettes(hex) {
+    var base = normalizeHex(hex);
+    if (!base) return null;
+    return HARMONY_TYPES.map(function (t) {
+      return { id: t.id, label: t.label, colors: harmonyColors(base, t.id) };
+    });
+  }
+
+  /* ---------------- 팔레트 묶음 · 포맷터 ---------------- */
+  function buildPaletteBundle(hex) {
+    var base = normalizeHex(hex);
+    if (!base) return { valid: false, error: 'HEX 색상을 확인해 주세요.' };
+    var scale = generateScale(base);
+    var harmonies = harmonyPalettes(base);
+    var scaleMap = {};
+    for (var i = 0; i < scale.length; i++) scaleMap[String(scale[i].step)] = scale[i].hex;
+    return { valid: true, base: base, scale: scale, scaleMap: scaleMap, harmonies: harmonies };
+  }
+
+  function sanitizePrefix(prefix) {
+    var p = String(prefix == null ? 'color' : prefix).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+    return p || 'color';
+  }
+
+  function formatPaletteCss(bundle, prefix) {
+    if (!bundle || !bundle.valid) return '';
+    var p = sanitizePrefix(prefix);
+    var lines = [':root {'];
+    bundle.scale.forEach(function (s) {
+      lines.push('  --' + p + '-' + s.step + ': ' + s.hex + ';');
+    });
+    bundle.harmonies.forEach(function (h) {
+      h.colors.forEach(function (c, i) {
+        lines.push('  --' + p + '-' + h.id + '-' + (i + 1) + ': ' + c + ';');
+      });
+    });
+    lines.push('}');
+    return lines.join('\n');
+  }
+
+  function formatPaletteJson(bundle) {
+    if (!bundle || !bundle.valid) return '';
+    var scale = {};
+    bundle.scale.forEach(function (s) { scale[String(s.step)] = s.hex; });
+    var harmonies = {};
+    bundle.harmonies.forEach(function (h) {
+      harmonies[h.id] = { label: h.label, colors: h.colors.slice() };
+    });
+    return JSON.stringify({ base: bundle.base, scale: scale, harmonies: harmonies }, null, 2);
+  }
+
+  function formatPaletteHexList(bundle) {
+    if (!bundle || !bundle.valid) return '';
+    var lines = ['명도 단계 (50~900)'];
+    bundle.scale.forEach(function (s) { lines.push(s.step + ': ' + s.hex); });
+    bundle.harmonies.forEach(function (h) {
+      lines.push('');
+      lines.push(h.label);
+      lines.push(h.colors.join(', '));
+    });
+    return lines.join('\n');
+  }
+
+  function contrastCopyText(fgHex, bgHex) {
+    var rep = contrastReport(fgHex, bgHex);
+    if (!rep.valid) return '';
+    var lines = ['[WCAG 명암비] ' + rep.fg + ' 글자 / ' + rep.bg + ' 배경 → ' + rep.ratioText];
+    rep.badges.forEach(function (b) {
+      lines.push('· ' + b.label + ' (' + b.thresholdText + '): ' + (b.pass ? '통과' : '미달'));
+    });
+    return lines.join('\n');
+  }
+
+  /* ---------------- 보관함 데이터 ---------------- */
+  function sanitizeName(name) {
+    return String(name == null ? '' : name).replace(/\s+/g, ' ').trim();
+  }
+
+  function validateSavedName(name) {
+    var n = sanitizeName(name);
+    if (!n) return { ok: false, error: '이름을 입력해 주세요.' };
+    if (n.length > MAX_NAME) return { ok: false, error: '이름은 ' + MAX_NAME + '자 이내로 입력해 주세요.' };
+    return { ok: true, name: n };
+  }
+
+  function makeSavedId(seed) {
+    var t = Date.now().toString(36);
+    var r = Math.floor(Math.random() * 1679616).toString(36);
+    return 'it-' + t + '-' + r + (seed != null ? '-' + Number(seed).toString(36) : '');
+  }
+
+  function normalizeSavedItem(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var type = raw.type === 'color' ? 'color' : (raw.type === 'pair' ? 'pair' : null);
+    if (!type) return null;
+    var fg = normalizeHex(raw.fg);
+    if (!fg) return null;
+    var bg = '';
+    if (type === 'pair') {
+      bg = normalizeHex(raw.bg);
+      if (!bg) return null;
+    }
+    var name = sanitizeName(raw.name);
+    if (!name) return null;
+    if (name.length > MAX_NAME) name = name.slice(0, MAX_NAME);
+    var id = typeof raw.id === 'string' ? raw.id.trim().slice(0, 60) : '';
+    var createdAt = typeof raw.createdAt === 'string' ? raw.createdAt : '';
+    return { id: id, type: type, name: name, fg: fg, bg: bg, createdAt: createdAt };
+  }
+
+  function normalizeSavedItems(list) {
+    if (!Array.isArray(list)) return [];
+    var out = [], seen = {};
+    for (var i = 0; i < list.length && out.length < MAX_SAVED; i++) {
+      var it = normalizeSavedItem(list[i]);
+      if (!it) continue;
+      if (!it.id) it.id = makeSavedId(i);
+      if (seen[it.id]) continue;
+      seen[it.id] = true;
+      out.push(it);
+    }
+    return out;
+  }
+
+  function buildSavedItem(input, nowISO) {
+    if (!input || typeof input !== 'object') return { ok: false, error: '저장할 내용이 없어요.' };
+    var type = input.type === 'color' ? 'color' : (input.type === 'pair' ? 'pair' : null);
+    if (!type) return { ok: false, error: '저장 유형을 확인해 주세요.' };
+    var nameRes = validateSavedName(input.name);
+    if (!nameRes.ok) return nameRes;
+    var fg = normalizeHex(input.fg);
+    if (!fg) return { ok: false, error: '색상 HEX 값을 확인해 주세요.' };
+    var bg = '';
+    if (type === 'pair') {
+      bg = normalizeHex(input.bg);
+      if (!bg) return { ok: false, error: '배경색 HEX 값을 확인해 주세요.' };
+    }
+    var id = typeof input.id === 'string' && input.id.trim() ? input.id.trim().slice(0, 60) : makeSavedId();
+    return {
+      ok: true,
+      item: {
+        id: id, type: type, name: nameRes.name, fg: fg, bg: bg,
+        createdAt: typeof nowISO === 'string' ? nowISO : new Date().toISOString()
+      }
+    };
+  }
+
+  function addSavedItem(items, input, nowISO) {
+    var list = normalizeSavedItems(items);
+    var built = buildSavedItem(input, nowISO);
+    if (!built.ok) return { ok: false, items: list, error: built.error };
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].name.toLowerCase() === built.item.name.toLowerCase()) return { ok: false, items: list, error: '같은 이름이 이미 있어요.' };
+      if (list[i].id === built.item.id) return { ok: false, items: list, error: '같은 ID가 이미 있어요.' };
+    }
+    if (list.length >= MAX_SAVED) return { ok: false, items: list, error: '보관함이 가득 찼어요 (최대 ' + MAX_SAVED + '건).' };
+    var next = [built.item].concat(list).slice(0, MAX_SAVED);
+    return { ok: true, items: next, item: built.item };
+  }
+
+  function removeSavedItem(items, id) {
+    var list = normalizeSavedItems(items);
+    var next = [], removed = null;
+    list.forEach(function (it) {
+      if (it.id === id && !removed) removed = it;
+      else next.push(it);
+    });
+    if (!removed) return { ok: false, items: list, error: '항목을 찾지 못했어요.' };
+    return { ok: true, items: next, removed: removed };
+  }
+
+  function savedSignature(item) {
+    return item.type + '|' + item.name.toLowerCase() + '|' + item.fg + '|' + item.bg;
+  }
+
+  function exportSaved(items, todayDate) {
+    var list = normalizeSavedItems(items);
+    return JSON.stringify({ app: APP, version: 1, date: typeof todayDate === 'string' ? todayDate : '', count: list.length, items: list }, null, 2);
+  }
+
+  function importSaved(existing, text) {
+    var current = normalizeSavedItems(existing);
+    var data;
+    try {
+      data = typeof text === 'string' ? JSON.parse(text) : text;
+    } catch (e) {
+      return { ok: false, items: current, added: 0, skipped: 0, error: 'JSON 파일을 읽지 못했어요.' };
+    }
+    var rawItems = null;
+    if (Array.isArray(data)) rawItems = data;
+    else if (data && Array.isArray(data.items)) rawItems = data.items;
+    if (!rawItems) return { ok: false, items: current, added: 0, skipped: 0, error: 'JSON 파일을 읽지 못했어요.' };
+
+    var next = current.slice();
+    var ids = {}, sigs = {};
+    next.forEach(function (it) { ids[it.id] = true; sigs[savedSignature(it)] = true; });
+    var added = 0, skipped = 0;
+    for (var i = 0; i < rawItems.length; i++) {
+      var it = normalizeSavedItem(rawItems[i]);
+      if (!it) { skipped++; continue; }
+      var sig = savedSignature(it);
+      if ((it.id && ids[it.id]) || sigs[sig]) { skipped++; continue; }
+      if (next.length >= MAX_SAVED) { skipped++; continue; }
+      if (!it.id) it.id = makeSavedId(i);
+      while (ids[it.id]) it.id = makeSavedId(i + '-' + next.length);
+      ids[it.id] = true;
+      sigs[sig] = true;
+      next.push(it);
+      added++;
+    }
+    return { ok: true, items: next, added: added, skipped: skipped };
+  }
+
+  function todayISO(date) {
+    var d = date instanceof Date ? date : new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function fmtNum(n) {
+    var s = String(Math.round(Number(n) || 0));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  var api = {
+    APP: APP,
+    MAX_SAVED: MAX_SAVED,
+    MAX_NAME: MAX_NAME,
+    WCAG: WCAG,
+    BADGES: BADGES,
+    SCALE_STEPS: SCALE_STEPS,
+    TINT_MIX: TINT_MIX,
+    SHADE_MIX: SHADE_MIX,
+    HARMONY_TYPES: HARMONY_TYPES,
+    PRESETS: PRESETS,
+    clamp: clamp,
+    round: round,
+    normalizeHex: normalizeHex,
+    isValidHex: isValidHex,
+    hexToRgb: hexToRgb,
+    rgbToHex: rgbToHex,
+    rgbToHsl: rgbToHsl,
+    hslToRgb: hslToRgb,
+    rgbToHsv: rgbToHsv,
+    hsvToRgb: hsvToRgb,
+    hexToHsl: hexToHsl,
+    hexToHsv: hexToHsv,
+    hslToHex: hslToHex,
+    hsvToHex: hsvToHex,
+    formatHex: formatHex,
+    formatRgb: formatRgb,
+    formatHsl: formatHsl,
+    formatHsv: formatHsv,
+    toAllFormats: toAllFormats,
+    srgbToLinear: srgbToLinear,
+    relativeLuminance: relativeLuminance,
+    relativeLuminanceHex: relativeLuminanceHex,
+    contrastRatioRgb: contrastRatioRgb,
+    contrastRatio: contrastRatio,
+    formatRatio: formatRatio,
+    contrastReport: contrastReport,
+    getPreset: getPreset,
+    mixRgb: mixRgb,
+    mixHex: mixHex,
+    generateScale: generateScale,
+    rotateHue: rotateHue,
+    harmonyColors: harmonyColors,
+    harmonyPalettes: harmonyPalettes,
+    buildPaletteBundle: buildPaletteBundle,
+    sanitizePrefix: sanitizePrefix,
+    formatPaletteCss: formatPaletteCss,
+    formatPaletteJson: formatPaletteJson,
+    formatPaletteHexList: formatPaletteHexList,
+    contrastCopyText: contrastCopyText,
+    sanitizeName: sanitizeName,
+    validateSavedName: validateSavedName,
+    normalizeSavedItem: normalizeSavedItem,
+    normalizeSavedItems: normalizeSavedItems,
+    buildSavedItem: buildSavedItem,
+    addSavedItem: addSavedItem,
+    removeSavedItem: removeSavedItem,
+    savedSignature: savedSignature,
+    exportSaved: exportSaved,
+    importSaved: importSaved,
+    todayISO: todayISO,
+    fmtNum: fmtNum
+  };
+
+  root.ColorToolkitCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* 색상 변환·명암비·팔레트 도구 — 팝업 로직 */
+(function () {
+  'use strict';
+
+  var core = window.ColorToolkitCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {};
+
+  var IDS = ['headerRatio', 'tabConvert', 'tabPalette', 'tabLibrary',
+    'panelConvert', 'panelPalette', 'panelLibrary',
+    'fgBlock', 'fgSwatch', 'fgPicker', 'fgHex', 'fgHexText', 'fgRgb', 'fgHsl', 'fgHsv',
+    'fgCopyHex', 'fgCopyRgb', 'fgCopyHsl', 'fgCopyHsv', 'fgEyeBtn',
+    'bgBlock', 'bgSwatch', 'bgPicker', 'bgHex', 'bgHexText', 'bgRgb', 'bgHsl', 'bgHsv',
+    'bgCopyHex', 'bgCopyRgb', 'bgCopyHsl', 'bgCopyHsv', 'bgEyeBtn',
+    'swapBtn', 'presetRow',
+    'contrastCard', 'ratioValue', 'ratioSummary',
+    'badgeAaNormal', 'badgeAaLarge', 'badgeAaaNormal', 'badgeAaaLarge',
+    'previewCard', 'previewLarge', 'previewSmall', 'pairFgDot', 'pairBgDot',
+    'contrastCopyBtn', 'contrastStatus',
+    'palettePicker', 'paletteHex', 'paletteEyeBtn', 'scaleGrid', 'harmonyList', 'harmonyBase',
+    'copyCssBtn', 'copyJsonBtn', 'copyHexBtn', 'paletteStatus',
+    'libName', 'savePairBtn', 'saveColorBtn', 'libCount', 'libList', 'libEmpty',
+    'exportLibBtn', 'importLibBtn', 'importLibFile', 'clearLibBtn', 'libStatus', 'toast'];
+
+  var STORAGE_KEY = 'cct_saved';
+
+  var state = {
+    activeTab: 'convert',
+    fg: '#000000',
+    bg: '#ffffff',
+    base: '#3b82f6',
+    saved: [],
+    confirmDeleteId: '',
+    confirmClear: false,
+    report: null,
+    palette: null
+  };
+
+  var toastTimer = null;
+
+  function cacheEls() { IDS.forEach(function (id) { els[id] = $(id); }); }
+
+  /* ---------------- 저장소 ---------------- */
+  function storageGet(keys) {
+    return new Promise(function (resolve) {
+      try {
+        if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+          var p = chrome.storage.local.get(keys);
+          if (p && typeof p.then === 'function') {
+            p.then(function (d) { resolve(d || {}); }, function () { resolve({}); });
+            return;
+          }
+          chrome.storage.local.get(keys, function (d) { resolve(d || {}); });
+          return;
+        }
+      } catch (e) {}
+      resolve({});
+    });
+  }
+
+  function storageSet(payload) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        var p = chrome.storage.local.set(payload);
+        if (p && typeof p.then === 'function') p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function persistSaved() {
+    var payload = {};
+    payload[STORAGE_KEY] = state.saved;
+    storageSet(payload);
+  }
+
+  /* ---------------- 상태 문구 · 토스트 ---------------- */
+  function setStatus(el, text, isErr) {
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('err', !!isErr);
+  }
+
+  function showToast(text, isErr) {
+    els.toast.textContent = text || '';
+    els.toast.classList.toggle('err', !!isErr);
+    els.toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.hidden = true; }, 2400);
+  }
+
+  /* ---------------- 복사 · 다운로드 ---------------- */
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      var fallback = function () {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand && document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(!!ok);
+        } catch (e) { resolve(false); }
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+          return;
+        }
+      } catch (e) {}
+      fallback();
+    });
+  }
+
+  function copyAndToast(text, label) {
+    if (!text) { showToast('복사할 내용이 없어요', true); return; }
+    copyText(text).then(function (ok) {
+      if (ok) showToast('✓ ' + label + ' 복사됨');
+      else showToast('복사 실패', true);
+    });
+  }
+
+  function doCopy(text, statusEl, label, emptyMsg) {
+    if (!text) {
+      setStatus(statusEl, emptyMsg || '복사할 내용이 없어요.', true);
+      showToast(emptyMsg || '복사할 내용이 없어요', true);
+      return;
+    }
+    copyText(text).then(function (ok) {
+      if (ok) {
+        setStatus(statusEl, '✓ ' + label + ' 복사됨 · ' + core.fmtNum(text.length) + '자', false);
+        showToast('✓ 클립보드에 복사됨');
+      } else {
+        setStatus(statusEl, '복사에 실패했어요 — 내용을 직접 선택해 복사해 주세요.', true);
+        showToast('복사 실패', true);
+      }
+    });
+  }
+
+  function downloadText(filename, text) {
+    try {
+      var blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        if (a.parentNode) a.parentNode.removeChild(a);
+      }, 1000);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------------- EyeDropper (지원 브라우저에서만 보조 버튼) ---------------- */
+  function setupEyeDropper(btn, onPick) {
+    if (!btn) return;
+    var supported = (typeof window.EyeDropper === 'function');
+    if (!supported) { btn.hidden = true; return; }
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      try {
+        var picker = new window.EyeDropper();
+        var p = picker.open();
+        if (p && typeof p.then === 'function') {
+          p.then(function (res) {
+            if (res && res.sRGBHex) {
+              var hex = core.normalizeHex(res.sRGBHex);
+              if (hex) onPick(hex);
+            }
+          }, function () { /* 사용자가 취소함 */ });
+        }
+      } catch (e) { /* 지원하지 않는 환경 — 조용히 무시 */ }
+    });
+  }
+
+  /* ---------------- 탭 ---------------- */
+  function tabsMap() {
+    return {
+      convert: { btn: els.tabConvert, panel: els.panelConvert },
+      palette: { btn: els.tabPalette, panel: els.panelPalette },
+      library: { btn: els.tabLibrary, panel: els.panelLibrary }
+    };
+  }
+
+  function switchTab(name) {
+    var map = tabsMap();
+    if (!map[name]) name = 'convert';
+    state.activeTab = name;
+    Object.keys(map).forEach(function (key) {
+      var on = key === name;
+      map[key].btn.classList.toggle('active', on);
+      map[key].btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      map[key].panel.hidden = !on;
+    });
+  }
+
+  /* ---------------- 1. 변환·명암비 ---------------- */
+  function syncPairInputs() {
+    els.fgHex.value = state.fg;
+    els.bgHex.value = state.bg;
+    els.fgPicker.value = state.fg;
+    els.bgPicker.value = state.bg;
+    els.fgHex.classList.remove('invalid');
+    els.bgHex.classList.remove('invalid');
+  }
+
+  function renderConvert() {
+    var fgInfo = core.toAllFormats(state.fg);
+    var bgInfo = core.toAllFormats(state.bg);
+
+    els.fgHexText.textContent = fgInfo.hex;
+    els.fgRgb.textContent = fgInfo.rgbText;
+    els.fgHsl.textContent = fgInfo.hslText;
+    els.fgHsv.textContent = fgInfo.hsvText;
+    els.bgHexText.textContent = bgInfo.hex;
+    els.bgRgb.textContent = bgInfo.rgbText;
+    els.bgHsl.textContent = bgInfo.hslText;
+    els.bgHsv.textContent = bgInfo.hsvText;
+
+    els.fgSwatch.style.backgroundColor = state.fg;
+    els.bgSwatch.style.backgroundColor = state.bg;
+    els.fgPicker.value = state.fg;
+    els.bgPicker.value = state.bg;
+
+    var rep = core.contrastReport(state.fg, state.bg);
+    state.report = rep;
+    els.ratioValue.textContent = rep.ratioText;
+    els.ratioValue.classList.toggle('fail', rep.level === 'FAIL');
+    els.ratioSummary.textContent = rep.summary;
+    els.headerRatio.textContent = rep.ratioText;
+
+    var badgeMap = {
+      aaNormal: els.badgeAaNormal,
+      aaLarge: els.badgeAaLarge,
+      aaaNormal: els.badgeAaaNormal,
+      aaaLarge: els.badgeAaaLarge
+    };
+    rep.badges.forEach(function (b) {
+      var el = badgeMap[b.id];
+      el.classList.toggle('pass', b.pass);
+      el.classList.toggle('fail', !b.pass);
+      el.querySelector('.badge-verdict').textContent = b.pass ? '✓ 통과' : '✗ 미달';
+    });
+
+    els.previewCard.style.color = state.fg;
+    els.previewCard.style.backgroundColor = state.bg;
+    els.pairFgDot.style.backgroundColor = state.fg;
+    els.pairBgDot.style.backgroundColor = state.bg;
+
+    var buttons = els.presetRow.querySelectorAll('.preset-btn');
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var p = core.getPreset(btn.getAttribute('data-preset'));
+      btn.classList.toggle('active', !!p && p.fg === state.fg && p.bg === state.bg);
+    });
+  }
+
+  function buildPresets() {
+    els.presetRow.innerHTML = '';
+    core.PRESETS.forEach(function (p) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'preset-btn';
+      btn.setAttribute('data-preset', p.id);
+      btn.title = p.name + ' — ' + p.fg + ' / ' + p.bg;
+
+      var mini = document.createElement('span');
+      mini.className = 'preset-mini';
+      var i1 = document.createElement('i');
+      i1.style.background = p.fg;
+      var i2 = document.createElement('i');
+      i2.style.background = p.bg;
+      mini.appendChild(i1);
+      mini.appendChild(i2);
+
+      var nm = document.createElement('span');
+      nm.className = 'preset-name';
+      nm.textContent = p.name;
+
+      btn.appendChild(mini);
+      btn.appendChild(nm);
+      btn.addEventListener('click', function () { applyPreset(p.id); });
+      els.presetRow.appendChild(btn);
+    });
+  }
+
+  function applyPreset(id) {
+    var p = core.getPreset(id);
+    if (!p) return;
+    state.fg = p.fg;
+    state.bg = p.bg;
+    syncPairInputs();
+    renderConvert();
+    showToast('✓ 프리셋 적용 — ' + p.name);
+  }
+
+  function onHexInput(which) {
+    var input = which === 'fg' ? els.fgHex : els.bgHex;
+    var h = core.normalizeHex(input.value);
+    if (!h) {
+      input.classList.add('invalid');
+      return;
+    }
+    input.classList.remove('invalid');
+    state[which] = h;
+    renderConvert();
+  }
+
+  function onHexCommit(which) {
+    var input = which === 'fg' ? els.fgHex : els.bgHex;
+    input.value = state[which];
+    input.classList.remove('invalid');
+  }
+
+  function onPickerInput(which) {
+    var picker = which === 'fg' ? els.fgPicker : els.bgPicker;
+    var h = core.normalizeHex(picker.value);
+    if (!h) return;
+    state[which] = h;
+    (which === 'fg' ? els.fgHex : els.bgHex).value = h;
+    (which === 'fg' ? els.fgHex : els.bgHex).classList.remove('invalid');
+    renderConvert();
+  }
+
+  function onSwap() {
+    var t = state.fg;
+    state.fg = state.bg;
+    state.bg = t;
+    syncPairInputs();
+    renderConvert();
+    showToast('✓ 전경/배경을 바꿨어요');
+  }
+
+  /* ---------------- 2. 팔레트 ---------------- */
+  function inkClass(hex) {
+    var white = core.contrastRatio(hex, '#ffffff');
+    var black = core.contrastRatio(hex, '#000000');
+    return black >= white ? 'light-ink' : 'dark-ink';
+  }
+
+  function renderPalette() {
+    var bundle = core.buildPaletteBundle(state.base);
+    state.palette = bundle;
+    els.harmonyBase.textContent = bundle.base;
+
+    els.scaleGrid.innerHTML = '';
+    bundle.scale.forEach(function (s) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'scale-cell ' + inkClass(s.hex);
+      btn.setAttribute('data-step', String(s.step));
+      btn.setAttribute('data-hex', s.hex);
+      btn.style.backgroundColor = s.hex;
+      btn.title = s.step + ' · ' + s.hex + ' (클릭하면 복사)';
+
+      var step = document.createElement('span');
+      step.className = 'scale-step';
+      step.textContent = String(s.step);
+      var hx = document.createElement('span');
+      hx.className = 'scale-hex';
+      hx.textContent = s.hex;
+      btn.appendChild(step);
+      btn.appendChild(hx);
+      btn.addEventListener('click', function () { copyAndToast(s.hex, s.hex); });
+      els.scaleGrid.appendChild(btn);
+    });
+
+    els.harmonyList.innerHTML = '';
+    bundle.harmonies.forEach(function (h) {
+      var row = document.createElement('div');
+      row.className = 'harmony-row';
+      row.setAttribute('data-harmony', h.id);
+
+      var label = document.createElement('span');
+      label.className = 'harmony-label';
+      label.textContent = h.label;
+
+      var chips = document.createElement('div');
+      chips.className = 'harmony-chips';
+      h.colors.forEach(function (hex, idx) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'harmony-chip ' + inkClass(hex);
+        chip.setAttribute('data-hex', hex);
+        chip.style.backgroundColor = hex;
+        chip.textContent = hex;
+        chip.setAttribute('aria-label', h.label + ' ' + (idx + 1) + ' ' + hex + ' 복사');
+        chip.addEventListener('click', function () { copyAndToast(hex, hex); });
+        chips.appendChild(chip);
+      });
+
+      row.appendChild(label);
+      row.appendChild(chips);
+      els.harmonyList.appendChild(row);
+    });
+  }
+
+  function onPaletteHexInput() {
+    var h = core.normalizeHex(els.paletteHex.value);
+    if (!h) {
+      els.paletteHex.classList.add('invalid');
+      return;
+    }
+    els.paletteHex.classList.remove('invalid');
+    state.base = h;
+    els.palettePicker.value = h;
+    renderPalette();
+  }
+
+  function onPaletteHexCommit() {
+    els.paletteHex.value = state.base;
+    els.paletteHex.classList.remove('invalid');
+  }
+
+  function onPalettePickerInput() {
+    var h = core.normalizeHex(els.palettePicker.value);
+    if (!h) return;
+    state.base = h;
+    els.paletteHex.value = h;
+    els.paletteHex.classList.remove('invalid');
+    renderPalette();
+  }
+
+  /* ---------------- 3. 보관함 ---------------- */
+  function updateClearButton() {
+    els.clearLibBtn.hidden = state.saved.length === 0;
+    els.clearLibBtn.textContent = state.confirmClear ? '정말 삭제?' : '전체 삭제';
+    els.clearLibBtn.classList.toggle('confirm', state.confirmClear);
+  }
+
+  function renderLibrary() {
+    els.libCount.textContent = state.saved.length + '건 / ' + core.MAX_SAVED + '건';
+    els.libEmpty.hidden = state.saved.length > 0;
+    els.libList.innerHTML = '';
+
+    state.saved.forEach(function (it) {
+      var li = document.createElement('li');
+      li.className = 'lib-item' + (state.confirmDeleteId === it.id ? ' confirm' : '');
+      li.setAttribute('data-id', it.id);
+
+      var sw = document.createElement('span');
+      sw.className = 'lib-swatches' + (it.type === 'color' ? ' single' : '');
+      var a = document.createElement('i');
+      a.style.background = it.fg;
+      var b = document.createElement('i');
+      b.style.background = it.bg || it.fg;
+      sw.appendChild(a);
+      sw.appendChild(b);
+
+      var load = document.createElement('button');
+      load.type = 'button';
+      load.className = 'lib-load';
+      load.title = '클릭하면 바로 불러와요';
+      var nm = document.createElement('span');
+      nm.className = 'lib-name';
+      nm.textContent = it.name;
+      var meta = document.createElement('span');
+      meta.className = 'lib-meta';
+      meta.textContent = it.type === 'pair'
+        ? ('전경 ' + it.fg + ' / 배경 ' + it.bg)
+        : ('기준 색 ' + it.fg);
+      load.appendChild(nm);
+      load.appendChild(meta);
+      load.addEventListener('click', function () { loadSavedItem(it.id); });
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'lib-del' + (state.confirmDeleteId === it.id ? ' confirm' : '');
+      del.textContent = state.confirmDeleteId === it.id ? '정말 삭제?' : '삭제';
+      del.addEventListener('click', function () { onDeleteClick(it.id); });
+
+      li.appendChild(sw);
+      li.appendChild(load);
+      li.appendChild(del);
+      els.libList.appendChild(li);
+    });
+    updateClearButton();
+  }
+
+  function saveCurrent(type) {
+    var input = {
+      type: type,
+      name: els.libName.value,
+      fg: type === 'pair' ? state.fg : state.base,
+      bg: type === 'pair' ? state.bg : ''
+    };
+    var res = core.addSavedItem(state.saved, input, new Date().toISOString());
+    if (!res.ok) {
+      setStatus(els.libStatus, res.error, true);
+      showToast(res.error, true);
+      return;
+    }
+    state.saved = res.items;
+    state.confirmDeleteId = '';
+    state.confirmClear = false;
+    persistSaved();
+    els.libName.value = '';
+    renderLibrary();
+    var detail = type === 'pair' ? (res.item.fg + ' / ' + res.item.bg) : res.item.fg;
+    setStatus(els.libStatus, '✓ 저장됨 — ' + res.item.name + ' (' + detail + ')', false);
+    showToast('✓ 보관함에 저장됨');
+  }
+
+  function findSaved(id) {
+    for (var i = 0; i < state.saved.length; i++) if (state.saved[i].id === id) return state.saved[i];
+    return null;
+  }
+
+  function loadSavedItem(id) {
+    var it = findSaved(id);
+    if (!it) return;
+    state.confirmDeleteId = '';
+    state.confirmClear = false;
+    if (it.type === 'pair') {
+      state.fg = it.fg;
+      state.bg = it.bg;
+      syncPairInputs();
+      renderConvert();
+      switchTab('convert');
+      showToast('✓ 불러왔어요 — ' + it.name);
+    } else {
+      state.base = it.fg;
+      els.paletteHex.value = it.fg;
+      els.paletteHex.classList.remove('invalid');
+      els.palettePicker.value = it.fg;
+      renderPalette();
+      switchTab('palette');
+      showToast('✓ 불러왔어요 — ' + it.name);
+    }
+    setStatus(els.libStatus, '✓ 불러왔어요 — ' + it.name, false);
+    renderLibrary();
+  }
+
+  function onDeleteClick(id) {
+    var it = findSaved(id);
+    if (!it) return;
+    if (state.confirmDeleteId !== id) {
+      state.confirmDeleteId = id;
+      state.confirmClear = false;
+      renderLibrary();
+      setStatus(els.libStatus, '한 번 더 누르면 삭제돼요 — ' + it.name, false);
+      return;
+    }
+    var res = core.removeSavedItem(state.saved, id);
+    if (!res.ok) {
+      setStatus(els.libStatus, res.error, true);
+      return;
+    }
+    state.saved = res.items;
+    state.confirmDeleteId = '';
+    persistSaved();
+    renderLibrary();
+    setStatus(els.libStatus, '✓ 삭제됨 — ' + res.removed.name, false);
+    showToast('✓ 삭제됨');
+  }
+
+  function onClearClick() {
+    if (!state.saved.length) return;
+    if (!state.confirmClear) {
+      state.confirmClear = true;
+      state.confirmDeleteId = '';
+      renderLibrary();
+      setStatus(els.libStatus, '한 번 더 누르면 보관함이 모두 비워져요.', false);
+      return;
+    }
+    state.saved = [];
+    state.confirmClear = false;
+    persistSaved();
+    renderLibrary();
+    setStatus(els.libStatus, '✓ 보관함 전체 삭제됨', false);
+    showToast('✓ 보관함 전체 삭제됨');
+  }
+
+  function onExport() {
+    if (!state.saved.length) {
+      setStatus(els.libStatus, '내보낼 항목이 없어요.', true);
+      showToast('내보낼 항목이 없어요', true);
+      return;
+    }
+    var today = core.todayISO(new Date());
+    var filename = 'color-contrast-saved-' + today + '.json';
+    var text = core.exportSaved(state.saved, today);
+    var ok = downloadText(filename, text);
+    if (ok) {
+      setStatus(els.libStatus, '✓ JSON 내보내기 — ' + state.saved.length + '건 (' + filename + ')', false);
+      showToast('✓ JSON 내보내기 완료');
+    } else {
+      setStatus(els.libStatus, 'JSON 내보내기에 실패했어요.', true);
+      showToast('내보내기 실패', true);
+    }
+  }
+
+  function onImportFileChosen() {
+    var file = els.importLibFile.files && els.importLibFile.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var text = String(reader.result || '');
+      var res = core.importSaved(state.saved, text);
+      els.importLibFile.value = '';
+      if (!res.ok) {
+        setStatus(els.libStatus, res.error, true);
+        showToast('불러오기 실패', true);
+        return;
+      }
+      state.saved = res.items;
+      state.confirmDeleteId = '';
+      state.confirmClear = false;
+      persistSaved();
+      renderLibrary();
+      var msg = '✓ ' + res.added + '건 추가 · ' + res.skipped + '건 건너뜀';
+      setStatus(els.libStatus, msg, false);
+      showToast(msg);
+    };
+    reader.onerror = function () {
+      els.importLibFile.value = '';
+      setStatus(els.libStatus, 'JSON 파일을 읽지 못했어요.', true);
+      showToast('불러오기 실패', true);
+    };
+    reader.readAsText(file);
+  }
+
+  /* ---------------- 초기화 · 이벤트 ---------------- */
+  function initDefaults() {
+    state.fg = '#000000';
+    state.bg = '#ffffff';
+    state.base = '#3b82f6';
+    state.confirmDeleteId = '';
+    state.confirmClear = false;
+    syncPairInputs();
+    els.paletteHex.value = state.base;
+    els.palettePicker.value = state.base;
+    els.paletteHex.classList.remove('invalid');
+    els.libName.value = '';
+    renderConvert();
+    renderPalette();
+    renderLibrary();
+    switchTab('convert');
+  }
+
+  function bindEvents() {
+    els.tabConvert.addEventListener('click', function () { switchTab('convert'); });
+    els.tabPalette.addEventListener('click', function () { switchTab('palette'); });
+    els.tabLibrary.addEventListener('click', function () { switchTab('library'); });
+
+    els.fgHex.addEventListener('input', function () { onHexInput('fg'); });
+    els.fgHex.addEventListener('change', function () { onHexCommit('fg'); });
+    els.fgHex.addEventListener('blur', function () { onHexCommit('fg'); });
+    els.bgHex.addEventListener('input', function () { onHexInput('bg'); });
+    els.bgHex.addEventListener('change', function () { onHexCommit('bg'); });
+    els.bgHex.addEventListener('blur', function () { onHexCommit('bg'); });
+    els.fgPicker.addEventListener('input', function () { onPickerInput('fg'); });
+    els.bgPicker.addEventListener('input', function () { onPickerInput('bg'); });
+    els.swapBtn.addEventListener('click', onSwap);
+
+    var copyMap = [
+      ['fgCopyHex', 'fgHexText', 'HEX'], ['fgCopyRgb', 'fgRgb', 'RGB'],
+      ['fgCopyHsl', 'fgHsl', 'HSL'], ['fgCopyHsv', 'fgHsv', 'HSV'],
+      ['bgCopyHex', 'bgHexText', 'HEX'], ['bgCopyRgb', 'bgRgb', 'RGB'],
+      ['bgCopyHsl', 'bgHsl', 'HSL'], ['bgCopyHsv', 'bgHsv', 'HSV']
+    ];
+    copyMap.forEach(function (item) {
+      els[item[0]].addEventListener('click', function () {
+        copyAndToast(els[item[1]].textContent, item[2]);
+      });
+    });
+    els.contrastCopyBtn.addEventListener('click', function () {
+      doCopy(core.contrastCopyText(state.fg, state.bg), els.contrastStatus, '명암비 결과', '복사할 결과가 없어요.');
+    });
+
+    els.paletteHex.addEventListener('input', onPaletteHexInput);
+    els.paletteHex.addEventListener('change', onPaletteHexCommit);
+    els.paletteHex.addEventListener('blur', onPaletteHexCommit);
+    els.palettePicker.addEventListener('input', onPalettePickerInput);
+    els.copyCssBtn.addEventListener('click', function () {
+      doCopy(core.formatPaletteCss(state.palette), els.paletteStatus, 'CSS 변수', '팔레트가 없어요.');
+    });
+    els.copyJsonBtn.addEventListener('click', function () {
+      doCopy(core.formatPaletteJson(state.palette), els.paletteStatus, 'JSON', '팔레트가 없어요.');
+    });
+    els.copyHexBtn.addEventListener('click', function () {
+      doCopy(core.formatPaletteHexList(state.palette), els.paletteStatus, 'HEX 목록', '팔레트가 없어요.');
+    });
+
+    els.savePairBtn.addEventListener('click', function () { saveCurrent('pair'); });
+    els.saveColorBtn.addEventListener('click', function () { saveCurrent('color'); });
+    els.clearLibBtn.addEventListener('click', onClearClick);
+    els.exportLibBtn.addEventListener('click', onExport);
+    els.importLibBtn.addEventListener('click', function () { els.importLibFile.click(); });
+    els.importLibFile.addEventListener('change', onImportFileChosen);
+  }
+
+  function init() {
+    cacheEls();
+    buildPresets();
+    bindEvents();
+
+    setupEyeDropper(els.fgEyeBtn, function (hex) {
+      state.fg = hex; syncPairInputs(); renderConvert(); showToast('✓ 전경색 추출 — ' + hex);
+    });
+    setupEyeDropper(els.bgEyeBtn, function (hex) {
+      state.bg = hex; syncPairInputs(); renderConvert(); showToast('✓ 배경색 추출 — ' + hex);
+    });
+    setupEyeDropper(els.paletteEyeBtn, function (hex) {
+      state.base = hex; els.paletteHex.value = hex; els.palettePicker.value = hex;
+      els.paletteHex.classList.remove('invalid'); renderPalette(); showToast('✓ 기준 색 추출 — ' + hex);
+    });
+
+    storageGet([STORAGE_KEY]).then(function (d) {
+      state.saved = core.normalizeSavedItems(d && d[STORAGE_KEY]);
+      initDefaults();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

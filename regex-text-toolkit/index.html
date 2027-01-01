@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정규식 테스트 · 텍스트 일괄 치환기 — 실시간 매치 · 원클릭 텍스트 정리</title>
+<meta name="description" content="정규식을 실시간으로 테스트하며 일치 항목·그룹·치환 미리보기를 보여 주고, 일괄 치환·추출과 중복 줄 제거·정렬·공백 정리·대소문자 변환 같은 원클릭 텍스트 정리, 패턴 프리셋 8종을 제공합니다.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://big-storage.github.io/dev-tools/regex-text-toolkit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dev Tools">
+<meta property="og:url" content="https://big-storage.github.io/dev-tools/regex-text-toolkit/">
+<meta property="og:title" content="정규식 테스트 · 텍스트 일괄 치환기 — 실시간 매치 · 원클릭 텍스트 정리">
+<meta property="og:description" content="정규식을 실시간으로 테스트하며 일치 항목·그룹·치환 미리보기를 보여 주고, 일괄 치환·추출과 중복 줄 제거·정렬·공백 정리·대소문자 변환 같은 원클릭 텍스트 정리, 패턴 프리셋 8종을 제공합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="정규식 테스트 · 텍스트 일괄 치환기 — 실시간 매치 · 원클릭 텍스트 정리">
+<meta name="twitter:description" content="정규식을 실시간으로 테스트하며 일치 항목·그룹·치환 미리보기를 보여 주고, 일괄 치환·추출과 중복 줄 제거·정렬·공백 정리·대소문자 변환 같은 원클릭 텍스트 정리, 패턴 프리셋 8종을 제공합니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='28' font-weight='bold' fill='white' text-anchor='middle'%3E.*%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "정규식·텍스트 일괄 치환기",
+  "url": "https://big-storage.github.io/dev-tools/regex-text-toolkit/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "description": "정규식을 실시간으로 테스트하며 일치 항목·그룹·치환 미리보기를 보여 주고, 일괄 치환·추출과 중복 줄 제거·정렬·공백 정리·대소문자 변환 같은 원클릭 텍스트 정리, 패턴 프리셋 8종을 제공합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+
+/* ===== Dev Tools hub chrome (shared on every converted tool page) ===== */
+:root{
+  --dt-ink:#111827;--dt-dim:#4b5563;--dt-line:#e2e4ee;--dt-surface:#ffffff;--dt-brand:#4f46e5;--dt-brand2:#7c3aed;
+}
+@media (prefers-color-scheme: dark){
+  :root{--dt-ink:#eef2ff;--dt-dim:#a5a1c2;--dt-line:#2c2a4a;--dt-surface:#17162a;--dt-brand:#a5b4fc;--dt-brand2:#c4b5fd;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+.dt-top{position:sticky;top:0;z-index:50;background:var(--dt-surface);border-bottom:1px solid var(--dt-line)}
+.dt-top-in{max-width:1060px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;gap:14px}
+.dt-brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--dt-ink);text-decoration:none;letter-spacing:-.02em;font-size:15px;line-height:1.1}
+.dt-logo{width:28px;height:28px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-family:var(--mono,monospace);font-size:13px;font-weight:700}
+.dt-brand small{display:block;font-size:10px;font-weight:500;color:var(--dt-dim);line-height:1.2}
+.dt-nav{margin-left:auto;display:flex;gap:16px;font-size:13px}
+.dt-nav a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-nav a:hover{color:var(--dt-ink)}
+.dt-crumbs{max-width:1060px;margin:0 auto;padding:14px 16px 0;font-size:12.5px;color:var(--dt-dim);display:flex;gap:6px;align-items:center;flex-wrap:wrap;line-height:1.5}
+.dt-crumbs a{color:var(--dt-brand);text-decoration:none;font-weight:700}
+.dt-crumbs a:hover{text-decoration:underline}
+.dt-shell{width:100%;margin:0 auto;padding:12px 12px 0}
+.dt-lede{margin:0 0 12px;font-size:13.5px;line-height:1.65;color:var(--dt-dim);word-break:keep-all}
+.dt-app{background:var(--bg,#fff);border:1px solid var(--dt-line);border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.10);text-align:left;width:100%}
+.dt-app .hd{border-radius:15px 15px 0 0}
+.dt-app .top{border-radius:15px 15px 0 0}
+.dt-foot{margin-top:24px;border-top:1px solid var(--dt-line);padding:18px 16px 30px;font-size:12.5px;color:var(--dt-dim)}
+.dt-foot-in{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.dt-foot a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-foot a:hover{color:var(--dt-ink);text-decoration:underline}
+.dt-spacer{flex:1}
+@media (max-width:560px){
+  .dt-nav{display:none}
+  .dt-brand small{display:none}
+  .dt-top-in{height:50px;padding:0 12px}
+  .dt-crumbs{padding:10px 12px 0}
+  .dt-shell{padding:10px 8px 0}
+  .dt-lede{font-size:12.5px;margin-bottom:10px}
+  .dt-app{border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+  .dt-app .hd{border-radius:13px 13px 0 0}
+  .dt-foot-in{gap:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+:root {
+  --accent: #6d28d9;
+  --accent-dark: #5b21b6;
+  --accent-soft: #f5f3ff;
+  --primary-bg: #6d28d9;
+  --primary-ink: #ffffff;
+  --ok: #15803d;
+  --bad: #b91c1c;
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --warn-line: #fde68a;
+  --ink: #1b1630;
+  --muted: #6a6480;
+  --line: #e3dff0;
+  --bg: #f6f4fb;
+  --card: #ffffff;
+  --input-bg: #ffffff;
+  --chip: #efeafc;
+  --code-bg: #faf8ff;
+  --mark-bg: #fde68a;
+  --mark-ink: #3b2a00;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #c4b5fd;
+    --accent-dark: #ddd6fe;
+    --accent-soft: #2e1065;
+    --primary-bg: #7c3aed;
+    --ok: #4ade80;
+    --bad: #fca5a5;
+    --warn: #fbbf24;
+    --warn-bg: #332610;
+    --warn-line: #78500b;
+    --ink: #eeeaf9;
+    --muted: #a49fbd;
+    --line: #302c44;
+    --bg: #100e18;
+    --card: #1a1727;
+    --input-bg: #211d33;
+    --chip: #2a2542;
+    --code-bg: #151222;
+    --mark-bg: #fbbf24;
+    --mark-ink: #2a1c00;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+body {
+  width: 420px;
+  max-height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hd {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 14px;
+  background: linear-gradient(135deg, #7c3aed, #4c1d95);
+  color: #fff;
+}
+.hd-badge {
+  width: 36px; height: 36px; flex: 0 0 auto; border-radius: 10px;
+  background: rgba(255, 255, 255, .2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 15px; font-weight: 800; letter-spacing: -1px;
+}
+.hd-text { min-width: 0; flex: 1 1 auto; }
+.hd h1 { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd p { margin: 1px 0 0; font-size: 10.5px; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd-count {
+  flex: 0 0 auto; font-size: 10.5px; font-weight: 700;
+  background: rgba(255, 255, 255, .18); padding: 3px 8px; border-radius: 99px; white-space: nowrap;
+}
+
+main { padding: 10px; display: flex; flex-direction: column; gap: 9px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 11px 12px;
+  box-shadow: 0 1px 2px rgba(40, 20, 80, .05);
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; min-height: 18px; }
+.card-head h2 { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
+.head-right { display: flex; align-items: center; gap: 6px; }
+.page-label { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
+
+.text-input {
+  width: 100%;
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px;
+  font-family: inherit; font-size: 12px; color: var(--ink); background: var(--input-bg);
+}
+.text-input::placeholder { color: var(--muted); opacity: .82; }
+.text-input:focus { outline: 2px solid rgba(109, 40, 217, .22); border-color: var(--accent); }
+.text-input:disabled { opacity: .55; cursor: not-allowed; }
+select.text-input { cursor: pointer; padding: 5px 6px; font-size: 11.5px; }
+.text-input.mono { font-family: var(--mono); font-size: 11.5px; }
+
+.toolbar { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 7px; }
+.toolbar select.text-input { flex: 1 1 118px; min-width: 0; }
+.toolbar input.text-input { flex: 1 1 150px; min-width: 0; }
+.toolbar .btn.tiny { white-space: nowrap; }
+
+.code-area {
+  font-family: var(--mono); font-size: 11px; line-height: 1.5;
+  resize: vertical; min-height: 92px; white-space: pre; overflow: auto;
+  background: var(--code-bg);
+}
+.output-area { min-height: 92px; }
+.code-area.invalid { border-color: var(--bad); }
+
+.meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 5px; min-height: 14px; }
+.meta { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+
+.status { font-size: 11px; font-weight: 700; color: var(--ok); word-break: keep-all; }
+.status:empty { display: none; }
+.status.err { color: var(--bad); }
+
+.hint { margin: 6px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.hint:empty { display: none; }
+.hint[hidden] { display: none; }
+.sub-label { margin: 0 0 4px; font-size: 10.5px; color: var(--muted); }
+
+.action-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+.check-inline { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.check-inline input { accent-color: var(--accent); margin: 0; }
+.sort-select { flex: 0 0 150px; }
+
+.btn {
+  border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px;
+  font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
+  background: var(--card); color: var(--ink);
+  transition: transform 80ms ease-out, filter 80ms ease-out, background 80ms ease-out;
+}
+.btn:hover { background: var(--chip); }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.btn.primary { background: var(--primary-bg); border-color: transparent; color: var(--primary-ink); }
+.btn.primary:hover { filter: brightness(1.08); background: var(--primary-bg); }
+.btn.tiny { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+.btn.danger { color: var(--bad); border-color: #fecaca; }
+.btn.danger:hover { background: #fef2f2; }
+.btn.confirm { background: var(--bad); border-color: transparent; color: #fff; }
+.btn.confirm:hover { background: var(--bad); filter: brightness(1.07); }
+.btn[hidden] { display: none; }
+label.btn { display: inline-block; }
+
+/* 정규식 카드 */
+.mode-row { display: inline-flex; align-items: center; gap: 2px; background: var(--chip); border-radius: 99px; padding: 2px; }
+.mode-opt { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; border-radius: 99px; padding: 2px 8px; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+.mode-opt input { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; }
+.mode-opt:has(input:checked) { background: var(--primary-bg); color: #fff; }
+.mode-opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pattern-input { font-family: var(--mono); font-size: 12px; }
+.flag-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+.flag-chip {
+  display: inline-flex; align-items: center; gap: 3px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px 2px 6px;
+  font-size: 10.5px; font-weight: 700; color: var(--muted); background: var(--card);
+}
+.flag-chip input { accent-color: var(--accent); margin: 0; }
+.flag-chip:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+.repl-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.repl-label { flex: 0 0 auto; font-family: var(--mono); font-size: 13px; font-weight: 800; color: var(--accent); }
+.repl-row .text-input { flex: 1 1 auto; min-width: 0; }
+
+.warn {
+  margin: 6px 0 0; padding: 6px 8px; border-radius: 8px;
+  background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn);
+  font-size: 10.5px; font-weight: 700; line-height: 1.5; word-break: keep-all;
+}
+.warn[hidden] { display: none; }
+
+/* 오류 상자 */
+.error-box {
+  margin-top: 7px; padding: 8px 9px; border-radius: 9px;
+  background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d;
+}
+.error-box[hidden] { display: none; }
+.error-title { font-size: 11px; font-weight: 800; }
+.error-msg { font-size: 11px; margin-top: 2px; word-break: keep-all; }
+.error-detail {
+  margin: 6px 0 0; padding: 5px 6px; border-radius: 6px; background: #fff;
+  font-family: var(--mono); font-size: 10px; line-height: 1.35; overflow-x: auto;
+  color: #1f2937; white-space: pre-wrap; word-break: break-all;
+}
+.error-detail:empty { display: none; }
+@media (prefers-color-scheme: dark) {
+  .error-box { background: #3b1212; border-color: #7f1d1d; color: #fecaca; }
+  .error-detail { background: #1b1010; color: #fde2e2; }
+  .btn.danger { border-color: #7f1d1d; }
+  .btn.danger:hover { background: #3b1212; }
+  .text-input.invalid { background: #3b1212; }
+}
+
+/* 프리셋 */
+.preset-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.preset-btn { border-radius: 99px; }
+.preset-btn:hover { border-color: var(--accent); }
+
+/* 미리보기 */
+.preview {
+  margin: 0; padding: 8px 9px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--code-bg); font-family: var(--mono); font-size: 11px; line-height: 1.65;
+  white-space: pre-wrap; word-break: break-all; overflow-y: auto; max-height: 170px; min-height: 46px;
+}
+.preview.empty { color: var(--muted); font-family: inherit; font-size: 11px; }
+.preview mark.m { background: var(--mark-bg); color: var(--mark-ink); border-radius: 3px; padding: 0 1px; font-weight: 700; }
+.preview mark.m.zero { background: transparent; color: var(--accent); border: 1px dashed var(--accent); }
+.match-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; max-height: 150px; overflow-y: auto; }
+.match-list:empty { display: none; }
+.match-item { display: flex; align-items: center; gap: 5px; font-size: 10px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 7px; min-width: 0; }
+.match-no { flex: 0 0 auto; font-weight: 800; color: var(--accent); min-width: 16px; }
+.match-val { flex: 0 1 auto; font-family: var(--mono); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; }
+.match-groups { flex: 1 1 auto; min-width: 0; color: var(--muted); font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.match-pos { flex: 0 0 auto; color: var(--muted); white-space: nowrap; }
+
+/* 저장 규칙 */
+.rule-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 190px; overflow-y: auto; }
+.rule-list:empty { display: none; }
+.rule-item { display: flex; align-items: stretch; gap: 4px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.rule-load {
+  flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; text-align: left;
+  border: none; background: transparent; color: var(--ink); cursor: pointer; padding: 5px 7px; font-family: inherit; border-radius: 8px;
+}
+.rule-load:hover { background: var(--chip); }
+.rule-top { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.rule-name { flex: 1 1 auto; min-width: 0; font-size: 11px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rule-time { flex: 0 0 auto; font-size: 10px; color: var(--muted); white-space: nowrap; }
+.rule-pattern { font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rule-del {
+  flex: 0 0 auto; border: none; background: transparent; cursor: pointer;
+  color: var(--muted); font-size: 12px; font-weight: 800; padding: 3px 6px; border-radius: 6px; line-height: 1;
+}
+.rule-del:hover { background: #fef2f2; color: var(--bad); }
+.count-label { font-size: 10.5px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
+
+.ft { padding: 6px 12px 12px; text-align: center; font-size: 10px; color: var(--muted); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  background: #2e1065; color: #fff; font-size: 11.5px; font-weight: 700;
+  padding: 7px 13px; border-radius: 99px; box-shadow: 0 6px 18px rgba(46, 16, 101, .3);
+  max-width: 360px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 10;
+}
+.toast[hidden] { display: none; }
+.toast.err { background: var(--bad); }
+
+</style>
+<style>
+
+/* ===== Web conversion overrides (full-page responsive layout) ===== */
+html, body { margin: 0; padding: 0; }
+body {
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  display: flex;
+  flex-direction: column;
+}
+.dt-shell { max-width: 640px; }
+.dt-app { flex: 0 0 auto; }
+
+</style>
+</head>
+<body>
+<header class="dt-top">
+  <div class="dt-top-in">
+    <a class="dt-brand" href="../" aria-label="Dev Tools 전체 도구">
+      <span class="dt-logo" aria-hidden="true">{}</span>
+      <span>Dev Tools<small>Free browser utilities</small></span>
+    </a>
+    <nav class="dt-nav" aria-label="사이트">
+      <a href="../#tools">전체 도구</a>
+      <a href="../privacy/">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+<div class="dt-crumbs">
+  <a href="../">← Dev Tools 전체 도구</a>
+  <span aria-hidden="true">›</span>
+  <span>정규식·텍스트 일괄 치환기</span>
+</div>
+<div class="dt-shell">
+  <p class="dt-lede">정규식을 입력하는 즉시 일치 항목과 그룹, 치환 결과를 미리 보여 줍니다. 일괄 치환·추출, 중복 줄 제거·정렬·공백 정리·대소문자 변환 같은 원클릭 텍스트 정리와 패턴 프리셋 8종도 함께 담았습니다.</p>
+  <div class="dt-app">
+
+  <header class="hd">
+    <div class="hd-badge">.*</div>
+    <div class="hd-text">
+      <h1>정규식·텍스트 일괄 치환기</h1>
+      <p>실시간 정규식 테스트 · 일괄 치환 · 원클릭 텍스트 정리</p>
+    </div>
+    <span id="headerCount" class="hd-count" aria-live="polite">일치 0건</span>
+  </header>
+
+  <main>
+    <section class="card" id="inputCard">
+      <div class="card-head">
+        <h2>1. 입력 텍스트</h2>
+        <span id="inputStatus" class="status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="toolbar">
+        <select id="sampleSelect" class="text-input" aria-label="샘플 선택"></select>
+        <button id="loadSampleBtn" class="btn tiny" type="button">샘플 불러오기</button>
+        <button id="clearInputBtn" class="btn tiny danger" type="button">지우기</button>
+      </div>
+      <textarea id="inputText" class="text-input code-area" rows="6" spellcheck="false" autocomplete="off" placeholder="정규식으로 바꿀 텍스트를 붙여넣으세요"></textarea>
+      <div class="meta-row">
+        <span id="inputMeta" class="meta">0자 · 0줄</span>
+      </div>
+    </section>
+
+    <section class="card" id="regexCard">
+      <div class="card-head">
+        <h2>2. 정규식</h2>
+        <div class="mode-row" role="radiogroup" aria-label="정규식 모드">
+          <label class="mode-opt"><input type="radio" name="regexMode" id="modeReplace" value="replace" checked><span>치환</span></label>
+          <label class="mode-opt"><input type="radio" name="regexMode" id="modeExtract" value="extract"><span>추출</span></label>
+        </div>
+      </div>
+      <input id="patternInput" class="text-input pattern-input" type="text" spellcheck="false" autocomplete="off" placeholder="정규식 패턴 (예: \d{3}-\d{4})" aria-label="정규식 패턴">
+      <div class="flag-row">
+        <label class="flag-chip" title="전체 일치 (g) — 모든 일치를 찾습니다"><input id="flagG" type="checkbox" checked><span>g 전체</span></label>
+        <label class="flag-chip" title="대소문자 무시 (i) — 대소문자를 구분하지 않습니다"><input id="flagI" type="checkbox"><span>i 대소문자</span></label>
+        <label class="flag-chip" title="여러 줄 (m) — ^ 와 $ 가 줄마다 적용됩니다"><input id="flagM" type="checkbox"><span>m 여러 줄</span></label>
+        <label class="flag-chip" title="줄바꿈 포함 (s) — . 이 줄바꿈도 포함합니다"><input id="flagS" type="checkbox"><span>s 줄바꿈</span></label>
+      </div>
+      <div class="repl-row">
+        <span class="repl-label" aria-hidden="true">→</span>
+        <input id="replacementInput" class="text-input mono" type="text" spellcheck="false" autocomplete="off" placeholder="치환 문자열 ($1, $2, $&amp; 지원 · \n 줄바꿈 · 비우면 삭제)" aria-label="치환 문자열">
+      </div>
+      <p id="regexWarn" class="warn" hidden></p>
+      <div id="errorBox" class="error-box" hidden>
+        <div id="errorTitle" class="error-title"></div>
+        <div id="errorMsg" class="error-msg"></div>
+        <pre id="errorDetail" class="error-detail"></pre>
+      </div>
+    </section>
+
+    <section class="card" id="presetCard">
+      <div class="card-head">
+        <h2>3. 패턴 프리셋 8종</h2>
+        <span class="page-label">누르면 패턴·플래그·치환이 채워져요</span>
+      </div>
+      <div id="presetList" class="preset-list"></div>
+    </section>
+
+    <section class="card" id="previewCard">
+      <div class="card-head">
+        <h2>4. 일치 미리보기</h2>
+        <span id="previewMeta" class="page-label"></span>
+      </div>
+      <pre id="preview" class="preview" aria-label="일치 항목 하이라이트 미리보기"></pre>
+      <ol id="matchList" class="match-list"></ol>
+      <p id="matchEmpty" class="hint">일치하는 항목이 없어요.</p>
+      <p id="matchMore" class="hint" hidden></p>
+    </section>
+
+    <section class="card" id="outputCard">
+      <div class="card-head">
+        <h2>5. 결과</h2>
+        <span id="outputMeta" class="page-label">결과 없음</span>
+      </div>
+      <textarea id="outputText" class="text-input code-area output-area" rows="6" readonly spellcheck="false" aria-label="치환 결과"></textarea>
+      <div class="action-row">
+        <button id="copyOutputBtn" class="btn primary" type="button">결과 복사</button>
+        <button id="toMdListBtn" class="btn tiny" type="button">마크다운 목록</button>
+        <button id="toHtmlBrBtn" class="btn tiny" type="button">HTML &lt;br&gt;</button>
+        <button id="toHtmlPBtn" class="btn tiny" type="button">HTML &lt;p&gt;</button>
+      </div>
+      <div class="meta-row">
+        <span id="outputStatus" class="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="card" id="cleanCard">
+      <div class="card-head">
+        <h2>6. 원클릭 텍스트 정리</h2>
+        <button id="undoBtn" class="btn tiny" type="button" disabled>↩ 되돌리기</button>
+      </div>
+      <p class="sub-label">입력 텍스트에 바로 적용 — 여러 번 눌러 이어 쓸 수 있어요</p>
+      <div class="action-row">
+        <button id="cleanDedupe" class="btn tiny" type="button">중복 줄 제거</button>
+        <label class="check-inline"><input id="keepOrder" type="checkbox" checked><span>순서 유지</span></label>
+      </div>
+      <div class="action-row">
+        <button id="cleanEmptyLines" class="btn tiny" type="button">빈 줄 제거</button>
+        <button id="cleanTrim" class="btn tiny" type="button">앞뒤 공백 트림</button>
+        <button id="cleanCollapseSpace" class="btn tiny" type="button">연속 공백 단일화</button>
+      </div>
+      <div class="action-row">
+        <select id="sortMode" class="text-input sort-select" aria-label="정렬 방식"></select>
+        <button id="sortAscBtn" class="btn tiny" type="button">오름차순</button>
+        <button id="sortDescBtn" class="btn tiny" type="button">내림차순</button>
+      </div>
+      <div class="action-row">
+        <button id="addLineNumBtn" class="btn tiny" type="button">줄 번호 붙이기</button>
+        <button id="removeLineNumBtn" class="btn tiny" type="button">줄 번호 제거</button>
+      </div>
+      <div class="action-row">
+        <select id="delimSelect" class="text-input sort-select" aria-label="구분자 선택"></select>
+        <button id="linesToDelimBtn" class="btn tiny" type="button">줄바꿈 → 구분자</button>
+        <button id="delimToLinesBtn" class="btn tiny" type="button">구분자 → 줄바꿈</button>
+      </div>
+      <div class="action-row">
+        <button id="upperBtn" class="btn tiny" type="button">대문자</button>
+        <button id="lowerBtn" class="btn tiny" type="button">소문자</button>
+        <button id="titleBtn" class="btn tiny" type="button">제목식(Title Case)</button>
+        <button id="camelBtn" class="btn tiny" type="button">camelCase</button>
+        <button id="snakeBtn" class="btn tiny" type="button">snake_case</button>
+      </div>
+      <div class="meta-row">
+        <span id="cleanStatus" class="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="card" id="rulesCard">
+      <div class="card-head">
+        <h2>7. 자주 쓰는 규칙</h2>
+        <div class="head-right">
+          <span id="ruleCount" class="count-label">0건</span>
+          <button id="clearRulesBtn" class="btn tiny danger" type="button" hidden>전체 삭제</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input id="ruleName" class="text-input" type="text" autocomplete="off" maxlength="60" placeholder="규칙 이름 (비우면 자동)" aria-label="규칙 이름">
+        <button id="saveRuleBtn" class="btn tiny primary" type="button">규칙 저장</button>
+      </div>
+      <ul id="ruleList" class="rule-list"></ul>
+      <p id="ruleEmpty" class="hint">저장한 규칙이 없어요. 패턴과 치환 문자열을 입력하고 [규칙 저장]을 누르면 최근 20건까지 기억해요.</p>
+      <p id="ruleStatus" class="status" role="status" aria-live="polite"></p>
+      <p class="hint">규칙에는 패턴·플래그·치환 문자열만 저장합니다. 입력한 텍스트는 저장하지 않아요.</p>
+    </section>
+  </main>
+
+  <footer class="ft">모든 처리는 브라우저 안에서 · 외부 전송 없음 · 설치·회원가입 없음</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  
+  </div>
+</div>
+<footer class="dt-foot">
+  <div class="dt-foot-in">
+    <span>© 2026 Dev Tools · 브라우저 안에서만 실행되는 무료 도구 · 입력값 외부 전송 0</span>
+    <span class="dt-spacer"></span>
+    <a href="../">← 전체 도구로 돌아가기</a>
+    <a href="../privacy/">개인정보처리방침</a>
+  </div>
+</footer>
+<script>
+/* Dev Tools web storage shim: maps chrome.storage.local onto this browser's localStorage
+   under a per-tool prefix so the converted tool keeps every setting on this device only. */
+(function () {
+  'use strict';
+  var PREFIX = 'devtools.regex-text-toolkit.';
+  function store() { try { return window.localStorage; } catch (e) { return null; } }
+  var memory = {};
+  function readKey(key) {
+    var s = store();
+    if (s) { try { var raw = s.getItem(PREFIX + key); if (raw !== null) return JSON.parse(raw); } catch (e) {} }
+    return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : undefined;
+  }
+  function writeKey(key, value) {
+    memory[key] = value;
+    var s = store();
+    if (s) { try { s.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) {} }
+  }
+  function removeKey(key) {
+    delete memory[key];
+    var s = store();
+    if (s) { try { s.removeItem(PREFIX + key); } catch (e) {} }
+  }
+  function collect(keys) {
+    var out = {};
+    function put(k) { var v = readKey(k); if (v !== undefined) out[k] = v; }
+    if (keys === null || keys === undefined) {
+      var s = store();
+      if (s) { for (var i = 0; i < s.length; i++) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) put(name.slice(PREFIX.length)); } }
+      Object.keys(memory).forEach(put);
+    } else if (typeof keys === 'string') { put(keys); }
+    else if (Array.isArray(keys)) { keys.forEach(put); }
+    else if (typeof keys === 'object') {
+      Object.keys(keys).forEach(function (k) { var v = readKey(k); out[k] = v === undefined ? keys[k] : v; });
+    }
+    return out;
+  }
+  function localGet(keys, cb) {
+    var out = collect(keys);
+    if (typeof cb === 'function') { try { cb(out); } catch (e) {} return; }
+    return Promise.resolve(out);
+  }
+  function localSet(obj, cb) {
+    try { Object.keys(obj || {}).forEach(function (k) { writeKey(k, obj[k]); }); } catch (e) {}
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localRemove(keys, cb) {
+    (Array.isArray(keys) ? keys : [keys]).forEach(function (k) { removeKey(k); });
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localClear(cb) {
+    var s = store();
+    if (s) { try { for (var i = s.length - 1; i >= 0; i--) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) s.removeItem(name); } } catch (e) {} }
+    memory = {};
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  var api = { get: localGet, set: localSet, remove: localRemove, clear: localClear };
+  try {
+    window.chrome = window.chrome || {};
+    if (!window.chrome.storage) window.chrome.storage = { local: api };
+    else if (!window.chrome.storage.local) window.chrome.storage.local = api;
+  } catch (e) { /* keep storage-less fallbacks working */ }
+})();
+
+</script>
+<script>
+/* 정규식·텍스트 일괄 치환기 — 순수 로직
+ * (정규식 검증·일치 탐색·치환/추출·미리보기 구간 · 원클릭 텍스트 정리 · 대소문자 변환 · 내보내기 · 저장 규칙)
+ * 외부 통신 없음. DOM/Chrome API에 의존하지 않아 Node·브라우저 단위 테스트에서 그대로 실행된다.
+ */
+(function (root) {
+  'use strict';
+
+  var APP = 'regex-text-toolkit';
+  var MAX_RULES = 20;
+  var MAX_TEXT = 100000;
+  var MAX_PATTERN = 500;
+  var MAX_MATCHES = 2000;
+  var TIME_LIMIT_MS = 250;
+  var MAX_REPLACEMENT = 2000;
+  var PREVIEW_MAX = 6000;
+  var PREVIEW_CONTEXT = 60;
+
+  var FLAGS = [
+    { id: 'g', label: 'g', title: '전체 일치 (g)', desc: '모든 일치를 찾습니다' },
+    { id: 'i', label: 'i', title: '대소문자 무시 (i)', desc: '대소문자를 구분하지 않습니다' },
+    { id: 'm', label: 'm', title: '여러 줄 (m)', desc: '^ 와 $ 가 줄마다 적용됩니다' },
+    { id: 's', label: 's', title: '줄바꿈 포함 (s)', desc: '. 이 줄바꿈도 포함합니다' }
+  ];
+
+  var SORT_MODES = [
+    { id: 'lex', label: '문자순 (가나다·ABC)' },
+    { id: 'num', label: '숫자순' },
+    { id: 'natural', label: '자연순 (숫자 크기대로)' }
+  ];
+
+  var DELIMITERS = [
+    { id: 'comma', label: '쉼표 ,', short: '쉼표', char: ',' },
+    { id: 'semicolon', label: '세미콜론 ;', short: '세미콜론', char: ';' },
+    { id: 'space', label: '공백', short: '공백', char: ' ' }
+  ];
+
+  var CASE_OPTIONS = [
+    { id: 'upper', label: '대문자', outLabel: '대문자' },
+    { id: 'lower', label: '소문자', outLabel: '소문자' },
+    { id: 'title', label: '제목식(Title Case)', outLabel: '제목식(Title Case)' },
+    { id: 'camel', label: 'camelCase', outLabel: 'camelCase' },
+    { id: 'snake', label: 'snake_case', outLabel: 'snake_case' }
+  ];
+
+  var EXPORT_OPTIONS = [
+    { id: 'md', label: '마크다운 목록' },
+    { id: 'br', label: 'HTML <br>' },
+    { id: 'p', label: 'HTML <p>' }
+  ];
+
+  /* 기본값: 이메일 마스킹 (캡처 그룹 $1·$2 사용 예시) */
+  var DEFAULT_PATTERN = '([A-Za-z0-9])[A-Za-z0-9._%+-]*(@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})';
+  var DEFAULT_FLAGS = 'g';
+  var DEFAULT_REPLACEMENT = '$1***$2';
+
+  /* 기본 샘플 3종 (가상의 데이터 · 개인정보 0건) */
+  var SAMPLES = [
+    {
+      id: 'contact',
+      label: '연락처 메모',
+      hint: '이메일·전화·날짜가 섞인 메모',
+      text: '문의 담당: 김하늘 / ha-neul@example.com / 010.0000.1111\n' +
+            '취재 요청: 이바다 / bada.lee@example.org / 010-0000-2222\n' +
+            '참고 링크: https://example.com/guide?from=mail\n' +
+            '회신 기한: 2026.12.30 까지'
+    },
+    {
+      id: 'messy',
+      label: '정리할 줄 목록',
+      hint: '중복·빈 줄·앞뒤 공백이 섞인 목록',
+      text: '사과\n바나나\n\n사과\n   포도   \n바나나\n오렌지'
+    },
+    {
+      id: 'blog',
+      label: 'HTML 섞인 목록',
+      hint: '태그와 날짜 표기가 섞인 발행 목록',
+      text: '<b>블로그</b> 초안 정리\n<div>체험단</div> 후기 목록\n<strong>이벤트</strong> 참여 기록\n<p>2026.12.25 발행분</p>'
+    }
+  ];
+
+  /* 자주 쓰는 패턴 프리셋 8종 (개인정보 0건)
+   * group = 1종. actions 가 2개인 그룹(이메일)은 추출·마스킹 버튼이 함께 놓인다. */
+  var PRESETS = [
+    {
+      id: 'email',
+      label: '이메일 추출/마스킹',
+      hint: '이메일 주소만 뽑거나 가운데를 ***로 가림',
+      actions: [
+        {
+          id: 'email-extract', label: '이메일 추출', mode: 'extract', flags: 'g', replacement: '',
+          pattern: '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}'
+        },
+        {
+          id: 'email-mask', label: '이메일 마스킹', mode: 'replace', flags: 'g', replacement: '$1***$2',
+          pattern: '([A-Za-z0-9])[A-Za-z0-9._%+-]*(@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})'
+        }
+      ]
+    },
+    {
+      id: 'phone',
+      label: '전화번호 하이픈 정리',
+      hint: '010.0000.0000 → 010-0000-0000',
+      actions: [
+        {
+          id: 'phone-hyphen', label: '전화번호 하이픈 정리', mode: 'replace', flags: 'g', replacement: '$1-$2-$3',
+          pattern: '(01[016789])[-.\\s]?(\\d{3,4})[-.\\s]?(\\d{4})'
+        }
+      ]
+    },
+    {
+      id: 'url',
+      label: 'URL 추출',
+      hint: 'http·https 주소만 뽑기',
+      actions: [
+        {
+          id: 'url-extract', label: 'URL 추출', mode: 'extract', flags: 'g', replacement: '',
+          pattern: 'https?:\\/\\/[^\\s<>"\']+'
+        }
+      ]
+    },
+    {
+      id: 'html',
+      label: 'HTML 태그 제거',
+      hint: '<div>, </b> 같은 태그 지우기',
+      actions: [
+        { id: 'html-strip', label: 'HTML 태그 제거', mode: 'replace', flags: 'g', replacement: '', pattern: '<[^>]+>' }
+      ]
+    },
+    {
+      id: 'hangul',
+      label: '한글만 남기기',
+      hint: '한글·공백·줄바꿈 외 문자 삭제',
+      actions: [
+        { id: 'hangul-only', label: '한글만 남기기', mode: 'replace', flags: 'g', replacement: '', pattern: '[^가-힣\\s]+' }
+      ]
+    },
+    {
+      id: 'digits',
+      label: '숫자만 추출',
+      hint: '숫자 덩어리만 뽑기',
+      actions: [
+        { id: 'digits-only', label: '숫자만 추출', mode: 'extract', flags: 'g', replacement: '', pattern: '\\d+' }
+      ]
+    },
+    {
+      id: 'date',
+      label: '날짜 YYYY-MM-DD 통일',
+      hint: '2026.12.25 → 2026-12-25',
+      actions: [
+        {
+          id: 'date-dots', label: '날짜 YYYY-MM-DD 통일', mode: 'replace', flags: 'g', replacement: '$1-$2-$3',
+          pattern: '(\\d{4})\\.(\\d{1,2})\\.(\\d{1,2})'
+        }
+      ]
+    },
+    {
+      id: 'blank',
+      label: '연속 빈 줄 정리',
+      hint: '빈 줄 2개 이상 → 빈 줄 1개',
+      actions: [
+        { id: 'blank-collapse', label: '연속 빈 줄 정리', mode: 'replace', flags: 'g', replacement: '\\n\\n', pattern: '\\n[ \\t]*\\n(?:[ \\t]*\\n)+' }
+      ]
+    }
+  ];
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fmtNum(n) {
+    return String(Number(n) || 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function isoNow(date) {
+    var d = date instanceof Date ? date : new Date(date || Date.now());
+    return d.toISOString();
+  }
+
+  function formatDateTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 정규식 플래그 · 오류 안내 */
+
+  function normalizeFlags(flags) {
+    var s = String(flags == null ? '' : flags);
+    var out = '';
+    for (var i = 0; i < FLAGS.length; i++) {
+      if (s.indexOf(FLAGS[i].id) !== -1) out += FLAGS[i].id;
+    }
+    return out;
+  }
+
+  function flagsLabel(flags) {
+    var f = normalizeFlags(flags);
+    return f ? f.split('').join('·') : '플래그 없음';
+  }
+
+  var ERROR_HINTS = [
+    ['Unterminated group', '괄호가 닫히지 않았어요. ( 에 짝이 되는 ) 를 넣어 주세요.'],
+    ['Unmatched', '짝이 맞지 않는 괄호가 있어요. ( 와 ) 의 개수를 확인해 주세요.'],
+    ['Nothing to repeat', '반복 기호(* + ? {}) 앞에 반복할 문자가 없어요. 기호를 글자로 찾으려면 \\* 처럼 이스케이프하세요.'],
+    ['Unterminated character class', '대괄호 [ ] 가 닫히지 않았어요. [ 와 ] 를 짝 맞춰 주세요.'],
+    ['Range out of order in character class', '문자 범위의 순서가 뒤집혔어요. [a-z] 처럼 작은 글자부터 쓰세요.'],
+    ['Invalid character class', '문자 클래스 [ ] 안에 잘못된 범위가 있어요.'],
+    ['Numbers out of order in {} quantifier', '중괄호 {} 안의 숫자 범위가 뒤집혔어요. 예) a{2,4}'],
+    ['Lone quantifier brackets', '중괄호 {} 가 짝이 맞지 않아요. 반복 개수는 a{2} 처럼 쓰세요.'],
+    ['Invalid quantifier', '중괄호 {} 반복 개수가 잘못됐어요. 예) a{2,4}'],
+    ['Invalid capture group name', '캡처 그룹 이름은 글자나 밑줄(_)로 시작해야 해요.'],
+    ['Invalid group', '그룹 (?...) 형식이 잘못됐어요. 예) (?:...) 또는 (?<이름>...)'],
+    ['Duplicate capture group name', '같은 이름의 캡처 그룹이 두 번 있어요. 이름을 다르게 지어 주세요.'],
+    ['Invalid property name', '\\p{...} 안의 속성 이름이 올바르지 않아요.'],
+    ['Invalid Unicode escape', '\\u 이스케이프 형식이 잘못됐어요. 예) \\u0041'],
+    ['Invalid escape', '이스케이프(\\d, \\w 등)가 잘못됐어요. 역슬래시를 하나 더 쓰거나 지워 주세요.'],
+    ['Invalid flags', '플래그는 g, i, m, s 만 쓸 수 있어요.']
+  ];
+
+  function friendlyRegexError(rawMessage) {
+    var raw = String(rawMessage == null ? '' : rawMessage);
+    var reason = raw;
+    var idx = raw.lastIndexOf(': ');
+    if (raw.indexOf('Invalid regular expression') !== -1 && idx !== -1) reason = raw.slice(idx + 2);
+    var reasonLc = reason.toLowerCase();
+    var rawLc = raw.toLowerCase();
+    for (var i = 0; i < ERROR_HINTS.length; i++) {
+      var hintKey = ERROR_HINTS[i][0].toLowerCase();
+      if (reasonLc.indexOf(hintKey) !== -1 || rawLc.indexOf(hintKey) !== -1) {
+        return { message: ERROR_HINTS[i][1], raw: raw };
+      }
+    }
+    return { message: '정규식 문법이 올바르지 않아요. 괄호·대괄호·반복 기호를 확인해 주세요.', raw: raw };
+  }
+
+  /* ReDoS 위험 힌트: 중첩 반복 (예: (a+)+, (.*)* ) 이 보이면 경고한다. 막지는 않는다. */
+  function detectRedosRisk(pattern) {
+    var p = String(pattern == null ? '' : pattern);
+    var nested = /\([^()]*[+*][^()]*\)\s*(?:[+*]|\{\d*,?\d*\})/;
+    if (nested.test(p)) {
+      return { risky: true, message: '중첩 반복(예: (a+)+)이 있는 패턴은 긴 텍스트에서 아주 느려질 수 있어요. 패턴을 단순하게 바꿔 보세요.' };
+    }
+    var wild = /\(\s*\.[*+][^()]*\)\s*(?:[+*]|\{\d*,?\d*\})/;
+    if (wild.test(p)) {
+      return { risky: true, message: '반복되는 (.*) 그룹은 긴 텍스트에서 아주 느려질 수 있어요. 패턴을 단순하게 바꿔 보세요.' };
+    }
+    return { risky: false, message: '' };
+  }
+
+  function validateReplacement(replacement, groupCount) {
+    var rep = replacement == null ? '' : String(replacement);
+    var gc = Math.max(0, Number(groupCount) || 0);
+    var warnings = [];
+    var seen = {};
+    var re = /\$(\$|&|`|<[^>]*>|\d+)/g;
+    var m;
+    while ((m = re.exec(rep)) !== null) {
+      var tok = m[1];
+      if (/^\d+$/.test(tok)) {
+        var n = parseInt(tok, 10);
+        if ((n === 0 || n > gc) && !seen[tok]) {
+          seen[tok] = true;
+          warnings.push('치환 문자열의 $' + tok + ': 캡처 그룹이 ' + gc + '개뿐이에요. 그룹 번호를 확인하세요.');
+        }
+      }
+    }
+    if (/\$$/.test(rep) && !/\$\$$/.test(rep)) {
+      warnings.push('치환 문자열이 $ 로 끝나요. $ 를 글자 그대로 넣으려면 $$ 로 쓰세요.');
+    }
+    return { ok: warnings.length === 0, warnings: warnings };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 정규식 컴파일 · 일치 탐색 · 치환 · 추출 */
+
+  function compileRegex(pattern, flags) {
+    var p = pattern == null ? '' : String(pattern);
+    var f = normalizeFlags(flags);
+    if (!p.length) return { ok: false, error: { code: 'EMPTY', message: '정규식 패턴을 입력해 주세요.' } };
+    if (p.length > MAX_PATTERN) {
+      return { ok: false, error: { code: 'PATTERN_TOO_LONG', message: '패턴이 너무 길어요. 최대 ' + fmtNum(MAX_PATTERN) + '자까지 쓸 수 있어요.' } };
+    }
+    try {
+      return { ok: true, regex: new RegExp(p, f), pattern: p, flags: f };
+    } catch (e) {
+      var fr = friendlyRegexError(e && e.message);
+      return { ok: false, error: { code: 'SYNTAX', message: fr.message, raw: fr.raw } };
+    }
+  }
+
+  function countGroups(pattern, flags) {
+    try {
+      var probe = new RegExp('(?:' + pattern + ')|', normalizeFlags(flags).replace('g', ''));
+      var m = probe.exec('');
+      return m ? m.length - 1 : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function makeMatch(m, idx) {
+    var groups = [];
+    for (var i = 1; i < m.length; i++) groups.push(m[i] === undefined ? null : m[i]);
+    return { number: idx + 1, index: m.index, end: m.index + m[0].length, value: m[0], groups: groups };
+  }
+
+  function timeoutError(elapsed, limit) {
+    return {
+      ok: false,
+      error: {
+        code: 'TIMEOUT',
+        message: '처리가 너무 오래 걸려요(제한 ' + (limit == null ? TIME_LIMIT_MS : limit) + 'ms 초과). 패턴을 더 단순하게 바꾸거나 입력을 줄여 주세요.',
+        elapsedMs: elapsed
+      }
+    };
+  }
+
+  function findMatches(text, pattern, flags, options) {
+    options = options || {};
+    var timeLimit = options.timeLimitMs == null ? TIME_LIMIT_MS : options.timeLimitMs;
+    var maxMatches = options.maxMatches == null ? MAX_MATCHES : options.maxMatches;
+    var now = typeof options.now === 'function' ? options.now : function () { return Date.now(); };
+    var str = text == null ? '' : String(text);
+    if (str.length > MAX_TEXT) {
+      return {
+        ok: false,
+        error: { code: 'TOO_LONG', message: '입력이 너무 길어요. 최대 ' + fmtNum(MAX_TEXT) + '자까지 처리할 수 있어요(현재 ' + fmtNum(str.length) + '자).' }
+      };
+    }
+    var compiled = compileRegex(pattern, flags);
+    if (!compiled.ok) return compiled;
+    var re = compiled.regex;
+    var f = compiled.flags;
+    var isGlobal = f.indexOf('g') !== -1;
+    var matches = [];
+    var truncated = false;
+    var start = now();
+    var m;
+    if (isGlobal) {
+      re.lastIndex = 0;
+      while (true) {
+        var tick = now();
+        if (tick - start > timeLimit) return timeoutError(tick - start, timeLimit);
+        m = re.exec(str);
+        if (m === null) break;
+        matches.push(makeMatch(m, matches.length));
+        if (m[0].length === 0) re.lastIndex = m.index + 1;
+        if (matches.length >= maxMatches) { truncated = true; break; }
+        if (re.lastIndex > str.length) break;
+      }
+    } else {
+      m = re.exec(str);
+      if (m) matches.push(makeMatch(m, 0));
+    }
+    var elapsed = now() - start;
+    if (elapsed > timeLimit) return timeoutError(elapsed, timeLimit);
+    return {
+      ok: true,
+      matches: matches,
+      count: matches.length,
+      truncated: truncated,
+      groupCount: countGroups(compiled.pattern, f),
+      flags: f,
+      elapsedMs: elapsed
+    };
+  }
+
+  /* 치환 문자열은 한 줄 입력칸에 담기므로 \n · \t · \r · \\ 이스케이프를 실제 문자로 바꿔 준다. */
+  function expandReplacement(replacement) {
+    var rep = replacement == null ? '' : String(replacement);
+    return rep.replace(/\\(n|t|r|\\)/g, function (m, c) {
+      if (c === 'n') return '\n';
+      if (c === 't') return '\t';
+      if (c === 'r') return '\r';
+      return '\\';
+    });
+  }
+
+  function replaceAll(text, pattern, flags, replacement, options) {
+    var str = text == null ? '' : String(text);
+    var rawRep = replacement == null ? '' : String(replacement);
+    var rep = expandReplacement(rawRep);
+    if (rawRep.length > MAX_REPLACEMENT) {
+      return { ok: false, error: { code: 'REPLACEMENT_TOO_LONG', message: '치환 문자열이 너무 길어요. 최대 ' + fmtNum(MAX_REPLACEMENT) + '자까지 쓸 수 있어요.' } };
+    }
+    var found = findMatches(str, pattern, flags, options);
+    if (!found.ok) return found;
+    var out;
+    try {
+      out = str.replace(new RegExp(pattern == null ? '' : String(pattern), found.flags), rep);
+    } catch (e) {
+      return { ok: false, error: { code: 'REPLACE_ERROR', message: '치환 중 문제가 생겼어요. 치환 문자열의 $ 사용법을 확인해 주세요.', raw: String(e && e.message || e) } };
+    }
+    var vr = validateReplacement(rawRep, found.groupCount);
+    return {
+      ok: true,
+      output: out,
+      count: found.count,
+      changed: out !== str,
+      truncated: found.truncated,
+      matches: found.matches,
+      groupCount: found.groupCount,
+      warnings: vr.warnings,
+      elapsedMs: found.elapsedMs
+    };
+  }
+
+  function extractFromMatches(matches) {
+    var list = Array.isArray(matches) ? matches : [];
+    var items = [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].value !== '') items.push(list[i].value);
+    }
+    return { items: items, output: items.join('\n'), count: items.length };
+  }
+
+  function extractMatches(text, pattern, flags, options) {
+    var found = findMatches(text, pattern, flags, options);
+    if (!found.ok) return found;
+    var ex = extractFromMatches(found.matches);
+    return {
+      ok: true,
+      items: ex.items,
+      output: ex.output,
+      count: ex.count,
+      matchCount: found.count,
+      truncated: found.truncated,
+      matches: found.matches,
+      groupCount: found.groupCount,
+      elapsedMs: found.elapsedMs
+    };
+  }
+
+  /* 미리보기 구간: 첫 일치 앞뒤 문맥만 잘라 세그먼트(match: true/false)로 돌려준다. */
+  function previewSegments(text, matches, options) {
+    options = options || {};
+    var maxChars = options.maxChars == null ? PREVIEW_MAX : options.maxChars;
+    var context = options.context == null ? PREVIEW_CONTEXT : options.context;
+    var str = text == null ? '' : String(text);
+    var list = Array.isArray(matches) ? matches : [];
+    if (!list.length) {
+      var t = str.slice(0, maxChars);
+      return {
+        segments: t ? [{ text: t, match: false }] : [],
+        clippedBefore: false,
+        clippedAfter: str.length > t.length,
+        start: 0,
+        end: t.length,
+        shownMatches: 0,
+        hiddenMatches: 0
+      };
+    }
+    var winStart = Math.max(0, list[0].index - context);
+    var winEnd = Math.min(str.length, winStart + maxChars);
+    if (list[0].end > winEnd) winEnd = Math.min(str.length, list[0].end);
+    var segs = [];
+    var pos = winStart;
+    var used = 0;
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (m.index > winEnd) break;
+      if (m.index === winEnd && m.end > winEnd) break;
+      if (m.index < pos) continue;
+      if (m.index > pos) segs.push({ text: str.slice(pos, m.index), match: false });
+      var end = Math.min(m.end, winEnd);
+      segs.push({ text: str.slice(m.index, end), match: true, number: m.number });
+      if (m.end > pos) pos = m.end;
+      used += 1;
+      if (used >= 500) break;
+    }
+    if (pos < winEnd) segs.push({ text: str.slice(pos, winEnd), match: false });
+    return {
+      segments: segs,
+      clippedBefore: winStart > 0,
+      clippedAfter: winEnd < str.length,
+      start: winStart,
+      end: winEnd,
+      shownMatches: used,
+      hiddenMatches: list.length - used
+    };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 원클릭 텍스트 정리 */
+
+  function normalizeNewlines(text) {
+    return String(text == null ? '' : text).replace(/\r\n?/g, '\n');
+  }
+
+  function countLines(text) {
+    if (text == null) return 0;
+    var s = String(text);
+    if (s === '') return 0;
+    return s.replace(/\r\n?/g, '\n').split('\n').length;
+  }
+
+  function removeDuplicateLines(text, options) {
+    options = options || {};
+    var keepOrder = options.keepOrder !== false;
+    var lines = normalizeNewlines(text).split('\n');
+    var seen = Object.create(null);
+    var out = [];
+    for (var i = 0; i < lines.length; i++) {
+      var key = options.trimCompare ? lines[i].trim() : lines[i];
+      if (options.caseSensitive === false) key = key.toLowerCase();
+      if (seen[key]) continue;
+      seen[key] = true;
+      out.push(lines[i]);
+    }
+    var res = out.join('\n');
+    if (!keepOrder) res = sortLines(res, { order: 'asc', mode: 'natural' });
+    return res;
+  }
+
+  function removeEmptyLines(text) {
+    var lines = normalizeNewlines(text).split('\n');
+    var out = [];
+    for (var i = 0; i < lines.length; i++) {
+      if (lines[i].trim() !== '') out.push(lines[i]);
+    }
+    return out.join('\n');
+  }
+
+  function trimLines(text) {
+    return normalizeNewlines(text).split('\n').map(function (ln) {
+      return ln.replace(/^[\s\u00a0\u3000]+|[\s\u00a0\u3000]+$/g, '');
+    }).join('\n');
+  }
+
+  function collapseSpaces(text, options) {
+    options = options || {};
+    var out = normalizeNewlines(text).replace(/[ \t\u00a0\u3000]+/g, ' ');
+    if (options.trimEdges) out = trimLines(out);
+    return out;
+  }
+
+  function lexCompare(a, b) {
+    var x = String(a), y = String(b);
+    try { return x.localeCompare(y, 'ko'); } catch (e) { return x < y ? -1 : (x > y ? 1 : 0); }
+  }
+
+  function naturalCompare(a, b) {
+    var ax = String(a).toLowerCase().match(/\d+|\D+/g) || [];
+    var bx = String(b).toLowerCase().match(/\d+|\D+/g) || [];
+    var n = Math.min(ax.length, bx.length);
+    for (var i = 0; i < n; i++) {
+      var x = ax[i], y = bx[i];
+      var xn = /^\d+$/.test(x), yn = /^\d+$/.test(y);
+      if (xn && yn) {
+        var d = Number(x) - Number(y);
+        if (d !== 0) return d < 0 ? -1 : 1;
+        if (x.length !== y.length) return x.length - y.length;
+      } else {
+        if (x < y) return -1;
+        if (x > y) return 1;
+      }
+    }
+    return ax.length - bx.length;
+  }
+
+  function parseSortNumber(line) {
+    var t = String(line).trim().replace(/,/g, '');
+    if (!/^-?\d+(\.\d+)?$/.test(t)) return NaN;
+    return Number(t);
+  }
+
+  function numCompare(a, b) {
+    var na = parseSortNumber(a), nb = parseSortNumber(b);
+    var aN = isNaN(na), bN = isNaN(nb);
+    if (aN && bN) return naturalCompare(a, b);
+    if (aN) return 1;
+    if (bN) return -1;
+    return na - nb;
+  }
+
+  function sortLines(text, options) {
+    options = options || {};
+    var order = options.order === 'desc' ? 'desc' : 'asc';
+    var mode = options.mode === 'num' ? 'num' : (options.mode === 'natural' ? 'natural' : 'lex');
+    var cmp = mode === 'num' ? numCompare : (mode === 'natural' ? naturalCompare : lexCompare);
+    var lines = normalizeNewlines(text).split('\n');
+    lines.sort(function (a, b) {
+      if (mode === 'num') {
+        /* 숫자가 아닌 줄은 오름차순·내림차순 모두 뒤로 보낸다 */
+        var aNaN = isNaN(parseSortNumber(a)), bNaN = isNaN(parseSortNumber(b));
+        if (aNaN && bNaN) return order === 'desc' ? naturalCompare(b, a) : naturalCompare(a, b);
+        if (aNaN) return 1;
+        if (bNaN) return -1;
+      }
+      return order === 'desc' ? cmp(b, a) : cmp(a, b);
+    });
+    return lines.join('\n');
+  }
+
+  function addLineNumbers(text, options) {
+    options = options || {};
+    var str = normalizeNewlines(text);
+    if (str === '') return '';
+    var start = options.start == null ? 1 : Number(options.start);
+    var sep = options.sep == null ? '. ' : String(options.sep);
+    var pad = !!options.pad;
+    var lines = str.split('\n');
+    var width = String(start + lines.length - 1).length;
+    return lines.map(function (ln, i) {
+      var n = String(start + i);
+      if (pad) { while (n.length < width) n = ' ' + n; }
+      return n + sep + ln;
+    }).join('\n');
+  }
+
+  function removeLineNumbers(text) {
+    var str = normalizeNewlines(text);
+    if (str === '') return '';
+    return str.split('\n').map(function (ln) {
+      return ln.replace(/^\s*(?:\[\s*\d{1,6}\s*\]|\d{1,6}[.)])\s?/, '');
+    }).join('\n');
+  }
+
+  function resolveDelimiter(delimiter) {
+    var d = String(delimiter == null ? '' : delimiter);
+    for (var i = 0; i < DELIMITERS.length; i++) {
+      if (DELIMITERS[i].id === d || DELIMITERS[i].char === d) return DELIMITERS[i];
+    }
+    if (d === ',') return DELIMITERS[0];
+    if (d === ';') return DELIMITERS[1];
+    if (d === ' ') return DELIMITERS[2];
+    return DELIMITERS[0];
+  }
+
+  function delimiterShortLabel(delimiter) {
+    return resolveDelimiter(delimiter).short;
+  }
+
+  function linesToDelimited(text, delimiter) {
+    var d = resolveDelimiter(delimiter);
+    var lines = normalizeNewlines(text).split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l !== ''; });
+    var joiner = d.id === 'space' ? ' ' : d.char + ' ';
+    return lines.join(joiner);
+  }
+
+  function delimitedToLines(text, delimiter) {
+    var d = resolveDelimiter(delimiter);
+    var s = normalizeNewlines(text);
+    var parts;
+    if (d.id === 'space') parts = s.split(/\s+/);
+    else if (d.id === 'comma') parts = s.split(/\s*,\s*/);
+    else parts = s.split(/\s*;\s*/);
+    return parts.map(function (p) { return p.trim(); }).filter(function (p) { return p !== ''; }).join('\n');
+  }
+
+  function toWords(s) {
+    var spaced = String(s)
+      .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+      .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
+    return spaced.split(/[^A-Za-z0-9\u00C0-\u024F\uAC00-\uD7A3]+/).filter(function (w) { return w.length > 0; });
+  }
+
+  function titleCaseLine(line) {
+    return String(line).replace(/[A-Za-z\u00C0-\u024F]+(?:'[A-Za-z]+)?/g, function (w) {
+      return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+    });
+  }
+
+  function changeCase(text, type) {
+    var s = normalizeNewlines(text);
+    var t = String(type || '');
+    if (t === 'upper') return s.toUpperCase();
+    if (t === 'lower') return s.toLowerCase();
+    if (t === 'title') return s.split('\n').map(titleCaseLine).join('\n');
+    if (t === 'camel' || t === 'snake') {
+      return s.split('\n').map(function (line) {
+        var words = toWords(line);
+        if (!words.length) return line;
+        if (t === 'camel') {
+          return words.map(function (w, i) {
+            var lw = w.toLowerCase();
+            return i === 0 ? lw : lw.charAt(0).toUpperCase() + lw.slice(1);
+          }).join('');
+        }
+        return words.map(function (w) { return w.toLowerCase(); }).join('_');
+      }).join('\n');
+    }
+    return s;
+  }
+
+  function caseOption(id) {
+    for (var i = 0; i < CASE_OPTIONS.length; i++) if (CASE_OPTIONS[i].id === id) return CASE_OPTIONS[i];
+    return null;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 내보내기 변환 */
+
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function toMarkdownList(text) {
+    var lines = normalizeNewlines(text).split('\n');
+    var out = [];
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i].trim();
+      if (ln === '') continue;
+      out.push('- ' + ln);
+    }
+    return out.join('\n');
+  }
+
+  function toHtmlBr(text) {
+    var s = escapeHtml(normalizeNewlines(text));
+    return s.replace(/\n/g, '<br>\n');
+  }
+
+  function toHtmlParagraphs(text) {
+    var s = normalizeNewlines(text);
+    var blocks = s.split(/\n[ \t]*\n+/);
+    var out = [];
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i].replace(/^\n+|\n+$/g, '');
+      if (b.trim() === '') continue;
+      out.push('<p>' + escapeHtml(b).replace(/\n/g, '<br>') + '</p>');
+    }
+    return out.join('\n');
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 저장 규칙 (최근 20건 · 원문 텍스트 미저장) */
+
+  function findPresetAction(pattern, flags, replacement, mode) {
+    var f = normalizeFlags(flags);
+    for (var i = 0; i < PRESETS.length; i++) {
+      for (var j = 0; j < PRESETS[i].actions.length; j++) {
+        var a = PRESETS[i].actions[j];
+        if (a.pattern === pattern && normalizeFlags(a.flags) === f && a.mode === mode && String(a.replacement || '') === String(replacement || '')) return a;
+      }
+    }
+    return null;
+  }
+
+  function autoRuleName(pattern, flags, replacement, mode) {
+    var hit = findPresetAction(pattern, flags, replacement, mode);
+    if (hit) return hit.label;
+    var p = String(pattern == null ? '' : pattern);
+    var name = '/' + p + '/' + normalizeFlags(flags);
+    if (mode === 'extract') name += ' 추출';
+    if (name.length > 36) name = name.slice(0, 35) + '…';
+    return name;
+  }
+
+  function buildRule(input, at) {
+    input = input || {};
+    var mode = input.mode === 'extract' ? 'extract' : 'replace';
+    var flags = normalizeFlags(input.flags);
+    var pattern = String(input.pattern == null ? '' : input.pattern).slice(0, MAX_PATTERN);
+    var replacement = mode === 'extract' ? '' : String(input.replacement == null ? '' : input.replacement).slice(0, MAX_REPLACEMENT);
+    var date = at instanceof Date ? at : new Date(at || Date.now());
+    var name = String(input.name == null ? '' : input.name).trim().slice(0, 60);
+    if (!name) name = autoRuleName(pattern, flags, replacement, mode);
+    return {
+      id: 'r' + date.getTime().toString(36) + Math.random().toString(36).slice(2, 6),
+      name: name,
+      pattern: pattern,
+      flags: flags,
+      replacement: replacement,
+      mode: mode,
+      at: isoNow(date)
+    };
+  }
+
+  /* 규칙은 허용된 키만 복사한다 — 원문 텍스트 등 다른 필드는 버려진다. */
+  function normalizeRules(list) {
+    if (!Array.isArray(list)) return [];
+    var out = [];
+    for (var i = 0; i < list.length && out.length < MAX_RULES; i++) {
+      var r = list[i];
+      if (!r || typeof r !== 'object') continue;
+      if (typeof r.pattern !== 'string' || !r.pattern) continue;
+      var mode = r.mode === 'extract' ? 'extract' : 'replace';
+      var flags = normalizeFlags(r.flags);
+      var replacement = mode === 'extract' ? '' : (typeof r.replacement === 'string' ? r.replacement.slice(0, MAX_REPLACEMENT) : '');
+      var name = typeof r.name === 'string' && r.name.trim() ? r.name.trim().slice(0, 60) : autoRuleName(r.pattern, flags, replacement, mode);
+      out.push({
+        id: typeof r.id === 'string' && r.id ? r.id : ('r' + i + '-' + String(r.at || '')),
+        name: name,
+        pattern: r.pattern.slice(0, MAX_PATTERN),
+        flags: flags,
+        replacement: replacement,
+        mode: mode,
+        at: typeof r.at === 'string' ? r.at : ''
+      });
+    }
+    return out;
+  }
+
+  function sameRule(a, b) {
+    return a.pattern === b.pattern && a.flags === b.flags && a.replacement === b.replacement && a.mode === b.mode;
+  }
+
+  function addRule(list, rule) {
+    var arr = normalizeRules(list);
+    var r = normalizeRules([rule])[0];
+    if (!r) return arr;
+    arr = arr.filter(function (x) { return !sameRule(x, r); });
+    arr.unshift(r);
+    return arr.slice(0, MAX_RULES);
+  }
+
+  function removeRule(list, id) {
+    return normalizeRules(list).filter(function (x) { return x.id !== id; });
+  }
+
+  function clearRules() {
+    return [];
+  }
+
+  function ruleSummary(rule) {
+    if (!rule) return '';
+    var tail = rule.mode === 'extract' ? '추출' : (rule.replacement === '' ? '(삭제)' : rule.replacement);
+    return '/' + rule.pattern + '/' + rule.flags + ' → ' + tail;
+  }
+
+  function presetActionById(id) {
+    for (var i = 0; i < PRESETS.length; i++) {
+      for (var j = 0; j < PRESETS[i].actions.length; j++) {
+        if (PRESETS[i].actions[j].id === id) {
+          var a = PRESETS[i].actions[j];
+          return {
+            id: a.id, label: a.label, group: PRESETS[i].id, groupLabel: PRESETS[i].label, hint: PRESETS[i].hint,
+            pattern: a.pattern, flags: a.flags, replacement: a.replacement, mode: a.mode
+          };
+        }
+      }
+    }
+    return null;
+  }
+
+  function presetButtons() {
+    var out = [];
+    for (var i = 0; i < PRESETS.length; i++) {
+      for (var j = 0; j < PRESETS[i].actions.length; j++) {
+        var a = PRESETS[i].actions[j];
+        out.push({ id: a.id, label: a.label, group: PRESETS[i].id, hint: PRESETS[i].hint });
+      }
+    }
+    return out;
+  }
+
+  function sampleById(id) {
+    for (var i = 0; i < SAMPLES.length; i++) if (SAMPLES[i].id === id) return SAMPLES[i];
+    return null;
+  }
+
+  var api = {
+    APP: APP,
+    MAX_RULES: MAX_RULES,
+    MAX_TEXT: MAX_TEXT,
+    MAX_PATTERN: MAX_PATTERN,
+    MAX_MATCHES: MAX_MATCHES,
+    TIME_LIMIT_MS: TIME_LIMIT_MS,
+    MAX_REPLACEMENT: MAX_REPLACEMENT,
+    PREVIEW_MAX: PREVIEW_MAX,
+    PREVIEW_CONTEXT: PREVIEW_CONTEXT,
+    FLAGS: FLAGS,
+    DEFAULT_PATTERN: DEFAULT_PATTERN,
+    DEFAULT_FLAGS: DEFAULT_FLAGS,
+    DEFAULT_REPLACEMENT: DEFAULT_REPLACEMENT,
+    SAMPLES: SAMPLES,
+    PRESETS: PRESETS,
+    SORT_MODES: SORT_MODES,
+    DELIMITERS: DELIMITERS,
+    CASE_OPTIONS: CASE_OPTIONS,
+    EXPORT_OPTIONS: EXPORT_OPTIONS,
+    fmtNum: fmtNum,
+    pad2: pad2,
+    isoNow: isoNow,
+    formatDateTime: formatDateTime,
+    normalizeFlags: normalizeFlags,
+    flagsLabel: flagsLabel,
+    friendlyRegexError: friendlyRegexError,
+    detectRedosRisk: detectRedosRisk,
+    validateReplacement: validateReplacement,
+    expandReplacement: expandReplacement,
+    compileRegex: compileRegex,
+    countGroups: countGroups,
+    findMatches: findMatches,
+    replaceAll: replaceAll,
+    extractFromMatches: extractFromMatches,
+    extractMatches: extractMatches,
+    previewSegments: previewSegments,
+    normalizeNewlines: normalizeNewlines,
+    countLines: countLines,
+    removeDuplicateLines: removeDuplicateLines,
+    removeEmptyLines: removeEmptyLines,
+    trimLines: trimLines,
+    collapseSpaces: collapseSpaces,
+    lexCompare: lexCompare,
+    naturalCompare: naturalCompare,
+    parseSortNumber: parseSortNumber,
+    numCompare: numCompare,
+    sortLines: sortLines,
+    addLineNumbers: addLineNumbers,
+    removeLineNumbers: removeLineNumbers,
+    resolveDelimiter: resolveDelimiter,
+    delimiterShortLabel: delimiterShortLabel,
+    linesToDelimited: linesToDelimited,
+    delimitedToLines: delimitedToLines,
+    toWords: toWords,
+    changeCase: changeCase,
+    caseOption: caseOption,
+    escapeHtml: escapeHtml,
+    toMarkdownList: toMarkdownList,
+    toHtmlBr: toHtmlBr,
+    toHtmlParagraphs: toHtmlParagraphs,
+    findPresetAction: findPresetAction,
+    autoRuleName: autoRuleName,
+    buildRule: buildRule,
+    normalizeRules: normalizeRules,
+    addRule: addRule,
+    removeRule: removeRule,
+    clearRules: clearRules,
+    ruleSummary: ruleSummary,
+    presetActionById: presetActionById,
+    presetButtons: presetButtons,
+    sampleById: sampleById
+  };
+
+  root.RegexTextCore = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* 정규식·텍스트 일괄 치환기 — 팝업 로직 */
+(function () {
+  'use strict';
+
+  var core = window.RegexTextCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {};
+
+  var IDS = ['headerCount', 'inputCard', 'inputStatus', 'sampleSelect', 'loadSampleBtn', 'clearInputBtn',
+    'inputText', 'inputMeta', 'regexCard', 'modeReplace', 'modeExtract', 'patternInput', 'flagG', 'flagI', 'flagM', 'flagS',
+    'replacementInput', 'regexWarn', 'errorBox', 'errorTitle', 'errorMsg', 'errorDetail', 'presetCard', 'presetList',
+    'previewCard', 'previewMeta', 'preview', 'matchList', 'matchEmpty', 'matchMore',
+    'outputCard', 'outputMeta', 'outputText', 'copyOutputBtn', 'toMdListBtn', 'toHtmlBrBtn', 'toHtmlPBtn', 'outputStatus',
+    'cleanCard', 'undoBtn', 'cleanDedupe', 'keepOrder', 'cleanEmptyLines', 'cleanTrim', 'cleanCollapseSpace',
+    'sortMode', 'sortAscBtn', 'sortDescBtn', 'addLineNumBtn', 'removeLineNumBtn', 'delimSelect', 'linesToDelimBtn',
+    'delimToLinesBtn', 'upperBtn', 'lowerBtn', 'titleBtn', 'camelBtn', 'snakeBtn', 'cleanStatus',
+    'rulesCard', 'ruleName', 'saveRuleBtn', 'ruleCount', 'clearRulesBtn', 'ruleList', 'ruleEmpty', 'ruleStatus', 'toast'];
+
+  var STORAGE_KEY = 'rtt_rules';
+  var MAX_UNDO = 20;
+
+  var state = {
+    rules: [],
+    confirmClearRules: false,
+    undo: [],
+    regexOutput: ''
+  };
+
+  var toastTimer = null;
+
+  function cacheEls() { IDS.forEach(function (id) { els[id] = $(id); }); }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function fmtNum(n) { return core.fmtNum(n); }
+
+  /* ---------------- 저장소 ---------------- */
+  function storageGet(keys) {
+    return new Promise(function (resolve) {
+      try {
+        if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+          var p = chrome.storage.local.get(keys);
+          if (p && typeof p.then === 'function') {
+            p.then(function (d) { resolve(d || {}); }, function () { resolve({}); });
+            return;
+          }
+          chrome.storage.local.get(keys, function (d) { resolve(d || {}); });
+          return;
+        }
+      } catch (e) {}
+      resolve({});
+    });
+  }
+
+  function storageSet(payload) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        var p = chrome.storage.local.set(payload);
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function persistRules() {
+    var payload = {};
+    payload[STORAGE_KEY] = state.rules;
+    storageSet(payload);
+  }
+
+  /* ---------------- 상태 문구 · 토스트 ---------------- */
+  function setStatus(el, text, isErr) {
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('err', !!isErr);
+  }
+
+  function setOutStatus(text, isErr) { setStatus(els.outputStatus, text, isErr); }
+  function setCleanStatus(text, isErr) { setStatus(els.cleanStatus, text, isErr); }
+  function setRuleStatus(text, isErr) { setStatus(els.ruleStatus, text, isErr); }
+
+  function showToast(text, isErr) {
+    els.toast.textContent = text || '';
+    els.toast.classList.toggle('err', !!isErr);
+    els.toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.hidden = true; }, 2600);
+  }
+
+  /* ---------------- 복사 ---------------- */
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      var fallback = function () {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand && document.execCommand('copy');
+          document.body.removeChild(ta);
+          resolve(!!ok);
+        } catch (e) { resolve(false); }
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+          return;
+        }
+      } catch (e) {}
+      fallback();
+    });
+  }
+
+  /* ---------------- 옵션 읽기/쓰기 ---------------- */
+  function getFlags() {
+    var f = '';
+    if (els.flagG.checked) f += 'g';
+    if (els.flagI.checked) f += 'i';
+    if (els.flagM.checked) f += 'm';
+    if (els.flagS.checked) f += 's';
+    return f;
+  }
+
+  function setFlags(flags) {
+    var f = core.normalizeFlags(flags);
+    els.flagG.checked = f.indexOf('g') !== -1;
+    els.flagI.checked = f.indexOf('i') !== -1;
+    els.flagM.checked = f.indexOf('m') !== -1;
+    els.flagS.checked = f.indexOf('s') !== -1;
+  }
+
+  function getMode() { return els.modeExtract.checked ? 'extract' : 'replace'; }
+
+  function setMode(mode) {
+    var ext = mode === 'extract';
+    els.modeExtract.checked = ext;
+    els.modeReplace.checked = !ext;
+    els.replacementInput.disabled = ext;
+  }
+
+  function updateInputMeta() {
+    var text = els.inputText.value;
+    els.inputMeta.textContent = fmtNum(text.length) + '자 · ' + core.countLines(text) + '줄';
+  }
+
+  function setOutput(text, meta) {
+    els.outputText.value = text || '';
+    els.outputMeta.textContent = meta || '결과 없음';
+  }
+
+  /* ---------------- 오류 · 경고 ---------------- */
+  function hideError() { els.errorBox.hidden = true; }
+  function hideWarn() { els.regexWarn.hidden = true; els.regexWarn.textContent = ''; }
+  function showWarn(text) { els.regexWarn.textContent = text; els.regexWarn.hidden = false; }
+
+  var ERROR_TITLES = {
+    SYNTAX: '정규식 오류',
+    EMPTY: '정규식 없음',
+    TOO_LONG: '입력 길이 초과',
+    PATTERN_TOO_LONG: '패턴 길이 초과',
+    TIMEOUT: '처리 시간 초과',
+    REPLACEMENT_TOO_LONG: '치환 문자열 길이 초과',
+    REPLACE_ERROR: '치환 오류'
+  };
+
+  function showRegexError(error) {
+    var code = (error && error.code) || 'SYNTAX';
+    var title = ERROR_TITLES[code] || '정규식 오류';
+    els.errorTitle.textContent = title;
+    els.errorMsg.textContent = (error && error.message) || '정규식에 문제가 있어요.';
+    els.errorDetail.textContent = (error && error.raw) || '';
+    els.errorBox.hidden = false;
+    els.headerCount.textContent = '일치 0건';
+    els.previewMeta.textContent = title;
+    renderPreviewMessage('정규식에 문제가 있어요 — 위 안내를 확인해 주세요.');
+    renderMatchArea([], false, '');
+    state.regexOutput = '';
+    setOutput('', '결과 없음');
+    setOutStatus(title + ' — ' + ((error && error.message) || ''), true);
+    showToast(title, true);
+  }
+
+  /* ---------------- 미리보기 ---------------- */
+  function renderPreviewMessage(msg) {
+    var pre = els.preview;
+    while (pre.firstChild) pre.removeChild(pre.firstChild);
+    pre.classList.add('empty');
+    pre.textContent = msg;
+  }
+
+  function renderPreviewSegments(seg) {
+    var pre = els.preview;
+    while (pre.firstChild) pre.removeChild(pre.firstChild);
+    pre.classList.remove('empty');
+    if (!seg.segments.length) {
+      pre.classList.add('empty');
+      pre.textContent = '표시할 내용이 없어요.';
+      return;
+    }
+    if (seg.clippedBefore) pre.appendChild(document.createTextNode('…'));
+    for (var i = 0; i < seg.segments.length; i++) {
+      var s = seg.segments[i];
+      if (s.match) {
+        var mark = document.createElement('mark');
+        mark.className = 'm' + (s.text === '' ? ' zero' : '');
+        mark.textContent = s.text === '' ? '∅' : s.text;
+        if (s.number) mark.setAttribute('title', '일치 #' + s.number);
+        pre.appendChild(mark);
+      } else {
+        pre.appendChild(document.createTextNode(s.text));
+      }
+    }
+    if (seg.clippedAfter) pre.appendChild(document.createTextNode('…'));
+    if (seg.hiddenMatches > 0) pre.appendChild(document.createTextNode(' … 외 ' + fmtNum(seg.hiddenMatches) + '건'));
+  }
+
+  function renderMatchItem(m) {
+    var g = '';
+    if (m.groups && m.groups.length) {
+      var parts = [];
+      for (var i = 0; i < m.groups.length; i++) {
+        parts.push('$' + (i + 1) + '=' + (m.groups[i] === null ? '∅' : m.groups[i]));
+      }
+      g = '<span class="match-groups">' + esc(parts.join(' · ')) + '</span>';
+    }
+    return '<li class="match-item">' +
+      '<span class="match-no">' + m.number + '</span>' +
+      '<span class="match-val">' + (m.value === '' ? '∅' : esc(m.value)) + '</span>' +
+      g +
+      '<span class="match-pos">' + fmtNum(m.index) + '번째</span>' +
+      '</li>';
+  }
+
+  function renderMatchArea(matches, truncated, emptyText) {
+    var list = matches.slice(0, 12);
+    els.matchList.innerHTML = list.map(renderMatchItem).join('');
+    els.matchEmpty.hidden = !(list.length === 0 && emptyText);
+    if (emptyText) els.matchEmpty.textContent = emptyText;
+    els.matchMore.hidden = matches.length <= 12;
+    if (matches.length > 12) {
+      els.matchMore.textContent = '일치가 더 있어요 — ' + fmtNum(matches.length) + '건 중 상위 12건만 표시' + (truncated ? ' (최대 ' + fmtNum(core.MAX_MATCHES) + '건까지만 셈)' : '');
+    }
+  }
+
+  /* ---------------- 실시간 평가 (테스트·치환·추출) ---------------- */
+  function runLive() {
+    var text = els.inputText.value;
+    var pattern = els.patternInput.value;
+    var flags = getFlags();
+    var mode = getMode();
+    var repl = els.replacementInput.value;
+
+    els.replacementInput.disabled = mode === 'extract';
+    updateInputMeta();
+    hideError();
+    hideWarn();
+
+    if (!text) {
+      els.headerCount.textContent = '일치 0건';
+      els.previewMeta.textContent = '';
+      renderPreviewMessage('텍스트를 입력하면 일치 항목을 강조해서 보여줘요.');
+      renderMatchArea([], false, '');
+      state.regexOutput = '';
+      setOutput('', '결과 없음');
+      setOutStatus('', false);
+      return;
+    }
+
+    if (!pattern) {
+      els.headerCount.textContent = '일치 0건';
+      els.previewMeta.textContent = '패턴 없음 — 원문 그대로';
+      renderPreviewSegments(core.previewSegments(text, []));
+      renderMatchArea([], false, '');
+      state.regexOutput = text;
+      setOutput(text, '원문 그대로 · ' + core.countLines(text) + '줄');
+      setOutStatus('', false);
+      return;
+    }
+
+    var warnings = [];
+    var risk = core.detectRedosRisk(pattern);
+    if (risk.risky) warnings.push(risk.message);
+
+    var found = core.findMatches(text, pattern, flags);
+    if (!found.ok) {
+      showRegexError(found.error);
+      return;
+    }
+    if (mode === 'replace') {
+      var vr = core.validateReplacement(repl, found.groupCount);
+      for (var w = 0; w < vr.warnings.length; w++) warnings.push(vr.warnings[w]);
+    }
+    if (warnings.length) showWarn(warnings.join(' '));
+
+    var countTxt = found.truncated ? ('일치 ' + fmtNum(found.count) + '건 이상') : ('일치 ' + fmtNum(found.count) + '건');
+    els.headerCount.textContent = countTxt;
+    els.previewMeta.textContent = countTxt + (found.groupCount ? ' · 캡처 그룹 ' + found.groupCount + '개' : '');
+
+    renderPreviewSegments(core.previewSegments(text, found.matches));
+    renderMatchArea(found.matches, found.truncated, found.count ? '' : '일치하는 항목이 없어요. 패턴이나 플래그를 바꿔 보세요.');
+
+    if (mode === 'extract') {
+      var ex = core.extractFromMatches(found.matches);
+      state.regexOutput = ex.output;
+      setOutput(ex.output, '추출 결과 · ' + fmtNum(ex.count) + '건 · ' + core.countLines(ex.output) + '줄');
+      setOutStatus('✓ 일치 ' + fmtNum(found.count) + '건 중 ' + fmtNum(ex.count) + '건 추출 · ' + core.countLines(ex.output) + '줄', false);
+      return;
+    }
+
+    var rep = core.replaceAll(text, pattern, flags, repl);
+    if (!rep.ok) {
+      showRegexError(rep.error);
+      return;
+    }
+    state.regexOutput = rep.output;
+    setOutput(rep.output, '치환 결과 · ' + fmtNum(rep.count) + '건 치환 · ' + core.countLines(rep.output) + '줄');
+    setOutStatus('✓ 일치 ' + fmtNum(rep.count) + '건 치환 완료 · ' + core.countLines(rep.output) + '줄', false);
+  }
+
+  /* ---------------- 결과 복사 · 내보내기 ---------------- */
+  function doCopyOutput() {
+    var text = els.outputText.value;
+    if (!text) {
+      setOutStatus('복사할 결과가 없어요.', true);
+      showToast('복사할 결과가 없어요', true);
+      return;
+    }
+    copyText(text).then(function (ok) {
+      if (ok) {
+        setOutStatus('✓ 결과 복사됨 · ' + fmtNum(text.length) + '자', false);
+        showToast('✓ 클립보드에 복사됨');
+      } else {
+        setOutStatus('복사에 실패했어요 — 결과 상자를 직접 선택해 복사해 주세요.', true);
+        showToast('복사 실패', true);
+      }
+    });
+  }
+
+  function doExport(kind) {
+    var base = state.regexOutput;
+    if (!base) {
+      setOutStatus('먼저 치환 결과를 만들어 주세요.', true);
+      showToast('내보낼 결과가 없어요', true);
+      return;
+    }
+    var out, label;
+    if (kind === 'md') { out = core.toMarkdownList(base); label = '마크다운 목록'; }
+    else if (kind === 'br') { out = core.toHtmlBr(base); label = 'HTML <br>'; }
+    else { out = core.toHtmlParagraphs(base); label = 'HTML <p>'; }
+
+    els.outputText.value = out;
+    els.outputMeta.textContent = label + ' · ' + core.countLines(out) + '줄';
+    copyText(out).then(function (ok) {
+      if (ok) {
+        setOutStatus('✓ ' + label + ' 복사됨 · ' + core.countLines(out) + '줄', false);
+        showToast('✓ ' + label + ' 복사됨');
+      } else {
+        setOutStatus('✓ ' + label + ' 변환됨 (복사 실패 — 결과 상자에서 직접 복사)', true);
+        showToast('복사 실패', true);
+      }
+    });
+  }
+
+  /* ---------------- 원클릭 텍스트 정리 ---------------- */
+  function pushUndo(text) {
+    state.undo.push(text);
+    if (state.undo.length > MAX_UNDO) state.undo.shift();
+    els.undoBtn.disabled = state.undo.length === 0;
+  }
+
+  function applyClean(label, fn) {
+    var before = els.inputText.value;
+    if (!before) {
+      setCleanStatus('정리할 텍스트를 먼저 입력해 주세요.', true);
+      showToast('텍스트를 먼저 입력해 주세요', true);
+      return;
+    }
+    var after = fn(before);
+    if (after === before) {
+      setCleanStatus('바뀐 내용이 없어요 — ' + label, false);
+      showToast('바뀐 내용이 없어요');
+      return;
+    }
+    pushUndo(before);
+    els.inputText.value = after;
+    setStatus(els.inputStatus, '', false);
+    runLive();
+    var lb = core.countLines(before), la = core.countLines(after);
+    var lineTxt = lb === la ? (la + '줄') : (lb + '줄 → ' + la + '줄');
+    setCleanStatus('✓ ' + label + ' · ' + lineTxt, false);
+    showToast('✓ ' + label + ' 완료');
+  }
+
+  function doUndo() {
+    if (!state.undo.length) return;
+    var prev = state.undo.pop();
+    els.inputText.value = prev;
+    els.undoBtn.disabled = state.undo.length === 0;
+    runLive();
+    setCleanStatus('↩ 되돌렸어요 · ' + core.countLines(prev) + '줄', false);
+    showToast('↩ 되돌렸어요');
+  }
+
+  /* ---------------- 저장 규칙 (최근 20건 · 원문 텍스트 미저장) ---------------- */
+  function currentRuleInput() {
+    var mode = getMode();
+    return {
+      name: els.ruleName.value,
+      pattern: els.patternInput.value,
+      flags: getFlags(),
+      replacement: mode === 'extract' ? '' : els.replacementInput.value,
+      mode: mode
+    };
+  }
+
+  function ruleContentKey(r) {
+    return [r.pattern, r.flags, r.replacement, r.mode].join('\u0001');
+  }
+
+  function renderRules() {
+    els.ruleCount.textContent = state.rules.length + '건';
+    els.ruleEmpty.hidden = state.rules.length > 0;
+    els.clearRulesBtn.hidden = state.rules.length === 0;
+    if (!state.confirmClearRules) {
+      els.clearRulesBtn.textContent = '전체 삭제';
+      els.clearRulesBtn.classList.remove('confirm');
+    }
+    els.ruleList.innerHTML = state.rules.map(function (r) {
+      return '<li class="rule-item" data-id="' + esc(r.id) + '">' +
+        '<button class="rule-load" type="button" data-load="' + esc(r.id) + '" title="이 규칙 불러오기">' +
+          '<span class="rule-top"><span class="rule-name">' + esc(r.name) + '</span><span class="rule-time">' + esc(core.formatDateTime(r.at)) + '</span></span>' +
+          '<span class="rule-pattern">' + esc(core.ruleSummary(r)) + '</span>' +
+        '</button>' +
+        '<button class="rule-del" type="button" data-del="' + esc(r.id) + '" aria-label="규칙 삭제">✕</button>' +
+      '</li>';
+    }).join('');
+  }
+
+  function doSaveRule() {
+    var input = currentRuleInput();
+    if (!input.pattern) {
+      setRuleStatus('저장할 정규식 패턴을 먼저 입력해 주세요.', true);
+      showToast('패턴을 먼저 입력해 주세요', true);
+      return;
+    }
+    var rule = core.buildRule(input, new Date());
+    var key = ruleContentKey(rule);
+    var existed = state.rules.some(function (r) { return ruleContentKey(r) === key; });
+    state.confirmClearRules = false;
+    state.rules = core.addRule(state.rules, rule);
+    persistRules();
+    renderRules();
+    els.ruleName.value = '';
+    if (existed) {
+      setRuleStatus('✓ 같은 규칙을 최신으로 올렸어요 — ' + rule.name + ' · 최근 ' + state.rules.length + '건', false);
+      showToast('✓ 규칙 갱신됨');
+    } else {
+      setRuleStatus('✓ 규칙 저장됨 — ' + rule.name + ' · 최근 ' + state.rules.length + '건', false);
+      showToast('✓ 규칙 저장됨');
+    }
+  }
+
+  function applyRuleToForm(r) {
+    els.patternInput.value = r.pattern;
+    setFlags(r.flags);
+    setMode(r.mode);
+    els.replacementInput.value = r.mode === 'extract' ? '' : r.replacement;
+    runLive();
+  }
+
+  function onRuleListClick(e) {
+    var loadBtn = e.target.closest('button[data-load]');
+    if (loadBtn) {
+      var id = loadBtn.getAttribute('data-load');
+      var rule = null;
+      for (var i = 0; i < state.rules.length; i++) if (state.rules[i].id === id) rule = state.rules[i];
+      if (!rule) return;
+      state.confirmClearRules = false;
+      applyRuleToForm(rule);
+      renderRules();
+      setRuleStatus('✓ 규칙 불러옴 — ' + rule.name, false);
+      showToast('✓ 규칙 불러옴');
+      return;
+    }
+    var delBtn = e.target.closest('button[data-del]');
+    if (delBtn) {
+      var did = delBtn.getAttribute('data-del');
+      state.confirmClearRules = false;
+      state.rules = core.removeRule(state.rules, did);
+      persistRules();
+      renderRules();
+      setRuleStatus('✓ 규칙 삭제됨', false);
+      showToast('✓ 규칙 삭제됨');
+    }
+  }
+
+  function onClearRules() {
+    if (!state.confirmClearRules) {
+      state.confirmClearRules = true;
+      els.clearRulesBtn.textContent = '정말 삭제?';
+      els.clearRulesBtn.classList.add('confirm');
+      setRuleStatus('한 번 더 누르면 저장한 규칙이 모두 삭제됩니다.', false);
+      return;
+    }
+    state.confirmClearRules = false;
+    state.rules = core.clearRules();
+    persistRules();
+    renderRules();
+    setRuleStatus('✓ 규칙 전체 삭제됨', false);
+    showToast('✓ 규칙 전체 삭제됨');
+  }
+
+  /* ---------------- 프리셋 · 샘플 ---------------- */
+  function buildPresetButtons() {
+    els.presetList.innerHTML = core.presetButtons().map(function (p) {
+      return '<button type="button" class="btn tiny preset-btn" data-preset="' + esc(p.id) + '" data-group="' + esc(p.group) + '" title="' + esc(p.hint) + '">' + esc(p.label) + '</button>';
+    }).join('');
+  }
+
+  function onPresetClick(e) {
+    var btn = e.target.closest('button[data-preset]');
+    if (!btn) return;
+    var a = core.presetActionById(btn.getAttribute('data-preset'));
+    if (!a) return;
+    els.patternInput.value = a.pattern;
+    setFlags(a.flags);
+    setMode(a.mode);
+    els.replacementInput.value = a.mode === 'extract' ? '' : (a.replacement || '');
+    runLive();
+    showToast('✓ 프리셋 적용 — ' + a.label);
+  }
+
+  function loadSample(id, silent) {
+    var s = core.sampleById(id);
+    if (!s) return;
+    els.inputText.value = s.text;
+    setStatus(els.inputStatus, '✓ 샘플: ' + s.label, false);
+    runLive();
+    if (!silent) showToast('✓ 샘플 불러옴 — ' + s.label);
+  }
+
+  function onLoadSampleClick() {
+    var id = els.sampleSelect.value;
+    if (!id) {
+      setStatus(els.inputStatus, '샘플을 먼저 선택해 주세요.', true);
+      showToast('샘플을 먼저 선택해 주세요', true);
+      return;
+    }
+    loadSample(id, false);
+  }
+
+  function doClearInput() {
+    els.inputText.value = '';
+    state.undo = [];
+    els.undoBtn.disabled = true;
+    setStatus(els.inputStatus, '', false);
+    setCleanStatus('', false);
+    runLive();
+    showToast('✓ 입력을 비웠어요');
+  }
+
+  /* ---------------- 정리 동작 핸들러 ---------------- */
+  function onSortClick(order) {
+    var mode = els.sortMode.value;
+    var label = order === 'desc' ? '내림차순 정렬' : '오름차순 정렬';
+    applyClean(label, function (t) { return core.sortLines(t, { order: order, mode: mode }); });
+  }
+
+  function onDelimConvert(direction) {
+    var delim = els.delimSelect.value;
+    var short = core.delimiterShortLabel(delim);
+    if (direction === 'toDelim') {
+      applyClean('줄바꿈 → ' + short, function (t) { return core.linesToDelimited(t, delim); });
+    } else {
+      applyClean(short + ' → 줄바꿈', function (t) { return core.delimitedToLines(t, delim); });
+    }
+  }
+
+  function onCaseClick(type) {
+    var opt = core.caseOption(type);
+    if (!opt) return;
+    applyClean(opt.outLabel, function (t) { return core.changeCase(t, type); });
+  }
+
+  /* ---------------- 이벤트 연결 ---------------- */
+  function buildStaticOptions() {
+    els.sampleSelect.innerHTML = '<option value="">샘플 선택…</option>' + core.SAMPLES.map(function (s) {
+      return '<option value="' + esc(s.id) + '">' + esc(s.label) + ' — ' + esc(s.hint) + '</option>';
+    }).join('');
+    els.sampleSelect.value = '';
+    els.sortMode.innerHTML = core.SORT_MODES.map(function (m) {
+      return '<option value="' + esc(m.id) + '">' + esc(m.label) + '</option>';
+    }).join('');
+    els.sortMode.value = 'lex';
+    els.delimSelect.innerHTML = core.DELIMITERS.map(function (d) {
+      return '<option value="' + esc(d.id) + '">' + esc(d.label) + '</option>';
+    }).join('');
+    els.delimSelect.value = 'comma';
+    buildPresetButtons();
+  }
+
+  function bindEvents() {
+    els.inputText.addEventListener('input', function () {
+      setStatus(els.inputStatus, '', false);
+      runLive();
+    });
+    els.patternInput.addEventListener('input', runLive);
+    els.replacementInput.addEventListener('input', runLive);
+    ['flagG', 'flagI', 'flagM', 'flagS'].forEach(function (id) { els[id].addEventListener('change', runLive); });
+    els.modeReplace.addEventListener('change', runLive);
+    els.modeExtract.addEventListener('change', runLive);
+
+    els.loadSampleBtn.addEventListener('click', onLoadSampleClick);
+    els.clearInputBtn.addEventListener('click', doClearInput);
+    els.presetList.addEventListener('click', onPresetClick);
+
+    els.copyOutputBtn.addEventListener('click', doCopyOutput);
+    els.toMdListBtn.addEventListener('click', function () { doExport('md'); });
+    els.toHtmlBrBtn.addEventListener('click', function () { doExport('br'); });
+    els.toHtmlPBtn.addEventListener('click', function () { doExport('p'); });
+
+    els.cleanDedupe.addEventListener('click', function () {
+      applyClean(els.keepOrder.checked ? '중복 줄 제거' : '중복 줄 제거(정렬)', function (t) {
+        return core.removeDuplicateLines(t, { keepOrder: els.keepOrder.checked });
+      });
+    });
+    els.cleanEmptyLines.addEventListener('click', function () { applyClean('빈 줄 제거', core.removeEmptyLines); });
+    els.cleanTrim.addEventListener('click', function () { applyClean('앞뒤 공백 트림', core.trimLines); });
+    els.cleanCollapseSpace.addEventListener('click', function () { applyClean('연속 공백 단일화', core.collapseSpaces); });
+    els.sortAscBtn.addEventListener('click', function () { onSortClick('asc'); });
+    els.sortDescBtn.addEventListener('click', function () { onSortClick('desc'); });
+    els.addLineNumBtn.addEventListener('click', function () { applyClean('줄 번호 붙이기', core.addLineNumbers); });
+    els.removeLineNumBtn.addEventListener('click', function () { applyClean('줄 번호 제거', core.removeLineNumbers); });
+    els.linesToDelimBtn.addEventListener('click', function () { onDelimConvert('toDelim'); });
+    els.delimToLinesBtn.addEventListener('click', function () { onDelimConvert('toLines'); });
+    ['upper', 'lower', 'title', 'camel', 'snake'].forEach(function (type) {
+      var btnId = { upper: 'upperBtn', lower: 'lowerBtn', title: 'titleBtn', camel: 'camelBtn', snake: 'snakeBtn' }[type];
+      els[btnId].addEventListener('click', function () { onCaseClick(type); });
+    });
+    els.undoBtn.addEventListener('click', doUndo);
+
+    els.saveRuleBtn.addEventListener('click', doSaveRule);
+    els.ruleList.addEventListener('click', onRuleListClick);
+    els.clearRulesBtn.addEventListener('click', onClearRules);
+  }
+
+  function init() {
+    cacheEls();
+    buildStaticOptions();
+    bindEvents();
+    storageGet([STORAGE_KEY]).then(function (d) {
+      state.rules = core.normalizeRules(d && d[STORAGE_KEY]);
+      renderRules();
+      els.patternInput.value = core.DEFAULT_PATTERN;
+      setFlags(core.DEFAULT_FLAGS);
+      setMode('replace');
+      els.replacementInput.value = core.DEFAULT_REPLACEMENT;
+      els.sampleSelect.value = core.SAMPLES[0].id;
+      loadSample(core.SAMPLES[0].id, true);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

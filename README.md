@@ -23,6 +23,17 @@ Live site: https://big-storage.github.io/dev-tools/
 | `/mortgage-refinance-calculator/` | 주담대 대환대출 이자·손익분기 계산기 — mortgage refinance monthly saving, total interest saved, early-repayment fee/closing costs and break-even month | Live |
 | `/chinese-gender-calendar/` | 중국 황실 달력 성별 예측표 계산기 — Chinese imperial chart (청궁도) gender predictor (18–45 lunar age × lunar month 1–12) with KASI lunar conversion; folklore only | Live |
 | `/minimum-wage-calculator/` | 2027 최저임금·알바 급여 계산기 — 2027 Korean minimum wage (10,700원/h, 2,236,300원/month) part-time pay: weekly holiday pay (주휴수당), overtime/night/holiday premiums, minimum-wage shortfall, “holiday pay included” hourly conversion, trainee 10% reduction | Live |
+| `/blog-text-checker/` | 블로그 글자수 체커 (티스토리·네이버) — 티스토리·네이버 원고의 공백 제외 글자수와 1,500자·2,200자 달성도, 태그 8~10개 검사, 주요 키워드 빈도 TOP 5를 실시간으로 점검하는 블로그 글쓰기 보조 도구. | Live |
+| `/clean-link-helper/` | 클린 링크 복사기 (추적 파라미터 제거) — 링크에서 utm_*·fbclid·gclid·ref·si 등 추적 파라미터를 제거한 클린 URL을 만들고 URL·마크다운·HTML 링크로 원클릭 복사하거나 오프라인 QR 코드로 저장합니다. | Live |
+| `/subscription-cost-tracker/` | 구독·고정비 트래커 (D-DAY) — 구독·고정비를 기록해 월·연 환산 합계, 다음 결제일 D-DAY, 카테고리별 비중을 보여 주고 JSON·CSV·마크다운으로 백업합니다. | Live |
+| `/quick-snippet-vault/` | 빠른 문구·템플릿 보관함 ({{변수}} 치환) — 자주 쓰는 문구와 템플릿을 저장하고 {{변수}}를 채워 원클릭으로 복사하는 로컬 전용 보관함. | Live |
+| `/json-csv-formatter/` | JSON ↔ CSV 변환기 & 표 변환기 — JSON 정렬·압축·키 정렬, JSON ↔ CSV(RFC 4180)·마크다운 표 변환, 구문 오류 줄·칸 위치 안내와 키 경로 필터. 기존 JSON 포매터에 없는 CSV·표 변환에 특화된 도구입니다. | Live |
+| `/regex-text-toolkit/` | 정규식·텍스트 일괄 치환기 — 실시간 정규식 테스트와 일괄 치환·추출, 중복 줄 제거·정렬·공백 정리 등 원클릭 텍스트 정리, 패턴 프리셋 8종. | Live |
+| `/workday-timezone-calc/` | 근무일·D-DAY·타임존 계산기 — 주말·공휴일을 뺀 영업일 계산, D-DAY 카운트다운 보관함, 서울 기준 세계 타임존 회의 시간 비교. | Live |
+| `/color-contrast-toolkit/` | 색상 변환·명암비·팔레트 도구 — HEX·RGB·HSL·HSV 변환, WCAG 2.1 명암비(AA·AAA) 판정, 조화 팔레트·명도 단계·CSS/JSON 내보내기. | Live |
+| `/salary-vat-margin-calc/` | 급여·부가세·마진율 계산기 — 급여 실수령·프리랜서 3.3% 원천징수, 부가세·할인율, 마진율·수수료·손익분기 ROAS와 계산 보관함. | Live |
+| `/image-resize-compress/` | 이미지 리사이즈·압축 변환기 — 여러 장을 WebP·JPEG·PNG로 한 번에 리사이즈·압축 — 용량 비교, EXIF 자동 제거, 규격 프리셋, ZIP 일괄 저장. | Live |
+| `/markdown-html-studio/` | 마크다운·HTML 변환기 & 미리보기 — 마크다운 실시간 미리보기, HTML·인라인 스타일 HTML 변환, HTML → 마크다운 역변환, 자동 목차(TOC), 보관함. | Live |
 
 ## Structure
 

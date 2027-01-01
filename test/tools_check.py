@@ -88,12 +88,13 @@ def main():
             check(f"{slug}: mobile no overflow", not m.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1"))
             m.close(); page.close()
 
-        # hub: 10 tool cards, all four new links present
+        # hub: 26 tool cards (15 original + 11 converted Chrome-extension drafts), new links present
         hub = browser.new_page(viewport={"width": 1280, "height": 900})
         hub.goto(BASE, wait_until="networkidle")
-        check("hub: 15 tool cards", hub.locator(".tool-card").count() == 15, hub.locator(".tool-card").count())
+        check("hub: 26 tool cards", hub.locator(".tool-card").count() == 26, hub.locator(".tool-card").count())
         hrefs = hub.eval_on_selector_all(".tool-card", "els => els.map(e => e.getAttribute('href'))")
         check("hub: new 9 links", all((s + "/") in hrefs for s in ["birth-support-calculator", "baby-schedule-calculator", "yearend-tax-calculator", "car-tax-calculator", "year-end-tax-calculator", "housing-subscription-calculator", "mortgage-refinance-calculator", "chinese-gender-calendar", "minimum-wage-calculator"]), hrefs[-10:])
+        check("hub: 11 web-tool links", all((s + "/") in hrefs for s in ["blog-text-checker", "clean-link-helper", "subscription-cost-tracker", "quick-snippet-vault", "json-csv-formatter", "regex-text-toolkit", "workday-timezone-calc", "color-contrast-toolkit", "salary-vat-margin-calc", "image-resize-compress", "markdown-html-studio"]), len(hrefs))
         hub.close()
 
         # inline snippets

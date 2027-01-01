@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dev Tools — Free Browser-Based Utilities &amp; Korean Household Calculators</title>
-<meta name="description" content="Free, fast browser-based tools that run entirely in your browser: JSON formatting, validation and repair, plus Korean household calculators for parental leave, salary, moving day, birth support, baby schedules, year-end tax, car tax, housing subscription points, mortgage refinancing and more. No sign-up, no uploads.">
+<meta name="description" content="Free, fast browser-based tools that run entirely in your browser: JSON formatting, CSV conversion, regex and text utilities, Markdown/HTML preview, color contrast, image resizing, blog text counter, clean link copier, subscription tracker, snippet vault, workday/timezone/D-day calculators, plus Korean household calculators for parental leave, salary, moving day, birth support, baby schedules, year-end tax, car tax, housing subscription points, mortgage refinancing and minimum wage. No sign-up, no uploads.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#0b0f17">
 <link rel="canonical" href="https://big-storage.github.io/dev-tools/">
@@ -72,6 +72,9 @@
 
   .section-head{display:flex;align-items:baseline;gap:12px;margin:44px 0 16px;flex-wrap:wrap}
   .section-head .count{font-size:.8rem;color:var(--text-faint);font-family:var(--mono)}
+  .cat-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:34px 0 12px}
+  .cat-head h3{font-size:1.1rem;font-weight:750;color:var(--text)}
+  .cat-head .count{font-size:.76rem;color:var(--text-faint);font-family:var(--mono)}
   .planned-note{font-size:.82rem;color:var(--text-faint);margin:14px 0 0}
 
   .tool-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
@@ -150,7 +153,12 @@
 
   <div class="section-head" id="tools">
     <h2>Tools</h2>
-    <span class="count">13 available</span>
+    <span class="count">26 available</span>
+  </div>
+
+  <div class="cat-head" id="cat-life" data-cat="life">
+    <h3>🏠 생활·세무 계산기</h3>
+    <span class="count">14 · 한국 세금·급여·출산·청약 계산기</span>
   </div>
 
   <div class="tool-grid">
@@ -295,6 +303,113 @@
       <span class="go">Open the gender predictor →</span>
     </a>
 
+  </div>
+
+  <div class="cat-head" id="cat-work" data-cat="work">
+    <h3>💼 업무·재무 계산기</h3>
+    <span class="count">3 · 영업일·D-DAY·타임존, 급여·부가세·마진, 구독·고정비</span>
+  </div>
+
+  <div class="tool-grid">
+
+    <a class="tool-card live" href="workday-timezone-calc/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">📅</span>
+        <h3>근무일·D-DAY·타임존 계산기</h3>
+        <span class="badge new">New</span>
+      </div>
+      <p>주말·공휴일을 뺀 영업일 계산, D-DAY 카운트다운 보관함, 서울 기준 세계 타임존 회의 시간 비교.</p>
+      <span class="go">Open the tool →</span>
+    </a>
+
+    <a class="tool-card live" href="salary-vat-margin-calc/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">₩</span>
+        <h3>급여·부가세·마진율 계산기</h3>
+        <span class="badge new">New</span>
+      </div>
+      <p>급여 실수령·프리랜서 3.3% 원천징수, 부가세·할인율, 마진율·수수료·손익분기 ROAS와 계산 보관함.</p>
+      <span class="go">Open the tool →</span>
+    </a>
+
+    <a class="tool-card live" href="subscription-cost-tracker/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">💳</span>
+        <h3>구독·고정비 트래커 <small>(D-DAY)</small></h3>
+        <span class="badge new">New</span>
+      </div>
+      <p>구독·고정비를 기록해 월·연 환산 합계, 다음 결제일 D-DAY, 카테고리별 비중을 보여 주고 JSON·CSV·마크다운으로 백업합니다.</p>
+      <span class="go">Open the tool →</span>
+    </a>
+
+  </div>
+
+  <div class="cat-head" id="cat-text" data-cat="text">
+    <h3>✍️ 글쓰기·문서 도구</h3>
+    <span class="count">5 · 글자수·태그 검사, 마크다운·HTML, 문구 보관함, 정규식, 클린 링크</span>
+  </div>
+
+  <div class="tool-grid">
+
+    <a class="tool-card live" href="blog-text-checker/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">✍️</span>
+        <h3>블로그 글자수 체커 <small>(티스토리·네이버)</small></h3>
+        <span class="badge new">New</span>
+      </div>
+      <p>티스토리·네이버 원고의 공백 제외 글자수와 1,500자·2,200자 달성도, 태그 8~10개 검사, 주요 키워드 빈도 TOP 5를 실시간으로 점검하는 블로그 글쓰기 보조 도구.</p>
+      <span class="go">Open the tool →</span>
+    </a>
+
+    <a class="tool-card live" href="markdown-html-studio/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">M↓</span>
+        <h3>마크다운·HTML 변환기 &amp; 미리보기</h3>
+        <span class="badge new">New</span>
+      </div>
+      <p>마크다운 실시간 미리보기, HTML·인라인 스타일 HTML 변환, HTML → 마크다운 역변환, 자동 목차(TOC), 보관함.</p>
+      <span class="go">Open the tool →</span>
+    </a>
+
+    <a class="tool-card live" href="quick-snippet-vault/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">⚡</span>
+        <h3>빠른 문구·템플릿 보관함 <small>({{변수}} 치환)</small></h3>
+        <span class="badge new">New</span>
+      </div>
+      <p>자주 쓰는 문구와 템플릿을 저장하고 {{변수}}를 채워 원클릭으로 복사하는 로컬 전용 보관함.</p>
+      <span class="go">Open the tool →</span>
+    </a>
+
+    <a class="tool-card live" href="regex-text-toolkit/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">.*</span>
+        <h3>정규식·텍스트 일괄 치환기</h3>
+        <span class="badge new">New</span>
+      </div>
+      <p>실시간 정규식 테스트와 일괄 치환·추출, 중복 줄 제거·정렬·공백 정리 등 원클릭 텍스트 정리, 패턴 프리셋 8종.</p>
+      <span class="go">Open the tool →</span>
+    </a>
+
+    <a class="tool-card live" href="clean-link-helper/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">🔗</span>
+        <h3>클린 링크 복사기 <small>(추적 파라미터 제거)</small></h3>
+        <span class="badge new">New</span>
+      </div>
+      <p>링크에서 utm_*·fbclid·gclid·ref·si 등 추적 파라미터를 제거한 클린 URL을 만들고 URL·마크다운·HTML 링크로 원클릭 복사하거나 오프라인 QR 코드로 저장합니다.</p>
+      <span class="go">Open the tool →</span>
+    </a>
+
+  </div>
+
+  <div class="cat-head" id="cat-dev" data-cat="dev">
+    <h3>🛠️ 개발·디자인 도구</h3>
+    <span class="count">4 · JSON·CSV, 색상·명암비, 이미지 리사이즈·압축</span>
+  </div>
+
+  <div class="tool-grid">
+
     <a class="tool-card live" href="json-formatter/">
       <div class="top">
         <span class="ico" aria-hidden="true">{ }</span>
@@ -303,6 +418,36 @@
       </div>
       <p>Beautify, minify and validate JSON, then repair the usual mistakes — trailing commas, single quotes, unquoted keys, comments, Python literals, byte-order marks — with one click. Includes a collapsible tree view and live line-and-column error messages.</p>
       <span class="go">Open the JSON tool →</span>
+    </a>
+
+    <a class="tool-card live" href="json-csv-formatter/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">{ }</span>
+        <h3>JSON ↔ CSV 변환기 &amp; 표 변환기</h3>
+        <span class="badge new">New</span>
+      </div>
+      <p>JSON 정렬·압축·키 정렬, JSON ↔ CSV(RFC 4180)·마크다운 표 변환, 구문 오류 줄·칸 위치 안내와 키 경로 필터. 기존 JSON 포매터에 없는 CSV·표 변환에 특화된 도구입니다.</p>
+      <span class="go">Open the tool →</span>
+    </a>
+
+    <a class="tool-card live" href="color-contrast-toolkit/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">🎨</span>
+        <h3>색상 변환·명암비·팔레트 도구</h3>
+        <span class="badge new">New</span>
+      </div>
+      <p>HEX·RGB·HSL·HSV 변환, WCAG 2.1 명암비(AA·AAA) 판정, 조화 팔레트·명도 단계·CSS/JSON 내보내기.</p>
+      <span class="go">Open the tool →</span>
+    </a>
+
+    <a class="tool-card live" href="image-resize-compress/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">▣</span>
+        <h3>이미지 리사이즈·압축 변환기</h3>
+        <span class="badge new">New</span>
+      </div>
+      <p>여러 장을 WebP·JPEG·PNG로 한 번에 리사이즈·압축 — 용량 비교, EXIF 자동 제거, 규격 프리셋, ZIP 일괄 저장.</p>
+      <span class="go">Open the tool →</span>
     </a>
 
   </div>
@@ -317,6 +462,7 @@
 
       <h3>Not only for developers</h3>
       <p>Fourteen of the tools here are Korean-language household calculators built the same way: <a href="parental-leave-calculator/">parental leave</a>, <a href="moving-day-calendar/">moving day (손 없는 날)</a>, <a href="salary-calculator/">take-home pay</a>, <a href="severance-unemployment/">severance and unemployment benefit</a>, <a href="rent-loan-calculator/">rent conversion and loan interest</a>, <a href="birth-support-calculator/">birth support total</a>, <a href="baby-schedule-calculator/">baby vaccination &amp; checkup schedule</a>, <a href="yearend-tax-calculator/">year-end tax card &amp; pension limits</a>, <a href="car-tax-calculator/">car acquisition tax &amp; annual prepayment</a>, <a href="year-end-tax-calculator/">year-end tax refund estimate</a>, <a href="housing-subscription-calculator/">housing subscription score (84 points)</a>, <a href="mortgage-refinance-calculator/">mortgage refinance break-even</a>, and <a href="minimum-wage-calculator/">2027 minimum wage &amp; part-time pay</a>, plus <a href="chinese-gender-calendar/">a just-for-fun Chinese imperial chart gender predictor</a>. A salary, a due date, a deposit, a birth date — the numbers people would rather not type into a site that collects them — stay in the tab: no account, no upload, nothing to install, and the page still works with the network switched off.</p>
+      <p>Eleven more Korean-language utilities came over from our companion Chrome extensions in January 2027 and run the same way, entirely in the browser: <a href="blog-text-checker/">blog text counter</a>, <a href="clean-link-helper/">clean link copier</a>, <a href="markdown-html-studio/">Markdown ↔ HTML studio</a>, <a href="quick-snippet-vault/">snippet vault</a>, <a href="regex-text-toolkit/">regex &amp; text replacer</a>, <a href="json-csv-formatter/">JSON ↔ CSV converter</a>, <a href="color-contrast-toolkit/">colour contrast toolkit</a>, <a href="image-resize-compress/">image resize &amp; compress</a>, <a href="workday-timezone-calc/">workday · D-day · timezone calculator</a>, <a href="salary-vat-margin-calc/">salary · VAT · margin calculator</a> and <a href="subscription-cost-tracker/">subscription tracker</a>.</p>
 
       <h3>Why client-side matters</h3>
       <p>Most online formatters and converters send your document to a server and send the result back. That is a poor trade for anything containing tokens, customer records, internal hostnames or configuration secrets — and it is unnecessary, because a modern browser can do all of this work itself. Nothing you paste into these tools is transmitted, logged or stored. The only things kept on your device are interface preferences, such as dark or light theme and your preferred indentation, saved in your browser's local storage.</p>
