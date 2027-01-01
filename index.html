@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dev Tools — Free Browser-Based Utilities &amp; Korean Household Calculators</title>
-<meta name="description" content="Free, fast browser-based tools that run entirely in your browser: JSON formatting, CSV conversion, regex and text utilities, Markdown/HTML preview, color contrast, image resizing, blog text counter, clean link copier, subscription tracker, snippet vault, workday/timezone/D-day calculators, plus Korean household calculators for parental leave, salary, moving day, birth support, baby schedules, year-end tax, car tax, housing subscription points, mortgage refinancing and minimum wage. No sign-up, no uploads.">
+<meta name="description" content="Free, fast browser-based tools that run entirely in your browser: JSON formatting, CSV conversion, regex and text utilities, Markdown/HTML preview, color contrast, image resizing, Base64/URL encoding, SHA hashing, Unix timestamp conversion, blog text counter, clean link copier, subscription tracker, snippet vault, workday/timezone/D-day calculators, plus Korean household calculators for parental leave, salary, moving day, birth support, baby schedules, year-end tax, car tax, housing subscription points, mortgage refinancing and minimum wage. No sign-up, no uploads.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#0b0f17">
 <link rel="canonical" href="https://big-storage.github.io/dev-tools/">
@@ -153,7 +153,7 @@
 
   <div class="section-head" id="tools">
     <h2>Tools</h2>
-    <span class="count">26 available</span>
+    <span class="count">27 available</span>
   </div>
 
   <div class="cat-head" id="cat-life" data-cat="life">
@@ -405,7 +405,7 @@
 
   <div class="cat-head" id="cat-dev" data-cat="dev">
     <h3>🛠️ 개발·디자인 도구</h3>
-    <span class="count">4 · JSON·CSV, 색상·명암비, 이미지 리사이즈·압축</span>
+    <span class="count">5 · JSON·CSV, 색상·명암비, 이미지 리사이즈·압축, Base64·해시·타임스탬프</span>
   </div>
 
   <div class="tool-grid">
@@ -450,9 +450,19 @@
       <span class="go">Open the tool →</span>
     </a>
 
+    <a class="tool-card live" href="base64-url-hash-toolkit/">
+      <div class="top">
+        <span class="ico" aria-hidden="true">⇄</span>
+        <h3>Base64·URL·해시·타임스탬프 변환기</h3>
+        <span class="badge new">New</span>
+      </div>
+      <p>Base64·URL 인코딩/디코딩, 쿼리 파라미터 정리, SHA-1·256·384·512 텍스트·파일 해시, Unix 타임스탬프 양방향 변환.</p>
+      <span class="go">Open the tool →</span>
+    </a>
+
   </div>
 
-  <p class="planned-note">More developer tools are on the way: Base64 &amp; URL Encoder, Hash Generator and Timestamp Converter.</p>
+  <p class="planned-note">More developer tools are on the way: a JWT decoder, a cron expression explainer and a diff viewer.</p>
 
   <main class="content">
 
@@ -462,7 +472,7 @@
 
       <h3>Not only for developers</h3>
       <p>Fourteen of the tools here are Korean-language household calculators built the same way: <a href="parental-leave-calculator/">parental leave</a>, <a href="moving-day-calendar/">moving day (손 없는 날)</a>, <a href="salary-calculator/">take-home pay</a>, <a href="severance-unemployment/">severance and unemployment benefit</a>, <a href="rent-loan-calculator/">rent conversion and loan interest</a>, <a href="birth-support-calculator/">birth support total</a>, <a href="baby-schedule-calculator/">baby vaccination &amp; checkup schedule</a>, <a href="yearend-tax-calculator/">year-end tax card &amp; pension limits</a>, <a href="car-tax-calculator/">car acquisition tax &amp; annual prepayment</a>, <a href="year-end-tax-calculator/">year-end tax refund estimate</a>, <a href="housing-subscription-calculator/">housing subscription score (84 points)</a>, <a href="mortgage-refinance-calculator/">mortgage refinance break-even</a>, and <a href="minimum-wage-calculator/">2027 minimum wage &amp; part-time pay</a>, plus <a href="chinese-gender-calendar/">a just-for-fun Chinese imperial chart gender predictor</a>. A salary, a due date, a deposit, a birth date — the numbers people would rather not type into a site that collects them — stay in the tab: no account, no upload, nothing to install, and the page still works with the network switched off.</p>
-      <p>Eleven more Korean-language utilities came over from our companion Chrome extensions in January 2027 and run the same way, entirely in the browser: <a href="blog-text-checker/">blog text counter</a>, <a href="clean-link-helper/">clean link copier</a>, <a href="markdown-html-studio/">Markdown ↔ HTML studio</a>, <a href="quick-snippet-vault/">snippet vault</a>, <a href="regex-text-toolkit/">regex &amp; text replacer</a>, <a href="json-csv-formatter/">JSON ↔ CSV converter</a>, <a href="color-contrast-toolkit/">colour contrast toolkit</a>, <a href="image-resize-compress/">image resize &amp; compress</a>, <a href="workday-timezone-calc/">workday · D-day · timezone calculator</a>, <a href="salary-vat-margin-calc/">salary · VAT · margin calculator</a> and <a href="subscription-cost-tracker/">subscription tracker</a>.</p>
+      <p>Eleven more Korean-language utilities came over from our companion Chrome extensions in January 2027 and run the same way, entirely in the browser: <a href="blog-text-checker/">blog text counter</a>, <a href="clean-link-helper/">clean link copier</a>, <a href="markdown-html-studio/">Markdown ↔ HTML studio</a>, <a href="quick-snippet-vault/">snippet vault</a>, <a href="regex-text-toolkit/">regex &amp; text replacer</a>, <a href="json-csv-formatter/">JSON ↔ CSV converter</a>, <a href="color-contrast-toolkit/">colour contrast toolkit</a>, <a href="image-resize-compress/">image resize &amp; compress</a>, <a href="workday-timezone-calc/">workday · D-day · timezone calculator</a>, <a href="salary-vat-margin-calc/">salary · VAT · margin calculator</a> and <a href="subscription-cost-tracker/">subscription tracker</a>. The newest addition, a <a href="base64-url-hash-toolkit/">Base64 · URL · hash · timestamp converter</a>, handles Base64 and URL encoding, query-string breakdown, SHA-1/256/384/512 text and file checksums and Unix timestamps in one page.</p>
 
       <h3>Why client-side matters</h3>
       <p>Most online formatters and converters send your document to a server and send the result back. That is a poor trade for anything containing tokens, customer records, internal hostnames or configuration secrets — and it is unnecessary, because a modern browser can do all of this work itself. Nothing you paste into these tools is transmitted, logged or stored. The only things kept on your device are interface preferences, such as dark or light theme and your preferred indentation, saved in your browser's local storage.</p>

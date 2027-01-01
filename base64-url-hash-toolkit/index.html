@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64·URL 인코딩·디코딩 · SHA 해시 · 파일 체크섬 · Unix 타임스탬프 변환기</title>
+<meta name="description" content="Base64와 URL 인코딩·디코딩, 쿼리 파라미터 풀어보기, SHA-1·SHA-256·SHA-384·SHA-512 텍스트·파일 해시, Unix 타임스탬프 변환을 한 페이지에서 처리합니다. 입력값과 파일은 브라우저 안에서만 다뤄지고 어디에도 전송되지 않습니다.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://big-storage.github.io/dev-tools/base64-url-hash-toolkit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dev Tools">
+<meta property="og:url" content="https://big-storage.github.io/dev-tools/base64-url-hash-toolkit/">
+<meta property="og:title" content="Base64·URL 인코딩·디코딩 · SHA 해시 · 파일 체크섬 · Unix 타임스탬프 변환기">
+<meta property="og:description" content="Base64와 URL 인코딩·디코딩, 쿼리 파라미터 풀어보기, SHA-1·SHA-256·SHA-384·SHA-512 텍스트·파일 해시, Unix 타임스탬프 변환을 한 페이지에서 처리합니다. 입력값과 파일은 브라우저 안에서만 다뤄지고 어디에도 전송되지 않습니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Base64·URL 인코딩·디코딩 · SHA 해시 · 파일 체크섬 · Unix 타임스탬프 변환기">
+<meta name="twitter:description" content="Base64와 URL 인코딩·디코딩, 쿼리 파라미터 풀어보기, SHA-1·SHA-256·SHA-384·SHA-512 텍스트·파일 해시, Unix 타임스탬프 변환을 한 페이지에서 처리합니다. 입력값과 파일은 브라우저 안에서만 다뤄지고 어디에도 전송되지 않습니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='28' font-weight='bold' fill='white' text-anchor='middle'%3E⇄%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Base64·URL·해시·타임스탬프 변환기",
+  "url": "https://big-storage.github.io/dev-tools/base64-url-hash-toolkit/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "description": "Base64와 URL 인코딩·디코딩, 쿼리 파라미터 풀어보기, SHA-1·SHA-256·SHA-384·SHA-512 텍스트·파일 해시, Unix 타임스탬프 변환을 한 페이지에서 처리합니다. 입력값과 파일은 브라우저 안에서만 다뤄지고 어디에도 전송되지 않습니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+
+/* ===== Dev Tools hub chrome (shared on every converted tool page) ===== */
+:root{
+  --dt-ink:#111827;--dt-dim:#4b5563;--dt-line:#e2e4ee;--dt-surface:#ffffff;--dt-brand:#4f46e5;--dt-brand2:#7c3aed;
+}
+@media (prefers-color-scheme: dark){
+  :root{--dt-ink:#eef2ff;--dt-dim:#a5a1c2;--dt-line:#2c2a4a;--dt-surface:#17162a;--dt-brand:#a5b4fc;--dt-brand2:#c4b5fd;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+.dt-top{position:sticky;top:0;z-index:50;background:var(--dt-surface);border-bottom:1px solid var(--dt-line)}
+.dt-top-in{max-width:1060px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;gap:14px}
+.dt-brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--dt-ink);text-decoration:none;letter-spacing:-.02em;font-size:15px;line-height:1.1}
+.dt-logo{width:28px;height:28px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-family:var(--mono,monospace);font-size:13px;font-weight:700}
+.dt-brand small{display:block;font-size:10px;font-weight:500;color:var(--dt-dim);line-height:1.2}
+.dt-nav{margin-left:auto;display:flex;gap:16px;font-size:13px}
+.dt-nav a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-nav a:hover{color:var(--dt-ink)}
+.dt-crumbs{max-width:1060px;margin:0 auto;padding:14px 16px 0;font-size:12.5px;color:var(--dt-dim);display:flex;gap:6px;align-items:center;flex-wrap:wrap;line-height:1.5}
+.dt-crumbs a{color:var(--dt-brand);text-decoration:none;font-weight:700}
+.dt-crumbs a:hover{text-decoration:underline}
+.dt-shell{width:100%;margin:0 auto;padding:12px 12px 0}
+.dt-lede{margin:0 0 12px;font-size:13.5px;line-height:1.65;color:var(--dt-dim);word-break:keep-all}
+.dt-app{background:var(--bg,#fff);border:1px solid var(--dt-line);border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.10);text-align:left;width:100%}
+.dt-app .hd{border-radius:15px 15px 0 0}
+.dt-app .top{border-radius:15px 15px 0 0}
+.dt-foot{margin-top:24px;border-top:1px solid var(--dt-line);padding:18px 16px 30px;font-size:12.5px;color:var(--dt-dim)}
+.dt-foot-in{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.dt-foot a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-foot a:hover{color:var(--dt-ink);text-decoration:underline}
+.dt-spacer{flex:1}
+@media (max-width:560px){
+  .dt-nav{display:none}
+  .dt-brand small{display:none}
+  .dt-top-in{height:50px;padding:0 12px}
+  .dt-crumbs{padding:10px 12px 0}
+  .dt-shell{padding:10px 8px 0}
+  .dt-lede{font-size:12.5px;margin-bottom:10px}
+  .dt-app{border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+  .dt-app .hd{border-radius:13px 13px 0 0}
+  .dt-foot-in{gap:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+:root {
+  --accent: #4f46e5;
+  --accent-dark: #3730a3;
+  --accent-soft: #eef2ff;
+  --primary-bg: #4f46e5;
+  --primary-ink: #ffffff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-line: #bbf7d0;
+  --bad: #b91c1c;
+  --bad-bg: #fee2e2;
+  --bad-line: #fecaca;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --ink: #1e1b3a;
+  --muted: #6b7280;
+  --line: #e5e2f3;
+  --bg: #f6f5fb;
+  --card: #ffffff;
+  --input-bg: #ffffff;
+  --chip: #e9e7fd;
+  --code-bg: #f3f2fa;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #a5b4fc;
+    --accent-dark: #c7d2fe;
+    --accent-soft: #262a5c;
+    --primary-bg: #4f46e5;
+    --primary-ink: #ffffff;
+    --ok: #4ade80;
+    --ok-bg: #06301b;
+    --ok-line: #166534;
+    --bad: #fca5a5;
+    --bad-bg: #3b1212;
+    --bad-line: #7f1d1d;
+    --warn: #fcd34d;
+    --warn-bg: #3a2a06;
+    --ink: #ecebfa;
+    --muted: #a6a4bf;
+    --line: #302d4f;
+    --bg: #100f1d;
+    --card: #191827;
+    --input-bg: #201f33;
+    --chip: #2a2848;
+    --code-bg: #201f33;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+body {
+  width: 420px;
+  max-height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.hd {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #6366f1, #312e81);
+  color: #fff;
+}
+.hd-icon {
+  width: 38px; height: 38px; flex: 0 0 auto; border-radius: 11px;
+  background: rgba(255, 255, 255, .22);
+  display: flex; align-items: center; justify-content: center;
+}
+.hd-glyph { font-size: 21px; font-weight: 900; line-height: 1; font-family: var(--mono); }
+.hd-text { min-width: 0; flex: 1 1 auto; }
+.hd h1 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd p { margin: 1px 0 0; font-size: 10px; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.tabs { display: flex; gap: 4px; padding: 8px 10px 0; }
+.tab {
+  flex: 1 1 0; border: 1px solid transparent; border-bottom: none;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12px; font-weight: 800;
+  padding: 7px 2px; border-radius: 10px 10px 0 0; cursor: pointer;
+  white-space: nowrap;
+  transition: background 80ms ease-out, color 80ms ease-out;
+}
+.tab:hover { color: var(--accent-dark); }
+.tab.active {
+  background: var(--card); color: var(--accent-dark);
+  border-color: var(--line);
+  box-shadow: 0 -1px 2px rgba(49, 46, 129, .08);
+}
+.tab[aria-selected="true"] { color: var(--accent-dark); }
+
+main { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 9px; }
+.panel { display: flex; flex-direction: column; gap: 9px; }
+.panel[hidden] { display: none; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 10px 11px;
+  box-shadow: 0 1px 2px rgba(49, 46, 129, .06);
+  min-width: 0;
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; min-height: 18px; }
+.card-head h2 { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head-badge {
+  font-size: 10px; font-weight: 800; color: var(--accent-dark);
+  background: var(--accent-soft); border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 99px; white-space: nowrap; font-family: var(--mono);
+}
+.hint { margin: 6px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+.hint b { color: var(--accent-dark); }
+
+/* 입력 · 출력 */
+.md-input, .code-out {
+  width: 100%; display: block; resize: vertical;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--input-bg); color: var(--ink);
+  font-family: var(--mono); font-size: 12px; line-height: 1.55;
+  padding: 9px 10px; outline: none;
+}
+.code-out { background: var(--code-bg); min-height: 92px; }
+.md-input { min-height: 92px; margin-top: 7px; }
+#queryInput { min-height: 62px; }
+.md-input:focus, .code-out:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(99, 102, 241, .16); }
+.md-input::placeholder, .code-out::placeholder { color: var(--muted); opacity: .8; }
+.mono-input { font-family: var(--mono); }
+
+/* 세그먼트 */
+.seg { display: flex; gap: 4px; padding: 3px; background: var(--chip); border-radius: 10px; }
+.seg-sub { margin-top: 6px; }
+.seg-btn {
+  flex: 1 1 0; border: none; background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 11.5px; font-weight: 800;
+  padding: 6px 2px; border-radius: 8px; cursor: pointer;
+  line-height: 1.25;
+}
+.seg-sub .seg-btn { font-size: 10.5px; font-weight: 700; }
+.seg-btn:hover { color: var(--accent-dark); }
+.seg-btn.active, .seg-btn[aria-pressed="true"] {
+  background: var(--primary-bg); color: var(--primary-ink);
+  box-shadow: 0 1px 2px rgba(49, 46, 129, .25);
+}
+
+/* 토글 체크박스 */
+.toggle-row {
+  display: flex; align-items: center; gap: 7px;
+  margin-top: 7px; font-size: 11.5px; font-weight: 700; color: var(--ink);
+  cursor: pointer; user-select: none;
+}
+.toggle-row input[type="checkbox"] {
+  width: 15px; height: 15px; margin: 0; accent-color: var(--primary-bg); flex: 0 0 auto;
+}
+
+.action-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+.btn {
+  border: 1px solid var(--line); background: var(--input-bg); color: var(--ink);
+  font-family: inherit; font-size: 12px; font-weight: 800;
+  padding: 7px 12px; border-radius: 9px; cursor: pointer;
+  transition: background 80ms ease-out, border-color 80ms ease-out;
+}
+.btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.primary { background: var(--primary-bg); color: var(--primary-ink); border-color: var(--primary-bg); }
+.btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn.tiny { padding: 6px 10px; font-size: 11.5px; }
+.btn.block { width: 100%; }
+.btn.danger { color: var(--bad); border-color: var(--bad-line); background: var(--bad-bg); }
+.file-btn { display: inline-flex; align-items: center; justify-content: center; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.field-label { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.text-input, .select-input {
+  width: 100%; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--input-bg); color: var(--ink);
+  font-family: inherit; font-size: 12px; padding: 6px 8px; outline: none;
+  min-width: 0;
+}
+.text-input:focus, .select-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(99, 102, 241, .16); }
+.text-input.invalid { border-color: var(--bad); background: var(--bad-bg); }
+.status { margin: 6px 0 0; font-size: 11px; font-weight: 700; color: var(--ok); min-height: 14px; word-break: break-word; }
+.status.err { color: var(--bad); }
+#b64FileStatus, #hashFileStatus, #tsStatus, #dtStatus { color: var(--muted); }
+#b64FileStatus.err, #hashFileStatus.err, #tsStatus.err, #dtStatus.err { color: var(--bad); }
+
+/* 해시 · 키/값 결과 블록 */
+.hash-row { margin-top: 8px; }
+.hash-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+.hash-label { font-size: 11px; font-weight: 800; color: var(--accent-dark); font-family: var(--mono); }
+.hash-val {
+  display: block; width: 100%; min-height: 26px;
+  font-family: var(--mono); font-size: 10.5px; line-height: 1.5;
+  background: var(--code-bg); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 5px 8px; word-break: break-all; white-space: pre-wrap;
+}
+.hash-val:empty::before { content: "—"; color: var(--muted); opacity: .7; }
+.kv-row { margin-top: 7px; }
+.kv-label { display: block; font-size: 10px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+
+/* 쿼리 파라미터 목록 */
+.query-list { margin-top: 7px; display: flex; flex-direction: column; }
+.q-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 6px;
+  padding: 5px 0; border-bottom: 1px dashed var(--line);
+  font-family: var(--mono); font-size: 11px; line-height: 1.45;
+}
+.q-row:last-child { border-bottom: none; }
+.q-key { font-weight: 800; color: var(--accent-dark); word-break: break-all; }
+.q-val { color: var(--ink); word-break: break-all; }
+.q-val.empty::before { content: "(빈 값)"; color: var(--muted); font-style: italic; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  max-width: 360px; padding: 8px 14px; border-radius: 99px;
+  background: #312e81; color: #fff; font-size: 11.5px; font-weight: 700;
+  box-shadow: 0 4px 14px rgba(30, 27, 58, .35); z-index: 50;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.toast.err { background: var(--bad); }
+
+</style>
+<style>
+
+/* ===== Web conversion overrides (full-page responsive layout) ===== */
+html, body { margin: 0; padding: 0; }
+body {
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  display: flex;
+  flex-direction: column;
+}
+.dt-shell { max-width: 560px; }
+.dt-app { flex: 0 0 auto; }
+
+</style>
+</head>
+<body>
+<header class="dt-top">
+  <div class="dt-top-in">
+    <a class="dt-brand" href="../" aria-label="Dev Tools 전체 도구">
+      <span class="dt-logo" aria-hidden="true">{}</span>
+      <span>Dev Tools<small>Free browser utilities</small></span>
+    </a>
+    <nav class="dt-nav" aria-label="사이트">
+      <a href="../#tools">전체 도구</a>
+      <a href="../privacy/">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+<div class="dt-crumbs">
+  <a href="../">← Dev Tools 전체 도구</a>
+  <span aria-hidden="true">›</span>
+  <span>Base64·URL·해시·타임스탬프 변환기</span>
+</div>
+<div class="dt-shell">
+  <p class="dt-lede">Base64·URL 인코딩과 디코딩, 쿼리 파라미터 풀어보기, SHA 해시와 파일 체크섬, Unix 타임스탬프 양방향 변환까지 한 화면에서 처리합니다. 입력한 텍스트와 파일은 브라우저 밖으로 나가지 않습니다.</p>
+  <div class="dt-app">
+
+  <header class="hd">
+    <div class="hd-icon" aria-hidden="true"><span class="hd-glyph">⇄</span></div>
+    <div class="hd-text">
+      <h1>Base64·URL·해시·타임스탬프</h1>
+      <p>인코딩 · 디코딩 · SHA 체크섬 · Unix 시간 변환</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="인코딩 변환기 탭">
+    <button id="tabB64" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="panelB64" data-tab="b64">Base64</button>
+    <button id="tabUrl" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panelUrl" data-tab="url">URL</button>
+    <button id="tabHash" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panelHash" data-tab="hash">해시</button>
+    <button id="tabTs" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panelTs" data-tab="ts">타임스탬프</button>
+  </nav>
+
+  <main>
+    <!-- ============================ Base64 ============================ -->
+    <section id="panelB64" class="panel" role="tabpanel" aria-labelledby="tabB64">
+      <section class="card" id="b64TextCard">
+        <div class="card-head"><h2>Base64 인코딩 · 디코딩</h2><span id="b64Badge" class="head-badge">0 B</span></div>
+        <div class="seg" role="group" aria-label="변환 방향">
+          <button id="b64ModeEnc" class="seg-btn active" type="button" aria-pressed="true" data-dir="enc">텍스트 → Base64</button>
+          <button id="b64ModeDec" class="seg-btn" type="button" aria-pressed="false" data-dir="dec">Base64 → 텍스트</button>
+        </div>
+        <label class="toggle-row" for="b64UrlSafe">
+          <input id="b64UrlSafe" type="checkbox">
+          <span>URL-safe Base64 (− _ 사용 · 패딩 = 제거)</span>
+        </label>
+        <textarea id="b64Input" class="md-input" rows="5" spellcheck="false" autocomplete="off"
+          aria-label="Base64 입력"
+          placeholder="인코딩할 텍스트를 입력하세요 — 예: 안녕하세요, Hello World"></textarea>
+        <textarea id="b64Output" class="code-out" rows="5" readonly spellcheck="false" aria-label="Base64 결과"
+          placeholder="변환 결과가 여기에 나와요"></textarea>
+        <p id="b64Status" class="status" role="status" aria-live="polite"></p>
+        <div class="action-row">
+          <button id="b64SwapBtn" class="btn tiny" type="button">⇄ 방향 바꾸기</button>
+          <button id="b64CopyBtn" class="btn tiny primary" type="button">결과 복사</button>
+          <button id="b64ClearBtn" class="btn tiny" type="button">비우기</button>
+        </div>
+        <p class="hint">한글·이모지까지 UTF-8 그대로 변환해요. 디코딩은 URL-safe(− _)와 줄바꿈이 섞여 있어도 알아서 풀어요. 입력값은 브라우저 밖으로 나가지 않아요.</p>
+      </section>
+
+      <section class="card" id="b64FileCard">
+        <div class="card-head"><h2>파일 → Base64 Data URL</h2><span class="head-badge">최대 5 MB</span></div>
+        <div class="action-row">
+          <label class="btn tiny file-btn" for="b64FileInput" id="b64FileLabel">파일 선택</label>
+          <input id="b64FileInput" class="sr-only" type="file" aria-label="Data URL로 바꿀 파일 선택">
+          <button id="b64FileCopyBtn" class="btn tiny primary" type="button">Data URL 복사</button>
+          <button id="b64FileClearBtn" class="btn tiny" type="button">비우기</button>
+        </div>
+        <p id="b64FileStatus" class="status" role="status" aria-live="polite">선택한 파일 없음</p>
+        <textarea id="b64FileOut" class="code-out" rows="4" readonly spellcheck="false" aria-label="파일 Data URL 결과"
+          placeholder="data:image/png;base64,..."></textarea>
+        <p class="hint">이미지·아이콘을 CSS·HTML에 바로 붙여넣을 수 있는 data: 형식으로 바꿔요. 파일은 어디에도 업로드되지 않아요.</p>
+      </section>
+    </section>
+
+    <!-- ============================ URL ============================ -->
+    <section id="panelUrl" class="panel" role="tabpanel" aria-labelledby="tabUrl" hidden>
+      <section class="card" id="urlTextCard">
+        <div class="card-head"><h2>URL 인코딩 · 디코딩</h2><span class="head-badge">UTF-8</span></div>
+        <div class="seg" role="group" aria-label="변환 방향">
+          <button id="urlModeEnc" class="seg-btn active" type="button" aria-pressed="true" data-dir="enc">인코딩</button>
+          <button id="urlModeDec" class="seg-btn" type="button" aria-pressed="false" data-dir="dec">디코딩</button>
+        </div>
+        <div class="seg seg-sub" role="group" aria-label="인코딩 범위">
+          <button id="urlScopeComp" class="seg-btn active" type="button" aria-pressed="true" data-scope="comp">파라미터 값 (encodeURIComponent)</button>
+          <button id="urlScopeFull" class="seg-btn" type="button" aria-pressed="false" data-scope="full">전체 URL (encodeURI)</button>
+        </div>
+        <textarea id="urlInput" class="md-input" rows="5" spellcheck="false" autocomplete="off"
+          aria-label="URL 입력"
+          placeholder="인코딩할 URL·문자열을 입력하세요 — 예: https://example.com/검색?q=한글 키워드"></textarea>
+        <textarea id="urlOutput" class="code-out" rows="5" readonly spellcheck="false" aria-label="URL 변환 결과"
+          placeholder="변환 결과가 여기에 나와요"></textarea>
+        <p id="urlStatus" class="status" role="status" aria-live="polite"></p>
+        <div class="action-row">
+          <button id="urlSwapBtn" class="btn tiny" type="button">⇄ 방향 바꾸기</button>
+          <button id="urlCopyBtn" class="btn tiny primary" type="button">결과 복사</button>
+          <button id="urlClearBtn" class="btn tiny" type="button">비우기</button>
+        </div>
+        <p class="hint">파라미터 값 하나만 바꿀 때는 <b>파라미터 값</b>, 주소 전체의 한글·공백만 바꿀 때는 <b>전체 URL</b>을 고르세요.</p>
+      </section>
+
+      <section class="card" id="urlQueryCard">
+        <div class="card-head"><h2>쿼리 파라미터 풀어보기</h2><span id="queryCount" class="head-badge">0개</span></div>
+        <textarea id="queryInput" class="md-input" rows="3" spellcheck="false" autocomplete="off"
+          aria-label="쿼리 파라미터를 풀 URL 입력"
+          placeholder="?utm_source=naver&q=%ED%95%9C%EA%B8%80&page=2 또는 주소 전체 붙여넣기"></textarea>
+        <p id="queryEmpty" class="hint">? 뒤의 파라미터를 key · value로 풀어서 보여 줘요. %ED%95%9C… 같은 인코딩과 + 기호도 원래 글자로 되돌려요.</p>
+        <div id="queryList" class="query-list" aria-live="polite"></div>
+        <p id="queryStatus" class="status" role="status" aria-live="polite"></p>
+        <div class="action-row">
+          <button id="queryCopyJsonBtn" class="btn tiny primary" type="button">JSON 복사</button>
+          <button id="queryClearBtn" class="btn tiny" type="button">비우기</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================ 해시 ============================ -->
+    <section id="panelHash" class="panel" role="tabpanel" aria-labelledby="tabHash" hidden>
+      <section class="card" id="hashTextCard">
+        <div class="card-head"><h2>텍스트 해시 (SHA)</h2><span id="hashBadge" class="head-badge">0 B</span></div>
+        <textarea id="hashInput" class="md-input" rows="4" spellcheck="false" autocomplete="off"
+          aria-label="해시할 텍스트 입력"
+          placeholder="해시할 텍스트를 입력하세요 — 한 줄 입력 즉시 SHA-1 · SHA-256 · SHA-384 · SHA-512를 계산해요"></textarea>
+        <label class="toggle-row" for="hashUpper">
+          <input id="hashUpper" type="checkbox">
+          <span>대문자(HEX)로 표시</span>
+        </label>
+        <p id="hashStatus" class="status" role="status" aria-live="polite"></p>
+
+        <div class="hash-row">
+          <div class="hash-top"><span class="hash-label">SHA-1</span><button id="hashCopySha1" class="btn tiny" type="button">복사</button></div>
+          <code id="hashSha1" class="hash-val" aria-label="SHA-1 결과"></code>
+        </div>
+        <div class="hash-row">
+          <div class="hash-top"><span class="hash-label">SHA-256</span><button id="hashCopySha256" class="btn tiny" type="button">복사</button></div>
+          <code id="hashSha256" class="hash-val" aria-label="SHA-256 결과"></code>
+        </div>
+        <div class="hash-row">
+          <div class="hash-top"><span class="hash-label">SHA-384</span><button id="hashCopySha384" class="btn tiny" type="button">복사</button></div>
+          <code id="hashSha384" class="hash-val" aria-label="SHA-384 결과"></code>
+        </div>
+        <div class="hash-row">
+          <div class="hash-top"><span class="hash-label">SHA-512</span><button id="hashCopySha512" class="btn tiny" type="button">복사</button></div>
+          <code id="hashSha512" class="hash-val" aria-label="SHA-512 결과"></code>
+        </div>
+        <div class="action-row">
+          <button id="hashClearBtn" class="btn tiny" type="button">비우기</button>
+        </div>
+        <p class="hint">브라우저 내장 암호화(crypto.subtle)로 계산해요. 입력한 텍스트는 어디로도 전송되지 않아요.</p>
+      </section>
+
+      <section class="card" id="hashFileCard">
+        <div class="card-head"><h2>파일 체크섬 (SHA-256)</h2><span class="head-badge">무결성 확인</span></div>
+        <div class="action-row">
+          <label class="btn tiny file-btn" for="hashFileInput" id="hashFileLabel">파일 선택</label>
+          <input id="hashFileInput" class="sr-only" type="file" aria-label="체크섬을 계산할 파일 선택">
+          <button id="hashFileCopyBtn" class="btn tiny primary" type="button">복사</button>
+        </div>
+        <p id="hashFileStatus" class="status" role="status" aria-live="polite">선택한 파일 없음</p>
+        <code id="hashFileOut" class="hash-val" aria-label="파일 SHA-256 결과"></code>
+        <p class="hint">내려받은 설치 파일·압축 파일이 공식 체크섬과 같은지 확인할 때 써요. 파일은 업로드되지 않고 이 브라우저 안에서만 읽어요.</p>
+      </section>
+    </section>
+
+    <!-- ============================ 타임스탬프 ============================ -->
+    <section id="panelTs" class="panel" role="tabpanel" aria-labelledby="tabTs" hidden>
+      <section class="card" id="tsNowCard">
+        <div class="card-head"><h2>지금 시각</h2><span class="head-badge">1초마다 갱신</span></div>
+        <div class="kv-row"><span class="kv-label">Unix 타임스탬프 (초)</span><code id="nowSec" class="hash-val">-</code></div>
+        <div class="kv-row"><span class="kv-label">Unix 타임스탬프 (밀리초)</span><code id="nowMs" class="hash-val">-</code></div>
+        <div class="kv-row"><span class="kv-label">한국 표준시 (KST)</span><code id="nowKst" class="hash-val">-</code></div>
+        <div class="kv-row"><span class="kv-label">ISO 8601 (UTC)</span><code id="nowIso" class="hash-val">-</code></div>
+        <div class="action-row">
+          <button id="copyNowSecBtn" class="btn tiny primary" type="button">초 복사</button>
+          <button id="copyNowMsBtn" class="btn tiny" type="button">밀리초 복사</button>
+        </div>
+      </section>
+
+      <section class="card" id="tsToDateCard">
+        <div class="card-head"><h2>타임스탬프 → 날짜</h2><span id="tsUnitBadge" class="head-badge">초 / ms 자동</span></div>
+        <input id="tsInput" class="text-input mono-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
+          aria-label="변환할 Unix 타임스탬프" placeholder="예: 1798761600 또는 1798761600000">
+        <p id="tsStatus" class="status" role="status" aria-live="polite"></p>
+        <div class="kv-row"><span class="kv-label">한국 표준시 (UTC+9)</span><code id="tsKst" class="hash-val"></code></div>
+        <div class="kv-row"><span class="kv-label">UTC</span><code id="tsUtc" class="hash-val"></code></div>
+        <div class="kv-row"><span class="kv-label">이 기기 시간대</span><code id="tsLocal" class="hash-val"></code></div>
+        <div class="kv-row"><span class="kv-label">ISO 8601</span><code id="tsIso" class="hash-val"></code></div>
+        <div class="kv-row"><span class="kv-label">지금으로부터</span><code id="tsRel" class="hash-val"></code></div>
+        <div class="action-row">
+          <button id="tsCopyBtn" class="btn tiny primary" type="button">결과 복사</button>
+          <button id="tsClearBtn" class="btn tiny" type="button">비우기</button>
+        </div>
+        <p class="hint">10자리 숫자는 초, 13자리 숫자는 밀리초로 자동으로 해석해요. 소수(1798761600.5)도 초로 읽어요.</p>
+      </section>
+
+      <section class="card" id="dateToTsCard">
+        <div class="card-head"><h2>날짜·시간 → 타임스탬프</h2><span class="head-badge">역변환</span></div>
+        <div class="grid2">
+          <label class="field"><span class="field-label">날짜와 시간</span>
+            <input id="dtInput" class="text-input" type="datetime-local" step="1" aria-label="변환할 날짜와 시간">
+          </label>
+          <label class="field"><span class="field-label">시간대</span>
+            <select id="dtTz" class="select-input" aria-label="날짜와 시간의 시간대">
+              <option value="KST">KST (UTC+9)</option>
+              <option value="UTC">UTC</option>
+              <option value="LOCAL">기기 현지 시간</option>
+            </select>
+          </label>
+        </div>
+        <div class="action-row">
+          <button id="dtNowBtn" class="btn tiny" type="button">지금 시각 넣기</button>
+          <button id="dtCalcBtn" class="btn tiny primary" type="button">변환</button>
+          <button id="dtCopyBtn" class="btn tiny" type="button">복사</button>
+        </div>
+        <p id="dtStatus" class="status" role="status" aria-live="polite"></p>
+        <div class="kv-row"><span class="kv-label">Unix 타임스탬프 (초)</span><code id="dtSec" class="hash-val"></code></div>
+        <div class="kv-row"><span class="kv-label">Unix 타임스탬프 (밀리초)</span><code id="dtMs" class="hash-val"></code></div>
+        <div class="kv-row"><span class="kv-label">ISO 8601</span><code id="dtIso" class="hash-val"></code></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  
+  </div>
+</div>
+<footer class="dt-foot">
+  <div class="dt-foot-in">
+    <span>© 2026 Dev Tools · 브라우저 안에서만 실행되는 무료 도구 · 입력값 외부 전송 0</span>
+    <span class="dt-spacer"></span>
+    <a href="../">← 전체 도구로 돌아가기</a>
+    <a href="../privacy/">개인정보처리방침</a>
+  </div>
+</footer>
+<script>
+/* Dev Tools web storage shim: maps chrome.storage.local onto this browser's localStorage
+   under a per-tool prefix so the converted tool keeps every setting on this device only. */
+(function () {
+  'use strict';
+  var PREFIX = 'devtools.base64-url-hash-toolkit.';
+  function store() { try { return window.localStorage; } catch (e) { return null; } }
+  var memory = {};
+  function readKey(key) {
+    var s = store();
+    if (s) { try { var raw = s.getItem(PREFIX + key); if (raw !== null) return JSON.parse(raw); } catch (e) {} }
+    return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : undefined;
+  }
+  function writeKey(key, value) {
+    memory[key] = value;
+    var s = store();
+    if (s) { try { s.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) {} }
+  }
+  function removeKey(key) {
+    delete memory[key];
+    var s = store();
+    if (s) { try { s.removeItem(PREFIX + key); } catch (e) {} }
+  }
+  function collect(keys) {
+    var out = {};
+    function put(k) { var v = readKey(k); if (v !== undefined) out[k] = v; }
+    if (keys === null || keys === undefined) {
+      var s = store();
+      if (s) { for (var i = 0; i < s.length; i++) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) put(name.slice(PREFIX.length)); } }
+      Object.keys(memory).forEach(put);
+    } else if (typeof keys === 'string') { put(keys); }
+    else if (Array.isArray(keys)) { keys.forEach(put); }
+    else if (typeof keys === 'object') {
+      Object.keys(keys).forEach(function (k) { var v = readKey(k); out[k] = v === undefined ? keys[k] : v; });
+    }
+    return out;
+  }
+  function localGet(keys, cb) {
+    var out = collect(keys);
+    if (typeof cb === 'function') { try { cb(out); } catch (e) {} return; }
+    return Promise.resolve(out);
+  }
+  function localSet(obj, cb) {
+    try { Object.keys(obj || {}).forEach(function (k) { writeKey(k, obj[k]); }); } catch (e) {}
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localRemove(keys, cb) {
+    (Array.isArray(keys) ? keys : [keys]).forEach(function (k) { removeKey(k); });
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localClear(cb) {
+    var s = store();
+    if (s) { try { for (var i = s.length - 1; i >= 0; i--) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) s.removeItem(name); } } catch (e) {} }
+    memory = {};
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  var api = { get: localGet, set: localSet, remove: localRemove, clear: localClear };
+  try {
+    window.chrome = window.chrome || {};
+    if (!window.chrome.storage) window.chrome.storage = { local: api };
+    else if (!window.chrome.storage.local) window.chrome.storage.local = api;
+  } catch (e) { /* keep storage-less fallbacks working */ }
+})();
+
+</script>
+<script>
+/* Base64·URL·해시·타임스탬프 변환기 — 순수 로직 (DOM · chrome API 의존 없음)
+   Node 호환: module.exports = api / 브라우저: window.EncodeToolkitCore */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) { module.exports = api; }
+  if (root) { root.EncodeToolkitCore = api; }
+})(typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : this), function () {
+  'use strict';
+
+  var APP = 'base64-url-hash-toolkit';
+  var VERSION = '1.0.0';
+  var STORAGE_KEYS = { settings: 'buh_settings' };
+  var FILE_LIMIT_BYTES = 5 * 1024 * 1024;   /* Data URL 변환 최대 파일 크기 5MB */
+  var MIN_YEAR = 1900;
+  var MAX_YEAR = 2200;
+  var KST_OFFSET = 540;                      /* UTC+9 (분) */
+  var HASH_ALGOS = ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'];
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+  var B64_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
+  /* ---------------- UTF-8 (순수 JS · TextEncoder 없이도 동작) ---------------- */
+  function utf8Bytes(str) {
+    str = String(str == null ? '' : str);
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var code = str.charCodeAt(i);
+      if (code >= 0xD800 && code <= 0xDBFF) {
+        var next = i + 1 < str.length ? str.charCodeAt(i + 1) : 0;
+        if (next >= 0xDC00 && next <= 0xDFFF) {
+          code = 0x10000 + ((code - 0xD800) << 10) + (next - 0xDC00);
+          i++;
+        } else {
+          code = 0xFFFD;          /* 짝 없는 상위 서로게이트 → 대체 문자 */
+        }
+      } else if (code >= 0xDC00 && code <= 0xDFFF) {
+        code = 0xFFFD;            /* 짝 없는 하위 서로게이트 → 대체 문자 */
+      }
+      if (code < 0x80) {
+        out.push(code);
+      } else if (code < 0x800) {
+        out.push(0xC0 | (code >> 6), 0x80 | (code & 63));
+      } else if (code < 0x10000) {
+        out.push(0xE0 | (code >> 12), 0x80 | ((code >> 6) & 63), 0x80 | (code & 63));
+      } else {
+        out.push(0xF0 | (code >> 18), 0x80 | ((code >> 12) & 63), 0x80 | ((code >> 6) & 63), 0x80 | (code & 63));
+      }
+    }
+    return new Uint8Array(out);
+  }
+
+  function utf8Decode(bytes) {
+    var out = '';
+    var i = 0;
+    var n = bytes.length;
+    while (i < n) {
+      var b = bytes[i++];
+      var cp;
+      var b1;
+      var b2;
+      var b3;
+      if (b < 0x80) {
+        cp = b;
+      } else if (b >= 0xC2 && b <= 0xDF) {
+        if (i >= n) { out += '\uFFFD'; break; }
+        b1 = bytes[i];
+        if ((b1 & 0xC0) !== 0x80) { out += '\uFFFD'; continue; }
+        i++;
+        cp = ((b & 0x1F) << 6) | (b1 & 0x3F);
+      } else if (b >= 0xE0 && b <= 0xEF) {
+        if (i + 1 >= n) { out += '\uFFFD'; break; }
+        b1 = bytes[i];
+        b2 = bytes[i + 1];
+        if ((b1 & 0xC0) !== 0x80 || (b2 & 0xC0) !== 0x80) { out += '\uFFFD'; continue; }
+        cp = ((b & 0x0F) << 12) | ((b1 & 0x3F) << 6) | (b2 & 0x3F);
+        if (cp < 0x800 || (cp >= 0xD800 && cp <= 0xDFFF)) { out += '\uFFFD'; i += 2; continue; }
+        i += 2;
+      } else if (b >= 0xF0 && b <= 0xF4) {
+        if (i + 2 >= n) { out += '\uFFFD'; break; }
+        b1 = bytes[i];
+        b2 = bytes[i + 1];
+        b3 = bytes[i + 2];
+        if ((b1 & 0xC0) !== 0x80 || (b2 & 0xC0) !== 0x80 || (b3 & 0xC0) !== 0x80) { out += '\uFFFD'; continue; }
+        cp = ((b & 0x07) << 18) | ((b1 & 0x3F) << 12) | ((b2 & 0x3F) << 6) | (b3 & 0x3F);
+        if (cp < 0x10000 || cp > 0x10FFFF) { out += '\uFFFD'; i += 3; continue; }
+        i += 3;
+      } else {
+        out += '\uFFFD';
+        continue;
+      }
+      if (cp > 0xFFFF) {
+        cp -= 0x10000;
+        out += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 0x3FF));
+      } else {
+        out += String.fromCharCode(cp);
+      }
+    }
+    return out;
+  }
+
+  /* ---------------- Base64 ---------------- */
+  function bytesToBase64(bytes) {
+    var out = '';
+    var i;
+    var n = bytes.length;
+    for (i = 0; i + 2 < n; i += 3) {
+      var t = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
+      out += B64_CHARS.charAt((t >> 18) & 63) + B64_CHARS.charAt((t >> 12) & 63) +
+        B64_CHARS.charAt((t >> 6) & 63) + B64_CHARS.charAt(t & 63);
+    }
+    var rem = n - i;
+    if (rem === 1) {
+      var t1 = bytes[i] << 16;
+      out += B64_CHARS.charAt((t1 >> 18) & 63) + B64_CHARS.charAt((t1 >> 12) & 63) + '==';
+    } else if (rem === 2) {
+      var t2 = (bytes[i] << 16) | (bytes[i + 1] << 8);
+      out += B64_CHARS.charAt((t2 >> 18) & 63) + B64_CHARS.charAt((t2 >> 12) & 63) +
+        B64_CHARS.charAt((t2 >> 6) & 63) + '=';
+    }
+    return out;
+  }
+
+  function toUrlSafe(b64) {
+    return String(b64 == null ? '' : b64).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function fromUrlSafe(str) {
+    var s = String(str == null ? '' : str).replace(/-/g, '+').replace(/_/g, '/');
+    var pad = s.length % 4;
+    if (pad === 1) { throw new Error('Base64 문자열 길이가 올바르지 않아요'); }
+    while (pad && pad < 4) { s += '='; pad++; }
+    return s;
+  }
+
+  /* 입력 Base64 정규화: 공백 제거 · URL-safe 문자 허용 · 패딩 보정 · 잘못된 문자 검사 */
+  function normalizeBase64(input) {
+    var s = String(input == null ? '' : input).replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+    if (!s) { return ''; }
+    var bad = s.match(/[^A-Za-z0-9+/=]/);
+    if (bad) { throw new Error('Base64에 쓸 수 없는 문자가 있어요: ' + bad[0]); }
+    var firstPad = s.indexOf('=');
+    if (firstPad !== -1 && /[^=]/.test(s.slice(firstPad))) {
+      throw new Error('패딩(=)은 문자열 끝에만 올 수 있어요');
+    }
+    s = s.replace(/=+$/, '');
+    if (s.length % 4 === 1) { throw new Error('Base64 문자열 길이가 올바르지 않아요'); }
+    while (s.length % 4) { s += '='; }
+    return s;
+  }
+
+  function base64ToBytes(input) {
+    var s = normalizeBase64(input);
+    if (!s) { return new Uint8Array(0); }
+    var len = s.length;
+    var pad = 0;
+    if (s.charAt(len - 1) === '=') { pad++; }
+    if (s.charAt(len - 2) === '=') { pad++; }
+    var out = new Uint8Array((len / 4) * 3 - pad);
+    var p = 0;
+    for (var i = 0; i < len; i += 4) {
+      var c2 = s.charAt(i + 2) === '=' ? 0 : B64_CHARS.indexOf(s.charAt(i + 2));
+      var c3 = s.charAt(i + 3) === '=' ? 0 : B64_CHARS.indexOf(s.charAt(i + 3));
+      var n = (B64_CHARS.indexOf(s.charAt(i)) << 18) | (B64_CHARS.indexOf(s.charAt(i + 1)) << 12) | (c2 << 6) | c3;
+      if (p < out.length) { out[p++] = (n >> 16) & 255; }
+      if (p < out.length) { out[p++] = (n >> 8) & 255; }
+      if (p < out.length) { out[p++] = n & 255; }
+    }
+    return out;
+  }
+
+  function encodeBase64(text, opts) {
+    var urlSafe = !!(opts && opts.urlSafe);
+    var src = String(text == null ? '' : text);
+    var bytes = utf8Bytes(src);
+    var b64 = bytesToBase64(bytes);
+    if (urlSafe) { b64 = toUrlSafe(b64); }
+    return { ok: true, output: b64, bytes: bytes.length, chars: src.length, error: '' };
+  }
+
+  function decodeBase64(text) {
+    var raw = String(text == null ? '' : text);
+    if (!raw.trim()) { return { ok: true, output: '', bytes: 0, chars: 0, error: '' }; }
+    try {
+      var bytes = base64ToBytes(raw);
+      var out = utf8Decode(bytes);
+      return { ok: true, output: out, bytes: bytes.length, chars: out.length, error: '' };
+    } catch (e) {
+      return { ok: false, output: '', bytes: 0, chars: 0, error: (e && e.message) ? e.message : 'Base64를 해석할 수 없어요' };
+    }
+  }
+
+  /* ---------------- URL 인코딩 / 디코딩 ---------------- */
+  function urlEncode(text, scope) {
+    var src = String(text == null ? '' : text);
+    try {
+      var out = scope === 'full' ? encodeURI(src) : encodeURIComponent(src);
+      return { ok: true, output: out, error: '' };
+    } catch (e) {
+      return { ok: false, output: '', error: '인코딩할 수 없는 문자가 있어요 (짝이 맞지 않는 서로게이트 문자)' };
+    }
+  }
+
+  function urlDecode(text, scope) {
+    var src = String(text == null ? '' : text);
+    try {
+      var out = scope === 'full' ? decodeURI(src) : decodeURIComponent(src);
+      return { ok: true, output: out, error: '' };
+    } catch (e) {
+      return { ok: false, output: '', error: '잘못된 % 인코딩이 있어요 — % 뒤에 16진수 2자리가 와야 해요' };
+    }
+  }
+
+  function safeDecodePart(s) {
+    var t = String(s).replace(/\+/g, ' ');
+    try { return decodeURIComponent(t); } catch (e) { return t; }
+  }
+
+  /* 쿼리 문자열 또는 전체 URL → { base, hash, pairs:[{key,value,hasEquals}], count, hadQuestion } */
+  function parseQuery(input) {
+    var s = String(input == null ? '' : input).trim();
+    var res = { base: '', hash: '', pairs: [], count: 0, hadQuestion: false };
+    if (!s) { return res; }
+    var hashIdx = s.indexOf('#');
+    if (hashIdx !== -1) { res.hash = s.slice(hashIdx + 1); s = s.slice(0, hashIdx); }
+    var qIdx = s.indexOf('?');
+    var query = '';
+    if (qIdx !== -1) {
+      res.base = s.slice(0, qIdx);
+      query = s.slice(qIdx + 1);
+      res.hadQuestion = true;
+    } else if (s.indexOf('=') !== -1) {
+      query = s;                       /* '?' 없는 순수 쿼리 문자열 */
+    } else {
+      res.base = s;                    /* 파라미터 없는 주소/문자열 */
+      return res;
+    }
+    var parts = query.split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i];
+      if (!part) { continue; }
+      var eq = part.indexOf('=');
+      var rawKey = eq === -1 ? part : part.slice(0, eq);
+      var rawVal = eq === -1 ? '' : part.slice(eq + 1);
+      res.pairs.push({ key: safeDecodePart(rawKey), value: safeDecodePart(rawVal), hasEquals: eq !== -1 });
+    }
+    res.count = res.pairs.length;
+    return res;
+  }
+
+  /* 같은 key가 여러 번 나오면 배열로 묶는다 */
+  function queryToJson(pairs) {
+    var obj = {};
+    (pairs || []).forEach(function (p) {
+      if (Object.prototype.hasOwnProperty.call(obj, p.key)) {
+        if (Array.isArray(obj[p.key])) { obj[p.key].push(p.value); } else { obj[p.key] = [obj[p.key], p.value]; }
+      } else {
+        obj[p.key] = p.value;
+      }
+    });
+    return JSON.stringify(obj, null, 2);
+  }
+
+  /* ---------------- 해시 (Web Crypto SHA-1/256/384/512) ---------------- */
+  function bytesToHex(bytes, upper) {
+    var hex = '0123456789abcdef';
+    var out = '';
+    for (var i = 0; i < bytes.length; i++) {
+      out += hex.charAt(bytes[i] >> 4) + hex.charAt(bytes[i] & 15);
+    }
+    return upper ? out.toUpperCase() : out;
+  }
+
+  function toBytes(input) {
+    if (typeof Uint8Array !== 'undefined' && input instanceof Uint8Array) { return input; }
+    if (typeof ArrayBuffer !== 'undefined' && input instanceof ArrayBuffer) { return new Uint8Array(input); }
+    return utf8Bytes(input == null ? '' : String(input));
+  }
+
+  function getSubtle() {
+    try {
+      if (typeof crypto !== 'undefined' && crypto && crypto.subtle) { return crypto.subtle; }
+      if (typeof self !== 'undefined' && self.crypto && self.crypto.subtle) { return self.crypto.subtle; }
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+
+  function digestHex(input, algo, opts) {
+    var upper = !!(opts && opts.upper);
+    return new Promise(function (resolve, reject) {
+      var subtle = getSubtle();
+      if (!subtle || typeof subtle.digest !== 'function') {
+        reject(new Error('이 환경에서는 브라우저 암호화(crypto.subtle)를 사용할 수 없어요 — HTTPS 또는 확장 프로그램에서 열어 주세요'));
+        return;
+      }
+      var bytes = toBytes(input);
+      var buf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+      subtle.digest(algo, buf).then(function (ab) {
+        resolve(bytesToHex(new Uint8Array(ab), upper));
+      }, function () {
+        reject(new Error(algo + ' 해시를 계산하지 못했어요'));
+      });
+    });
+  }
+
+  function hashAll(text, opts) {
+    var upper = !!(opts && opts.upper);
+    var src = String(text == null ? '' : text);
+    var bytes = utf8Bytes(src);
+    return Promise.all(HASH_ALGOS.map(function (a) { return digestHex(bytes, a, { upper: upper }); }))
+      .then(function (list) {
+        return { sha1: list[0], sha256: list[1], sha384: list[2], sha512: list[3], bytes: bytes.length, algos: HASH_ALGOS.slice() };
+      });
+  }
+
+  /* ---------------- 타임스탬프 ---------------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function pad4(n) { var s = String(n); while (s.length < 4) { s = '0' + s; } return s; }
+
+  function formatInOffset(ms, offsetMinutes) {
+    var d = new Date(ms + offsetMinutes * 60000);
+    var y = d.getUTCFullYear();
+    var mo = d.getUTCMonth() + 1;
+    var da = d.getUTCDate();
+    var hh = d.getUTCHours();
+    var mi = d.getUTCMinutes();
+    var ss = d.getUTCSeconds();
+    var date = pad4(y) + '-' + pad2(mo) + '-' + pad2(da);
+    var time = pad2(hh) + ':' + pad2(mi) + ':' + pad2(ss);
+    return {
+      year: y, month: mo, day: da, hour: hh, minute: mi, second: ss,
+      weekday: DOW[d.getUTCDay()], date: date, time: time, text: date + ' ' + time
+    };
+  }
+
+  function localOffsetMinutes(ms) { return -new Date(ms).getTimezoneOffset(); }
+
+  function offsetLabel(off) {
+    var sign = off < 0 ? '-' : '+';
+    var a = Math.abs(off);
+    return 'UTC' + sign + pad2(Math.floor(a / 60)) + ':' + pad2(a % 60);
+  }
+
+  /* 10자리 이하 정수 → 초, 12자리 이상 정수 → 밀리초, 소수 → 초(소수) */
+  function parseEpoch(input) {
+    var s = String(input == null ? '' : input).trim().replace(/[\s,_]/g, '');
+    if (!s) { return { ok: false, ms: 0, unit: '', error: '' }; }
+    if (!/^-?\d+(\.\d+)?$/.test(s)) {
+      return { ok: false, ms: 0, unit: '', error: '숫자로 된 타임스탬프를 입력해 주세요 (예: 1798761600 또는 1798761600000)' };
+    }
+    var neg = s.charAt(0) === '-';
+    var body = neg ? s.slice(1) : s;
+    var intPart = body.split('.')[0];
+    var ms;
+    var unit;
+    if (body.indexOf('.') !== -1) {
+      unit = 's';
+      ms = Math.round(Number(s) * 1000);
+    } else if (intPart.length >= 12) {
+      unit = 'ms';
+      ms = Number(s);
+    } else {
+      unit = 's';
+      ms = Number(s) * 1000;
+    }
+    if (!isFinite(ms)) { return { ok: false, ms: 0, unit: unit, error: '숫자가 너무 커요' }; }
+    var year = new Date(ms).getUTCFullYear();
+    if (isNaN(year) || year < MIN_YEAR || year > MAX_YEAR) {
+      return { ok: false, ms: 0, unit: unit, error: '지원 범위를 벗어났어요 (' + MIN_YEAR + '~' + MAX_YEAR + '년)' };
+    }
+    return { ok: true, ms: ms, unit: unit, error: '' };
+  }
+
+  function formatKst(ms) {
+    var f = formatInOffset(ms, KST_OFFSET);
+    return f.text + ' (' + f.weekday + ') KST';
+  }
+
+  function formatUtc(ms) {
+    var f = formatInOffset(ms, 0);
+    return f.text + ' (' + f.weekday + ') UTC';
+  }
+
+  function formatLocal(ms) {
+    var off = localOffsetMinutes(ms);
+    var f = formatInOffset(ms, off);
+    return f.text + ' (' + f.weekday + ') ' + offsetLabel(off);
+  }
+
+  function formatIso(ms) {
+    return new Date(ms).toISOString();
+  }
+
+  function relativeFromNow(ms, nowMs) {
+    var diff = ms - nowMs;
+    var abs = Math.abs(diff);
+    var suffix = diff < 0 ? '전' : '후';
+    if (abs < 45000) { return '방금'; }
+    var min = Math.round(abs / 60000);
+    if (min < 60) { return min + '분 ' + suffix; }
+    var hours = Math.round(abs / 3600000);
+    if (hours < 24) { return hours + '시간 ' + suffix; }
+    var days = Math.round(abs / 86400000);
+    if (days < 30) { return days + '일 ' + suffix; }
+    var months = Math.round(days / 30);
+    if (months < 12) { return months + '개월 ' + suffix; }
+    return Math.round(days / 365) + '년 ' + suffix;
+  }
+
+  function formatSummary(ms, nowMs) {
+    return [
+      'KST: ' + formatKst(ms),
+      'UTC: ' + formatUtc(ms),
+      'ISO: ' + formatIso(ms),
+      '상대: ' + relativeFromNow(ms, nowMs)
+    ].join('\n');
+  }
+
+  function daysInMonth(y, m) {
+    return new Date(Date.UTC(y, m, 0)).getUTCDate();
+  }
+
+  /* 'YYYY-MM-DDTHH:mm[:ss]' + 시간대(KST/UTC/LOCAL) → epoch ms */
+  function dateTimeLocalToEpoch(str, tz) {
+    var s = String(str == null ? '' : str).trim();
+    var m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(s);
+    if (!m) {
+      return { ok: false, ms: 0, error: '날짜와 시간을 입력해 주세요 (YYYY-MM-DD HH:mm)' };
+    }
+    var y = Number(m[1]);
+    var mo = Number(m[2]);
+    var da = Number(m[3]);
+    var hh = Number(m[4]);
+    var mi = Number(m[5]);
+    var ss = m[6] ? Number(m[6]) : 0;
+    if (mo < 1 || mo > 12 || da < 1 || da > daysInMonth(y, mo) || hh > 23 || mi > 59 || ss > 59) {
+      return { ok: false, ms: 0, error: '없는 날짜나 시각이에요 — 값을 다시 확인해 주세요' };
+    }
+    var zone = tz === 'UTC' ? 'UTC' : (tz === 'LOCAL' ? 'LOCAL' : 'KST');
+    var ms;
+    if (zone === 'UTC') {
+      ms = Date.UTC(y, mo - 1, da, hh, mi, ss);
+    } else if (zone === 'KST') {
+      ms = Date.UTC(y, mo - 1, da, hh, mi, ss) - KST_OFFSET * 60000;
+    } else {
+      ms = new Date(y, mo - 1, da, hh, mi, ss).getTime();
+    }
+    return { ok: true, ms: ms, error: '', tz: zone };
+  }
+
+  /* epoch ms → 'YYYY-MM-DDTHH:mm' (datetime-local 입력값) */
+  function epochToDateTimeLocal(ms, tz) {
+    var zone = tz === 'UTC' ? 'UTC' : (tz === 'LOCAL' ? 'LOCAL' : 'KST');
+    var f;
+    if (zone === 'UTC') {
+      f = formatInOffset(ms, 0);
+    } else if (zone === 'KST') {
+      f = formatInOffset(ms, KST_OFFSET);
+    } else {
+      var d = new Date(ms);
+      f = { date: pad4(d.getFullYear()) + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()), time: pad2(d.getHours()) + ':' + pad2(d.getMinutes()) };
+    }
+    return f.date + 'T' + f.time.slice(0, 5);
+  }
+
+  /* ---------------- 공통 ---------------- */
+  function formatBytes(n) {
+    n = Number(n) || 0;
+    if (n < 1024) { return n + ' B'; }
+    if (n < 1024 * 1024) { return String(Number((n / 1024).toFixed(1))) + ' KB'; }
+    return String(Number((n / (1024 * 1024)).toFixed(2))) + ' MB';
+  }
+
+  function normalizeSettings(obj) {
+    var o = (obj && typeof obj === 'object') ? obj : {};
+    return {
+      urlSafe: !!o.urlSafe,
+      hashUpper: !!o.hashUpper,
+      dtTz: (o.dtTz === 'UTC' || o.dtTz === 'LOCAL' || o.dtTz === 'KST') ? o.dtTz : 'KST'
+    };
+  }
+
+  var api = {
+    APP: APP,
+    VERSION: VERSION,
+    STORAGE_KEYS: STORAGE_KEYS,
+    FILE_LIMIT_BYTES: FILE_LIMIT_BYTES,
+    HASH_ALGOS: HASH_ALGOS,
+    MIN_YEAR: MIN_YEAR,
+    MAX_YEAR: MAX_YEAR,
+    KST_OFFSET: KST_OFFSET,
+    utf8Bytes: utf8Bytes,
+    utf8Decode: utf8Decode,
+    bytesToBase64: bytesToBase64,
+    toUrlSafe: toUrlSafe,
+    fromUrlSafe: fromUrlSafe,
+    normalizeBase64: normalizeBase64,
+    base64ToBytes: base64ToBytes,
+    encodeBase64: encodeBase64,
+    decodeBase64: decodeBase64,
+    urlEncode: urlEncode,
+    urlDecode: urlDecode,
+    parseQuery: parseQuery,
+    queryToJson: queryToJson,
+    bytesToHex: bytesToHex,
+    digestHex: digestHex,
+    hashAll: hashAll,
+    formatInOffset: formatInOffset,
+    localOffsetMinutes: localOffsetMinutes,
+    offsetLabel: offsetLabel,
+    parseEpoch: parseEpoch,
+    formatKst: formatKst,
+    formatUtc: formatUtc,
+    formatLocal: formatLocal,
+    formatIso: formatIso,
+    relativeFromNow: relativeFromNow,
+    formatSummary: formatSummary,
+    dateTimeLocalToEpoch: dateTimeLocalToEpoch,
+    epochToDateTimeLocal: epochToDateTimeLocal,
+    formatBytes: formatBytes,
+    normalizeSettings: normalizeSettings
+  };
+
+  return api;
+});
+
+</script>
+<script>
+/* Base64·URL·해시·타임스탬프 변환기 — 팝업 로직 */
+(function () {
+  'use strict';
+
+  var core = window.EncodeToolkitCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {};
+
+  var IDS = [
+    'tabB64', 'tabUrl', 'tabHash', 'tabTs', 'panelB64', 'panelUrl', 'panelHash', 'panelTs',
+    'b64TextCard', 'b64Badge', 'b64ModeEnc', 'b64ModeDec', 'b64UrlSafe', 'b64Input', 'b64Output',
+    'b64Status', 'b64SwapBtn', 'b64CopyBtn', 'b64ClearBtn',
+    'b64FileCard', 'b64FileLabel', 'b64FileInput', 'b64FileCopyBtn', 'b64FileClearBtn', 'b64FileStatus', 'b64FileOut',
+    'urlTextCard', 'urlModeEnc', 'urlModeDec', 'urlScopeComp', 'urlScopeFull', 'urlInput', 'urlOutput',
+    'urlStatus', 'urlSwapBtn', 'urlCopyBtn', 'urlClearBtn',
+    'urlQueryCard', 'queryCount', 'queryInput', 'queryEmpty', 'queryList', 'queryStatus', 'queryCopyJsonBtn', 'queryClearBtn',
+    'hashTextCard', 'hashBadge', 'hashInput', 'hashUpper', 'hashStatus',
+    'hashCopySha1', 'hashSha1', 'hashCopySha256', 'hashSha256', 'hashCopySha384', 'hashSha384', 'hashCopySha512', 'hashSha512',
+    'hashClearBtn', 'hashFileCard', 'hashFileLabel', 'hashFileInput', 'hashFileCopyBtn', 'hashFileStatus', 'hashFileOut',
+    'tsNowCard', 'nowSec', 'nowMs', 'nowKst', 'nowIso', 'copyNowSecBtn', 'copyNowMsBtn',
+    'tsToDateCard', 'tsUnitBadge', 'tsInput', 'tsStatus', 'tsKst', 'tsUtc', 'tsLocal', 'tsIso', 'tsRel', 'tsCopyBtn', 'tsClearBtn',
+    'dateToTsCard', 'dtInput', 'dtTz', 'dtNowBtn', 'dtCalcBtn', 'dtCopyBtn', 'dtStatus', 'dtSec', 'dtMs', 'dtIso',
+    'toast'
+  ];
+
+  var KEYS = core.STORAGE_KEYS;
+  var memoryStore = {};
+
+  var state = {
+    activeTab: 'b64',
+    settings: core.normalizeSettings(null),
+    b64Dir: 'enc',
+    urlDir: 'enc',
+    urlScope: 'comp',
+    hashToken: 0,
+    hashTimer: null,
+    nowTimer: null,
+    toastTimer: null,
+    lastQueryPairs: [],
+    lastTsMs: null,
+    lastDtMs: null
+  };
+
+  function cacheEls() { IDS.forEach(function (id) { els[id] = $(id); }); }
+
+  /* ---------------- 저장소 (chrome.storage.local · 없으면 메모리) ---------------- */
+  function storageGet(keys) {
+    return new Promise(function (resolve) {
+      try {
+        if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+          var p = chrome.storage.local.get(keys);
+          if (p && typeof p.then === 'function') {
+            p.then(function (d) { resolve(d || {}); }, function () { resolve({}); });
+            return;
+          }
+          chrome.storage.local.get(keys, function (d) { resolve(d || {}); });
+          return;
+        }
+      } catch (e) {}
+      var out = {};
+      (Array.isArray(keys) ? keys : [keys]).forEach(function (k) {
+        if (Object.prototype.hasOwnProperty.call(memoryStore, k)) { out[k] = memoryStore[k]; }
+      });
+      resolve(out);
+    });
+  }
+
+  function storageSet(payload) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        var p = chrome.storage.local.set(payload);
+        if (p && typeof p.then === 'function') { p.catch(function () {}); }
+        return;
+      }
+    } catch (e) {}
+    Object.keys(payload).forEach(function (k) { memoryStore[k] = payload[k]; });
+  }
+
+  function saveSettings() {
+    var payload = {};
+    payload[KEYS.settings] = core.normalizeSettings(state.settings);
+    storageSet(payload);
+  }
+
+  /* ---------------- 상태 문구 · 토스트 ---------------- */
+  function setStatus(el, text, isErr) {
+    if (!el) { return; }
+    el.textContent = text || '';
+    el.classList.toggle('err', !!isErr);
+  }
+
+  function showToast(text, isErr) {
+    els.toast.textContent = text || '';
+    els.toast.classList.toggle('err', !!isErr);
+    els.toast.hidden = false;
+    if (state.toastTimer) { clearTimeout(state.toastTimer); }
+    state.toastTimer = setTimeout(function () { els.toast.hidden = true; }, 2400);
+  }
+
+  function copyText(text, okMsg) {
+    if (!text) { showToast('복사할 내용이 없어요', true); return; }
+    function done() { showToast(okMsg || '복사했어요'); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) { done(); } else { showToast('복사하지 못했어요', true); }
+      } catch (e) {
+        showToast('복사하지 못했어요', true);
+      }
+    }
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    } catch (e) { fallback(); }
+  }
+
+  /* ---------------- 탭 ---------------- */
+  var TAB_MAP = [
+    ['b64', 'tabB64', 'panelB64'],
+    ['url', 'tabUrl', 'panelUrl'],
+    ['hash', 'tabHash', 'panelHash'],
+    ['ts', 'tabTs', 'panelTs']
+  ];
+
+  function switchTab(id) {
+    state.activeTab = id;
+    TAB_MAP.forEach(function (t) {
+      var on = t[0] === id;
+      els[t[1]].classList.toggle('active', on);
+      els[t[1]].setAttribute('aria-selected', on ? 'true' : 'false');
+      els[t[2]].hidden = !on;
+    });
+    if (id === 'hash' && els.hashInput.value) { updateHash(); }
+    if (id === 'ts') { renderNow(); updateTs(); }
+  }
+
+  /* ---------------- Base64 ---------------- */
+  function setB64Dir(dir) {
+    state.b64Dir = dir === 'dec' ? 'dec' : 'enc';
+    var isEnc = state.b64Dir === 'enc';
+    els.b64ModeEnc.classList.toggle('active', isEnc);
+    els.b64ModeEnc.setAttribute('aria-pressed', isEnc ? 'true' : 'false');
+    els.b64ModeDec.classList.toggle('active', !isEnc);
+    els.b64ModeDec.setAttribute('aria-pressed', !isEnc ? 'true' : 'false');
+    els.b64Input.placeholder = isEnc
+      ? '인코딩할 텍스트를 입력하세요 — 예: 안녕하세요, Hello World'
+      : '디코딩할 Base64 문자열을 붙여넣으세요 — 예: 7JWI64WI7ZWc7IS47JqU';
+    updateB64();
+  }
+
+  function updateB64() {
+    var input = els.b64Input.value;
+    if (!input) {
+      els.b64Output.value = '';
+      els.b64Badge.textContent = '0 B';
+      setStatus(els.b64Status, '', false);
+      return;
+    }
+    if (state.b64Dir === 'enc') {
+      var res = core.encodeBase64(input, { urlSafe: state.settings.urlSafe });
+      els.b64Output.value = res.output;
+      els.b64Badge.textContent = core.formatBytes(res.bytes);
+      setStatus(els.b64Status, 'UTF-8 ' + res.bytes + '바이트 → Base64 ' + res.output.length + '자' + (state.settings.urlSafe ? ' (URL-safe)' : ''), false);
+    } else {
+      var d = core.decodeBase64(input);
+      if (!d.ok) {
+        els.b64Output.value = '';
+        els.b64Badge.textContent = '0 B';
+        setStatus(els.b64Status, d.error, true);
+        return;
+      }
+      els.b64Output.value = d.output;
+      els.b64Badge.textContent = core.formatBytes(d.bytes);
+      setStatus(els.b64Status, 'Base64 → UTF-8 ' + d.bytes + '바이트 · ' + d.chars + '자', false);
+    }
+  }
+
+  function swapB64() {
+    var out = els.b64Output.value;
+    if (out) { els.b64Input.value = out; }
+    setB64Dir(state.b64Dir === 'enc' ? 'dec' : 'enc');
+    showToast(state.b64Dir === 'enc' ? '인코딩 모드로 바꿨어요' : '디코딩 모드로 바꿨어요');
+  }
+
+  function handleB64File() {
+    var file = els.b64FileInput.files && els.b64FileInput.files[0];
+    if (!file) { return; }
+    if (file.size > core.FILE_LIMIT_BYTES) {
+      els.b64FileOut.value = '';
+      setStatus(els.b64FileStatus, '파일이 너무 커요 — 최대 ' + core.formatBytes(core.FILE_LIMIT_BYTES) + '까지 변환할 수 있어요 (선택한 파일 ' + core.formatBytes(file.size) + ')', true);
+      showToast('파일이 너무 커요 (최대 5 MB)', true);
+      return;
+    }
+    setStatus(els.b64FileStatus, '파일을 읽는 중…', false);
+    var reader = new FileReader();
+    reader.onload = function () {
+      var dataUrl = String(reader.result || '');
+      els.b64FileOut.value = dataUrl;
+      setStatus(els.b64FileStatus, file.name + ' · ' + core.formatBytes(file.size) + ' → Data URL ' + core.formatBytes(dataUrl.length), false);
+      showToast('Data URL로 변환했어요');
+    };
+    reader.onerror = function () { setStatus(els.b64FileStatus, '파일을 읽지 못했어요', true); };
+    reader.readAsDataURL(file);
+  }
+
+  /* ---------------- URL ---------------- */
+  function setUrlDir(dir) {
+    state.urlDir = dir === 'dec' ? 'dec' : 'enc';
+    var isEnc = state.urlDir === 'enc';
+    els.urlModeEnc.classList.toggle('active', isEnc);
+    els.urlModeEnc.setAttribute('aria-pressed', isEnc ? 'true' : 'false');
+    els.urlModeDec.classList.toggle('active', !isEnc);
+    els.urlModeDec.setAttribute('aria-pressed', !isEnc ? 'true' : 'false');
+    els.urlInput.placeholder = isEnc
+      ? '인코딩할 URL·문자열을 입력하세요 — 예: https://example.com/검색?q=한글 키워드'
+      : '디코딩할 % 인코딩 문자열을 붙여넣으세요 — 예: https%3A%2F%2Fexample.com%2F%EA%B2%80%EC%83%89%3Fq%3D%ED%95%9C%EA%B8%80';
+    updateUrl();
+  }
+
+  function setUrlScope(scope) {
+    state.urlScope = scope === 'full' ? 'full' : 'comp';
+    var isComp = state.urlScope === 'comp';
+    els.urlScopeComp.classList.toggle('active', isComp);
+    els.urlScopeComp.setAttribute('aria-pressed', isComp ? 'true' : 'false');
+    els.urlScopeFull.classList.toggle('active', !isComp);
+    els.urlScopeFull.setAttribute('aria-pressed', !isComp ? 'true' : 'false');
+    updateUrl();
+  }
+
+  function updateUrl() {
+    var input = els.urlInput.value;
+    if (!input) {
+      els.urlOutput.value = '';
+      setStatus(els.urlStatus, '', false);
+      return;
+    }
+    var res = state.urlDir === 'enc' ? core.urlEncode(input, state.urlScope) : core.urlDecode(input, state.urlScope);
+    if (!res.ok) {
+      els.urlOutput.value = '';
+      setStatus(els.urlStatus, res.error, true);
+      return;
+    }
+    els.urlOutput.value = res.output;
+    setStatus(els.urlStatus, (state.urlDir === 'enc' ? '인코딩 완료' : '디코딩 완료') + ' · ' + res.output.length + '자', false);
+  }
+
+  function swapUrl() {
+    var out = els.urlOutput.value;
+    if (out) { els.urlInput.value = out; }
+    setUrlDir(state.urlDir === 'enc' ? 'dec' : 'enc');
+    showToast(state.urlDir === 'enc' ? '인코딩 모드로 바꿨어요' : '디코딩 모드로 바꿨어요');
+  }
+
+  function updateQuery() {
+    var res = core.parseQuery(els.queryInput.value);
+    state.lastQueryPairs = res.pairs;
+    els.queryCount.textContent = res.count + '개';
+    while (els.queryList.firstChild) { els.queryList.removeChild(els.queryList.firstChild); }
+    res.pairs.forEach(function (p) {
+      var row = document.createElement('div');
+      row.className = 'q-row';
+      var k = document.createElement('span');
+      k.className = 'q-key';
+      k.textContent = p.key === '' ? '(빈 이름)' : p.key;
+      var v = document.createElement('span');
+      v.className = 'q-val' + (p.value === '' ? ' empty' : '');
+      v.textContent = p.value;
+      row.appendChild(k);
+      row.appendChild(v);
+      els.queryList.appendChild(row);
+    });
+    els.queryEmpty.hidden = res.count > 0;
+    if (!els.queryInput.value.trim()) {
+      setStatus(els.queryStatus, '', false);
+    } else if (!res.count) {
+      setStatus(els.queryStatus, '주소에 ? 뒤 파라미터가 없어요', false);
+    } else {
+      var head = res.base ? '경로: ' + (res.base.length > 42 ? res.base.slice(0, 42) + '…' : res.base) + ' · ' : '';
+      setStatus(els.queryStatus, head + res.count + '개 파라미터를 풀었어요' + (res.hash ? ' · #해시 있음' : ''), false);
+    }
+  }
+
+  /* ---------------- 해시 ---------------- */
+  var HASH_IDS = ['hashSha1', 'hashSha256', 'hashSha384', 'hashSha512'];
+
+  function clearHashOutputs() {
+    HASH_IDS.forEach(function (id) { els[id].textContent = ''; });
+  }
+
+  function scheduleHash() {
+    if (state.hashTimer) { clearTimeout(state.hashTimer); }
+    state.hashTimer = setTimeout(function () { state.hashTimer = null; updateHash(); }, 120);
+  }
+
+  function updateHash() {
+    var text = els.hashInput.value;
+    state.hashToken += 1;
+    var token = state.hashToken;
+    if (!text) {
+      clearHashOutputs();
+      els.hashBadge.textContent = '0 B';
+      setStatus(els.hashStatus, '', false);
+      return;
+    }
+    els.hashBadge.textContent = core.formatBytes(core.utf8Bytes(text).length);
+    setStatus(els.hashStatus, '해시 계산 중…', false);
+    core.hashAll(text, { upper: state.settings.hashUpper }).then(function (r) {
+      if (token !== state.hashToken) { return; }
+      els.hashSha1.textContent = r.sha1;
+      els.hashSha256.textContent = r.sha256;
+      els.hashSha384.textContent = r.sha384;
+      els.hashSha512.textContent = r.sha512;
+      setStatus(els.hashStatus, 'UTF-8 ' + r.bytes + '바이트 · SHA-1 / SHA-256 / SHA-384 / SHA-512 계산 완료', false);
+    }).catch(function (err) {
+      if (token !== state.hashToken) { return; }
+      clearHashOutputs();
+      setStatus(els.hashStatus, (err && err.message) ? err.message : '해시를 계산하지 못했어요', true);
+    });
+  }
+
+  function handleHashFile() {
+    var file = els.hashFileInput.files && els.hashFileInput.files[0];
+    if (!file) { return; }
+    els.hashFileOut.textContent = '';
+    setStatus(els.hashFileStatus, '파일을 읽는 중…', false);
+    function finish(buf) {
+      core.digestHex(new Uint8Array(buf), 'SHA-256', { upper: state.settings.hashUpper }).then(function (hex) {
+        els.hashFileOut.textContent = hex;
+        setStatus(els.hashFileStatus, file.name + ' · ' + core.formatBytes(file.size) + ' · SHA-256', false);
+        showToast('파일 SHA-256을 계산했어요');
+      }).catch(function (err) {
+        setStatus(els.hashFileStatus, (err && err.message) ? err.message : '해시를 계산하지 못했어요', true);
+      });
+    }
+    function fail() { setStatus(els.hashFileStatus, '파일을 읽지 못했어요', true); }
+    try {
+      if (typeof file.arrayBuffer === 'function') {
+        file.arrayBuffer().then(finish, fail);
+      } else {
+        var reader = new FileReader();
+        reader.onload = function () { finish(reader.result); };
+        reader.onerror = fail;
+        reader.readAsArrayBuffer(file);
+      }
+    } catch (e) { fail(); }
+  }
+
+  /* ---------------- 타임스탬프 ---------------- */
+  function renderNow() {
+    var now = Date.now();
+    els.nowSec.textContent = String(Math.floor(now / 1000));
+    els.nowMs.textContent = String(now);
+    els.nowKst.textContent = core.formatKst(now);
+    els.nowIso.textContent = core.formatIso(now);
+  }
+
+  var TS_IDS = ['tsKst', 'tsUtc', 'tsLocal', 'tsIso', 'tsRel'];
+
+  function clearTsRows() {
+    TS_IDS.forEach(function (id) { els[id].textContent = ''; });
+    state.lastTsMs = null;
+  }
+
+  function updateTs() {
+    var raw = els.tsInput.value.trim();
+    if (!raw) {
+      clearTsRows();
+      els.tsUnitBadge.textContent = '초 / ms 자동';
+      setStatus(els.tsStatus, '', false);
+      return;
+    }
+    var res = core.parseEpoch(raw);
+    if (!res.ok) {
+      clearTsRows();
+      els.tsUnitBadge.textContent = '초 / ms 자동';
+      if (res.error) { setStatus(els.tsStatus, res.error, true); } else { setStatus(els.tsStatus, '', false); }
+      return;
+    }
+    state.lastTsMs = res.ms;
+    els.tsKst.textContent = core.formatKst(res.ms);
+    els.tsUtc.textContent = core.formatUtc(res.ms);
+    els.tsLocal.textContent = core.formatLocal(res.ms);
+    els.tsIso.textContent = core.formatIso(res.ms);
+    els.tsRel.textContent = core.relativeFromNow(res.ms, Date.now());
+    if (res.unit === 'ms') {
+      els.tsUnitBadge.textContent = '밀리초(ms)로 해석';
+      setStatus(els.tsStatus, '12자리 이상 → 밀리초(ms) 타임스탬프로 읽었어요', false);
+    } else {
+      els.tsUnitBadge.textContent = '초(seconds)로 해석';
+      setStatus(els.tsStatus, '10자리 이하 → 초(seconds) 타임스탬프로 읽었어요', false);
+    }
+  }
+
+  var DT_IDS = ['dtSec', 'dtMs', 'dtIso'];
+
+  function clearDtRows() {
+    DT_IDS.forEach(function (id) { els[id].textContent = ''; });
+    state.lastDtMs = null;
+  }
+
+  function updateDt() {
+    var val = els.dtInput.value;
+    if (!val) {
+      clearDtRows();
+      setStatus(els.dtStatus, '', false);
+      return;
+    }
+    var res = core.dateTimeLocalToEpoch(val, els.dtTz.value);
+    if (!res.ok) {
+      clearDtRows();
+      setStatus(els.dtStatus, res.error, true);
+      return;
+    }
+    state.lastDtMs = res.ms;
+    els.dtSec.textContent = String(Math.floor(res.ms / 1000));
+    els.dtMs.textContent = String(res.ms);
+    els.dtIso.textContent = core.formatIso(res.ms);
+    var label = res.tz === 'KST' ? 'KST (UTC+9)' : (res.tz === 'UTC' ? 'UTC' : '기기 현지 시간');
+    setStatus(els.dtStatus, label + ' 기준으로 변환했어요', false);
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function bindEvents() {
+    els.tabB64.addEventListener('click', function () { switchTab('b64'); });
+    els.tabUrl.addEventListener('click', function () { switchTab('url'); });
+    els.tabHash.addEventListener('click', function () { switchTab('hash'); });
+    els.tabTs.addEventListener('click', function () { switchTab('ts'); });
+
+    /* Base64 */
+    els.b64Input.addEventListener('input', updateB64);
+    els.b64ModeEnc.addEventListener('click', function () { setB64Dir('enc'); });
+    els.b64ModeDec.addEventListener('click', function () { setB64Dir('dec'); });
+    els.b64UrlSafe.addEventListener('change', function () {
+      state.settings.urlSafe = els.b64UrlSafe.checked;
+      saveSettings();
+      updateB64();
+    });
+    els.b64SwapBtn.addEventListener('click', swapB64);
+    els.b64CopyBtn.addEventListener('click', function () { copyText(els.b64Output.value, 'Base64 결과를 복사했어요'); });
+    els.b64ClearBtn.addEventListener('click', function () {
+      els.b64Input.value = '';
+      updateB64();
+      showToast('입력을 비웠어요');
+    });
+    els.b64FileInput.addEventListener('change', handleB64File);
+    els.b64FileCopyBtn.addEventListener('click', function () { copyText(els.b64FileOut.value, 'Data URL을 복사했어요'); });
+    els.b64FileClearBtn.addEventListener('click', function () {
+      els.b64FileInput.value = '';
+      els.b64FileOut.value = '';
+      setStatus(els.b64FileStatus, '선택한 파일 없음', false);
+    });
+
+    /* URL */
+    els.urlInput.addEventListener('input', updateUrl);
+    els.urlModeEnc.addEventListener('click', function () { setUrlDir('enc'); });
+    els.urlModeDec.addEventListener('click', function () { setUrlDir('dec'); });
+    els.urlScopeComp.addEventListener('click', function () { setUrlScope('comp'); });
+    els.urlScopeFull.addEventListener('click', function () { setUrlScope('full'); });
+    els.urlSwapBtn.addEventListener('click', swapUrl);
+    els.urlCopyBtn.addEventListener('click', function () { copyText(els.urlOutput.value, 'URL 변환 결과를 복사했어요'); });
+    els.urlClearBtn.addEventListener('click', function () {
+      els.urlInput.value = '';
+      updateUrl();
+      showToast('입력을 비웠어요');
+    });
+    els.queryInput.addEventListener('input', updateQuery);
+    els.queryCopyJsonBtn.addEventListener('click', function () {
+      if (!state.lastQueryPairs.length) { showToast('복사할 파라미터가 없어요', true); return; }
+      copyText(core.queryToJson(state.lastQueryPairs), '파라미터를 JSON으로 복사했어요');
+    });
+    els.queryClearBtn.addEventListener('click', function () {
+      els.queryInput.value = '';
+      updateQuery();
+    });
+
+    /* 해시 */
+    els.hashInput.addEventListener('input', scheduleHash);
+    els.hashUpper.addEventListener('change', function () {
+      state.settings.hashUpper = els.hashUpper.checked;
+      saveSettings();
+      if (els.hashInput.value) { updateHash(); }
+      if (els.hashFileOut.textContent) {
+        els.hashFileOut.textContent = state.settings.hashUpper
+          ? els.hashFileOut.textContent.toUpperCase()
+          : els.hashFileOut.textContent.toLowerCase();
+      }
+    });
+    var hashPairs = [['hashCopySha1', 'hashSha1', 'SHA-1'], ['hashCopySha256', 'hashSha256', 'SHA-256'], ['hashCopySha384', 'hashSha384', 'SHA-384'], ['hashCopySha512', 'hashSha512', 'SHA-512']];
+    hashPairs.forEach(function (p) {
+      els[p[0]].addEventListener('click', function () {
+        if (!els[p[1]].textContent) { showToast('먼저 해시할 텍스트를 입력해 주세요', true); return; }
+        copyText(els[p[1]].textContent, p[2] + ' 해시를 복사했어요');
+      });
+    });
+    els.hashClearBtn.addEventListener('click', function () {
+      els.hashInput.value = '';
+      state.hashToken += 1;
+      clearHashOutputs();
+      els.hashBadge.textContent = '0 B';
+      setStatus(els.hashStatus, '', false);
+    });
+    els.hashFileInput.addEventListener('change', handleHashFile);
+    els.hashFileCopyBtn.addEventListener('click', function () { copyText(els.hashFileOut.textContent, '파일 SHA-256을 복사했어요'); });
+
+    /* 타임스탬프 */
+    els.copyNowSecBtn.addEventListener('click', function () { copyText(els.nowSec.textContent, 'Unix 초를 복사했어요'); });
+    els.copyNowMsBtn.addEventListener('click', function () { copyText(els.nowMs.textContent, 'Unix 밀리초를 복사했어요'); });
+    els.tsInput.addEventListener('input', updateTs);
+    els.tsCopyBtn.addEventListener('click', function () {
+      if (state.lastTsMs === null) { showToast('먼저 타임스탬프를 입력해 주세요', true); return; }
+      copyText(core.formatSummary(state.lastTsMs, Date.now()), '타임스탬프 변환 결과를 복사했어요');
+    });
+    els.tsClearBtn.addEventListener('click', function () {
+      els.tsInput.value = '';
+      updateTs();
+    });
+    els.dtInput.addEventListener('input', updateDt);
+    els.dtInput.addEventListener('change', updateDt);
+    els.dtTz.addEventListener('change', function () {
+      state.settings.dtTz = els.dtTz.value;
+      saveSettings();
+      updateDt();
+    });
+    els.dtNowBtn.addEventListener('click', function () {
+      els.dtInput.value = core.epochToDateTimeLocal(Date.now(), els.dtTz.value);
+      updateDt();
+    });
+    els.dtCalcBtn.addEventListener('click', function () {
+      if (!els.dtInput.value) { showToast('날짜와 시간을 먼저 입력해 주세요', true); return; }
+      updateDt();
+      if (state.lastDtMs !== null) { showToast('타임스탬프로 변환했어요'); }
+    });
+    els.dtCopyBtn.addEventListener('click', function () {
+      if (state.lastDtMs === null) { showToast('변환할 날짜와 시간을 먼저 입력해 주세요', true); return; }
+      var text = '초: ' + els.dtSec.textContent + '\n밀리초: ' + els.dtMs.textContent + '\nISO: ' + els.dtIso.textContent;
+      copyText(text, '타임스탬프를 복사했어요');
+    });
+  }
+
+  /* ---------------- 초기화 ---------------- */
+  function init() {
+    cacheEls();
+    bindEvents();
+    storageGet([KEYS.settings]).then(function (data) {
+      state.settings = core.normalizeSettings(data ? data[KEYS.settings] : null);
+      els.b64UrlSafe.checked = state.settings.urlSafe;
+      els.hashUpper.checked = state.settings.hashUpper;
+      els.dtTz.value = state.settings.dtTz;
+      setB64Dir('enc');
+      setUrlDir('enc');
+      setUrlScope('comp');
+      updateQuery();
+      updateTs();
+      updateDt();
+      renderNow();
+      if (state.nowTimer) { clearInterval(state.nowTimer); }
+      state.nowTimer = setInterval(renderNow, 1000);
+      document.documentElement.dataset.ready = '1';
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local pre-deployment check for the 11 Chrome-extension drafts converted to web tools.
+"""Local pre-deployment check for the 12 Chrome-extension drafts converted to web tools.
 
 Serves this repository under /dev-tools/ the way GitHub Pages will, then for each
 converted tool checks:
@@ -77,6 +77,10 @@ TOOLS = {
     "markdown-html-studio": (
         "마크다운",
         "window.MarkdownStudioCore.renderMarkdown('# 제목').indexOf('<h1') !== -1 && window.MarkdownStudioCore.htmlToMarkdown('<h2>소제목</h2>').indexOf('## 소제목') !== -1",
+    ),
+    "base64-url-hash-toolkit": (
+        "Base64",
+        "window.EncodeToolkitCore.encodeBase64('안녕하세요').output === '7JWI64WV7ZWY7IS47JqU' && window.EncodeToolkitCore.decodeBase64('7JWI64WV7ZWY7IS47JqU').output === '안녕하세요' && window.EncodeToolkitCore.parseEpoch('1798761600').ms === 1798761600000 && window.EncodeToolkitCore.urlDecode('%ED%95%9C%EA%B8%80','comp').output === '한글'",
     ),
 }
 
@@ -164,7 +168,7 @@ def main():
         hub.goto(BASE, wait_until="networkidle")
         cards = hub.locator(".tool-card")
         hrefs = hub.eval_on_selector_all(".tool-card", "els => els.map(e => e.getAttribute('href'))")
-        check("hub: 26 tool cards", cards.count() == 26, cards.count())
+        check("hub: 27 tool cards", cards.count() == 27, cards.count())
         missing = [s for s in list(TOOLS) + ["json-formatter"] if (s + "/") not in hrefs]
         check("hub: all new + json links", not missing, missing)
         check("hub: categories", hub.locator(".cat-head").count() == 4, hub.locator(".cat-head").count())

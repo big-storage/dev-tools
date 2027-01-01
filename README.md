@@ -34,6 +34,7 @@ Live site: https://big-storage.github.io/dev-tools/
 | `/salary-vat-margin-calc/` | 급여·부가세·마진율 계산기 — 급여 실수령·프리랜서 3.3% 원천징수, 부가세·할인율, 마진율·수수료·손익분기 ROAS와 계산 보관함. | Live |
 | `/image-resize-compress/` | 이미지 리사이즈·압축 변환기 — 여러 장을 WebP·JPEG·PNG로 한 번에 리사이즈·압축 — 용량 비교, EXIF 자동 제거, 규격 프리셋, ZIP 일괄 저장. | Live |
 | `/markdown-html-studio/` | 마크다운·HTML 변환기 & 미리보기 — 마크다운 실시간 미리보기, HTML·인라인 스타일 HTML 변환, HTML → 마크다운 역변환, 자동 목차(TOC), 보관함. | Live |
+| `/base64-url-hash-toolkit/` | Base64·URL·해시·타임스탬프 변환기 — Base64·URL 인코딩/디코딩, 쿼리 파라미터 정리, SHA-1·256·384·512 텍스트·파일 해시, Unix 타임스탬프 양방향 변환. | Live |
 
 ## Structure
 
