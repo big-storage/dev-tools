@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연차휴가 계산기 · 연차 발생 일수 · 소멸일 D-DAY · 연차수당 계산</title>
+<meta name="description" content="입사일과 기준일로 연차 발생 일수(입사일 기준·회계연도 기준), 소멸일 D-DAY, 잔여 일수를 계산하고 통상임금으로 연차수당까지 계산합니다. 사용 기록은 브라우저 안에만 저장됩니다.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0b0f17">
+<link rel="canonical" href="https://big-storage.github.io/dev-tools/annual-leave-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dev Tools">
+<meta property="og:url" content="https://big-storage.github.io/dev-tools/annual-leave-calculator/">
+<meta property="og:title" content="연차휴가 계산기 · 연차 발생 일수 · 소멸일 D-DAY · 연차수당 계산">
+<meta property="og:description" content="입사일과 기준일로 연차 발생 일수(입사일 기준·회계연도 기준), 소멸일 D-DAY, 잔여 일수를 계산하고 통상임금으로 연차수당까지 계산합니다. 사용 기록은 브라우저 안에만 저장됩니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="연차휴가 계산기 · 연차 발생 일수 · 소멸일 D-DAY · 연차수당 계산">
+<meta name="twitter:description" content="입사일과 기준일로 연차 발생 일수(입사일 기준·회계연도 기준), 소멸일 D-DAY, 잔여 일수를 계산하고 통상임금으로 연차수당까지 계산합니다. 사용 기록은 브라우저 안에만 저장됩니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='28' font-weight='bold' fill='white' text-anchor='middle'%3E📅%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "연차휴가 계산기 — 발생 일수·소멸일·연차수당",
+  "url": "https://big-storage.github.io/dev-tools/annual-leave-calculator/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "description": "입사일과 기준일로 연차 발생 일수(입사일 기준·회계연도 기준), 소멸일 D-DAY, 잔여 일수를 계산하고 통상임금으로 연차수당까지 계산합니다. 사용 기록은 브라우저 안에만 저장됩니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<style>
+
+/* ===== Dev Tools hub chrome (shared on every converted tool page) ===== */
+:root{
+  --dt-ink:#111827;--dt-dim:#4b5563;--dt-line:#e2e4ee;--dt-surface:#ffffff;--dt-brand:#4f46e5;--dt-brand2:#7c3aed;
+}
+@media (prefers-color-scheme: dark){
+  :root{--dt-ink:#eef2ff;--dt-dim:#a5a1c2;--dt-line:#2c2a4a;--dt-surface:#17162a;--dt-brand:#a5b4fc;--dt-brand2:#c4b5fd;}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+.dt-top{position:sticky;top:0;z-index:50;background:var(--dt-surface);border-bottom:1px solid var(--dt-line)}
+.dt-top-in{max-width:1060px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;gap:14px}
+.dt-brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--dt-ink);text-decoration:none;letter-spacing:-.02em;font-size:15px;line-height:1.1}
+.dt-logo{width:28px;height:28px;flex:0 0 auto;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;font-family:var(--mono,monospace);font-size:13px;font-weight:700}
+.dt-brand small{display:block;font-size:10px;font-weight:500;color:var(--dt-dim);line-height:1.2}
+.dt-nav{margin-left:auto;display:flex;gap:16px;font-size:13px}
+.dt-nav a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-nav a:hover{color:var(--dt-ink)}
+.dt-crumbs{max-width:1060px;margin:0 auto;padding:14px 16px 0;font-size:12.5px;color:var(--dt-dim);display:flex;gap:6px;align-items:center;flex-wrap:wrap;line-height:1.5}
+.dt-crumbs a{color:var(--dt-brand);text-decoration:none;font-weight:700}
+.dt-crumbs a:hover{text-decoration:underline}
+.dt-shell{width:100%;margin:0 auto;padding:12px 12px 0}
+.dt-lede{margin:0 0 12px;font-size:13.5px;line-height:1.65;color:var(--dt-dim);word-break:keep-all}
+.dt-app{background:var(--bg,#fff);border:1px solid var(--dt-line);border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.10);text-align:left;width:100%}
+.dt-app .hd{border-radius:15px 15px 0 0}
+.dt-app .top{border-radius:15px 15px 0 0}
+.dt-foot{margin-top:24px;border-top:1px solid var(--dt-line);padding:18px 16px 30px;font-size:12.5px;color:var(--dt-dim)}
+.dt-foot-in{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.dt-foot a{color:var(--dt-dim);text-decoration:none;font-weight:600}
+.dt-foot a:hover{color:var(--dt-ink);text-decoration:underline}
+.dt-spacer{flex:1}
+@media (max-width:560px){
+  .dt-nav{display:none}
+  .dt-brand small{display:none}
+  .dt-top-in{height:50px;padding:0 12px}
+  .dt-crumbs{padding:10px 12px 0}
+  .dt-shell{padding:10px 8px 0}
+  .dt-lede{font-size:12.5px;margin-bottom:10px}
+  .dt-app{border-radius:14px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+  .dt-app .hd{border-radius:13px 13px 0 0}
+  .dt-foot-in{gap:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+:root {
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --accent-soft: #ecfdf5;
+  --primary-bg: #0f766e;
+  --primary-ink: #ffffff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-line: #bbf7d0;
+  --bad: #b91c1c;
+  --bad-bg: #fee2e2;
+  --bad-line: #fecaca;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --warn-line: #fde68a;
+  --ink: #14231f;
+  --muted: #64748b;
+  --line: #dce9e5;
+  --bg: #f2f7f5;
+  --card: #ffffff;
+  --input-bg: #ffffff;
+  --chip: #dceee9;
+  --code-bg: #eff7f5;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #5eead4;
+    --accent-dark: #99f6e4;
+    --accent-soft: #123a35;
+    --primary-bg: #0f766e;
+    --primary-ink: #ffffff;
+    --ok: #4ade80;
+    --ok-bg: #06301b;
+    --ok-line: #166534;
+    --bad: #fca5a5;
+    --bad-bg: #3b1212;
+    --bad-line: #7f1d1d;
+    --warn: #fcd34d;
+    --warn-bg: #3a2a06;
+    --warn-line: #78350f;
+    --ink: #e7f2ee;
+    --muted: #9bb0aa;
+    --line: #25403a;
+    --bg: #0c1614;
+    --card: #14211e;
+    --input-bg: #1a2a27;
+    --chip: #1f3631;
+    --code-bg: #1a2a27;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+body {
+  width: 420px;
+  max-height: 600px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.hd {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #14b8a6, #134e4a);
+  color: #fff;
+}
+.hd-icon {
+  width: 38px; height: 38px; flex: 0 0 auto; border-radius: 11px;
+  background: rgba(255, 255, 255, .22);
+  display: flex; align-items: center; justify-content: center;
+}
+.hd-glyph { font-size: 12px; font-weight: 900; line-height: 1; letter-spacing: -.5px; }
+.hd-text { min-width: 0; flex: 1 1 auto; }
+.hd h1 { margin: 0; font-size: 14px; font-weight: 800; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd p { margin: 1px 0 0; font-size: 10px; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.tabs { display: flex; gap: 4px; padding: 8px 10px 0; }
+.tab {
+  flex: 1 1 0; border: 1px solid transparent; border-bottom: none;
+  background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 12px; font-weight: 800;
+  padding: 7px 2px; border-radius: 10px 10px 0 0; cursor: pointer;
+  white-space: nowrap;
+  transition: background 80ms ease-out, color 80ms ease-out;
+}
+.tab:hover { color: var(--accent-dark); }
+.tab.active {
+  background: var(--card); color: var(--accent-dark);
+  border-color: var(--line);
+  box-shadow: 0 -1px 2px rgba(15, 118, 110, .08);
+}
+.tab[aria-selected="true"] { color: var(--accent-dark); }
+
+main { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 9px; }
+.panel { display: flex; flex-direction: column; gap: 9px; }
+.panel[hidden] { display: none; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 10px 11px;
+  box-shadow: 0 1px 2px rgba(15, 118, 110, .06);
+  min-width: 0;
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; min-height: 18px; }
+.card-head h2 { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.head-badge {
+  font-size: 10px; font-weight: 800; color: var(--accent-dark);
+  background: var(--accent-soft); border: 1px solid var(--line);
+  padding: 2px 8px; border-radius: 99px; white-space: nowrap; font-family: var(--mono);
+}
+.hint { margin: 6px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+.hint b { color: var(--accent-dark); }
+.empty { margin: 4px 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+
+/* 세그먼트 */
+.seg { display: flex; gap: 4px; padding: 3px; background: var(--chip); border-radius: 10px; }
+.seg-sub { margin-top: 6px; }
+.seg-btn {
+  flex: 1 1 0; border: none; background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 11.5px; font-weight: 800;
+  padding: 6px 2px; border-radius: 8px; cursor: pointer;
+  line-height: 1.25;
+}
+.seg-sub .seg-btn { font-size: 10.5px; font-weight: 700; }
+.seg-btn:hover { color: var(--accent-dark); }
+.seg-btn.active, .seg-btn[aria-pressed="true"] {
+  background: var(--primary-bg); color: var(--primary-ink);
+  box-shadow: 0 1px 2px rgba(15, 118, 110, .25);
+}
+
+.action-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+.btn {
+  border: 1px solid var(--line); background: var(--input-bg); color: var(--ink);
+  font-family: inherit; font-size: 12px; font-weight: 800;
+  padding: 7px 12px; border-radius: 9px; cursor: pointer;
+  transition: background 80ms ease-out, border-color 80ms ease-out;
+}
+.btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.primary { background: var(--primary-bg); color: var(--primary-ink); border-color: var(--primary-bg); }
+.btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn.tiny { padding: 6px 10px; font-size: 11.5px; }
+.btn.block { width: 100%; }
+.btn.danger { color: var(--bad); border-color: var(--bad-line); background: var(--bad-bg); }
+.btn.confirming { background: var(--bad); color: #fff; border-color: var(--bad); }
+.file-btn { display: inline-flex; align-items: center; justify-content: center; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.field-label { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.text-input, .select-input {
+  width: 100%; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--input-bg); color: var(--ink);
+  font-family: inherit; font-size: 12px; padding: 6px 8px; outline: none;
+  min-width: 0;
+}
+.text-input:focus, .select-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(20, 184, 166, .18); }
+.text-input.invalid { border-color: var(--bad); background: var(--bad-bg); }
+.status { margin: 6px 0 0; font-size: 11px; font-weight: 700; color: var(--ok); min-height: 14px; word-break: break-word; }
+.status.err { color: var(--bad); }
+.status.muted { color: var(--muted); font-weight: 600; }
+
+/* 결과 통계 */
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.stat-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+.stat {
+  border: 1px solid var(--line); border-radius: 10px; background: var(--code-bg);
+  padding: 7px 8px; min-width: 0; display: flex; flex-direction: column; gap: 1px;
+}
+.stat-main { background: var(--accent-soft); border-color: var(--accent); }
+.stat-label { font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+.stat-val { font-size: 18px; font-weight: 900; color: var(--accent-dark); letter-spacing: -.4px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--mono); }
+.stat-val.small { font-size: 13px; }
+.stat-sub { font-size: 10px; font-weight: 700; color: var(--muted); font-family: var(--mono); }
+.sub-line { margin: 7px 0 0; font-size: 11px; color: var(--ink); line-height: 1.5; word-break: keep-all; }
+.sub-line b { color: var(--accent-dark); }
+
+.compare {
+  margin-top: 8px; padding: 6px 8px; border-radius: 8px;
+  font-size: 10.5px; line-height: 1.5; font-weight: 700;
+  background: var(--accent-soft); border: 1px solid var(--line); color: var(--ink);
+  word-break: keep-all;
+}
+.compare.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn); }
+
+/* 연차 목록 */
+.ent-list { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+.ent-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px;
+  border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; background: var(--input-bg);
+  align-items: center;
+}
+.ent-row.expired { opacity: .55; }
+.ent-row.active { border-color: var(--accent); background: var(--accent-soft); }
+.ent-row.upcoming { border-style: dashed; }
+.ent-title { font-size: 11.5px; font-weight: 800; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ent-days { font-size: 13px; font-weight: 900; color: var(--accent-dark); font-family: var(--mono); white-space: nowrap; }
+.ent-meta { font-size: 10px; color: var(--muted); line-height: 1.45; grid-column: 1 / -1; word-break: break-word; }
+.ent-badge {
+  font-size: 9.5px; font-weight: 800; border-radius: 99px; padding: 1px 6px;
+  border: 1px solid var(--line); background: var(--chip); color: var(--ink); white-space: nowrap;
+}
+.ent-badge.active { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok); }
+.ent-badge.upcoming { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn); }
+.ent-badge.expired { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad); }
+.ent-top { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
+
+/* 합계 박스 */
+.total-box {
+  margin-top: 8px; border-radius: 11px; padding: 9px 10px;
+  background: var(--accent-soft); border: 1px solid var(--accent);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.total-val { font-size: 22px; font-weight: 900; color: var(--accent-dark); letter-spacing: -.5px; font-family: var(--mono); }
+
+/* 사용률 막대 */
+.bar { margin-top: 8px; height: 9px; border-radius: 99px; background: var(--chip); overflow: hidden; }
+.bar-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #14b8a6, #0f766e); transition: width 120ms ease-out; }
+.bar-fill.over { background: var(--bad); }
+
+/* 사용 기록 */
+.use-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 6px;
+  align-items: center; border: 1px solid var(--line); border-radius: 9px;
+  padding: 6px 8px; background: var(--input-bg);
+}
+.use-date { font-size: 11px; font-weight: 800; color: var(--ink); font-family: var(--mono); white-space: nowrap; }
+.use-days { font-size: 11px; font-weight: 800; color: var(--accent-dark); font-family: var(--mono); white-space: nowrap; }
+.use-memo { grid-column: 1 / -1; font-size: 10px; color: var(--muted); word-break: break-all; }
+.use-del {
+  border: 1px solid var(--line); background: var(--input-bg); color: var(--muted);
+  font-family: inherit; font-size: 10px; font-weight: 800; padding: 3px 6px; border-radius: 7px; cursor: pointer;
+}
+.use-del:hover { border-color: var(--bad); color: var(--bad); }
+.use-del.confirming { background: var(--bad); border-color: var(--bad); color: #fff; }
+.use-row.old { opacity: .6; }
+
+/* 제도 안내 */
+.law-list { margin: 0; padding-left: 15px; font-size: 10.5px; line-height: 1.6; color: var(--ink); word-break: keep-all; }
+.law-list li { margin-bottom: 2px; }
+.law-list b { color: var(--accent-dark); }
+
+.toast {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  max-width: 360px; padding: 8px 14px; border-radius: 99px;
+  background: #115e59; color: #fff; font-size: 11.5px; font-weight: 700;
+  box-shadow: 0 4px 14px rgba(20, 35, 31, .35); z-index: 50;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.toast.err { background: var(--bad); }
+
+</style>
+<style>
+
+/* ===== Web conversion overrides (full-page responsive layout) ===== */
+html, body { margin: 0; padding: 0; }
+body {
+  width: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 100vh;
+  overflow: visible !important;
+  display: flex;
+  flex-direction: column;
+}
+.dt-shell { max-width: 560px; }
+.dt-app { flex: 0 0 auto; }
+
+</style>
+</head>
+<body>
+<header class="dt-top">
+  <div class="dt-top-in">
+    <a class="dt-brand" href="../" aria-label="Dev Tools 전체 도구">
+      <span class="dt-logo" aria-hidden="true">{}</span>
+      <span>Dev Tools<small>Free browser utilities</small></span>
+    </a>
+    <nav class="dt-nav" aria-label="사이트">
+      <a href="../#tools">전체 도구</a>
+      <a href="../privacy/">개인정보처리방침</a>
+    </nav>
+  </div>
+</header>
+<div class="dt-crumbs">
+  <a href="../">← Dev Tools 전체 도구</a>
+  <span aria-hidden="true">›</span>
+  <span>연차휴가 계산기 — 발생 일수·소멸일·연차수당</span>
+</div>
+<div class="dt-shell">
+  <p class="dt-lede">입사일과 기준일만 넣으면 근로기준법 제60조에 따른 연차 발생 일수와 소멸일, 잔여 일수를 계산하고, 통상임금으로 연차수당까지 계산합니다. 사용 기록은 이 브라우저에만 저장되고 어디로도 전송되지 않습니다.</p>
+  <div class="dt-app">
+
+  <header class="hd">
+    <div class="hd-icon" aria-hidden="true"><span class="hd-glyph">연차</span></div>
+    <div class="hd-text">
+      <h1>연차휴가 계산기</h1>
+      <p>발생 일수 · 소멸일 · 연차수당 · 사용 기록</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="연차휴가 계산기 탭">
+    <button id="tabAccrual" class="tab active" type="button" role="tab" aria-selected="true" aria-controls="panelAccrual" data-tab="accrual">발생 계산</button>
+    <button id="tabAllow" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panelAllow" data-tab="allow">연차수당</button>
+    <button id="tabLog" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panelLog" data-tab="log">사용 기록</button>
+  </nav>
+
+  <main>
+    <!-- ============================ 발생 계산 ============================ -->
+    <section id="panelAccrual" class="panel" role="tabpanel" aria-labelledby="tabAccrual">
+      <section class="card">
+        <div class="card-head"><h2>근무 정보</h2><span id="accrualBadge" class="head-badge">입사일 기준</span></div>
+        <div class="grid2">
+          <label class="field"><span class="field-label">입사일</span>
+            <input id="hireDate" class="text-input" type="date" aria-label="입사일">
+          </label>
+          <label class="field"><span class="field-label">기준일</span>
+            <input id="asOf" class="text-input" type="date" aria-label="계산 기준일">
+          </label>
+        </div>
+        <div class="seg seg-sub" role="group" aria-label="연차 발생 기준">
+          <button id="basisHire" class="seg-btn active" type="button" aria-pressed="true" data-basis="hire">입사일 기준</button>
+          <button id="basisFiscal" class="seg-btn" type="button" aria-pressed="false" data-basis="fiscal">회계연도 기준 (1/1~12/31)</button>
+        </div>
+        <div class="grid2" style="margin-top:8px">
+          <label class="field"><span class="field-label">주당 근무시간</span>
+            <input id="weeklyHours" class="text-input" type="number" min="1" max="60" step="1" value="40" inputmode="numeric" aria-label="주당 근무시간">
+          </label>
+          <label class="field"><span class="field-label">이미 사용한 연차 (일)</span>
+            <input id="usedDays" class="text-input" type="number" min="0" step="0.25" value="0" inputmode="decimal" aria-label="이미 사용한 연차 일수">
+          </label>
+        </div>
+        <div class="action-row">
+          <button id="todayBtn" class="btn tiny" type="button">기준일 = 오늘</button>
+          <button id="saveProfileBtn" class="btn tiny" type="button">내 정보로 저장</button>
+          <button id="accrualCopyBtn" class="btn tiny primary" type="button">결과 복사</button>
+        </div>
+        <p id="accrualStatus" class="status" role="status" aria-live="polite"></p>
+        <p class="hint">주 <b>15시간 미만</b>은 연차 대상이 아니에요. 주 40시간 미만 단시간 근로자는 주 40시간 기준으로 <b>비례 계산</b>해요.</p>
+      </section>
+
+      <section class="card" id="resultCard">
+        <div class="card-head"><h2>계산 결과</h2><span id="resultBadge" class="head-badge">—</span></div>
+        <p id="resultEmpty" class="empty">입사일과 기준일을 입력하면 발생 연차와 소멸일을 계산해요.</p>
+        <div id="resultBody" hidden>
+          <div class="stat-grid">
+            <div class="stat stat-main">
+              <span class="stat-label">사용 가능 연차</span>
+              <strong id="resActive" class="stat-val">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">잔여 (사용분 차감)</span>
+              <strong id="resRemain" class="stat-val">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">소멸 예정</span>
+              <strong id="resExpiry" class="stat-val small">—</strong>
+              <span id="resExpiryDday" class="stat-sub">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">다음 발생</span>
+              <strong id="resNext" class="stat-val small">—</strong>
+              <span id="resNextDday" class="stat-sub">—</span>
+            </div>
+          </div>
+          <p id="resSub" class="sub-line"></p>
+          <div id="basisCompare" class="compare" hidden></div>
+          <div id="accrualList" class="ent-list"></div>
+          <p id="resNote" class="hint"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>연차 제도 안내 (근로기준법 제60조)</h2></div>
+        <ul class="law-list">
+          <li><b>1년 미만</b> — 1개월 개근하면 1일 (1년 동안 최대 11일)</li>
+          <li><b>1년 이상</b> — 15일 · 3년 이상부터 계속 근로연수 매 2년마다 1일 가산 (최대 25일)</li>
+          <li><b>소멸</b> — 발생일부터 1년 안에 쓰지 않으면 소멸 (입사일 기준은 각 발생일이 기준)</li>
+          <li><b>회계연도 기준</b> — 취업규칙 등으로 정한 경우 1/1에 발생, 입사 첫해는 재직일수 비례(15일 × 재직일수/365). 입사일 기준보다 불리하면 안 돼요.</li>
+        </ul>
+        <p class="hint">회사 취업규칙·근로계약에 따라 소멸일·비례 처리·반올림 방식이 다를 수 있어요. 소수점 첫째 자리에서 반올림해 표시합니다.</p>
+      </section>
+    </section>
+
+    <!-- ============================ 연차수당 ============================ -->
+    <section id="panelAllow" class="panel" role="tabpanel" aria-labelledby="tabAllow" hidden>
+      <section class="card">
+        <div class="card-head"><h2>통상임금 · 미사용 연차</h2><span class="head-badge">209시간 기준</span></div>
+        <div class="seg" role="group" aria-label="임금 입력 방식">
+          <button id="wageMonthly" class="seg-btn active" type="button" aria-pressed="true" data-mode="monthly">월 통상임금</button>
+          <button id="wageHourly" class="seg-btn" type="button" aria-pressed="false" data-mode="hourly">시급 직접 입력</button>
+        </div>
+        <div class="grid2" style="margin-top:8px">
+          <label class="field" id="monthlyWageField"><span class="field-label">월 통상임금 (원)</span>
+            <input id="monthlyWage" class="text-input" type="text" inputmode="numeric" placeholder="예: 3,000,000" aria-label="월 통상임금">
+          </label>
+          <label class="field" id="hourlyWageField" hidden><span class="field-label">시급 (원)</span>
+            <input id="hourlyWage" class="text-input" type="text" inputmode="numeric" placeholder="예: 15,000" aria-label="시급">
+          </label>
+          <label class="field"><span class="field-label">1일 근무시간</span>
+            <input id="dailyHours" class="text-input" type="number" min="1" max="24" step="0.5" value="8" inputmode="decimal" aria-label="1일 근무시간">
+          </label>
+          <label class="field"><span class="field-label">미사용 연차 일수</span>
+            <input id="unusedDays" class="text-input" type="number" min="0" step="0.25" value="0" inputmode="decimal" aria-label="미사용 연차 일수">
+          </label>
+        </div>
+        <div class="action-row">
+          <button id="fillUnusedBtn" class="btn tiny" type="button">발생 계산의 잔여 일수 넣기</button>
+          <button id="allowCopyBtn" class="btn tiny primary" type="button">결과 복사</button>
+        </div>
+        <p id="allowStatus" class="status" role="status" aria-live="polite"></p>
+        <p class="hint">통상임금 = 기본급 + 매월 정기적·일률적으로 지급하는 수당. 통상시급 = 월 통상임금 ÷ <b>209시간</b>(주 40시간·1일 8시간 기준).</p>
+      </section>
+
+      <section class="card" id="allowResultCard">
+        <div class="card-head"><h2>연차수당 계산 결과</h2><span id="allowBadge" class="head-badge">세전</span></div>
+        <p id="allowEmpty" class="empty">월 통상임금(또는 시급)과 미사용 연차 일수를 입력하세요.</p>
+        <div id="allowBody" hidden>
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="stat-label">통상시급</span>
+              <strong id="allowHourly" class="stat-val small">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">1일 연차수당</span>
+              <strong id="allowDaily" class="stat-val small">—</strong>
+            </div>
+          </div>
+          <div class="total-box">
+            <span class="stat-label">연차수당 합계 (세전)</span>
+            <strong id="allowTotal" class="total-val">—</strong>
+          </div>
+          <p id="allowBreak" class="sub-line"></p>
+        </div>
+        <p class="hint">연차수당은 <b>근로소득</b>으로 과세돼요(소득세·4대보험 공제 후 지급). 미사용 연차를 쓰지 못하게 한 경우 지급 의무가 있고, 연차 사용 촉진 제도를 거친 경우에는 지급하지 않을 수 있어요. 실제 금액은 급여명세서와 회사 규정을 확인하세요.</p>
+      </section>
+    </section>
+
+    <!-- ============================ 사용 기록 ============================ -->
+    <section id="panelLog" class="panel" role="tabpanel" aria-labelledby="tabLog" hidden>
+      <section class="card">
+        <div class="card-head"><h2>내 연차 설정</h2><span id="trSavedBadge" class="head-badge">저장됨</span></div>
+        <div class="grid2">
+          <label class="field"><span class="field-label">입사일</span>
+            <input id="trHire" class="text-input" type="date" aria-label="내 입사일">
+          </label>
+          <label class="field"><span class="field-label">주당 근무시간</span>
+            <input id="trWeekly" class="text-input" type="number" min="1" max="60" step="1" value="40" inputmode="numeric" aria-label="내 주당 근무시간">
+          </label>
+        </div>
+        <div class="seg seg-sub" role="group" aria-label="내 연차 발생 기준">
+          <button id="trBasisHire" class="seg-btn active" type="button" aria-pressed="true" data-basis="hire">입사일 기준</button>
+          <button id="trBasisFiscal" class="seg-btn" type="button" aria-pressed="false" data-basis="fiscal">회계연도 기준</button>
+        </div>
+        <p id="trStatus" class="status" role="status" aria-live="polite"></p>
+        <p class="hint">입사일·근무시간·기준은 이 브라우저에만 저장돼요. 바꾸면 바로 저장됩니다.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>연차 사용 기록 추가</h2><span id="useBadge" class="head-badge">0건</span></div>
+        <div class="grid2">
+          <label class="field"><span class="field-label">사용일</span>
+            <input id="useDate" class="text-input" type="date" aria-label="연차 사용일">
+          </label>
+          <label class="field"><span class="field-label">사용 일수</span>
+            <input id="useDays" class="text-input" type="number" min="0.25" max="30" step="0.25" value="1" inputmode="decimal" aria-label="사용 일수">
+          </label>
+        </div>
+        <div class="seg seg-sub" role="group" aria-label="빠른 사용 일수">
+          <button id="useQuick1" class="seg-btn" type="button" data-days="1">1일 (연차)</button>
+          <button id="useQuickHalf" class="seg-btn" type="button" data-days="0.5">반차 (0.5)</button>
+          <button id="useQuickQuarter" class="seg-btn" type="button" data-days="0.25">반반차 (0.25)</button>
+        </div>
+        <label class="field" style="margin-top:8px"><span class="field-label">메모 (선택)</span>
+          <input id="useMemo" class="text-input" type="text" maxlength="60" placeholder="예: 여름 휴가 · 병원" aria-label="사용 메모">
+        </label>
+        <div class="action-row">
+          <button id="useAddBtn" class="btn tiny primary" type="button">기록 추가</button>
+        </div>
+        <p id="useStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>잔여 현황</h2><span id="trBasisBadge" class="head-badge">—</span></div>
+        <p id="trEmpty" class="empty">입사일을 입력하면 사용 가능 연차와 잔여 일수를 보여 줘요.</p>
+        <div id="trBody" hidden>
+          <div class="stat-grid stat-grid-3">
+            <div class="stat">
+              <span class="stat-label">발생 (사용 가능)</span>
+              <strong id="trTotal" class="stat-val">—</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">사용</span>
+              <strong id="trUsed" class="stat-val">—</strong>
+            </div>
+            <div class="stat stat-main">
+              <span class="stat-label">잔여</span>
+              <strong id="trRemain" class="stat-val">—</strong>
+            </div>
+          </div>
+          <div class="bar" role="progressbar" aria-label="연차 사용률"><div id="trBarFill" class="bar-fill"></div></div>
+          <p id="trBarText" class="sub-line"></p>
+          <p id="trExpiryText" class="sub-line"></p>
+          <p id="trPeriodText" class="hint"></p>
+        </div>
+        <div id="useList" class="ent-list"></div>
+        <p id="useEmpty" class="empty">아직 기록한 사용 내역이 없어요.</p>
+        <div class="action-row">
+          <button id="trExportBtn" class="btn tiny" type="button">JSON 내보내기</button>
+          <label class="btn tiny file-btn">불러오기<input id="trImportInput" type="file" accept=".json,application/json" hidden></label>
+          <button id="trClearBtn" class="btn tiny danger" type="button">전체 삭제</button>
+        </div>
+        <p id="trActionStatus" class="status" role="status" aria-live="polite"></p>
+        <p class="hint">잔여 = 사용 가능 연차 − <b>현재 연차 기간</b>(가장 이른 유효 발생일 이후)에 기록한 사용 일수. 지난 기간에 쓴 기록은 내역에만 남아요.</p>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  
+  </div>
+</div>
+<footer class="dt-foot">
+  <div class="dt-foot-in">
+    <span>© 2026–2027 Dev Tools · 브라우저 안에서만 실행되는 무료 도구 · 입력값 외부 전송 0</span>
+    <span class="dt-spacer"></span>
+    <a href="../">← 전체 도구로 돌아가기</a>
+    <a href="../privacy/">개인정보처리방침</a>
+  </div>
+</footer>
+<script>
+/* Dev Tools web storage shim: maps chrome.storage.local onto this browser's localStorage
+   under a per-tool prefix so the converted tool keeps every setting on this device only. */
+(function () {
+  'use strict';
+  var PREFIX = 'devtools.annual-leave-calculator.';
+  function store() { try { return window.localStorage; } catch (e) { return null; } }
+  var memory = {};
+  function readKey(key) {
+    var s = store();
+    if (s) { try { var raw = s.getItem(PREFIX + key); if (raw !== null) return JSON.parse(raw); } catch (e) {} }
+    return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : undefined;
+  }
+  function writeKey(key, value) {
+    memory[key] = value;
+    var s = store();
+    if (s) { try { s.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) {} }
+  }
+  function removeKey(key) {
+    delete memory[key];
+    var s = store();
+    if (s) { try { s.removeItem(PREFIX + key); } catch (e) {} }
+  }
+  function collect(keys) {
+    var out = {};
+    function put(k) { var v = readKey(k); if (v !== undefined) out[k] = v; }
+    if (keys === null || keys === undefined) {
+      var s = store();
+      if (s) { for (var i = 0; i < s.length; i++) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) put(name.slice(PREFIX.length)); } }
+      Object.keys(memory).forEach(put);
+    } else if (typeof keys === 'string') { put(keys); }
+    else if (Array.isArray(keys)) { keys.forEach(put); }
+    else if (typeof keys === 'object') {
+      Object.keys(keys).forEach(function (k) { var v = readKey(k); out[k] = v === undefined ? keys[k] : v; });
+    }
+    return out;
+  }
+  function localGet(keys, cb) {
+    var out = collect(keys);
+    if (typeof cb === 'function') { try { cb(out); } catch (e) {} return; }
+    return Promise.resolve(out);
+  }
+  function localSet(obj, cb) {
+    try { Object.keys(obj || {}).forEach(function (k) { writeKey(k, obj[k]); }); } catch (e) {}
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localRemove(keys, cb) {
+    (Array.isArray(keys) ? keys : [keys]).forEach(function (k) { removeKey(k); });
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  function localClear(cb) {
+    var s = store();
+    if (s) { try { for (var i = s.length - 1; i >= 0; i--) { var name = s.key(i); if (name && name.indexOf(PREFIX) === 0) s.removeItem(name); } } catch (e) {} }
+    memory = {};
+    if (typeof cb === 'function') { try { cb(); } catch (e) {} return; }
+    return Promise.resolve();
+  }
+  var api = { get: localGet, set: localSet, remove: localRemove, clear: localClear };
+  try {
+    window.chrome = window.chrome || {};
+    if (!window.chrome.storage) window.chrome.storage = { local: api };
+    else if (!window.chrome.storage.local) window.chrome.storage.local = api;
+  } catch (e) { /* keep storage-less fallbacks working */ }
+})();
+
+</script>
+<script>
+/* 연차휴가 계산기 — 순수 로직 (DOM · chrome API 의존 없음)
+   Node 호환: module.exports = api / 브라우저: 전역 AnnualLeaveCore */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) { module.exports = api; }
+  if (root) { root.AnnualLeaveCore = api; }
+})(typeof self !== 'undefined' ? self : (typeof window !== 'undefined' ? window : this), function () {
+  'use strict';
+
+  var APP = 'annual-leave-calculator';
+  var VERSION = '1.0.0';
+  var STORAGE_KEYS = { settings: 'alc_settings', tracker: 'alc_tracker' };
+
+  /* 근로기준법 제60조 (연차 유급휴가) */
+  var BASE_DAYS = 15;            /* 1년 이상 근로자 기본 연차 */
+  var MAX_DAYS = 25;             /* 가산 포함 최대 연차 */
+  var MONTHLY_MAX = 11;          /* 1년 미만 매월 1일 · 최대 11일 */
+  var MIN_WEEKLY_HOURS = 15;     /* 주 15시간 미만은 연차 대상 아님 */
+  var FULL_WEEK_HOURS = 40;
+  var MONTHLY_HOURS = 209;       /* 주 40시간 · 1일 8시간 기준 월 소정근로시간 */
+  var DEFAULT_DAILY_HOURS = 8;
+  var MAX_USES = 200;
+  var MIN_YEAR = 1950;
+  var MAX_YEAR = 2100;
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+
+  /* ============================ 날짜 유틸 (UTC 일수 기준) ============================ */
+  function daysInMonth(y, m) {
+    if (m === 2) {
+      var leap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+      return leap ? 29 : 28;
+    }
+    if (m === 4 || m === 6 || m === 9 || m === 11) { return 30; }
+    return 31;
+  }
+
+  function isValidYMD(y, m, d) {
+    if (!isFinite(y) || !isFinite(m) || !isFinite(d)) { return false; }
+    if (y < MIN_YEAR || y > MAX_YEAR) { return false; }
+    if (m < 1 || m > 12) { return false; }
+    if (d < 1 || d > daysInMonth(y, m)) { return false; }
+    return true;
+  }
+
+  /* 'YYYY-MM-DD' · 'YYYY.MM.DD' · 'YYYY/MM/DD' → {y,m,d} | null */
+  function parseDate(str) {
+    var s = String(str == null ? '' : str).trim();
+    var m = /^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/.exec(s);
+    if (!m) { return null; }
+    var y = Number(m[1]), mo = Number(m[2]), da = Number(m[3]);
+    if (!isValidYMD(y, mo, da)) { return null; }
+    return { y: y, m: mo, d: da };
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function pad4(n) { var s = String(n); while (s.length < 4) { s = '0' + s; } return s; }
+
+  function fmtDate(ymd) {
+    if (!ymd) { return ''; }
+    return pad4(ymd.y) + '-' + pad2(ymd.m) + '-' + pad2(ymd.d);
+  }
+
+  function dayNum(ymd) {
+    return Math.round(Date.UTC(ymd.y, ymd.m - 1, ymd.d) / 86400000);
+  }
+
+  function fromDayNum(n) {
+    var dt = new Date(n * 86400000);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+  }
+
+  function diffDays(a, b) { return dayNum(b) - dayNum(a); }
+
+  function addDays(ymd, n) { return fromDayNum(dayNum(ymd) + n); }
+
+  /* 1개월 더하기 — 그 달에 없는 날짜는 말일로 맞춘다 (1/31 + 1개월 → 2/28) */
+  function addMonths(ymd, n) {
+    var total = ymd.y * 12 + (ymd.m - 1) + n;
+    var y = Math.floor(total / 12);
+    var m = total % 12 + 1;
+    var d = Math.min(ymd.d, daysInMonth(y, m));
+    return { y: y, m: m, d: d };
+  }
+
+  /* 1년 더하기 — 2/29는 평년이면 2/28로 맞춘다 */
+  function addYears(ymd, n) {
+    var y = ymd.y + n;
+    var d = Math.min(ymd.d, daysInMonth(y, ymd.m));
+    return { y: y, m: ymd.m, d: d };
+  }
+
+  function weekdayOf(ymd) {
+    var dt = new Date(Date.UTC(ymd.y, ymd.m - 1, ymd.d));
+    return DOW[dt.getUTCDay()];
+  }
+
+  function ymdOfLocalDate(dt) {
+    return { y: dt.getFullYear(), m: dt.getMonth() + 1, d: dt.getDate() };
+  }
+
+  function todayYMD(now) {
+    return fmtDate(ymdOfLocalDate(now instanceof Date ? now : new Date()));
+  }
+
+  /* ============================ 숫자 · 표기 ============================ */
+  function parseNumber(v) {
+    if (typeof v === 'number') { return isFinite(v) ? v : NaN; }
+    var s = String(v == null ? '' : v).replace(/[,\s]/g, '').replace(/(원|일|시간|개)$/, '');
+    if (!s) { return NaN; }
+    if (!/^-?\d+(\.\d+)?$/.test(s)) { return NaN; }
+    return Number(s);
+  }
+
+  function round1(x) { return Math.round(x * 10 + 1e-9) / 10; }
+  function round2(x) { return Math.round(x * 100 + 1e-9) / 100; }
+
+  function fmtDays(n) {
+    var v = Number(n) || 0;
+    var s = (Math.round(v * 10) / 10).toFixed(1);
+    if (s.slice(-2) === '.0') { s = s.slice(0, -2); }
+    return s;
+  }
+
+  function fmtWon(n) {
+    var v = Math.round(Number(n) || 0);
+    var neg = v < 0;
+    var s = String(Math.abs(v));
+    var out = '';
+    while (s.length > 3) {
+      out = ',' + s.slice(-3) + out;
+      s = s.slice(0, -3);
+    }
+    return (neg ? '-' : '') + s + out;
+  }
+
+  function ddayText(diff) {
+    if (diff === 0) { return 'D-DAY'; }
+    return diff > 0 ? ('D-' + diff) : ('D+' + Math.abs(diff));
+  }
+
+  /* ============================ 연차 발생 규칙 ============================ */
+  /* 계속 근로연수 n년을 채운 시점(입사일 기준 n주년·회계연도 1/1)에 발생하는 연차 일수
+     1년차 15 · 2년차 15 · 3년차 16 · 5년차 17 … 21년차 25 (최대 25일) */
+  function annualBase(yearsCompleted) {
+    var n = Math.floor(Number(yearsCompleted) || 0);
+    if (n < 1) { return 0; }
+    var days = BASE_DAYS + Math.floor((n - 1) / 2);
+    return days > MAX_DAYS ? MAX_DAYS : days;
+  }
+
+  /* from(날짜) 시점에 채운 근속 연수 (n주년이 from 당일이면 포함) */
+  function completedYears(hire, at) {
+    var n = at.y - hire.y;
+    if (n < 0) { return 0; }
+    while (n > 0 && dayNum(addYears(hire, n)) > dayNum(at)) { n--; }
+    while (dayNum(addYears(hire, n + 1)) <= dayNum(at)) { n++; }
+    return n;
+  }
+
+  function partFactor(weeklyHours) {
+    var w = Number(weeklyHours);
+    if (!isFinite(w) || w >= FULL_WEEK_HOURS) { return 1; }
+    return w / FULL_WEEK_HOURS;
+  }
+
+  /* 입사일 기준 발생 목록 (월차 k=1..11 · 연차 p=1..)
+     horizon(날짜) 이후 발생분은 만들지 않는다 */
+  function buildSeniority(hire, horizon) {
+    var list = [];
+    var k;
+    for (k = 1; k <= MONTHLY_MAX; k++) {
+      var occM = addMonths(hire, k);
+      list.push({
+        id: 'm' + k, kind: 'monthly', seq: k,
+        label: k + '개월차 (월차)',
+        detail: '입사 1년 미만 · 1개월 개근 시 1일',
+        base: 1, bonus: 0, rawDays: 1,
+        occurrence: occM, expiry: addYears(occM, 1)
+      });
+    }
+    var horizonD = dayNum(horizon);
+    for (var p = 1; p <= 100; p++) {
+      var occ = addYears(hire, p);
+      if (dayNum(occ) > horizonD) { break; }
+      var base = annualBase(p);
+      var bonus = base - BASE_DAYS;
+      list.push({
+        id: 'a' + p, kind: 'annual', seq: p,
+        label: (p + 1) + '년차 연차',
+        detail: '기본 ' + BASE_DAYS + '일' + (bonus > 0 ? ' + 가산 ' + bonus + '일' : ''),
+        base: base, bonus: bonus, rawDays: base,
+        occurrence: occ, expiry: addYears(occ, 1)
+      });
+    }
+    return list;
+  }
+
+  /* 회계연도(1/1~12/31) 기준 발생 목록
+     - 입사 연도: 매월 개근 1일(입사 연도 12/31까지만, 최대 11일)
+     - 다음 해부터 매년 1/1: 전년도에 1년 이상 근무했으면 15일 + 가산,
+       입사 첫해를 채운 경우에는 15일 × 전년도 재직일수 / 365 비례 */
+  function buildFiscal(hire, horizonYear) {
+    var list = [];
+    var k;
+    for (k = 1; k <= MONTHLY_MAX; k++) {
+      var occM = addMonths(hire, k);
+      if (occM.y > hire.y) { break; }               /* 입사 연도 안에서만 월차 */
+      list.push({
+        id: 'm' + k, kind: 'monthly', seq: k,
+        label: k + '개월차 (월차)',
+        detail: '입사 1년 미만 · 1개월 개근 시 1일',
+        base: 1, bonus: 0, rawDays: 1,
+        occurrence: occM, expiry: addYears(occM, 1)
+      });
+    }
+    var firstAnnualYear = hire.y + 1;
+    for (var C = firstAnnualYear; C <= horizonYear; C++) {
+      var jan1 = { y: C, m: 1, d: 1 };
+      var jan1Prev = { y: C - 1, m: 1, d: 1 };
+      var fullPrevYear = dayNum(hire) <= dayNum(jan1Prev);
+      var item;
+      if (fullPrevYear) {
+        var done = completedYears(hire, jan1);
+        var base = annualBase(done);
+        var bonus = base - BASE_DAYS;
+        item = {
+          id: 'f' + C, kind: 'annual', seq: done,
+          label: C + '년도 연차 (' + (done + 1) + '년차)',
+          detail: '기본 ' + BASE_DAYS + '일' + (bonus > 0 ? ' + 가산 ' + bonus + '일' : ''),
+          base: base, bonus: bonus, rawDays: base, prorated: false,
+          occurrence: jan1, expiry: { y: C, m: 12, d: 31 }
+        };
+      } else {
+        var prevEnd = { y: C - 1, m: 12, d: 31 };
+        var workedDays = diffDays(hire, prevEnd) + 1;
+        var raw = BASE_DAYS * workedDays / 365;
+        item = {
+          id: 'f' + C, kind: 'annual', seq: 1,
+          label: C + '년도 연차 (입사 첫해 비례)',
+          detail: BASE_DAYS + '일 × ' + workedDays + '/365 = ' + raw.toFixed(2) + '일',
+          base: BASE_DAYS, bonus: 0, rawDays: raw, prorated: true,
+          occurrence: jan1, expiry: { y: C, m: 12, d: 31 }
+        };
+      }
+      list.push(item);
+    }
+    return list;
+  }
+
+  function withFactor(items, factor) {
+    return items.map(function (it) {
+      var days = (factor === 1 && !it.prorated) ? it.rawDays : round1(it.rawDays * factor);
+      return {
+        id: it.id, kind: it.kind, seq: it.seq, label: it.label, detail: it.detail,
+        base: it.base, bonus: it.bonus, prorated: !!it.prorated,
+        days: days,
+        occurrence: fmtDate(it.occurrence), expiry: fmtDate(it.expiry),
+        occurrenceYMD: it.occurrence, expiryYMD: it.expiry
+      };
+    });
+  }
+
+  /* ============================ 발생 계산 (메인) ============================ */
+  function calcAccrual(hireStr, asOfStr, opts) {
+    var o = opts || {};
+    var basis = o.basis === 'fiscal' ? 'fiscal' : 'hire';
+    var hire = parseDate(hireStr);
+    if (!hire) {
+      return { ok: false, error: '입사일을 YYYY-MM-DD 형식으로 입력해 주세요 (예: 2026-01-01)' };
+    }
+    var asOf = parseDate(asOfStr);
+    if (!asOf) {
+      return { ok: false, error: '기준일을 YYYY-MM-DD 형식으로 입력해 주세요 (예: 2027-01-02)' };
+    }
+    if (diffDays(hire, asOf) < 0) {
+      return { ok: false, error: '기준일이 입사일보다 앞서요 — 두 날짜를 바꿔 주세요' };
+    }
+    var weeklyHours = o.weeklyHours === undefined || o.weeklyHours === '' ? FULL_WEEK_HOURS : parseNumber(o.weeklyHours);
+    if (!isFinite(weeklyHours) || weeklyHours <= 0) {
+      return { ok: false, error: '주당 근무시간을 숫자로 입력해 주세요 (예: 40)' };
+    }
+    if (weeklyHours > 60) {
+      return { ok: false, error: '주당 근무시간이 너무 커요 (최대 60시간)' };
+    }
+    var usedDays = o.usedDays === undefined || o.usedDays === '' ? 0 : parseNumber(o.usedDays);
+    if (!isFinite(usedDays) || usedDays < 0) {
+      return { ok: false, error: '이미 사용한 연차 일수를 0 이상 숫자로 입력해 주세요' };
+    }
+    if (usedDays > 365) {
+      return { ok: false, error: '사용한 연차 일수가 너무 커요 (최대 365일)' };
+    }
+
+    if (weeklyHours < MIN_WEEKLY_HOURS) {
+      return {
+        ok: true, applicable: false, basis: basis, hireDate: fmtDate(hire), asOf: fmtDate(asOf),
+        weeklyHours: weeklyHours, partTime: false, factor: 1, usedDays: usedDays, remaining: 0,
+        totalAccrued: 0, totalExpired: 0, activeDays: 0, active: [], rows: [], upcoming: [],
+        nextOccurrence: null, nextExpiry: null, completedYears: completedYears(hire, asOf),
+        error: '', note: '주 15시간 미만 근로자는 연차유급휴가 대상이 아니에요'
+      };
+    }
+
+    var factor = partFactor(weeklyHours);
+    var horizon;
+    if (basis === 'fiscal') {
+      horizon = { y: asOf.y + 1, m: 12, d: 31 };
+    } else {
+      horizon = addYears(asOf, 3);
+    }
+    var rawList = basis === 'fiscal' ? buildFiscal(hire, horizon.y) : buildSeniority(hire, horizon);
+    var items = withFactor(rawList, factor);
+
+    var asD = dayNum(asOf);
+    var active = [], upcoming = [], expired = [];
+    var totalAccrued = 0, totalExpired = 0, activeDays = 0;
+
+    items.forEach(function (it) {
+      var occD = dayNum(it.occurrenceYMD);
+      var expD = dayNum(it.expiryYMD);
+      var row = {
+        id: it.id, kind: it.kind, label: it.label, detail: it.detail, days: it.days,
+        base: it.base, bonus: it.bonus, prorated: it.prorated,
+        occurrence: it.occurrence, expiry: it.expiry
+      };
+      if (occD > asD) {
+        row.status = 'upcoming';
+        row.occurIn = occD - asD;
+        row.ddayText = ddayText(occD - asD);
+        upcoming.push(row);
+      } else if (expD <= asD) {
+        row.status = 'expired';
+        row.expiredAgo = asD - expD;
+        expired.push(row);
+        totalAccrued = round1(totalAccrued + it.days);
+        totalExpired = round1(totalExpired + it.days);
+      } else {
+        row.status = 'active';
+        row.left = expD - asD;
+        row.ddayText = ddayText(expD - asD);
+        active.push(row);
+        totalAccrued = round1(totalAccrued + it.days);
+        activeDays = round1(activeDays + it.days);
+      }
+    });
+
+    active.sort(function (a, b) { return dayNum(parseDate(a.expiry)) - dayNum(parseDate(b.expiry)) || dayNum(parseDate(a.occurrence)) - dayNum(parseDate(b.occurrence)); });
+    upcoming.sort(function (a, b) { return dayNum(parseDate(a.occurrence)) - dayNum(parseDate(b.occurrence)); });
+
+    var nextOccurrence = upcoming.length ? {
+      date: upcoming[0].occurrence, days: upcoming[0].days, label: upcoming[0].label,
+      ddayText: upcoming[0].ddayText, occurIn: upcoming[0].occurIn
+    } : null;
+    var nextExpiry = null;
+    if (active.length) {
+      var soon = active[0];
+      nextExpiry = {
+        date: soon.expiry, days: soon.days, label: soon.label,
+        ddayText: soon.ddayText, left: soon.left
+      };
+    }
+    /* 소멸 예정은 유효 항목 중 가장 빨리 소멸하는 것 (빠른 순 정렬 후 첫 항목) */
+    var rows = active.concat(upcoming.slice(0, 2));
+    var remainingRaw = round1(activeDays - usedDays);
+    var remaining = remainingRaw < 0 ? 0 : remainingRaw;
+
+    return {
+      ok: true, applicable: true, basis: basis, hireDate: fmtDate(hire), asOf: fmtDate(asOf),
+      weeklyHours: weeklyHours, partTime: factor < 1, factor: factor,
+      completedYears: completedYears(hire, asOf),
+      totalAccrued: totalAccrued, totalExpired: totalExpired, activeDays: activeDays,
+      usedDays: usedDays, remaining: remaining, overUsed: remainingRaw < 0,
+      expiredCount: expired.length,
+      active: active, upcoming: upcoming, rows: rows,
+      nextOccurrence: nextOccurrence, nextExpiry: nextExpiry,
+      error: '',
+      note: factor < 1 ? ('단시간 근로 비례 적용: 주 ' + weeklyHours + '시간 / 40시간') : ''
+    };
+  }
+
+  /* 입사일 기준 · 회계연도 기준 비교 */
+  function compareBases(hireStr, asOfStr, opts) {
+    var o = opts || {};
+    var s = calcAccrual(hireStr, asOfStr, { basis: 'hire', weeklyHours: o.weeklyHours });
+    var f = calcAccrual(hireStr, asOfStr, { basis: 'fiscal', weeklyHours: o.weeklyHours });
+    if (!s.ok) { return { ok: false, error: s.error }; }
+    if (!f.ok) { return { ok: false, error: f.error }; }
+    if (!s.applicable || !f.applicable) {
+      return { ok: true, applicable: false, seniorityDays: 0, fiscalDays: 0, diff: 0, better: 'equal', warning: '' };
+    }
+    var diff = round1(f.activeDays - s.activeDays);
+    var better = diff > 0 ? 'fiscal' : (diff < 0 ? 'hire' : 'equal');
+    var warning = '';
+    if (diff < 0) {
+      warning = '이 시점에는 회계연도 기준 사용 가능 일수가 입사일 기준보다 ' + fmtDays(-diff) +
+        '일 적어요. 근로기준법상 회계연도 기준이 입사일 기준보다 불리하면 안 되므로 입사일 기준 이상 보장해야 해요.';
+    }
+    return {
+      ok: true, applicable: true,
+      seniorityDays: s.activeDays, fiscalDays: f.activeDays, diff: diff, better: better,
+      warning: warning
+    };
+  }
+
+  /* ============================ 연차수당 계산 ============================ */
+  function calcAllowance(input) {
+    var d = input || {};
+    var mode = d.mode === 'hourly' ? 'hourly' : 'monthly';
+    var dailyHours = d.dailyHours === undefined || d.dailyHours === '' ? DEFAULT_DAILY_HOURS : parseNumber(d.dailyHours);
+    if (!isFinite(dailyHours) || dailyHours <= 0 || dailyHours > 24) {
+      return { ok: false, error: '1일 근무시간을 1~24 사이 숫자로 입력해 주세요 (기본 8시간)' };
+    }
+    var days = d.days === undefined || d.days === '' ? 0 : parseNumber(d.days);
+    if (!isFinite(days) || days < 0) {
+      return { ok: false, error: '미사용 연차 일수를 0 이상 숫자로 입력해 주세요' };
+    }
+    if (days > 365) {
+      return { ok: false, error: '미사용 연차 일수가 너무 커요 (최대 365일)' };
+    }
+    var hourly, monthlyWage = null;
+    if (mode === 'monthly') {
+      monthlyWage = parseNumber(d.monthlyWage);
+      if (!isFinite(monthlyWage) || monthlyWage <= 0) {
+        return { ok: false, error: '월 통상임금을 입력해 주세요 (예: 3,000,000)' };
+      }
+      if (monthlyWage > 1000000000) {
+        return { ok: false, error: '월 통상임금이 너무 커요' };
+      }
+      hourly = monthlyWage / MONTHLY_HOURS;
+    } else {
+      hourly = parseNumber(d.hourlyWage);
+      if (!isFinite(hourly) || hourly <= 0) {
+        return { ok: false, error: '시급을 입력해 주세요 (예: 15,000)' };
+      }
+      if (hourly > 1000000) {
+        return { ok: false, error: '시급이 너무 커요' };
+      }
+    }
+    var dailyRaw = hourly * dailyHours;
+    var totalRaw = dailyRaw * days;
+    return {
+      ok: true, error: '',
+      mode: mode, monthlyWage: monthlyWage, hourly: hourly,
+      hourlyDisplay: Math.round(hourly * 100) / 100,
+      dailyHours: dailyHours, days: days,
+      dailyPay: Math.round(dailyRaw), total: Math.round(totalRaw)
+    };
+  }
+
+  /* ============================ 사용 기록 · 보관 · 설정 ============================ */
+  function normalizeSettings(obj) {
+    var o = (obj && typeof obj === 'object') ? obj : {};
+    var basis = o.basis === 'fiscal' ? 'fiscal' : 'hire';
+    var wh = parseNumber(o.weeklyHours);
+    if (!isFinite(wh) || wh <= 0 || wh > 60) { wh = FULL_WEEK_HOURS; }
+    var dh = parseNumber(o.dailyHours);
+    if (!isFinite(dh) || dh <= 0 || dh > 24) { dh = DEFAULT_DAILY_HOURS; }
+    var wageMode = o.wageMode === 'hourly' ? 'hourly' : 'monthly';
+    return { basis: basis, weeklyHours: wh, dailyHours: dh, wageMode: wageMode };
+  }
+
+  function normalizeUse(u) {
+    if (!u || typeof u !== 'object') { return null; }
+    var d = parseDate(u.date);
+    if (!d) { return null; }
+    var days = parseNumber(u.days);
+    if (!isFinite(days) || days <= 0 || days > 30) { return null; }
+    var memo = String(u.memo == null ? '' : u.memo).replace(/\s+/g, ' ').trim().slice(0, 60);
+    var id = String(u.id == null ? '' : u.id).trim().slice(0, 40);
+    if (!id) { id = 'u' + dayNum(d).toString(36) + '-' + Math.round(days * 100); }
+    return { id: id, date: fmtDate(d), days: round2(days), memo: memo };
+  }
+
+  function normalizeTracker(obj) {
+    var o = (obj && typeof obj === 'object') ? obj : {};
+    var hd = parseDate(o.hireDate);
+    var wh = parseNumber(o.weeklyHours);
+    if (!isFinite(wh) || wh <= 0 || wh > 60) { wh = FULL_WEEK_HOURS; }
+    var uses = [], seen = {};
+    if (Array.isArray(o.uses)) {
+      o.uses.forEach(function (u) {
+        var n = normalizeUse(u);
+        if (n && !seen[n.id]) { seen[n.id] = true; uses.push(n); }
+      });
+    }
+    return {
+      hireDate: hd ? fmtDate(hd) : '',
+      basis: o.basis === 'fiscal' ? 'fiscal' : 'hire',
+      weeklyHours: wh,
+      uses: uses
+    };
+  }
+
+  function makeUseId(existing, d, days, nowMs) {
+    var base = 'u' + dayNum(d).toString(36) + '-' + Math.round(days * 100);
+    var taken = {};
+    (existing || []).forEach(function (u) { taken[u.id] = true; });
+    if (!taken[base]) { return base; }
+    var i = 2;
+    while (taken[base + '-' + i]) { i++; }
+    return base + '-' + i;
+  }
+
+  /* 사용 기록 추가 — input: {date, days, memo, id?} */
+  function addUse(tracker, input, nowMs) {
+    var t = normalizeTracker(tracker);
+    var u = input || {};
+    var d = parseDate(u.date);
+    if (!d) { return { ok: false, error: '사용일을 YYYY-MM-DD 형식으로 입력해 주세요', tracker: t }; }
+    var days = parseNumber(u.days);
+    if (!isFinite(days) || days <= 0) { return { ok: false, error: '사용 일수를 0보다 큰 숫자로 입력해 주세요', tracker: t }; }
+    if (days > 30) { return { ok: false, error: '한 번에 기록하는 사용 일수는 30일 이하로 입력해 주세요', tracker: t }; }
+    if (t.uses.length >= MAX_USES) { return { ok: false, error: '사용 기록은 최대 ' + MAX_USES + '개까지 저장할 수 있어요', tracker: t }; }
+    var id = String(u.id == null ? '' : u.id).trim().slice(0, 40);
+    if (!id) { id = makeUseId(t.uses, d, days, nowMs); }
+    if (t.uses.some(function (x) { return x.id === id; })) {
+      return { ok: false, error: '같은 기록이 이미 있어요', tracker: t };
+    }
+    var rec = normalizeUse({ id: id, date: fmtDate(d), days: days, memo: u.memo });
+    t.uses.push(rec);
+    return { ok: true, error: '', tracker: t, use: rec };
+  }
+
+  function removeUse(tracker, id) {
+    var t = normalizeTracker(tracker);
+    var before = t.uses.length;
+    t.uses = t.uses.filter(function (u) { return u.id !== id; });
+    return { ok: t.uses.length < before, tracker: t, removed: before - t.uses.length };
+  }
+
+  function sumUses(uses) {
+    var s = 0;
+    (uses || []).forEach(function (u) { s += Number(u.days) || 0; });
+    return round2(s);
+  }
+
+  /* 사용 기록 요약 — 현재 연차 기간(유효 항목 중 가장 이른 발생일) 이후 기록만 잔여에서 차감 */
+  function trackerSummary(tracker, asOfStr) {
+    var t = normalizeTracker(tracker);
+    if (!t.hireDate) {
+      return { ok: false, error: '입사일을 먼저 입력해 주세요', applicable: false };
+    }
+    var acc = calcAccrual(t.hireDate, asOfStr, { basis: t.basis, weeklyHours: t.weeklyHours });
+    if (!acc.ok) { return { ok: false, error: acc.error, applicable: false }; }
+    if (!acc.applicable) {
+      return {
+        ok: true, applicable: false, error: '', note: acc.note, accrual: acc,
+        usedPeriod: 0, usedAll: sumUses(t.uses), remaining: 0, usageRate: 0, overUsed: false,
+        periodStart: '', uses: t.uses.slice().sort(sortUsesDesc)
+      };
+    }
+    var start = acc.active.length ? acc.active[0].occurrence : acc.asOf;
+    var startD = dayNum(parseDate(start));
+    var asD = dayNum(parseDate(acc.asOf));
+    var usedPeriod = 0, usedAll = 0;
+    t.uses.forEach(function (u) {
+      var ud = dayNum(parseDate(u.date));
+      if (ud <= asD) { usedAll = round2(usedAll + u.days); }
+      if (ud >= startD && ud <= asD) { usedPeriod = round2(usedPeriod + u.days); }
+    });
+    var left = round1(acc.activeDays - usedPeriod);
+    var remaining = left < 0 ? 0 : left;
+    var usageRate = acc.activeDays > 0 ? Math.min(100, Math.round(usedPeriod / acc.activeDays * 100)) : 0;
+    var sorted = t.uses.slice().sort(sortUsesDesc);
+    return {
+      ok: true, applicable: true, error: '', note: '',
+      asOf: acc.asOf, periodStart: start,
+      accrual: acc, activeDays: acc.activeDays,
+      usedPeriod: usedPeriod, usedAll: usedAll, remaining: remaining,
+      overUsed: left < 0, usageRate: usageRate,
+      nextExpiry: acc.nextExpiry, nextOccurrence: acc.nextOccurrence,
+      uses: sorted
+    };
+  }
+
+  function sortUsesDesc(a, b) {
+    var da = dayNum(parseDate(a.date)), db = dayNum(parseDate(b.date));
+    if (da !== db) { return db - da; }
+    return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+  }
+
+  function exportTrackerJson(tracker) {
+    var t = normalizeTracker(tracker);
+    return JSON.stringify({ app: APP, version: VERSION, tracker: t }, null, 2);
+  }
+
+  /* 불러오기 — 같은 ID 기록은 건너뛰고, 입사일은 비어 있을 때만 채운다 */
+  function importTrackerJson(text, current) {
+    var cur = normalizeTracker(current);
+    var parsed;
+    try { parsed = JSON.parse(String(text == null ? '' : text)); } catch (e) {
+      return { ok: false, error: 'JSON 파일을 읽을 수 없어요 — 형식을 확인해 주세요', tracker: cur, added: 0, skipped: 0 };
+    }
+    var raw = parsed && parsed.tracker && typeof parsed.tracker === 'object' ? parsed.tracker : parsed;
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.uses)) {
+      return { ok: false, error: '연차 기록 파일 형식이 아니에요', tracker: cur, added: 0, skipped: 0 };
+    }
+    var inc = normalizeTracker(raw);
+    var haveId = {};
+    cur.uses.forEach(function (u) { haveId[u.id] = true; });
+    var added = 0, skipped = 0;
+    inc.uses.forEach(function (u) {
+      if (haveId[u.id]) { skipped++; return; }
+      if (cur.uses.length >= MAX_USES) { skipped++; return; }
+      haveId[u.id] = true;
+      cur.uses.push(u);
+      added++;
+    });
+    if (!cur.hireDate && inc.hireDate) {
+      cur.hireDate = inc.hireDate;
+      cur.basis = inc.basis;
+      cur.weeklyHours = inc.weeklyHours;
+    }
+    return { ok: true, error: '', tracker: cur, added: added, skipped: skipped };
+  }
+
+  /* ============================ 복사용 요약 텍스트 ============================ */
+  function formatAccrualSummary(r) {
+    if (!r || !r.ok) { return ''; }
+    if (!r.applicable) { return '연차 발생 계산 (' + r.hireDate + ' 입사)\n' + (r.note || ''); }
+    var lines = [];
+    lines.push('연차 발생 계산 — ' + (r.basis === 'fiscal' ? '회계연도 기준' : '입사일 기준'));
+    lines.push('입사일: ' + r.hireDate + ' · 기준일: ' + r.asOf + ' · 근속 ' + r.completedYears + '년');
+    if (r.partTime) { lines.push('근무시간: 주 ' + r.weeklyHours + '시간 (단시간 비례)'); }
+    lines.push('사용 가능 연차: ' + fmtDays(r.activeDays) + '일');
+    lines.push('누적 발생: ' + fmtDays(r.totalAccrued) + '일 · 이미 소멸: ' + fmtDays(r.totalExpired) + '일');
+    if (r.usedDays > 0) { lines.push('사용 ' + fmtDays(r.usedDays) + '일 → 잔여 ' + fmtDays(r.remaining) + '일'); }
+    if (r.nextExpiry) { lines.push('소멸 예정: ' + r.nextExpiry.date + ' (' + r.nextExpiry.ddayText + ') ' + fmtDays(r.nextExpiry.days) + '일'); }
+    if (r.nextOccurrence) { lines.push('다음 발생: ' + r.nextOccurrence.date + ' (' + r.nextOccurrence.ddayText + ') ' + fmtDays(r.nextOccurrence.days) + '일'); }
+    r.rows.forEach(function (row) {
+      var st = row.status === 'active' ? ('사용 가능 ' + row.ddayText) : ('예정 ' + row.ddayText);
+      lines.push('· ' + row.label + ' — ' + fmtDays(row.days) + '일 (' + row.occurrence + ' 발생 · ' + row.expiry + ' 소멸 · ' + st + ')');
+    });
+    return lines.join('\n');
+  }
+
+  function formatAllowanceSummary(r) {
+    if (!r || !r.ok) { return ''; }
+    var lines = [];
+    lines.push('연차수당 계산');
+    if (r.mode === 'monthly') {
+      lines.push('월 통상임금: ' + fmtWon(r.monthlyWage) + '원 ÷ 209시간 = 시급 ' + fmtWon(r.hourly) + '원');
+    } else {
+      lines.push('시급: ' + fmtWon(r.hourly) + '원');
+    }
+    lines.push('1일 연차수당: ' + fmtWon(r.dailyPay) + '원 (시급 × ' + r.dailyHours + '시간)');
+    lines.push('미사용 ' + fmtDays(r.days) + '일 → 연차수당 ' + fmtWon(r.total) + '원 (세전)');
+    return lines.join('\n');
+  }
+
+  var api = {
+    APP: APP,
+    VERSION: VERSION,
+    STORAGE_KEYS: STORAGE_KEYS,
+    BASE_DAYS: BASE_DAYS,
+    MAX_DAYS: MAX_DAYS,
+    MONTHLY_MAX: MONTHLY_MAX,
+    MIN_WEEKLY_HOURS: MIN_WEEKLY_HOURS,
+    FULL_WEEK_HOURS: FULL_WEEK_HOURS,
+    MONTHLY_HOURS: MONTHLY_HOURS,
+    DEFAULT_DAILY_HOURS: DEFAULT_DAILY_HOURS,
+    MAX_USES: MAX_USES,
+    MIN_YEAR: MIN_YEAR,
+    MAX_YEAR: MAX_YEAR,
+    daysInMonth: daysInMonth,
+    parseDate: parseDate,
+    fmtDate: fmtDate,
+    dayNum: dayNum,
+    fromDayNum: fromDayNum,
+    diffDays: diffDays,
+    addDays: addDays,
+    addMonths: addMonths,
+    addYears: addYears,
+    weekdayOf: weekdayOf,
+    todayYMD: todayYMD,
+    parseNumber: parseNumber,
+    round1: round1,
+    round2: round2,
+    fmtDays: fmtDays,
+    fmtWon: fmtWon,
+    ddayText: ddayText,
+    annualBase: annualBase,
+    completedYears: completedYears,
+    partFactor: partFactor,
+    buildSeniority: buildSeniority,
+    buildFiscal: buildFiscal,
+    calcAccrual: calcAccrual,
+    compareBases: compareBases,
+    calcAllowance: calcAllowance,
+    normalizeSettings: normalizeSettings,
+    normalizeUse: normalizeUse,
+    normalizeTracker: normalizeTracker,
+    makeUseId: makeUseId,
+    addUse: addUse,
+    removeUse: removeUse,
+    sumUses: sumUses,
+    sortUsesDesc: sortUsesDesc,
+    trackerSummary: trackerSummary,
+    exportTrackerJson: exportTrackerJson,
+    importTrackerJson: importTrackerJson,
+    formatAccrualSummary: formatAccrualSummary,
+    formatAllowanceSummary: formatAllowanceSummary
+  };
+
+  return api;
+});
+
+</script>
+<script>
+/* 연차휴가 계산기 — 팝업 로직 */
+(function () {
+  'use strict';
+
+  var core = window.AnnualLeaveCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {};
+
+  var IDS = [
+    'tabAccrual', 'tabAllow', 'tabLog', 'panelAccrual', 'panelAllow', 'panelLog',
+    'accrualBadge', 'hireDate', 'asOf', 'basisHire', 'basisFiscal', 'weeklyHours', 'usedDays',
+    'todayBtn', 'saveProfileBtn', 'accrualCopyBtn', 'accrualStatus',
+    'resultCard', 'resultBadge', 'resultEmpty', 'resultBody', 'resActive', 'resRemain',
+    'resExpiry', 'resExpiryDday', 'resNext', 'resNextDday', 'resSub', 'basisCompare', 'accrualList', 'resNote',
+    'wageMonthly', 'wageHourly', 'monthlyWageField', 'hourlyWageField', 'monthlyWage', 'hourlyWage',
+    'dailyHours', 'unusedDays', 'fillUnusedBtn', 'allowCopyBtn', 'allowStatus',
+    'allowResultCard', 'allowBadge', 'allowEmpty', 'allowBody', 'allowHourly', 'allowDaily', 'allowTotal', 'allowBreak',
+    'trSavedBadge', 'trHire', 'trWeekly', 'trBasisHire', 'trBasisFiscal', 'trStatus',
+    'useBadge', 'useDate', 'useDays', 'useQuick1', 'useQuickHalf', 'useQuickQuarter', 'useMemo', 'useAddBtn', 'useStatus',
+    'trBasisBadge', 'trEmpty', 'trBody', 'trTotal', 'trUsed', 'trRemain', 'trBarFill', 'trBarText',
+    'trExpiryText', 'trPeriodText', 'useList', 'useEmpty', 'trExportBtn', 'trImportInput', 'trClearBtn', 'trActionStatus',
+    'toast'
+  ];
+
+  var KEYS = core.STORAGE_KEYS;
+  var memoryStore = {};
+
+  var state = {
+    activeTab: 'accrual',
+    settings: core.normalizeSettings(null),
+    tracker: core.normalizeTracker(null),
+    basis: 'hire',
+    wageMode: 'monthly',
+    accrual: null,
+    allowance: null,
+    trackerResult: null,
+    armedUseId: null,
+    armedTimer: null,
+    clearArmed: false,
+    clearTimer: null,
+    toastTimer: null
+  };
+
+  function cacheEls() { IDS.forEach(function (id) { els[id] = $(id); }); }
+
+  /* ---------------- 저장소 (chrome.storage.local · 없으면 메모리) ---------------- */
+  function storageGet(keys) {
+    return new Promise(function (resolve) {
+      try {
+        if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+          var p = chrome.storage.local.get(keys);
+          if (p && typeof p.then === 'function') {
+            p.then(function (d) { resolve(d || {}); }, function () { resolve({}); });
+            return;
+          }
+          chrome.storage.local.get(keys, function (d) { resolve(d || {}); });
+          return;
+        }
+      } catch (e) {}
+      var out = {};
+      (Array.isArray(keys) ? keys : [keys]).forEach(function (k) {
+        if (Object.prototype.hasOwnProperty.call(memoryStore, k)) { out[k] = memoryStore[k]; }
+      });
+      resolve(out);
+    });
+  }
+
+  function storageSet(payload) {
+    try {
+      if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+        var p = chrome.storage.local.set(payload);
+        if (p && typeof p.then === 'function') { p.catch(function () {}); }
+        return;
+      }
+    } catch (e) {}
+    Object.keys(payload).forEach(function (k) { memoryStore[k] = payload[k]; });
+  }
+
+  function saveSettings() {
+    var payload = {};
+    payload[KEYS.settings] = core.normalizeSettings({
+      basis: state.basis,
+      weeklyHours: els.weeklyHours.value,
+      dailyHours: els.dailyHours.value,
+      wageMode: state.wageMode
+    });
+    storageSet(payload);
+  }
+
+  function saveTracker() {
+    var payload = {};
+    payload[KEYS.tracker] = core.normalizeTracker(state.tracker);
+    storageSet(payload);
+  }
+
+  /* ---------------- 상태 문구 · 토스트 ---------------- */
+  function setStatus(el, text, kind) {
+    if (!el) { return; }
+    el.textContent = text || '';
+    el.classList.toggle('err', kind === 'err');
+    el.classList.toggle('muted', kind === 'muted');
+  }
+
+  function showToast(text, isErr) {
+    els.toast.textContent = text || '';
+    els.toast.classList.toggle('err', !!isErr);
+    els.toast.hidden = false;
+    if (state.toastTimer) { clearTimeout(state.toastTimer); }
+    state.toastTimer = setTimeout(function () { els.toast.hidden = true; }, 2400);
+  }
+
+  function copyText(text, okMsg) {
+    if (!text) { showToast('복사할 내용이 없어요', true); return; }
+    function done() { showToast(okMsg || '복사했어요'); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) { done(); } else { showToast('복사하지 못했어요', true); }
+      } catch (e) {
+        showToast('복사하지 못했어요', true);
+      }
+    }
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    } catch (e) { fallback(); }
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (text !== undefined && text !== null) { n.textContent = text; }
+    return n;
+  }
+
+  /* ---------------- 탭 ---------------- */
+  var TAB_MAP = [
+    ['accrual', 'tabAccrual', 'panelAccrual'],
+    ['allow', 'tabAllow', 'panelAllow'],
+    ['log', 'tabLog', 'panelLog']
+  ];
+
+  function switchTab(id) {
+    state.activeTab = id;
+    TAB_MAP.forEach(function (t) {
+      var on = t[0] === id;
+      els[t[1]].classList.toggle('active', on);
+      els[t[1]].setAttribute('aria-selected', on ? 'true' : 'false');
+      els[t[2]].hidden = !on;
+    });
+    if (id === 'allow') { renderAllowance(); }
+    if (id === 'log') { renderTracker(); }
+  }
+
+  /* ---------------- 발생 계산 ---------------- */
+  function applyBasisButtons() {
+    var isFiscal = state.basis === 'fiscal';
+    els.basisHire.classList.toggle('active', !isFiscal);
+    els.basisHire.setAttribute('aria-pressed', !isFiscal ? 'true' : 'false');
+    els.basisFiscal.classList.toggle('active', isFiscal);
+    els.basisFiscal.setAttribute('aria-pressed', isFiscal ? 'true' : 'false');
+  }
+
+  function setBasis(basis) {
+    state.basis = basis === 'fiscal' ? 'fiscal' : 'hire';
+    applyBasisButtons();
+    saveSettings();
+    renderAccrual();
+  }
+
+  function entRow(row, asOfD) {
+    var statusCls = row.status;
+    var wrap = el('div', 'ent-row ' + statusCls);
+    var top = el('div', 'ent-top');
+    top.appendChild(el('span', 'ent-title', row.label));
+    var badgeText;
+    if (row.status === 'active') { badgeText = '사용 가능 · ' + row.ddayText; }
+    else if (row.status === 'upcoming') { badgeText = '발생 예정 · ' + row.ddayText; }
+    else { badgeText = '소멸'; }
+    top.appendChild(el('span', 'ent-badge ' + statusCls, badgeText));
+    wrap.appendChild(top);
+    wrap.appendChild(el('span', 'ent-days', core.fmtDays(row.days) + '일'));
+    var meta = row.occurrence + ' 발생 · ' + row.expiry + ' 소멸';
+    if (row.detail) { meta += ' · ' + row.detail; }
+    wrap.appendChild(el('div', 'ent-meta', meta));
+    return wrap;
+  }
+
+  function renderAccrual() {
+    var hire = els.hireDate.value;
+    var asOf = els.asOf.value;
+    els.accrualBadge.textContent = state.basis === 'fiscal' ? '회계연도 기준' : '입사일 기준';
+    els.accrualList.textContent = '';
+    els.basisCompare.hidden = true;
+    els.basisCompare.classList.remove('warn');
+
+    if (!hire) {
+      state.accrual = null;
+      els.resultEmpty.hidden = false;
+      els.resultEmpty.textContent = '입사일과 기준일을 입력하면 발생 연차와 소멸일을 계산해요.';
+      els.resultBody.hidden = true;
+      els.resultBadge.textContent = '—';
+      setStatus(els.accrualStatus, '', '');
+      return;
+    }
+
+    var res = core.calcAccrual(hire, asOf, {
+      basis: state.basis, weeklyHours: els.weeklyHours.value, usedDays: els.usedDays.value
+    });
+    state.accrual = res;
+
+    if (!res.ok) {
+      els.resultEmpty.hidden = false;
+      els.resultEmpty.textContent = '입력값을 확인해 주세요.';
+      els.resultBody.hidden = true;
+      els.resultBadge.textContent = '—';
+      setStatus(els.accrualStatus, res.error, 'err');
+      return;
+    }
+    setStatus(els.accrualStatus, '', '');
+
+    if (!res.applicable) {
+      els.resultEmpty.hidden = false;
+      els.resultEmpty.textContent = res.note;
+      els.resultBody.hidden = true;
+      els.resultBadge.textContent = '대상 아님';
+      return;
+    }
+
+    els.resultEmpty.hidden = true;
+    els.resultBody.hidden = false;
+    els.resultBadge.textContent = res.partTime ? ('주 ' + res.weeklyHours + '시간 비례') : (res.completedYears + '년 근속');
+
+    els.resActive.textContent = core.fmtDays(res.activeDays) + '일';
+    els.resRemain.textContent = core.fmtDays(res.remaining) + '일';
+    if (res.nextExpiry) {
+      els.resExpiry.textContent = res.nextExpiry.date + ' · ' + core.fmtDays(res.nextExpiry.days) + '일';
+      els.resExpiryDday.textContent = res.nextExpiry.ddayText;
+    } else {
+      els.resExpiry.textContent = '없음';
+      els.resExpiryDday.textContent = '—';
+    }
+    if (res.nextOccurrence) {
+      els.resNext.textContent = res.nextOccurrence.date + ' · ' + core.fmtDays(res.nextOccurrence.days) + '일';
+      els.resNextDday.textContent = res.nextOccurrence.ddayText;
+    } else {
+      els.resNext.textContent = '—';
+      els.resNextDday.textContent = '—';
+    }
+    var sub = '누적 발생 ' + core.fmtDays(res.totalAccrued) + '일 · 이미 소멸 ' + core.fmtDays(res.totalExpired) +
+      '일 · 근속 ' + res.completedYears + '년';
+    if (res.usedDays > 0) { sub += ' · 사용 ' + core.fmtDays(res.usedDays) + '일'; }
+    if (res.overUsed) { sub += ' (사용 일수가 발생 일수보다 많아 잔여를 0일로 계산했어요)'; }
+    els.resSub.textContent = sub;
+
+    res.rows.forEach(function (row) {
+      els.accrualList.appendChild(entRow(row, res.asOf));
+    });
+    els.resNote.textContent = res.note || '';
+
+    var cmp = core.compareBases(hire, res.asOf, { weeklyHours: res.weeklyHours });
+    if (cmp.ok && cmp.applicable) {
+      els.basisCompare.hidden = false;
+      if (cmp.diff > 0) {
+        els.basisCompare.textContent = '회계연도 기준이 이 시점에 ' + core.fmtDays(cmp.diff) + '일 더 많아요 (입사일 ' +
+          core.fmtDays(cmp.seniorityDays) + '일 · 회계연도 ' + core.fmtDays(cmp.fiscalDays) + '일).';
+      } else if (cmp.diff < 0) {
+        els.basisCompare.classList.add('warn');
+        els.basisCompare.textContent = '회계연도 기준이 입사일 기준보다 ' + core.fmtDays(-cmp.diff) + '일 적어요 (입사일 ' +
+          core.fmtDays(cmp.seniorityDays) + '일 · 회계연도 ' + core.fmtDays(cmp.fiscalDays) + '일). 입사일 기준 이상 보장해야 해요.';
+      } else {
+        els.basisCompare.textContent = '입사일 기준과 회계연도 기준 사용 가능 일수가 같아요 (' +
+          core.fmtDays(cmp.seniorityDays) + '일).';
+      }
+    }
+  }
+
+  /* ---------------- 연차수당 ---------------- */
+  function applyWageButtons() {
+    var hourly = state.wageMode === 'hourly';
+    els.wageMonthly.classList.toggle('active', !hourly);
+    els.wageMonthly.setAttribute('aria-pressed', !hourly ? 'true' : 'false');
+    els.wageHourly.classList.toggle('active', hourly);
+    els.wageHourly.setAttribute('aria-pressed', hourly ? 'true' : 'false');
+    els.monthlyWageField.hidden = hourly;
+    els.hourlyWageField.hidden = !hourly;
+  }
+
+  function setWageMode(mode) {
+    state.wageMode = mode === 'hourly' ? 'hourly' : 'monthly';
+    applyWageButtons();
+    saveSettings();
+    renderAllowance();
+  }
+
+  function renderAllowance() {
+    var hasWage = state.wageMode === 'monthly' ? !!els.monthlyWage.value.trim() : !!els.hourlyWage.value.trim();
+    if (!hasWage) {
+      state.allowance = null;
+      els.allowEmpty.hidden = false;
+      els.allowEmpty.textContent = state.wageMode === 'monthly'
+        ? '월 통상임금(또는 시급)과 미사용 연차 일수를 입력하세요.'
+        : '시급과 미사용 연차 일수를 입력하세요.';
+      els.allowBody.hidden = true;
+      els.allowBadge.textContent = '세전';
+      setStatus(els.allowStatus, '', '');
+      return;
+    }
+    var res = core.calcAllowance({
+      mode: state.wageMode,
+      monthlyWage: els.monthlyWage.value,
+      hourlyWage: els.hourlyWage.value,
+      dailyHours: els.dailyHours.value,
+      days: els.unusedDays.value
+    });
+    state.allowance = res;
+    if (!res.ok) {
+      els.allowEmpty.hidden = false;
+      els.allowEmpty.textContent = '입력값을 확인해 주세요.';
+      els.allowBody.hidden = true;
+      els.allowBadge.textContent = '—';
+      setStatus(els.allowStatus, res.error, 'err');
+      return;
+    }
+    setStatus(els.allowStatus, '', '');
+    els.allowEmpty.hidden = true;
+    els.allowBody.hidden = false;
+    els.allowBadge.textContent = res.days > 0 ? (core.fmtDays(res.days) + '일 기준') : '세전';
+    els.allowHourly.textContent = core.fmtWon(res.hourly) + '원';
+    els.allowDaily.textContent = core.fmtWon(res.dailyPay) + '원';
+    els.allowTotal.textContent = core.fmtWon(res.total) + '원';
+    var br = res.mode === 'monthly'
+      ? '월 통상임금 ' + core.fmtWon(res.monthlyWage) + '원 ÷ 209시간 = 시급 ' + core.fmtWon(res.hourly) + '원'
+      : '시급 ' + core.fmtWon(res.hourly) + '원';
+    br += ' × ' + res.dailyHours + '시간 × ' + core.fmtDays(res.days) + '일 = ' + core.fmtWon(res.total) + '원';
+    els.allowBreak.textContent = br;
+  }
+
+  /* ---------------- 사용 기록 ---------------- */
+  function applyTrBasisButtons() {
+    var isFiscal = state.tracker.basis === 'fiscal';
+    els.trBasisHire.classList.toggle('active', !isFiscal);
+    els.trBasisHire.setAttribute('aria-pressed', !isFiscal ? 'true' : 'false');
+    els.trBasisFiscal.classList.toggle('active', isFiscal);
+    els.trBasisFiscal.setAttribute('aria-pressed', isFiscal ? 'true' : 'false');
+  }
+
+  function daysLabel(days) {
+    if (days === 0.5) { return '반차'; }
+    if (days === 0.25) { return '반반차'; }
+    if (days === 1) { return '연차 1일'; }
+    return core.fmtDays(days) + '일';
+  }
+
+  function renderUses(uses, summary) {
+    els.useList.textContent = '';
+    if (!uses.length) {
+      els.useEmpty.hidden = false;
+      return;
+    }
+    els.useEmpty.hidden = true;
+    var periodD = (summary && summary.ok && summary.applicable && summary.periodStart)
+      ? core.dayNum(core.parseDate(summary.periodStart)) : null;
+    uses.forEach(function (u) {
+      var d = core.parseDate(u.date);
+      var row = el('div', 'use-row');
+      if (periodD !== null && d && core.dayNum(d) < periodD) { row.classList.add('old'); }
+      row.appendChild(el('span', 'use-date', u.date + ' (' + (d ? core.weekdayOf(d) : '?') + ')'));
+      row.appendChild(el('span', 'use-days', daysLabel(u.days)));
+      var del = el('button', 'use-del' + (state.armedUseId === u.id ? ' confirming' : ''), state.armedUseId === u.id ? '삭제?' : '삭제');
+      del.type = 'button';
+      del.setAttribute('data-id', u.id);
+      del.setAttribute('aria-label', u.date + ' 기록 삭제');
+      row.appendChild(del);
+      if (u.memo) { row.appendChild(el('div', 'use-memo', u.memo)); }
+      els.useList.appendChild(row);
+    });
+  }
+
+  function renderTracker() {
+    var t = state.tracker;
+    els.trBasisBadge.textContent = t.basis === 'fiscal' ? '회계연도 기준' : '입사일 기준';
+    els.useBadge.textContent = t.uses.length + '건';
+
+    var asOf = core.todayYMD();
+    var sum = core.trackerSummary(t, asOf);
+    state.trackerResult = sum;
+
+    if (!t.hireDate) {
+      els.trEmpty.hidden = false;
+      els.trEmpty.textContent = '입사일을 입력하면 사용 가능 연차와 잔여 일수를 보여 줘요.';
+      els.trBody.hidden = true;
+    } else if (!sum.ok) {
+      els.trEmpty.hidden = false;
+      els.trEmpty.textContent = sum.error;
+      els.trBody.hidden = true;
+    } else if (!sum.applicable) {
+      els.trEmpty.hidden = false;
+      els.trEmpty.textContent = sum.note || '연차 대상이 아니에요.';
+      els.trBody.hidden = true;
+    } else {
+      els.trEmpty.hidden = true;
+      els.trBody.hidden = false;
+      els.trTotal.textContent = core.fmtDays(sum.activeDays) + '일';
+      els.trUsed.textContent = core.fmtDays(sum.usedPeriod) + '일';
+      els.trRemain.textContent = core.fmtDays(sum.remaining) + '일';
+      els.trBarFill.style.width = sum.usageRate + '%';
+      els.trBarFill.classList.toggle('over', !!sum.overUsed);
+      els.trBarText.textContent = '사용률 ' + sum.usageRate + '% · ' + core.fmtDays(sum.usedPeriod) + '일 / ' +
+        core.fmtDays(sum.activeDays) + '일' + (sum.overUsed ? ' (사용 일수가 발생 일수보다 많아요)' : '');
+      if (sum.nextExpiry) {
+        els.trExpiryText.textContent = '소멸 예정: ' + sum.nextExpiry.date + ' (' + sum.nextExpiry.ddayText + ') · ' +
+          core.fmtDays(sum.nextExpiry.days) + '일';
+      } else {
+        els.trExpiryText.textContent = '소멸 예정 연차가 없어요';
+      }
+      var period = '현재 연차 기간: ' + sum.periodStart + ' ~ ' + sum.asOf + ' 기준';
+      if (sum.usedAll !== sum.usedPeriod) { period += ' · 지난 기록 포함 전체 사용 ' + core.fmtDays(sum.usedAll) + '일'; }
+      els.trPeriodText.textContent = period;
+    }
+
+    var uses = (sum && sum.ok && sum.uses) ? sum.uses : t.uses.slice().sort(core.sortUsesDesc);
+    renderUses(uses, sum);
+
+    if (!state.clearArmed) {
+      els.trClearBtn.textContent = '전체 삭제';
+      els.trClearBtn.classList.remove('confirming');
+    }
+  }
+
+  function syncTrackerInputs() {
+    els.trHire.value = state.tracker.hireDate || '';
+    els.trWeekly.value = String(state.tracker.weeklyHours);
+    applyTrBasisButtons();
+  }
+
+  function onTrackerSettingChange() {
+    var prevHire = state.tracker.hireDate;
+    var next = core.normalizeTracker({
+      hireDate: els.trHire.value,
+      basis: state.tracker.basis,
+      weeklyHours: els.trWeekly.value,
+      uses: state.tracker.uses
+    });
+    state.tracker = next;
+    saveTracker();
+    if (next.hireDate !== prevHire) {
+      setStatus(els.trStatus, next.hireDate ? '저장했어요' : '입사일을 비웠어요', next.hireDate ? '' : 'muted');
+    } else {
+      setStatus(els.trStatus, '저장했어요', '');
+    }
+    renderTracker();
+  }
+
+  function updateQuickButtons() {
+    var v = core.parseNumber(els.useDays.value);
+    els.useQuick1.classList.toggle('active', v === 1);
+    els.useQuickHalf.classList.toggle('active', v === 0.5);
+    els.useQuickQuarter.classList.toggle('active', v === 0.25);
+  }
+
+  function addUseFromForm() {
+    var res = core.addUse(state.tracker, {
+      date: els.useDate.value,
+      days: els.useDays.value,
+      memo: els.useMemo.value
+    });
+    if (!res.ok) {
+      setStatus(els.useStatus, res.error, 'err');
+      return;
+    }
+    // 입사일 전 사용일은 경고만 하고 그대로 저장
+    state.tracker = res.tracker;
+    saveTracker();
+    els.useMemo.value = '';
+    setStatus(els.useStatus, '기록을 추가했어요 · ' + res.use.date + ' ' + core.fmtDays(res.use.days) + '일', '');
+    renderTracker();
+  }
+
+  function downloadText(filename, text) {
+    try {
+      var blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function handleImportFile(file) {
+    if (!file) { return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var res = core.importTrackerJson(String(reader.result || ''), state.tracker);
+      if (!res.ok) {
+        setStatus(els.trActionStatus, res.error, 'err');
+        return;
+      }
+      state.tracker = res.tracker;
+      saveTracker();
+      syncTrackerInputs();
+      renderTracker();
+      setStatus(els.trActionStatus, '기록 ' + res.added + '건을 불러왔어요' + (res.skipped ? ' (중복 ' + res.skipped + '건 건너뜀)' : ''), '');
+      showToast('불러왔어요');
+    };
+    reader.onerror = function () { setStatus(els.trActionStatus, '파일을 읽지 못했어요', 'err'); };
+    try { reader.readAsText(file, 'utf-8'); } catch (e) { setStatus(els.trActionStatus, '파일을 읽지 못했어요', 'err'); }
+  }
+
+  /* ---------------- 이벤트 연결 ---------------- */
+  function bindEvents() {
+    els.tabAccrual.addEventListener('click', function () { switchTab('accrual'); });
+    els.tabAllow.addEventListener('click', function () { switchTab('allow'); });
+    els.tabLog.addEventListener('click', function () { switchTab('log'); });
+
+    ['hireDate', 'asOf', 'usedDays'].forEach(function (id) {
+      els[id].addEventListener('input', renderAccrual);
+      els[id].addEventListener('change', renderAccrual);
+    });
+    els.weeklyHours.addEventListener('input', function () { saveSettings(); renderAccrual(); });
+    els.weeklyHours.addEventListener('change', function () { saveSettings(); renderAccrual(); });
+    els.basisHire.addEventListener('click', function () { setBasis('hire'); });
+    els.basisFiscal.addEventListener('click', function () { setBasis('fiscal'); });
+    els.todayBtn.addEventListener('click', function () {
+      els.asOf.value = core.todayYMD();
+      renderAccrual();
+      showToast('기준일을 오늘로 바꿨어요');
+    });
+    els.accrualCopyBtn.addEventListener('click', function () {
+      if (!state.accrual || !state.accrual.ok) { showToast('복사할 계산 결과가 없어요', true); return; }
+      copyText(core.formatAccrualSummary(state.accrual), '계산 결과를 복사했어요');
+    });
+    els.saveProfileBtn.addEventListener('click', function () {
+      var hire = core.parseDate(els.hireDate.value);
+      if (!hire) { showToast('입사일을 먼저 입력해 주세요', true); return; }
+      var next = core.normalizeTracker({
+        hireDate: core.fmtDate(hire),
+        basis: state.basis,
+        weeklyHours: els.weeklyHours.value,
+        uses: state.tracker.uses
+      });
+      state.tracker = next;
+      saveTracker();
+      syncTrackerInputs();
+      renderTracker();
+      showToast('내 정보로 저장했어요');
+    });
+
+    els.wageMonthly.addEventListener('click', function () { setWageMode('monthly'); });
+    els.wageHourly.addEventListener('click', function () { setWageMode('hourly'); });
+    ['monthlyWage', 'hourlyWage', 'unusedDays'].forEach(function (id) {
+      els[id].addEventListener('input', renderAllowance);
+      els[id].addEventListener('change', renderAllowance);
+    });
+    els.dailyHours.addEventListener('input', function () { saveSettings(); renderAllowance(); });
+    els.dailyHours.addEventListener('change', function () { saveSettings(); renderAllowance(); });
+    els.fillUnusedBtn.addEventListener('click', function () {
+      if (!state.accrual || !state.accrual.ok || !state.accrual.applicable) {
+        showToast('발생 계산 탭에서 입사일을 먼저 입력해 주세요', true);
+        return;
+      }
+      els.unusedDays.value = String(state.accrual.remaining);
+      renderAllowance();
+      showToast('잔여 ' + core.fmtDays(state.accrual.remaining) + '일을 넣었어요');
+    });
+    els.allowCopyBtn.addEventListener('click', function () {
+      if (!state.allowance || !state.allowance.ok) { showToast('복사할 계산 결과가 없어요', true); return; }
+      copyText(core.formatAllowanceSummary(state.allowance), '계산 결과를 복사했어요');
+    });
+
+    els.trHire.addEventListener('change', onTrackerSettingChange);
+    els.trHire.addEventListener('input', onTrackerSettingChange);
+    els.trWeekly.addEventListener('change', onTrackerSettingChange);
+    els.trWeekly.addEventListener('input', onTrackerSettingChange);
+    els.trBasisHire.addEventListener('click', function () {
+      state.tracker = core.normalizeTracker({ hireDate: state.tracker.hireDate, basis: 'hire', weeklyHours: state.tracker.weeklyHours, uses: state.tracker.uses });
+      applyTrBasisButtons(); saveTracker(); renderTracker();
+    });
+    els.trBasisFiscal.addEventListener('click', function () {
+      state.tracker = core.normalizeTracker({ hireDate: state.tracker.hireDate, basis: 'fiscal', weeklyHours: state.tracker.weeklyHours, uses: state.tracker.uses });
+      applyTrBasisButtons(); saveTracker(); renderTracker();
+    });
+
+    [els.useQuick1, els.useQuickHalf, els.useQuickQuarter].forEach(function (b) {
+      b.addEventListener('click', function () {
+        els.useDays.value = b.getAttribute('data-days');
+        updateQuickButtons();
+      });
+    });
+    els.useDays.addEventListener('input', updateQuickButtons);
+    els.useAddBtn.addEventListener('click', addUseFromForm);
+
+    els.useList.addEventListener('click', function (e) {
+      var target = e.target;
+      var btn = null;
+      while (target && target !== els.useList) {
+        if (target.classList && target.classList.contains('use-del')) { btn = target; break; }
+        target = target.parentNode;
+      }
+      if (!btn) { return; }
+      var id = btn.getAttribute('data-id');
+      if (state.armedUseId === id) {
+        state.armedUseId = null;
+        if (state.armedTimer) { clearTimeout(state.armedTimer); state.armedTimer = null; }
+        var res = core.removeUse(state.tracker, id);
+        state.tracker = res.tracker;
+        saveTracker();
+        renderTracker();
+        setStatus(els.trActionStatus, '기록을 삭제했어요', '');
+      } else {
+        state.armedUseId = id;
+        if (state.armedTimer) { clearTimeout(state.armedTimer); }
+        state.armedTimer = setTimeout(function () {
+          state.armedUseId = null;
+          renderTracker();
+        }, 3000);
+        renderTracker();
+      }
+    });
+
+    els.trClearBtn.addEventListener('click', function () {
+      if (!state.clearArmed) {
+        state.clearArmed = true;
+        els.trClearBtn.textContent = '한 번 더 누르면 전체 삭제';
+        els.trClearBtn.classList.add('confirming');
+        if (state.clearTimer) { clearTimeout(state.clearTimer); }
+        state.clearTimer = setTimeout(function () {
+          state.clearArmed = false;
+          renderTracker();
+        }, 3000);
+        return;
+      }
+      state.clearArmed = false;
+      if (state.clearTimer) { clearTimeout(state.clearTimer); state.clearTimer = null; }
+      state.armedUseId = null;
+      state.tracker = core.normalizeTracker({ hireDate: state.tracker.hireDate, basis: state.tracker.basis, weeklyHours: state.tracker.weeklyHours, uses: [] });
+      saveTracker();
+      renderTracker();
+      setStatus(els.trActionStatus, '사용 기록을 모두 삭제했어요', '');
+      showToast('사용 기록을 모두 삭제했어요');
+    });
+
+    els.trExportBtn.addEventListener('click', function () {
+      var name = 'annual-leave-' + core.todayYMD() + '.json';
+      var ok = downloadText(name, core.exportTrackerJson(state.tracker));
+      if (ok) {
+        setStatus(els.trActionStatus, name + ' 파일로 내보냈어요', '');
+        showToast('JSON 파일로 내보냈어요');
+      } else {
+        setStatus(els.trActionStatus, '내보내기에 실패했어요', 'err');
+      }
+    });
+    els.trImportInput.addEventListener('change', function () {
+      var f = els.trImportInput.files && els.trImportInput.files[0];
+      handleImportFile(f);
+      els.trImportInput.value = '';
+    });
+  }
+
+  function renderAll() {
+    renderAccrual();
+    renderAllowance();
+    renderTracker();
+  }
+
+  function init() {
+    cacheEls();
+    bindEvents();
+
+    els.asOf.value = core.todayYMD();
+    els.useDate.value = core.todayYMD();
+    els.weeklyHours.value = '40';
+    els.dailyHours.value = '8';
+    els.trWeekly.value = '40';
+    els.useDays.value = '1';
+    updateQuickButtons();
+
+    storageGet([KEYS.settings, KEYS.tracker]).then(function (d) {
+      state.settings = core.normalizeSettings(d[KEYS.settings]);
+      state.tracker = core.normalizeTracker(d[KEYS.tracker]);
+      state.basis = state.settings.basis;
+      state.wageMode = state.settings.wageMode;
+      els.weeklyHours.value = String(state.settings.weeklyHours);
+      els.dailyHours.value = String(state.settings.dailyHours);
+      applyBasisButtons();
+      applyWageButtons();
+      if (state.tracker.hireDate) { els.hireDate.value = state.tracker.hireDate; }
+      syncTrackerInputs();
+      renderAll();
+      document.documentElement.dataset.ready = '1';
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
